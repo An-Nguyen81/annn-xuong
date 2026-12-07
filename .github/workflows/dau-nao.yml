@@ -66,10 +66,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
           m="${{ vars.GEMINI_MODEL }}"
-          timeout 140m npx -y @google/gemini-cli@latest --yolo ${m:+-m "$m"} -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini.log
-          grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini.log && { echo "::warning::Gemini het luot hom nay"; exit 1; } || true
+          set -o pipefail
+          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo ${m:+-m "$m"} -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini.log
+          grep -qiE "quota|RESOURCE_EXHAUSTED|429|not running in a trusted" /tmp/gemini.log && { echo "::warning::Gemini het luot hom nay"; exit 1; } || true
 
       - name: Gemini du phong (model nhe, quota rieng)
         id: gemini2
@@ -78,9 +80,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
           m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-2.5-flash-lite' }}"
-          timeout 140m npx -y @google/gemini-cli@latest --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini2.log
+          set -o pipefail
+          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini2.log
           grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini2.log && exit 1 || true
 
       - name: Luu vao repo
