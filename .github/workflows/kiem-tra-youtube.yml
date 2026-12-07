@@ -1,0 +1,31 @@
+name: Kiem tra ket noi YouTube
+# Chi doc: xac nhan khoa YT_* dang tro dung kenh (khong tai, khong sua gi).
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  kt:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q google-api-python-client google-auth
+          python - <<'PY'
+          import os
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+          cr = Credentials(None, refresh_token=os.environ['YT_REFRESH_TOKEN'], client_id=os.environ['YT_CLIENT_ID'],
+                           client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token')
+          r = build('youtube', 'v3', credentials=cr, cache_discovery=False).channels().list(part='snippet,status', mine=True).execute()
+          for c in r.get('items', []):
+              msg = f"✅ YouTube kết nối OK: {c['snippet']['title']} ({c['id']}) – madeForKids={c.get('status',{}).get('madeForKids')}"
+              print(msg); open('/tmp/msg','w').write(msg)
+          PY
+          node scripts/tg.mjs "$(cat /tmp/msg)"
