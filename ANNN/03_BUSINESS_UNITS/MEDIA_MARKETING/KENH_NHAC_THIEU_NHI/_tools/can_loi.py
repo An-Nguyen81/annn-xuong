@@ -70,6 +70,31 @@ def main():
             for k in range(b.size):
                 _, t0, t1, _ = heard[b.b + k]; times[b.a + k] = (t0, t1)
     known = [i for i, t in enumerate(times) if t]
+    # Lam sach moc: diep khuc lap lai de khop nham cho -> giu day moc tang dan dai nhat (LIS),
+    # roi bo moc lam mat do chu vo ly (>5 chu/giay) so voi moc truoc.
+    if known:
+        import bisect
+        tails, prev, idx = [], [None] * len(known), []
+        for k, i in enumerate(known):
+            p = bisect.bisect_left([times[known[x]][0] for x in idx], times[i][0])
+            if p > 0:
+                prev[k] = idx[p - 1]
+            if p == len(idx):
+                idx.append(k)
+            else:
+                idx[p] = k
+        keep, k = [], idx[-1] if idx else None
+        while k is not None:
+            keep.append(known[k]); k = prev[k]
+        keep = keep[::-1]
+        ok = []
+        for i in keep:
+            if ok and (i - ok[-1]) / max(.05, times[i][0] - times[ok[-1]][0]) > 5:
+                continue
+            ok.append(i)
+        for i in set(known) - set(ok):
+            times[i] = None
+        known = ok
     if heard and len(known) < len(lw) * .35 and len(heard) >= 20:
         # Giong hat khac xa loi viet (AI hat sai/doi chu) -> phu de theo DUNG cai dang hat, de chu luon khop tieng
         res, cur = [], []
