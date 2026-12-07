@@ -42,6 +42,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "url=$url" >> "$GITHUB_OUTPUT"
           K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
           [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
+          sed -i "/| $ma |/ s/| chưa đăng |/| bản cũ – đã thay bằng bản mới |/" "$K"
           echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (nhạc) | $ma | $(cd "$BAI" && ls *_MV_*.mp4 *_SHORT_*.mp4 | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
           git add "$K" "$BAI"/youtube.json "$BAI"/*.jpg "$BAI"/canh_*.json "$BAI"/phu-de-*.srt; git commit -q -m "Kho: MV $ma"

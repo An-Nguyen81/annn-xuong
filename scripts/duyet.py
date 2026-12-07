@@ -60,12 +60,19 @@ def main():
     het = any(x.lower() in ('het', 'hết', 'all', 'tatca', 'tất') for x in lenh)
     ma_can = {x.upper() for x in lenh}
     hom_nay = (datetime.now(timezone.utc) + timedelta(hours=7)).strftime('%d/%m')
+    moi_nhat = {}
+    for i, row in enumerate(rows):
+        c = [x.strip() for x in row.split('|')]
+        if len(c) >= 7 and c[-2] == 'chưa đăng':
+            moi_nhat[c[3]] = i
     da = []
     for i, row in enumerate(rows):
         c = [x.strip() for x in row.split('|')]
         if len(c) < 7 or c[-2] != 'chưa đăng':
             continue
         ma = c[3]
+        if moi_nhat.get(ma) != i:  # chi dang ban dung moi nhat
+            continue
         if not (het or ma.upper() in ma_can):
             continue
         tag = (re.search(r'/releases/tag/([^)\s]+)', row) or [None, None])[1]
