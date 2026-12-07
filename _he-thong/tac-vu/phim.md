@@ -1,5 +1,7 @@
 # Kênh Film Xóm Cảnh Giác – viết & dựng tập mới – dây chuyền liên tục gọi (khoảng 4 giờ/lần khi không có phim đang dựng)
 
+**Kênh:** "Xóm Mình TV - Phim Hoạt Hình" (@XomMinhTV) – kênh mẹ nhiều series; Xóm Cảnh Giác là series 1. Tiêu đề video dạng "<tên tập> | Xóm Cảnh Giác Tập N | Xóm Mình TV". Mỗi series 1 playlist. (Ghi đè chỗ nào ghi "| Ga Nu Na" cho phim.)
+
 ## LUẬT ANNN
 - Đọc _he-thong/QUY_TAC_LOI.md và ANNN/00_CORE/APPROVAL_POLICY/GATEGUARD.md. KHÔNG ghi vào ANNN/00_CORE. Không sửa/xoá file cũ (kể cả tập cũ); chỉ thêm mới hoặc nối thêm.
 - Mỗi lần ghi file trong ANNN (L2): 1 dòng ANNN/01_COMMAND_CENTER/EXECUTION_LOGS/<YYYY-MM-DD>.md: "- HH:MM | agent=claude-actions | cấp=L2 | việc=... | đích=... | kết quả=ok".
