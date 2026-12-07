@@ -9,5 +9,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q faster-whisper
           D=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/TT-20261207
-          python ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/can_loi.py $D/audio/TT-20261207_VI_1.mp3 $D/song_vi.json /tmp/o.json --model small --lang vi 2>&1 | tail -30
-          python -c "import json;j=json.load(open('/tmp/o.json'));print(j.get('nguon'),j['matched'],j['total_words']);[print(l['t0'],l['text']) for l in j['lines'][:15]]"
+          for L in EN VI; do l=${L,,}
+          python ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/can_loi.py $D/audio/TT-20261207_${L}_1.mp3 $D/song_$l.json /tmp/o.json --model medium --lang $l 2>&1 | tail -3
+          python -c "import json;j=json.load(open('/tmp/o.json'));print('KQ',j.get('nguon'),j['matched'],j['total_words']);[print('L',l['t0'],l['text']) for l in j['lines'][:20]]"
+          done

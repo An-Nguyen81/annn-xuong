@@ -35,7 +35,7 @@ def parse_lyrics(text):
     return lines
 
 
-def transcribe(path, model, lang):
+def transcribe(path, model, lang, goi_y=''):
     try:
         from faster_whisper import WhisperModel
         import numpy as np
@@ -44,7 +44,8 @@ def transcribe(path, model, lang):
                              capture_output=True, check=True).stdout
         audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
         wm = WhisperModel(model, device='cpu', compute_type='int8')
-        segs, _ = wm.transcribe(audio, language=lang, word_timestamps=True, vad_filter=False)
+        segs, _ = wm.transcribe(audio, language=lang, word_timestamps=True, vad_filter=False, condition_on_previous_text=False,
+                                initial_prompt=goi_y[:220] or None, no_speech_threshold=.5, temperature=0)
         return [(w.word.strip(), w.start, w.end, si) for si, s in enumerate(segs) for w in (s.words or []) if norm(w.word)]
     except Exception as e:  # noqa: BLE001
         print('whisper lỗi:', e); return []
@@ -60,7 +61,8 @@ def main():
     dur = duration(a.audio)
     lines = parse_lyrics(song['lyrics'])
     lw = [(li, w) for li, l in enumerate(lines) for w in l['words']]
-    heard = transcribe(a.audio, a.model, lang)
+    heard = transcribe(a.audio, a.model, lang, ' '.join(l['text'] for l in lines))
+    heard = [h for h in heard if not re.search(r'subscribe|đăng ký kênh|ghiền mì gõ|bỏ lỡ', h[0], re.I)]
     times = [None] * len(lw)
     if heard:
         sm = SequenceMatcher(None, [norm(w) for _, w in lw], [norm(h[0]) for h in heard], autojunk=False)
