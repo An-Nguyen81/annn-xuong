@@ -42,12 +42,13 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
           [ -n "$TOKEN" ] || exit 0
           ma=$(basename "$BAI")
           if [ -z "${{ steps.kho.outputs.tag }}" ]; then
             curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=❌ Dựng MV $ma lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null; exit 0
           fi
-          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }}" >/dev/null
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }}" >/dev/null || true
           c=$(ls "$BAI"/*_THUMB_16x9.jpg | head -1); [ -f "$c" ] && curl -s --retry 3 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=Thumbnail $ma" "https://api.telegram.org/bot$TOKEN/sendPhoto" >/dev/null || true
           for f in "$BAI"/*_SHORT_*.mp4 "$BAI"/*_MV_*.mp4; do
             g="$f"

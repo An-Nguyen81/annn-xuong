@@ -132,6 +132,7 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
           [ -n "$TOKEN" ] || exit 0
           link="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           g=$(head -1 kq/giong.txt 2>/dev/null)

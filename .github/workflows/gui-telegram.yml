@@ -1,0 +1,33 @@
+name: Gui lai san pham qua Telegram
+run-name: "Gui Telegram: ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Tag release trong kho, vd kho-TT-20261207-20261207-1833', required: true }
+permissions: { contents: read }
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          mkdir kq && cd kq && gh release download "$TAG" -R "${{ github.repository }}"
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG"
+          curl -sS --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 Thành phẩm $TAG – xem dưới đây. Tải bản gốc: $url" -o /dev/null -w "msg %{http_code}\n"
+          for c in *_THUMB_16x9.jpg *_COVER_9x16.jpg; do [ -f "$c" ] && curl -sS --retry 3 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=$c" "https://api.telegram.org/bot$TOKEN/sendPhoto" -o /dev/null -w "anh %{http_code}\n"; done
+          for f in *SHORT*.mp4 *.mp4; do
+            [ -f "$f" ] || continue; case " $sent " in *" $f "*) continue;; esac; sent="$sent $f"; g="$f"
+            if [ $(stat -c%s "$f") -ge 49000000 ]; then
+              d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+              vb=$(( 44000000 * 8 / (${d:-240} + 1) / 1000 - 96 )); g="xem-$f"
+              ffmpeg -y -loglevel error -i "$f" -vf "scale=-2:720" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart "$g" || continue
+            fi
+            curl -sS --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$g" -F "supports_streaming=true" -F "caption=$f" "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "video $f %{http_code}\n"
+          done
