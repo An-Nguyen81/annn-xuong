@@ -1,0 +1,24 @@
+name: Thong ke kenh YouTube (hang ngay)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 1 * * *'   # 08:07 gio VN (du phong; day-chuyen cung goi)
+permissions: { contents: write }
+jobs:
+  tk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_PHIM: ${{ secrets.YT_REFRESH_TOKEN_PHIM }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q google-api-python-client google-auth
+          python scripts/thong_ke_kenh.py
+          git config user.name "Thong ke (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add bao-cao/kenh && git commit -qm "Thong ke kenh $(date +%F)" && for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done || true

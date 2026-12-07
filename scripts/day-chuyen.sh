@@ -59,3 +59,6 @@ elif [ "$(gio_tu_lan_cuoi 'Xuong: phim')" -lt "${GIO_GIUA_2_LUOT_PHIM:-12}" ]; t
 else
   chay dau-nao.yml -f tac_vu=phim
 fi
+
+# ===== BÁO CÁO TĂNG TRƯỞNG: 1 lần/ngày khoảng 8h sáng VN =====
+if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" = "08" ] && [ "$(gio_tu_lan_cuoi 'Thong ke kenh')" -ge 20 ]; then chay thong-ke-kenh.yml; fi

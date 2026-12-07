@@ -17,3 +17,10 @@
 
 - KÊNH YOUTUBE NHẠC: tên "Ga Nu Na - Kids Songs" (@ganunakidssongs, https://www.youtube.com/channel/UCYJg2iwwtJUDg7FBgwVNyKQ). Nhân vật giữ nguyên (Tini, BoBo, Mây, Rô-bô Bíp); tiêu đề/mô tả/thumbnail dùng thương hiệu "Ga Nu Na". Kênh phim Xóm Cảnh Giác: chưa có kênh (An sẽ mở bằng tài khoản khác).
 - MỖI SẢN PHẨM PHẢI CÓ youtube.json trong thư mục bài/tập (cạnh song.md hoặc thư mục XCG-T0N): danh sách [{"file": tên file mp4 đầu ra (vd TT-20261207_MV_EN.mp4), "title" ≤100 ký tự có từ khoá tìm kiếm + "| Ga Nu Na", "description" (2–3 đoạn, lời mời đăng ký, mốc thời gian chương, hashtag 3 cái, ghi rõ "Made with AI-assisted animation"), "tags" 15–25 từ khoá, "categoryId" "10" (nhạc) hoặc "1" (phim), "madeForKids": true, "lang": "en"/"vi", "thumbnail": tên file *_THUMB_16x9.jpg, "publishAt": giờ đăng gợi ý dạng ISO UTC (khung vàng thiếu nhi 17:00–19:00 giờ VN; Short thì 11:00–12:00)}]. Mục tiêu kiếm tiền YouTube: video dài 4–5 phút (tính giờ xem), Shorts kéo người đăng ký; tiêu đề/thumbnail tối ưu bấm xem.
+
+## LUẬT TĂNG TRƯỞNG YOUTUBE (07/12 – An: "đăng là đăng cả Short")
+- Mỗi sản phẩm = 1 bản dài + ít nhất 1–2 Shorts dọc ≤60s (cảnh hook mạnh nhất / điệp khúc). youtube.json phải có mục cho TỪNG file Short, tiêu đề Short có #shorts và mô tả dẫn link về bản dài.
+- Phim: Shorts = trailer dọc (cảnh hồi hộp + bài học); tiêu đề dạng câu hỏi tò mò. Nhạc: Shorts EN + VI đoạn điệp khúc.
+- Kênh phim là kênh mẹ nhiều series; mỗi series 1 playlist xếp tập cũ→mới; video mới thêm vào playlist series.
+- Made for Kids khai ĐÚNG (hoạt hình thiếu nhi = có). Cấm mọi cách tăng view/sub giả (mua view, sub4sub, bot) – vi phạm chính sách YouTube, mất kênh.
+- Đều đặn: ít nhất 1 tập phim/tuần, 1 bài nhạc/ngày; giờ đăng 17:00–19:00 VN (bản dài), 11:00–12:00 (Shorts).

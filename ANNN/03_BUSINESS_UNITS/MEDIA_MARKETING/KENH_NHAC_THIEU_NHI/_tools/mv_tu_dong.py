@@ -362,7 +362,7 @@ def main():
         dk = 'Subscribe to Ga Nu Na! 🔔' if lang == 'en' else 'Đăng ký kênh Ga Nu Na nhé!'
         dung(bai, lang, a[0], os.path.join(bai, f'phu-de-{lang}.srt'), out, 1280, 720, ten_bai=ten, dang_ky=dk.replace(' 🔔', ''), thu=thu)
         ra.append(out); print('OK', out, flush=True)
-        if lang == 'en' or not any('SHORT' in x for x in ra):
+        if True:  # moi ngon ngu 1 Shorts (EN + VI) -> nhieu cua vao kenh hon
             canh = doc_canh(os.path.join(bai, 'storyboard.md'), 9999)
             c = next((c for c in canh if 'chorus' in c['ten'].lower()), canh[0])
             so = os.path.join(bai, f'{ma}_SHORT_{lang.upper()}.mp4')
