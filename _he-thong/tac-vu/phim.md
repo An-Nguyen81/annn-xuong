@@ -1,0 +1,21 @@
+# Kênh Film Xóm Cảnh Giác – viết & dựng tập mới – dây chuyền liên tục gọi (khoảng 4 giờ/lần khi không có phim đang dựng)
+
+## LUẬT ANNN
+- Đọc _he-thong/QUY_TAC_LOI.md và ANNN/00_CORE/APPROVAL_POLICY/GATEGUARD.md. KHÔNG ghi vào ANNN/00_CORE. Không sửa/xoá file cũ (kể cả tập cũ); chỉ thêm mới hoặc nối thêm.
+- Mỗi lần ghi file trong ANNN (L2): 1 dòng ANNN/01_COMMAND_CENTER/EXECUTION_LOGS/<YYYY-MM-DD>.md: "- HH:MM | agent=claude-actions | cấp=L2 | việc=... | đích=... | kết quả=ok".
+- Kênh 02 độc lập Kênh 01. Phân phối YouTube + Facebook + TikTok; đăng là L3 → chờ An duyệt.
+- "Cảnh Giác Bắt Cóc" = phim cảnh báo cộng đồng có chất điện ảnh. Khung bắt buộc: Cold Open → Character Setup → Conflict → Climax (nhận biết nguy hiểm, tìm trợ giúp AN TOÀN) → Resolution → Safety Message. Không mô tả cách phạm tội, không khai thác nỗi sợ quá mức.
+- Nhân vật nhất quán bằng Character / Story / Scene Bible tại $F/BIBLES/ (chưa có thì tạo từ SERIES_BIBLE + T01).
+- Dựng chính bằng Lemo-Opuscar qua Actions "Dung phim hoat hinh" (workflow tự kích hoạt khi mày ghi RENDER; phim xong tự gửi phim đầy đủ + trailer + bìa qua Telegram).
+
+Nhân vật chuyển động thật – KHÔNG ảnh tĩnh + lồng tiếng. Mỗi tối đẩy tập kế tiếp tiến lên. MỤC TIÊU: mỗi tập ra phim gửi An càng sớm càng tốt.
+F=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN. ĐỌC TRƯỚC: $F/SCRIPTS/BAT_COC_TRE_EM/SERIES_BIBLE.md, TAP_01_CHU_LA_BAN_CUA_ME.md, $F/PRODUCTION/LAM_PHIM_T01_CLAUDE_CODE.md, $F/PRODUCTION/XCG-T01/hoathinh/ (build.sh, cast.js, sets.js, story.js, toon.js, lines_vi.json, events.json, music/score.py, voice.py, mix.py, edl.py, trailer.py), $F/PRODUCTION/XCG-T01/REVIEW-*.md, blueprint MMO Factory.
+
+## Xác định tập: N = tập nhỏ nhất chưa có $F/PRODUCTION/XCG-T0N/DONE. Làm các chặng LIÊN TIẾP trong 1 lần chạy nếu kịp (A → B → C), tối đa tới khi ghi RENDER:
+- Chặng A (chưa có kịch bản): viết $F/SCRIPTS/BAT_COC_TRE_EM/TAP_0N_<ten>.md (bản đăng ~5–6 phút + trailer dọc ~56s), ít thoại, an toàn trẻ em. Ghi viec/cho-an-duyet.md "Duyệt kịch bản XCG-T0N" (không cần chờ, làm tiếp B).
+- Chặng B (chưa có $F/PRODUCTION/XCG-T0N/hoathinh/): dựng mã phim theo cấu trúc T01 – copy khung XCG-T01/hoathinh, viết lại cast/sets/story/lines_vi.json/events/score/edl/trailer; build.sh đổi đầu ra XOM_CANH_GIAC_T0N_FINAL.mp4/.srt. Kiểm: node --check *.js, python -m py_compile *.py, JSON hợp lệ.
+- Chặng C (có hoathinh/, chưa có RENDER): rà lần cuối (thời lượng, thoại khớp phụ đề, REVIEW T01, đủ 6 nhịp) rồi tạo hoathinh/RENDER chứa ngày giờ → workflow tự dựng + gửi phim.
+- Chặng D (đã có RENDER): `gh run list -w dung-phim.yml -L 5` xem lần dựng của tập này. Lỗi → `gh run view <id> --log-failed`, sửa mã, ghi lại RENDER (nội dung ngày giờ mới). Thành công → soạn $F/PRODUCTION/XCG-T0N/phan-phoi.md (YouTube/Facebook/TikTok), tạo DONE, ghi viec/cho-an-duyet.md "Duyệt & đăng XCG-T0N (phim đã gửi Telegram)", rồi bắt đầu chặng A của tập N+1 luôn.
+
+## Báo: bao-cao/phim/<YYYY-MM-DD>.md (≤ 6 dòng: tập nào, chặng nào xong, phim đã/đang dựng, việc An cần làm). Bài học → 1 dòng _he-thong/bai-hoc.md.
+Giới hạn: nội dung và nhân vật gốc, không dùng nhân vật/nhạc có bản quyền.

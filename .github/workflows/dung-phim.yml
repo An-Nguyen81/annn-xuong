@@ -1,0 +1,147 @@
+name: Dung phim hoat hinh (Xom Canh Giac)
+# Dung phim hoan toan tren cloud bang thu vien lemo-opuscar (phim lam bang code).
+# Kich hoat: Claude tren cloud ghi file <tap>/hoathinh/RENDER, hoac bam tay voi duong dan thu muc hoathinh.
+on:
+  workflow_dispatch:
+    inputs:
+      tap:
+        description: 'Thu muc hoathinh, vd ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/XCG-T01/hoathinh'
+        required: true
+      giong:
+        description: 'Giong doc: vieneu (VieNeu-TTS, loi thi tu ve edge) | edge'
+        default: 'vieneu'
+  push:
+    branches: [main]
+    paths: ['ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/**/hoathinh/RENDER', 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/**/hoathinh/RENDER']
+
+concurrency: { group: dung-phim, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      LEMO_OPUSCAR_HOME: /home/runner/lemo-opuscar
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+      TTS_ENGINE: ${{ github.event.inputs.giong || 'vieneu' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+
+      - name: Chon tap can dung
+        id: tap
+        run: |
+          d="${{ github.event.inputs.tap }}"
+          if [ -z "$d" ]; then
+            d=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD | grep '/hoathinh/RENDER$' | head -1 | xargs -r dirname)
+          fi
+          [ -n "$d" ] && [ -f "$d/build.sh" ] || { echo "Khong thay build.sh trong '$d'"; exit 1; }
+          echo "dir=$d" >> "$GITHUB_OUTPUT"
+          echo "ten=$(basename "$(dirname "$d")")" >> "$GITHUB_OUTPUT"
+          echo "Tap: $d"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: ffmpeg 7 (ban static)
+        run: |
+          cd /tmp && curl -sSL -o ff.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          tar -xf ff.tar.xz && sudo cp ffmpeg-*-static/ffmpeg ffmpeg-*-static/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji >/dev/null
+
+      - name: Cai thu vien lemo-opuscar (core + voice + music)
+        run: |
+          git clone --quiet --depth 1 https://github.com/lemomo-ai/lemo-opuscar "$LEMO_OPUSCAR_HOME"
+          cd "$LEMO_OPUSCAR_HOME" && sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music
+
+      - name: Them VieNeu-TTS (giong Viet) vao moi truong Lemo
+        if: env.TTS_ENGINE == 'vieneu'
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq espeak-ng >/dev/null
+          "$LEMO_OPUSCAR_HOME/.venv/bin/pip" install -q vieneu && echo "VieNeu OK" || echo "::warning::Cai VieNeu loi - build se dung edge-tts"
+
+      - name: Dung phim
+        working-directory: ${{ steps.tap.outputs.dir }}
+        run: |
+          sed -i "s|^LIB=.*|LIB=\"$LEMO_OPUSCAR_HOME\"|" build.sh
+          sed -i 's|--workers [0-9]*|--workers 4|' build.sh
+          sh build.sh 2>&1 | tee build-ci.log
+
+      - name: Gom file ket qua
+        id: kq
+        run: |
+          d="${{ steps.tap.outputs.dir }}"; p=$(dirname "$d"); mkdir -p kq
+          find "$p" -maxdepth 1 -name '*.mp4' -exec cp {} kq/ \;
+          find "$p" -maxdepth 1 -name '*.srt' -exec cp {} kq/ \;
+          find "$d" -iname '*trailer*.mp4' -exec cp {} kq/ \; 2>/dev/null || true
+          find "$p" -maxdepth 1 \( -name '*_THUMB_16x9.jpg' -o -name '*_COVER_9x16.jpg' \) -exec cp {} kq/ \; 2>/dev/null || true
+          grep -E "Giọng:|VieNeu lỗi|CẢNH BÁO" "$d/build-ci.log" > kq/giong.txt 2>/dev/null || true
+          c=$(ls kq/*_COVER_9x16.jpg 2>/dev/null | head -1); echo "cover=$c" >> "$GITHUB_OUTPUT"
+          cp "$d/build-ci.log" kq/ || true
+          ls -la kq
+          t=$(ls kq/*railer*.mp4 2>/dev/null | head -1); echo "trailer=$t" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phim-${{ steps.tap.outputs.ten }}
+          path: kq/
+          retention-days: 30
+
+      - name: Luu vao kho san pham (GitHub Releases, giu lau dai)
+        id: kho
+        if: success()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          ten="${{ steps.tap.outputs.ten }}"; d="${{ steps.tap.outputs.dir }}"
+          case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Tini Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim)";; esac
+          tag="kho-$ten-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
+          files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt 2>/dev/null | tr '\n' ' ')
+          gh release create "$tag" $files --title "$kenh – $ten" --notes "Sản phẩm $kenh $ten dựng $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG – chờ An có kênh và duyệt." || { echo "release loi"; exit 0; }
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"; echo "url=$url" >> "$GITHUB_OUTPUT"
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\nMỗi dòng 1 sản phẩm. File tải ở link Releases. Đăng xong thì sửa "chưa đăng" thành ngày đăng + link.\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | $kenh | $ten | $(ls kq/*.mp4 | xargs -n1 basename | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$K"; git commit -q -m "Kho: $ten"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Bao Telegram
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TOKEN" ] || exit 0
+          link="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          g=$(head -1 kq/giong.txt 2>/dev/null)
+          if [ "${{ job.status }}" = "success" ]; then msg="🎬 Dựng xong ${{ steps.tap.outputs.ten }} – video gửi ngay dưới đây. ${g} Đã cất vào kho: ${{ steps.kho.outputs.url }} (chưa đăng, chờ An có kênh)."
+          else msg="❌ Dựng ${{ steps.tap.outputs.ten }} lỗi. Xem log: $link"; fi
+          curl -s --retry 3 --max-time 600 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$msg" >/dev/null || true
+          t="${{ steps.kq.outputs.trailer }}"
+          if [ -n "$t" ] && [ -f "$t" ] && [ $(stat -c%s "$t") -lt 49000000 ]; then
+            curl -s --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$t" -F "caption=Trailer ${{ steps.tap.outputs.ten }}" "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
+          fi
+          # Gui ca PHIM DAY DU ve Telegram (bot gioi han 50MB -> qua nang thi nen ban xem thu 720p)
+          for f in kq/*.mp4; do
+            case "$f" in *railer*) continue;; esac
+            g="$f"
+            if [ $(stat -c%s "$f") -ge 49000000 ]; then
+              d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+              vb=$(( 44000000 * 8 / (${d:-300} + 1) / 1000 - 96 ))
+              g="kq/xem-thu-$(basename "$f")"
+              ffmpeg -y -loglevel error -i "$f" -vf "scale=-2:720" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart "$g" || g=""
+            fi
+            if [ -n "$g" ] && [ -f "$g" ] && [ $(stat -c%s "$g") -lt 50000000 ]; then
+              curl -s --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$g" -F "supports_streaming=true" -F "caption=🎬 Phim đầy đủ $(basename "$f") – xem và duyệt" "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
+            fi
+          done
+          c="${{ steps.kq.outputs.cover }}"
+          if [ -n "$c" ] && [ -f "$c" ]; then
+            curl -s --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=Bìa dọc ${{ steps.tap.outputs.ten }}" "https://api.telegram.org/bot$TOKEN/sendPhoto" >/dev/null || true
+          fi

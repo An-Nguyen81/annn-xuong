@@ -1,0 +1,93 @@
+"""Canh lời bài hát theo file nhạc thật (karaoke): faster-whisper lấy mốc thời gian từng chữ, so khớp với lời gốc.
+Dùng: python can_loi.py <bai.mp3> <song_xx.json> <ra.json> [--model small] [--lang en|vi]
+Ra JSON: {"dur": <giây>, "lines": [{"i":0,"sec":"chorus","text":"...","t0":12.3,"t1":15.8,
+          "words":[{"w":"Count","t0":12.3,"t1":12.6}, ...]}, ...]}
+Chữ không khớp được thì nội suy theo chữ khớp gần nhất; whisper hỏng hẳn thì chia đều theo thời lượng.
+"""
+import argparse, json, re, subprocess, unicodedata
+from difflib import SequenceMatcher
+
+
+def norm(w):
+    w = unicodedata.normalize('NFD', w.lower())
+    w = ''.join(c for c in w if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+    return re.sub(r'[^a-z0-9]', '', w)
+
+
+def duration(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+def parse_lyrics(text):
+    lines, sec = [], 'verse'
+    for raw in text.splitlines():
+        s = raw.strip()
+        if not s:
+            continue
+        m = re.fullmatch(r'\[([^\]]+)\]', s)
+        if m:
+            sec = m.group(1).strip().lower(); continue
+        words = [w for w in s.split() if norm(w)]
+        if words:
+            lines.append({'sec': sec, 'text': s, 'words': words})
+    return lines
+
+
+def transcribe(path, model, lang):
+    try:
+        from faster_whisper import WhisperModel
+        wm = WhisperModel(model, device='cpu', compute_type='int8')
+        segs, _ = wm.transcribe(path, language=lang, word_timestamps=True, vad_filter=False)
+        return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or []) if norm(w.word)]
+    except Exception as e:  # noqa: BLE001
+        print('whisper lỗi:', e); return []
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('audio'); ap.add_argument('song'); ap.add_argument('out')
+    ap.add_argument('--model', default='small'); ap.add_argument('--lang', default=None)
+    a = ap.parse_args()
+    song = json.load(open(a.song, encoding='utf-8'))
+    lang = a.lang or song.get('lang', 'en')
+    dur = duration(a.audio)
+    lines = parse_lyrics(song['lyrics'])
+    lw = [(li, w) for li, l in enumerate(lines) for w in l['words']]
+    heard = transcribe(a.audio, a.model, lang)
+    times = [None] * len(lw)
+    if heard:
+        sm = SequenceMatcher(None, [norm(w) for _, w in lw], [norm(w) for w, _, _ in heard], autojunk=False)
+        for b in sm.get_matching_blocks():
+            for k in range(b.size):
+                _, t0, t1 = heard[b.b + k]; times[b.a + k] = (t0, t1)
+    known = [i for i, t in enumerate(times) if t]
+    if len(known) < max(4, len(lw) // 10):  # whisper không dùng được → chia đều (chừa 8% intro/outro)
+        st, en = dur * .08, dur * .92; step = (en - st) / max(1, len(lw))
+        times = [(st + i * step, st + (i + .9) * step) for i in range(len(lw))]
+        print('Cảnh báo: chia đều thời gian (whisper khớp ít)')
+    else:
+        for i in range(len(times)):
+            if times[i]:
+                continue
+            p = max([k for k in known if k < i], default=None); n = min([k for k in known if k > i], default=None)
+            if p is not None and n is not None:
+                f = (i - p) / (n - p); t = times[p][1] + f * (times[n][0] - times[p][1])
+            elif p is not None:
+                t = times[p][1] + (i - p) * .35
+            else:
+                t = max(0, times[n][0] - (n - i) * .35)
+            times[i] = (t, min(dur, t + .3))
+    res = []
+    for li, l in enumerate(lines):
+        ws = [{'w': w, 't0': round(times[k][0], 2), 't1': round(times[k][1], 2)}
+              for k, (lj, w) in enumerate(lw) if lj == li]
+        res.append({'i': li, 'sec': l['sec'], 'text': l['text'], 't0': ws[0]['t0'], 't1': ws[-1]['t1'], 'words': ws})
+    json.dump({'dur': round(dur, 2), 'lang': lang, 'matched': len(known), 'total_words': len(lw), 'lines': res},
+              open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'OK {a.out}: {len(res)} dòng, khớp {len(known)}/{len(lw)} chữ, dài {dur:.1f}s')
+
+
+if __name__ == '__main__':
+    main()

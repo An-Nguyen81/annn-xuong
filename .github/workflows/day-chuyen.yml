@@ -1,0 +1,19 @@
+name: Day chuyen san xuat (lien tuc 24/7)
+# 1 gio/lan xem trang thai va day viec tiep: nhac -> MV, phim tap ke tiep. Khong theo gio co dinh.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+concurrency: { group: day-chuyen, cancel-in-progress: false }
+permissions: { contents: read, actions: write }
+jobs:
+  dieu-phoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BAI_MOI_NGAY: ${{ vars.BAI_MOI_NGAY || '1' }}
+          GIO_GIUA_2_LUOT_PHIM: ${{ vars.GIO_GIUA_2_LUOT_PHIM || '12' }}
+        run: bash scripts/day-chuyen.sh

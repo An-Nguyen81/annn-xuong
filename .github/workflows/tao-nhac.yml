@@ -1,0 +1,144 @@
+name: Tao nhac (ACE-Step) va gui Telegram
+# Tao file nhac cho bai Tini Town. 3 nguon, tu chuyen khi nguon truoc loi -> khong bi dung:
+#   1. fal.ai ACE-Step 1.5 (neu co secret FAL_KEY) – nhanh, on dinh, ~0,07 USD/bai 4 phut
+#   2. Hugging Face Space ACE-Step (mien phi, hay het quota ZeroGPU / loi khoi dong)
+#   3. Tu chay ACE-Step 1.5 tren may Actions (CPU, mien phi, cham)
+# Co nhac -> luu repo -> gui Telegram -> kich hoat dung MV (mv-nhac).
+on:
+  schedule:
+    - cron: '37 */3 * * *'   # 3 tieng/lan: bai nao co song_*.json ma chua co nhac thi tao
+  workflow_dispatch:
+    inputs:
+      bai:
+        description: 'Thu muc bai (chua song_*.json). Bo trong = tu tim bai chua co nhac'
+        required: false
+        default: ''
+      space:
+        description: 'Hugging Face Space ACE-Step'
+        default: 'ACE-Step/Ace-Step-v1.5'
+
+concurrency: { group: tao-nhac, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+
+jobs:
+  nhac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      FAL_KEY: ${{ secrets.FAL_KEY }}
+      ACESTEP_SPACE: ${{ github.event.inputs.space || 'ACE-Step/Ace-Step-v1.5' }}
+      T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Chon bai
+        id: bai
+        run: |
+          d="${{ github.event.inputs.bai }}"
+          if [ -z "$d" ]; then
+            for j in $(ls -d ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/*/TT-* 2>/dev/null | sort -r); do
+              ls "$j"/song_*.json >/dev/null 2>&1 || continue
+              ls "$j"/audio/*.mp3 >/dev/null 2>&1 && continue
+              d="$j"; break
+            done
+          fi
+          [ -n "$d" ] || echo "Khong co bai nao can tao nhac"
+          echo "d=$d" >> "$GITHUB_OUTPUT"
+
+      - name: Nguon 1+2 – fal.ai roi Hugging Face Space
+        if: steps.bai.outputs.d != ''
+        run: |
+          pip install -q gradio_client fal-client
+          d="${{ steps.bai.outputs.d }}"; mkdir -p kq
+          for s in "$d"/song_*.json; do
+            [ -f "$s" ] || continue
+            n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
+            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && continue
+            echo "== $s"
+            if [ -n "$FAL_KEY" ]; then python "$T/nhac_fal.py" "$s" kq 2>&1 | tee -a kq/nhac.log || true; fi
+            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=fal.ai" >> kq/nguon.txt; continue; }
+            for lan in 1 2; do
+              python "$T/acestep_space.py" "$s" kq 2>&1 | tee -a kq/nhac.log || true
+              ls kq/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=HF Space" >> kq/nguon.txt; break; }
+              grep -q "ZeroGPU" kq/nhac.log && break
+              sleep 120
+            done
+          done
+          ls -la kq
+
+      - name: Kiem tra con thieu nhac
+        id: thieu
+        if: steps.bai.outputs.d != ''
+        run: |
+          d="${{ steps.bai.outputs.d }}"; t=0
+          for s in "$d"/song_*.json; do
+            n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
+            ls kq/"$n"_*.mp3 >/dev/null 2>&1 || t=1
+          done
+          echo "t=$t" >> "$GITHUB_OUTPUT"
+
+      - name: Nguon 3 – tu chay ACE-Step 1.5 tren may nay (CPU)
+        if: steps.thieu.outputs.t == '1'
+        continue-on-error: true
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"
+          git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /tmp/ace
+          (cd /tmp/ace && uv sync)
+          (cd /tmp/ace && nohup uv run acestep --init_service true --config_path acestep-v15-turbo > /tmp/ace.log 2>&1 &)
+          ok=0; for i in $(seq 1 120); do curl -s -o /dev/null http://127.0.0.1:7860/ && { ok=1; break; }; sleep 30; done
+          tail -20 /tmp/ace.log; [ $ok = 1 ] || { echo "ACE-Step local khong len"; exit 1; }
+          d="${{ steps.bai.outputs.d }}"
+          for s in "$d"/song_*.json; do
+            n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
+            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && continue
+            ACESTEP_MODEL= python "$T/acestep_space.py" "$s" kq --space http://127.0.0.1:7860/ 2>&1 | tee -a kq/nhac.log || true
+            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && echo "nguon=ACE-Step tren Actions (CPU)" >> kq/nguon.txt
+          done
+          ls -la kq
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhac-${{ github.run_id }}
+          path: kq/
+          retention-days: 30
+
+      - name: Luu file nhac vao repo
+        id: luu
+        if: steps.bai.outputs.d != ''
+        run: |
+          d="${{ steps.bai.outputs.d }}"; mkdir -p "$d/audio"; c=0
+          for f in kq/*.mp3; do [ -f "$f" ] && cp "$f" "$d/audio/" && c=$((c+1)); done
+          echo "c=$c" >> "$GITHUB_OUTPUT"
+          [ $c -gt 0 ] || exit 0
+          git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$d/audio"; git commit -q -m "Nhac: $(basename "$d") ($c file)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Dung video bai hat (MV)
+        if: steps.luu.outputs.c != '' && steps.luu.outputs.c != '0'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run dau-nao.yml -f tac_vu=mv-nhac -f ghi_chu="${{ steps.bai.outputs.d }}"
+
+      - name: Gui Telegram
+        if: always() && steps.bai.outputs.d != ''
+        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
+        run: |
+          [ -n "$TOKEN" ] || exit 0
+          ten=$(basename "${{ steps.bai.outputs.d }}"); n=0; ng=$(sort -u kq/nguon.txt 2>/dev/null | tr '\n' ' ')
+          for f in kq/*.mp3; do
+            [ -f "$f" ] || continue; n=$((n+1))
+            curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=🎵 Tini Town $ten – $(basename "$f") ($ng). MV đang tự dựng tiếp." \
+              "https://api.telegram.org/bot$TOKEN/sendAudio" >/dev/null || true
+          done
+          if [ $n = 0 ] && [ "${{ github.event_name }}" != "schedule" ]; then
+            curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
+              --data-urlencode "text=⏳ Nhạc $ten chưa ra (cả 3 nguồn lỗi). Hệ tự thử lại mỗi 3 tiếng: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null || true
+          fi

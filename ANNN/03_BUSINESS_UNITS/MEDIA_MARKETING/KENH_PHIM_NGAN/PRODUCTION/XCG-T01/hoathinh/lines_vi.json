@@ -1,0 +1,372 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Bé Nu sẽ đi theo chú này, hay không?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s02",
+  "who": "MOM",
+  "text": "Nu nhớ nha, chiều nay ba đón. Ai khác tới đón mà không nói được mật khẩu nhà mình thì sao?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s02",
+  "who": "NU",
+  "text": "Thì con không đi! Con quay vô tìm cô Lan!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s02",
+  "who": "MOM",
+  "text": "Giỏi lắm! Mà mật khẩu là gì, nói nhỏ mẹ nghe.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s02",
+  "who": "NU",
+  "text": "Bí mật nha mẹ.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s02",
+  "who": "DAD",
+  "text": "Ủa, mật khẩu gì? Mật khẩu wifi hả?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+8Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s02",
+  "who": "MOM",
+  "text": "Anh mà quên nữa là chiều nay con không theo anh về đâu đó.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Kế hoạch hoàn hảo! Tao đóng vai bạn thân của mẹ nó. Con nít nghe nói quen ba mẹ là tin liền.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s03",
+  "who": "BG",
+  "text": "Mà đại ca biết mẹ nó tên gì không?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Thì... tên là... Mẹ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s03",
+  "who": "BG",
+  "text": "Hay quá đại ca!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s04",
+  "who": "B4",
+  "text": "Hai thằng này lạ hoắc. Đeo kính đen giữa buổi chiều, chắc chắn có chuyện.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-8%",
+  "pitch": "-30Hz"
+ },
+ {
+  "id": "L12",
+  "scene": "s05",
+  "who": "NAR",
+  "text": "Tan trường. Ba của Nu bị kẹt xe ở ngã tư.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L13",
+  "scene": "s05",
+  "who": "HM",
+  "text": "Nu phải hông? Chú là bạn thân của mẹ con nè. Ba con bận, nhờ chú đón con về.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L14",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Mẹ con tên gì?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+25Hz"
+ },
+ {
+  "id": "L15",
+  "scene": "s05",
+  "who": "HM",
+  "text": "Ờ... tên là... chị Mẹ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-15Hz"
+ },
+ {
+  "id": "L16",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Vậy mật khẩu nhà con là gì?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L17",
+  "scene": "s05",
+  "who": "HM",
+  "text": "Mật khẩu là gì mậy?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L18",
+  "scene": "s05",
+  "who": "BG",
+  "text": "Chắc là... một hai ba bốn năm sáu?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L19",
+  "scene": "s06",
+  "who": "NU",
+  "text": "Con không đi với chú! Con không quen chú!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L20",
+  "scene": "s06",
+  "who": "NU",
+  "text": "Cô ơi, có chú lạ đòi đón con mà không biết mật khẩu!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L21",
+  "scene": "s06",
+  "who": "TEA",
+  "text": "Con làm đúng lắm. Ở đây với cô.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-2%",
+  "pitch": "+12Hz"
+ },
+ {
+  "id": "L22",
+  "scene": "s06",
+  "who": "GUA",
+  "text": "Có người lạ ở cổng trường. Báo Quân Triều Đình ngay!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "L23",
+  "scene": "s07",
+  "who": "NAR",
+  "text": "Kẻ gian bỏ chạy... nhưng xui tận mạng.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L24",
+  "scene": "s07",
+  "who": "BG",
+  "text": "Đại ca ơi, xe không nổ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L25",
+  "scene": "s07",
+  "who": "HM",
+  "text": "Á á á! Vỏ chuối của đứa nào vậy?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L26",
+  "scene": "s08",
+  "who": "B4",
+  "text": "Đứng yên đó! Hồi trưa tới giờ bà để ý tụi bây rồi!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-8%",
+  "pitch": "-30Hz"
+ },
+ {
+  "id": "L27",
+  "scene": "s08",
+  "who": "PAR",
+  "text": "Cho tụi nó một trận!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L28",
+  "scene": "s08",
+  "who": "B4",
+  "text": "Khoan! Giữ lại thôi, chờ Quân Triều Đình. Đánh người là mình cũng bị phạt đó!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-8%",
+  "pitch": "-30Hz"
+ },
+ {
+  "id": "L29",
+  "scene": "s09",
+  "who": "QTD",
+  "text": "Cảm ơn bà con đã giữ người mà không đánh. Bắt được thì giao Quân Triều Đình, đánh người là mình cũng phạm luật.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-15Hz"
+ },
+ {
+  "id": "L30",
+  "scene": "s09",
+  "who": "HM",
+  "text": "Lần sau tao học thuộc tên mẹ nó trước!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L31",
+  "scene": "s09",
+  "who": "QTD",
+  "text": "Không có lần sau đâu.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-15Hz"
+ },
+ {
+  "id": "L32",
+  "scene": "s10",
+  "who": "DAD",
+  "text": "Nu ơi! Ba đây! Ba tới rồi!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz",
+  "say": "Nu ơi, ba đây! Ba tới rồi!"
+ },
+ {
+  "id": "L33",
+  "scene": "s10",
+  "who": "NU",
+  "text": "Ba nói mật khẩu đi!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L34",
+  "scene": "s10",
+  "who": "DAD",
+  "text": "Ờ... mật khẩu wifi hả con?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+8Hz"
+ },
+ {
+  "id": "L35",
+  "scene": "s10",
+  "who": "B4",
+  "text": "Sai!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-8%",
+  "pitch": "-30Hz"
+ },
+ {
+  "id": "L35b",
+  "scene": "s10",
+  "who": "TEA",
+  "text": "Sai!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-2%",
+  "pitch": "+12Hz"
+ },
+ {
+  "id": "L36",
+  "scene": "s10",
+  "who": "DAD",
+  "text": "Đùa thôi, đùa thôi! Để ba nói nhỏ con nghe.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+8Hz"
+ },
+ {
+  "id": "L37",
+  "scene": "s11",
+  "who": "NU",
+  "text": "Ba điều cần nhớ. Một: chỉ đi với người ba mẹ đã dặn trước. Hai: ai nói quen ba mẹ mà không nói được mật khẩu, thì không đi. Ba: nói thật to, quay vào trường, tìm cô giáo hoặc chú bảo vệ.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L38",
+  "scene": "s12",
+  "who": "MOM",
+  "text": "Ba mẹ nên dạy con: đặt một mật khẩu gia đình. Báo trước cho con và cô giáo, ai sẽ đón. Đón trễ thì gọi cho trường.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L39",
+  "scene": "s13",
+  "who": "NAR",
+  "text": "Gặp tình huống nghi vấn, gọi một một ba. Tổng đài bảo vệ trẻ em: một một một. Hẹn gặp lại ở tập sau của Xóm Cảnh Giác!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]

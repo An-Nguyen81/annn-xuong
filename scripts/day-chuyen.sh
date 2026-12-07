@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# DÂY CHUYỀN SẢN XUẤT LIÊN TỤC – chạy 1 giờ/lần (Actions "Day chuyen san xuat").
+# Không theo giờ cố định: xem trạng thái thật trong repo + các lượt Actions đang chạy, việc nào tới lượt thì đẩy đi.
+# KPI (_he-thong/KPI.md): 1–2 sản phẩm/ngày. Mỗi làn chỉ 1 việc cùng lúc để không giẫm nhau.
+set -uo pipefail
+R=An-Nguyen81/annn-xuong
+K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI
+F=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN
+KHO=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+HOM_NAY=$(TZ=Asia/Ho_Chi_Minh date +%F)
+NOW=$(date +%s)
+log() { echo "[day-chuyen] $*"; }
+
+RUNS=$(gh run list -R $R -L 60 --json workflowName,displayTitle,status,createdAt,conclusion 2>/dev/null || echo '[]')
+dang_chay() {  # $1 = chuỗi cần có trong displayTitle hoặc workflowName
+  echo "$RUNS" | jq -e --arg k "$1" '[.[] | select(.status!="completed") | select((.displayTitle|contains($k)) or (.workflowName|contains($k)))] | length > 0' >/dev/null
+}
+gio_tu_lan_cuoi() {  # số giờ kể từ lượt gần nhất có $1 trong displayTitle (999 nếu chưa có)
+  t=$(echo "$RUNS" | jq -r --arg k "$1" '[.[] | select(.displayTitle|contains($k))][0].createdAt // empty')
+  [ -n "$t" ] && echo $(( (NOW - $(date -d "$t" +%s)) / 3600 )) || echo 999
+}
+chay() { log "→ $*"; gh workflow run "$@" -R $R; }
+
+SP_HOM_NAY=$(grep -c "^| $HOM_NAY |" "$KHO" 2>/dev/null || echo 0)
+log "Sản phẩm hôm nay trong kho: $SP_HOM_NAY"
+
+# ===== LÀN NHẠC: viết bài → tạo nhạc → dựng MV =====
+if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "mv-nhac"; then
+  log "Làn nhạc đang có việc chạy – chờ"
+else
+  viec=""
+  for d in $(ls -d $K/*/TT-* 2>/dev/null | sort -r); do
+    ls "$d"/song_*.json >/dev/null 2>&1 || continue
+    if ! ls "$d"/audio/*.mp3 >/dev/null 2>&1; then
+      if [ "$(gio_tu_lan_cuoi 'Tao nhac')" -ge 3 ]; then viec="nhac:$d"; else viec="cho"; fi; break
+    fi
+    ma=$(basename "$d")
+    if grep -q "| $ma |" "$KHO" 2>/dev/null; then continue; fi      # đã có MV trong kho
+    if [ ! -f "$d/hoathinh/RENDER" ]; then viec="mv:$d"
+    elif dang_chay "Dung phim"; then viec="cho"
+    elif [ "$(gio_tu_lan_cuoi 'mv-nhac')" -ge 3 ]; then viec="mv:$d"   # dựng lỗi/không ra → mv-nhac đọc log và sửa
+    else viec="cho"; fi
+    break
+  done
+  case "$viec" in
+    nhac:*) chay tao-nhac.yml -f bai="${viec#nhac:}";;
+    mv:*)   chay dau-nao.yml -f tac_vu=mv-nhac -f ghi_chu="${viec#mv:}";;
+    cho)    log "Bài đang dở (chờ nhạc/MV) – chờ";;
+    *)      # không còn bài dở → viết bài mới nếu chưa đủ KPI hôm nay (tối đa 2 bài/ngày)
+            n=$(ls -d $K/*/TT-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d)* 2>/dev/null | wc -l)
+            if [ "$n" -lt "${BAI_MOI_NGAY:-1}" ]; then chay dau-nao.yml -f tac_vu=am-nhac; else log "Đủ bài hôm nay"; fi;;
+  esac
+fi
+
+# ===== LÀN PHIM: mỗi lượt đẩy tập kế tiếp đi hết chặng có thể =====
+if dang_chay "phim" || dang_chay "Dung phim"; then
+  log "Làn phim đang có việc chạy – chờ"
+elif [ "$(gio_tu_lan_cuoi 'Xuong: phim')" -lt "${GIO_GIUA_2_LUOT_PHIM:-12}" ]; then
+  log "Làn phim vừa chạy gần đây – chờ"
+else
+  chay dau-nao.yml -f tac_vu=phim
+fi
