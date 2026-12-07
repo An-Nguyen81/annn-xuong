@@ -62,7 +62,8 @@ def main():
     lines = parse_lyrics(song['lyrics'])
     lw = [(li, w) for li, l in enumerate(lines) for w in l['words']]
     heard = transcribe(a.audio, a.model, lang, ' '.join(l['text'] for l in lines))
-    heard = [h for h in heard if not re.search(r'subscribe|đăng ký kênh|ghiền mì gõ|bỏ lỡ', h[0], re.I)]
+    bad = {h[3] for h in heard if re.search(r'subscribe|kênh|ghiền|bỏ lỡ|video|like|share|cảm ơn đã xem', h[0], re.I)}
+    heard = [h for h in heard if h[3] not in bad]  # bo ca doan whisper ao giac (loi moi dang ky...)
     times = [None] * len(lw)
     if heard:
         sm = SequenceMatcher(None, [norm(w) for _, w in lw], [norm(h[0]) for h in heard], autojunk=False)
@@ -95,7 +96,7 @@ def main():
         for i in set(known) - set(ok):
             times[i] = None
         known = ok
-    if heard and len(known) < len(lw) * .35 and len(heard) >= 20:
+    if heard and len(known) < len(lw) * .12 and len(heard) >= 20:
         # Giong hat khac xa loi viet (AI hat sai/doi chu) -> phu de theo DUNG cai dang hat, de chu luon khop tieng
         res, cur = [], []
         for h in heard:
