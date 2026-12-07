@@ -2,7 +2,7 @@
 
 | Kênh | Nền tảng | Tên | Handle | Link | Trạng thái |
 |---|---|---|---|---|---|
-| Tini Town (nhạc thiếu nhi) | YouTube (Brand account) | Tini Town - Kids Songs | @tinitownsongs | https://www.youtube.com/channel/UCYJg2iwwtJUDg7FBgwVNyKQ | Đã tạo 07/12/2026: mô tả EN+VI, từ khoá, Made for Kids. Thiếu: ảnh đại diện + ảnh bìa |
-| Xóm Cảnh Giác (phim) | YouTube | Xóm Cảnh Giác | (dự kiến @xomcanhgiac) | – | CHƯA TẠO: YouTube bắt xác minh kênh (video mặt 6s hoặc giấy tờ) – An tự làm |
+| Nhạc thiếu nhi (nhân vật Tini Town) | YouTube (Brand account) | Ga Nu Na - Kids Songs (đổi tên 07/12) | @ganunakidssongs | https://www.youtube.com/channel/UCYJg2iwwtJUDg7FBgwVNyKQ | Đã tạo 07/12/2026: mô tả EN+VI, từ khoá, Made for Kids. Thiếu: ảnh đại diện + ảnh bìa. Tự đăng: chờ YouTube API audit (xem dang-youtube.yml) |
+| Xóm Cảnh Giác (phim) | YouTube | Xóm Cảnh Giác | (dự kiến @xomcanhgiac) | – | CHƯA TẠO: An sẽ mở bằng tài khoản YouTube khác |
 
 Việc cho xưởng: làm ảnh đại diện 800x800 + ảnh bìa 2048x1152 cho Tini Town từ nhân vật NHAN_VAT.md (vẽ bằng code, gửi Telegram để An tải lên).

@@ -19,3 +19,6 @@ F=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN. ĐỌC TRƯỚC: $F/SCR
 
 ## Báo: bao-cao/phim/<YYYY-MM-DD>.md (≤ 6 dòng: tập nào, chặng nào xong, phim đã/đang dựng, việc An cần làm). Bài học → 1 dòng _he-thong/bai-hoc.md.
 Giới hạn: nội dung và nhân vật gốc, không dùng nhân vật/nhạc có bản quyền.
+
+## Bắt buộc thêm
+Ghi youtube.json theo luật _CHUNG.md (mỗi file video đầu ra 1 mục: bản dài EN, bản VI nếu có, Short). Thiếu youtube.json là chưa xong.

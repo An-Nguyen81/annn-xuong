@@ -15,7 +15,7 @@ on:
     paths: ['ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/**/hoathinh/RENDER', 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/**/hoathinh/RENDER']
 
 concurrency: { group: dung-phim, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 
 jobs:
   render:
@@ -104,12 +104,27 @@ jobs:
           files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt 2>/dev/null | tr '\n' ' ')
           gh release create "$tag" $files --title "$kenh – $ten" --notes "Sản phẩm $kenh $ten dựng $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG – chờ An có kênh và duyệt." || { echo "release loi"; exit 0; }
           url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"; echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "bai=$(dirname "$d")" >> "$GITHUB_OUTPUT"
           K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
           [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\nMỗi dòng 1 sản phẩm. File tải ở link Releases. Đăng xong thì sửa "chưa đăng" thành ngày đăng + link.\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
           echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | $kenh | $ten | $(ls kq/*.mp4 | xargs -n1 basename | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
           git add "$K"; git commit -q -m "Kho: $ten"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Dang YouTube (neu da du dieu kien) + gui goi dang
+        if: success() && steps.kho.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          b="${{ steps.kho.outputs.bai }}"
+          gh workflow run dang-youtube.yml -f bai="$b" -f tag="${{ steps.kho.outputs.tag }}" || true
+          if [ -f "$b/youtube.json" ] && [ "${{ vars.YT_DA_AUDIT }}" != "1" ]; then
+            node -e 'const m=require(process.argv[1]);console.log("📋 GÓI ĐĂNG YOUTUBE (dán khi tải lên kênh Ga Nu Na):\n\n"+m.map(x=>`🎬 ${x.file}\nTIÊU ĐỀ: ${x.title}\nMÔ TẢ:\n${x.description}\nTHẺ: ${(x.tags||[]).join(", ")}\nGiờ đăng gợi ý: ${x.publishAt||"-"}`).join("\n\n———\n\n"))' "$PWD/$b/youtube.json" > /tmp/goi.txt
+            node scripts/tg.mjs "$(cat /tmp/goi.txt)" || true
+          fi
 
       - name: Bao Telegram
         if: always()

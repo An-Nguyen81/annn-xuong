@@ -20,3 +20,6 @@ song.md, storyboard.md, song_en.json, song_vi.json, audio/*.mp3 (ACE-Step; tên 
 
 Nếu lần dựng trước của bài này lỗi (gh run list -w dung-phim.yml -L 5; gh run view <id> --log-failed): sửa mã theo log rồi ghi lại RENDER.
 Giới hạn: nhân vật/nhạc gốc, không dùng hình/nhân vật có bản quyền.
+
+## Bắt buộc thêm
+Ghi youtube.json theo luật _CHUNG.md (mỗi file video đầu ra 1 mục: bản dài EN, bản VI nếu có, Short). Thiếu youtube.json là chưa xong.

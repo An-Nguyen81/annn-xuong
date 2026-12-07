@@ -14,3 +14,6 @@
 - Không đăng mạng xã hội, không gửi tin cho ai khác, không tiêu tiền, không xoá file, không nhập key.
 
 - Máy AI chạy tác vụ thường là Gemini CLI (miễn phí, có giới hạn lượt/ngày): "WebSearch" = công cụ google_web_search, "WebFetch" = web_fetch, Bash = run_shell_command. Làm gọn, đọc file theo nhóm, tránh lặp – hết lượt là tác vụ dừng giữa chừng.
+
+- KÊNH YOUTUBE NHẠC: tên "Ga Nu Na - Kids Songs" (@ganunakidssongs, https://www.youtube.com/channel/UCYJg2iwwtJUDg7FBgwVNyKQ). Nhân vật giữ nguyên (Tini, BoBo, Mây, Rô-bô Bíp); tiêu đề/mô tả/thumbnail dùng thương hiệu "Ga Nu Na". Kênh phim Xóm Cảnh Giác: chưa có kênh (An sẽ mở bằng tài khoản khác).
+- MỖI SẢN PHẨM PHẢI CÓ youtube.json trong thư mục bài/tập (cạnh song.md hoặc thư mục XCG-T0N): danh sách [{"file": tên file mp4 đầu ra (vd TT-20261207_MV_EN.mp4), "title" ≤100 ký tự có từ khoá tìm kiếm + "| Ga Nu Na", "description" (2–3 đoạn, lời mời đăng ký, mốc thời gian chương, hashtag 3 cái, ghi rõ "Made with AI-assisted animation"), "tags" 15–25 từ khoá, "categoryId" "10" (nhạc) hoặc "1" (phim), "madeForKids": true, "lang": "en"/"vi", "thumbnail": tên file *_THUMB_16x9.jpg, "publishAt": giờ đăng gợi ý dạng ISO UTC (khung vàng thiếu nhi 17:00–19:00 giờ VN; Short thì 11:00–12:00)}]. Mục tiêu kiếm tiền YouTube: video dài 4–5 phút (tính giờ xem), Shorts kéo người đăng ký; tiêu đề/thumbnail tối ưu bấm xem.
