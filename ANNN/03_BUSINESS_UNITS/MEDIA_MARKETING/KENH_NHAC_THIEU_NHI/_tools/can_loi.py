@@ -38,8 +38,13 @@ def parse_lyrics(text):
 def transcribe(path, model, lang):
     try:
         from faster_whisper import WhisperModel
+        import numpy as np
+        # tu giai ma bang ffmpeg (tranh loi PyAV 'metadata_errors' cua faster-whisper)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'],
+                             capture_output=True, check=True).stdout
+        audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
         wm = WhisperModel(model, device='cpu', compute_type='int8')
-        segs, _ = wm.transcribe(path, language=lang, word_timestamps=True, vad_filter=False)
+        segs, _ = wm.transcribe(audio, language=lang, word_timestamps=True, vad_filter=False)
         return [(w.word.strip(), w.start, w.end, si) for si, s in enumerate(segs) for w in (s.words or []) if norm(w.word)]
     except Exception as e:  # noqa: BLE001
         print('whisper lỗi:', e); return []
