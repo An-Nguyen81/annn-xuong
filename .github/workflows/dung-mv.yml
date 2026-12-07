@@ -26,7 +26,7 @@ jobs:
           T=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools; qc=""
           for lang in en vi; do
             a=$(ls "$BAI"/audio/*_${lang^^}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
-            r=$(python $T/can_loi.py "$a" "$BAI/song_$lang.json" "$BAI/canh_$lang.json" --model medium --lang $lang 2>&1 | tail -1); echo "$r"
+            r=$(python $T/can_loi.py "$a" "$BAI/song_$lang.json" "$BAI/canh_$lang.json" --model medium --lang $lang 2>&1 | tee /tmp/cl.log | tail -1); cat /tmp/cl.log
             qc="$qc ${lang^^}: $r |"
           done
           echo "qc=$qc" >> "$GITHUB_OUTPUT"

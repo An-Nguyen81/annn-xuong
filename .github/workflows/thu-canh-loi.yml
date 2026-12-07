@@ -1,0 +1,13 @@
+name: Thu canh loi (debug)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
+          D=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/TT-20261207
+          python ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/can_loi.py $D/audio/TT-20261207_VI_1.mp3 $D/song_vi.json /tmp/o.json --model small --lang vi 2>&1 | tail -30
+          python -c "import json;j=json.load(open('/tmp/o.json'));print(j.get('nguon'),j['matched'],j['total_words']);[print(l['t0'],l['text']) for l in j['lines'][:15]]"
