@@ -19,6 +19,17 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           pip install -q pillow
+      - name: Canh loi theo giong hat that (faster-whisper) -> karaoke + phu de khop tung chu
+        id: canh
+        run: |
+          pip install -q faster-whisper
+          T=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools; qc=""
+          for lang in en vi; do
+            a=$(ls "$BAI"/audio/*_${lang^^}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
+            r=$(python $T/can_loi.py "$a" "$BAI/song_$lang.json" "$BAI/canh_$lang.json" --model medium --lang $lang 2>&1 | tail -1); echo "$r"
+            qc="$qc ${lang^^}: $r |"
+          done
+          echo "qc=$qc" >> "$GITHUB_OUTPUT"
       - name: Dung MV
         run: python ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/mv_tu_dong.py "$BAI"
       - name: Kho (Releases) + ghi KHO_SAN_PHAM
@@ -33,7 +44,7 @@ jobs:
           [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
           echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (nhạc) | $ma | $(cd "$BAI" && ls *_MV_*.mp4 *_SHORT_*.mp4 | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
-          git add "$K" "$BAI"/youtube.json "$BAI"/*.jpg; git commit -q -m "Kho: MV $ma"
+          git add "$K" "$BAI"/youtube.json "$BAI"/*.jpg "$BAI"/canh_*.json "$BAI"/phu-de-*.srt; git commit -q -m "Kho: MV $ma"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
           [ "${{ vars.TU_DANG }}" = "1" ] && gh workflow run dang-youtube.yml -f bai="$BAI" -f tag="$tag" -f kenh=nhac || true
       - name: Gui Telegram (Short + MV)
@@ -48,7 +59,7 @@ jobs:
           if [ -z "${{ steps.kho.outputs.tag }}" ]; then
             curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=❌ Dựng MV $ma lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null; exit 0
           fi
-          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }} 👉 Trả lời: duyet $ma  → tự đăng bản dài + Shorts." >/dev/null || true
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + 2 Shorts). Kiểm lời: ${{ steps.canh.outputs.qc }} Kho: ${{ steps.kho.outputs.url }} 👉 Trả lời: duyet $ma  → tự đăng bản dài + Shorts." >/dev/null || true
           c=$(ls "$BAI"/*_THUMB_16x9.jpg | head -1); [ -f "$c" ] && curl -s --retry 3 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=Thumbnail $ma" "https://api.telegram.org/bot$TOKEN/sendPhoto" >/dev/null || true
           for f in "$BAI"/*_SHORT_*.mp4 "$BAI"/*_MV_*.mp4; do
             g="$f"

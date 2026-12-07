@@ -179,20 +179,20 @@ def chu_vien(d, xy, txt, f, mau, vien=(40, 40, 60), w=4):
     d.text(xy, txt, font=f, fill=mau, stroke_width=w, stroke_fill=vien)
 
 
-def ve_karaoke(im, line, tien, W, H, s):
-    if not line:
+def ve_karaoke(im, ln, t, W, H, s):
+    """ln = (t0, t1, text, words[{w,t0,t1}]) -> to mau tung chu dung luc chu do duoc hat."""
+    if not ln:
         return
     f = font(46 * s)
     d0 = ImageDraw.Draw(im)
-    words = line.split(' ')
-    # gian dong: toi da 2 dong
-    rows, cur = [], ''
+    words = ln[3] or [{'w': w, 't0': ln[0] + (ln[1] - ln[0]) * i / max(1, len(ln[2].split())), 't1': 0} for i, w in enumerate(ln[2].split())]
+    rows, cur = [], []
     for w in words:
-        t = (cur + ' ' + w).strip()
-        if d0.textlength(t, font=f) > W * .86 and cur:
-            rows.append(cur); cur = w
+        thu = ' '.join(x['w'] for x in cur + [w])
+        if d0.textlength(thu, font=f) > W * .86 and cur:
+            rows.append(cur); cur = [w]
         else:
-            cur = t
+            cur.append(w)
     rows.append(cur)
     lh = 60 * s; bh = lh * len(rows) + 30 * s
     y0 = H - bh - 24 * s
@@ -200,13 +200,41 @@ def ve_karaoke(im, line, tien, W, H, s):
     ImageDraw.Draw(band).rounded_rectangle((W * .05, 0, W * .95, bh), int(28 * s), fill=(255, 255, 255, 190))
     im.alpha_composite(band, (0, int(y0)))
     d = ImageDraw.Draw(im)
-    total = sum(len(r) for r in rows); done = tien * total; acc = 0
+    sp_w = d.textlength(' ', font=f)
     for k, r in enumerate(rows):
-        tw = d.textlength(r, font=f); x = (W - tw) / 2; y = y0 + 15 * s + k * lh
-        chu_vien(d, (x, y), r, f, (255, 255, 255), w=int(4 * s))
-        n = int(max(0, min(len(r), done - acc))); acc += len(r)
-        if n > 0:
-            chu_vien(d, (x, y), r[:n], f, hexc('#FF7A00'), vien=(255, 255, 255), w=int(4 * s))
+        tw = d.textlength(' '.join(x['w'] for x in r), font=f); x = (W - tw) / 2; y = y0 + 15 * s + k * lh
+        for w in r:
+            da = t >= w['t0']
+            chu_vien(d, (x, y), w['w'], f, hexc('#FF7A00') if da else (255, 255, 255), vien=(255, 255, 255) if da else (40, 40, 60), w=int(4 * s))
+            x += d.textlength(w['w'], font=f) + sp_w
+
+
+def doc_loi(bai, lang, srt):
+    """Uu tien loi da canh theo nhac that (canh_<lang>.json tu can_loi.py), khong co thi dung SRT."""
+    p = os.path.join(bai, f'canh_{lang}.json')
+    if os.path.exists(p):
+        j = json.load(open(p, encoding='utf-8'))
+        return [(l['t0'], max(l['t1'] + .4, l['t0'] + 1), l['text'], l['words']) for l in j['lines']]
+    return [(a, b, txt, []) for a, b, txt in doc_srt(srt)]
+
+
+SO = {'một': 1, 'one': 1, 'hai': 2, 'two': 2, 'ba': 3, 'three': 3, 'bốn': 4, 'four': 4, 'năm': 5, 'five': 5,
+      'sáu': 6, 'six': 6, 'bảy': 7, 'seven': 7, 'tám': 8, 'eight': 8, 'chín': 9, 'nine': 9, 'mười': 10, 'ten': 10}
+TEN_NV = {'tini': r'\btini\b', 'bobo': r'\bbobo\b', 'may': r'\bMây\b|\bMay\b(?! I)', 'bip': r'b[ií]p|robo'}
+
+
+def y_dong(text):
+    """Doc 1 dong loi -> nhan vat duoc nhac, con so, dao cu."""
+    tl = text.lower()
+    nv = [k for k, rx in TEN_NV.items() if re.search(rx, text if k == 'may' else tl)]
+    so = next((v for w, v in SO.items() if re.search(r'(^|\W)' + w + r'(\W|$)', tl)), None)
+    if so is None:
+        m = re.search(r'\b(\d{1,2})\b', tl); so = int(m.group(1)) if m else None
+    dc = {k for k, rx in (('cauvong', r'cầu vồng|rainbow'), ('nang', r'nắng|mặt trời|\bsun'), ('o', r'\bô\b|\bdù\b|umbrella'),
+                          ('votay', r'vỗ tay|clap'), ('nhay', r'nhảy|jump|hop|bounce'), ('ngu', r'ngủ|sleep|good ?night'),
+                          ('sao', r'ngôi sao|\bstar'), ('tim', r'yêu|thương|love|hug|ôm')) if re.search(rx, tl)}
+    return nv, so, dc
+
 
 # ---------------------------------------------------------------- dung video
 
@@ -219,7 +247,7 @@ def dung(bai, lang, audio, srt, out, W, H, t0=0.0, t1=None, ten_bai='', dang_ky=
     bpm = float(song.get('bpm') or 110)
     mua = bool(re.search(r'mưa|rain|puddle', json.dumps(song, ensure_ascii=False), re.I))
     canh = doc_canh(os.path.join(bai, 'storyboard.md'), dur)
-    subs = doc_srt(srt)
+    subs = doc_loi(bai, lang, srt)
     s = min(W, H) / 720
     doc = H > W
     nen = {}
@@ -251,15 +279,48 @@ def dung(bai, lang, audio, srt, out, W, H, t0=0.0, t1=None, ten_bai='', dang_ky=
         for x, ph, ch in notes:
             yy = H * (1 - ((t * .08 + ph) % 1)); d.text((x, yy), ch, font=fnote, fill=(255, 255, 255, 200))
         # nhan vat
+        sub = next((x for x in subs if x[0] <= t < x[1]), None)
+        nv_dong, so, dc = y_dong(sub[2]) if sub else ([], None, set())
+        sec = (canh[ci]['ten'] or '').lower()
         nv = canh[ci]['nv'] or ['tini', 'bobo', 'may', 'bip']
+        if 'chorus' in sec or 'điệp' in sec:
+            nv = ['tini', 'bobo', 'may', 'bip']
+        if nv_dong:  # dong loi nhac ten ai -> nguoi do len giua, to hon
+            nv = nv_dong + [x for x in ['tini', 'bobo', 'may', 'bip'] if x not in nv_dong][:max(0, 3 - len(nv_dong))]
         if t < 5 and 'tini' not in nv:
             nv = ['tini'] + nv
         nv = nv[:4]
+        # dao cu theo loi
+        if 'cauvong' in dc or 'nang' in dc:
+            cx0, cy0, R = W * .5, H * .62, W * .42
+            for k, c in enumerate(('#FF5A5A', '#FF9B2E', '#FFD23A', '#7CCB7A', '#6BB8FF', '#9B7BFF')):
+                r = R - k * 14 * s
+                d.arc((cx0 - r, cy0 - r, cx0 + r, cy0 + r), 180, 360, fill=hexc(c, 200), width=int(14 * s))
+        if 'nang' in dc:
+            sr = H * .09; d.ellipse((W * .84 - sr, H * .14 - sr, W * .84 + sr, H * .14 + sr), fill=hexc('#FFD94A'))
+        if 'ngu' in dc:
+            fr.alpha_composite(Image.new('RGBA', (W, H), (20, 30, 80, 90))); d = ImageDraw.Draw(fr)
+        if so:  # con so lon nhun nhay + dung so ngoi sao
+            fs = font(200 * s * (1 + .08 * abs(math.sin(t * 6))))
+            chu_vien(d, (W * .5, H * (.22 if not doc else .3)), str(so), fs, hexc('#FF5A8A'), vien=(255, 255, 255), w=int(10 * s))
+            for k in range(min(so, 10)):
+                xx = W * (.5 + (k - (min(so, 10) - 1) / 2) * .07); yy = H * (.42 if not doc else .45)
+                d.regular_polygon((xx, yy, 18 * s), 5, rotation=t * 90, fill=hexc('#FFD23A'))
+        if dc & {'votay', 'sao', 'tim'} or 'chorus' in sec:
+            rr = random.Random(int(t * 4))
+            for k in range(14):
+                xx, yy = rr.random() * W, rr.random() * H * .6
+                if 'tim' in dc:
+                    d.text((xx, yy), '♥', font=fnote, fill=hexc('#FF5A8A', 220))
+                else:
+                    d.regular_polygon((xx, yy, 10 * s), 4, rotation=45, fill=hexc(rr.choice(['#FFD23A', '#FF9EC7', '#7CF5D2', '#FFFFFF']), 230))
         if doc and len(nv) > 2:
             size = W * .44
+            nhay_cao = 1.8 if 'nhay' in dc else 1
             cho = [(W * (.27 if k % 2 == 0 else .73), H * (.56 if k < 2 else .8)) for k in range(len(nv))]
         else:
             size = (min(H * .42, W * .8 / len(nv)) if doc else H * .46) * (1.25 if len(nv) == 1 else 1)
+            nhay_cao = 1.8 if 'nhay' in dc else 1
             cho = [(W * (k + 1) / (len(nv) + 1), H * (.72 if doc else .86) - (60 * s if not doc else 0)) for k in range(len(nv))]
         bong = Image.new('RGBA', (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(bong)
         ve = []
@@ -269,18 +330,22 @@ def dung(bai, lang, audio, srt, out, W, H, t0=0.0, t1=None, ten_bai='', dang_ky=
             sy = 1 + .08 * (nhay - .5); sx = 1 - .06 * (nhay - .5)
             mo = not (int(t * 10 + k * 7) % 37 == 0)
             img = sp[ten][0 if mo else 1]
-            w = int(size * sx); h = int(size * sy)
+            to = 1.25 if (nv_dong and ten in nv_dong) else 1  # nhan vat dang duoc hat to hon
+            w = int(size * sx * to); h = int(size * sy * to)
             img = img.resize((w, h), Image.BILINEAR)
             if (int(t / (beat * 8)) + k) % 2:
                 img = img.transpose(Image.FLIP_LEFT_RIGHT)
             cx = cho[k][0] + math.sin(t * 1.3 + k) * W * .015
             base = cho[k][1]
-            y = base - h - nhay * H * (.04 if doc else .06)
+            y = base - h - nhay * H * (.04 if doc else .06) * nhay_cao
             db.ellipse((cx - w * .28, base - 10 * s, cx + w * .28, base + 10 * s), fill=(0, 0, 0, 45))
             ve.append((img, cx, y, w, base, nhay))
         fr.alpha_composite(bong); d = ImageDraw.Draw(fr)
         for img, cx, y, w, base, nhay in ve:
             fr.alpha_composite(img, (int(cx - w / 2), int(y)))
+            if 'o' in dc:
+                d.pieslice((cx - w * .45, y - w * .35, cx + w * .45, y + w * .25), 180, 360, fill=hexc('#FF5A5A'), outline=(40, 30, 40), width=int(4 * s))
+                d.line((cx, y - w * .05, cx, y + w * .3), fill=(40, 30, 40), width=int(5 * s))
             if mua and nhay < .15:
                 for j in range(5):
                     a = math.pi * (j + 1) / 6; r = 30 * s
@@ -306,9 +371,8 @@ def dung(bai, lang, audio, srt, out, W, H, t0=0.0, t1=None, ten_bai='', dang_ky=
                 tw = d.textlength(r, font=ft)
                 chu_vien(d, ((W - tw) / 2, H * .2 + k * 90 * s), r, ft, hexc('#FF5A8A'), vien=(255, 255, 255), w=int(6 * s))
         # karaoke
-        sub = next((x for x in subs if x[0] <= t < x[1]), None)
         if sub:
-            ve_karaoke(fr, sub[2], min(1, (t - sub[0]) / max(.5, (sub[1] - sub[0]) * .85)), W, H, s)
+            ve_karaoke(fr, sub, t, W, H, s)
         p.stdin.write(fr.convert('RGB').tobytes())
     p.stdin.close(); p.wait()
     if p.returncode:
@@ -358,6 +422,7 @@ def main():
         a = sorted(glob(os.path.join(bai, 'audio', f'*_{lang.upper()}_*.mp3')))
         if not a:
             continue
+        ghi_srt(bai, lang)
         out = os.path.join(bai, f'{ma}_MV_{lang.upper()}.mp4')
         dk = 'Subscribe to Ga Nu Na! 🔔' if lang == 'en' else 'Đăng ký kênh Ga Nu Na nhé!'
         dung(bai, lang, a[0], os.path.join(bai, f'phu-de-{lang}.srt'), out, 1280, 720, ten_bai=ten, dang_ky=dk.replace(' 🔔', ''), thu=thu)
@@ -374,6 +439,18 @@ def main():
     if not os.path.exists(yj):
         json.dump(tao_youtube_json(bai, ma, en, vi, ra), open(yj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('Xong:', ra)
+
+
+def ghi_srt(bai, lang):
+    p = os.path.join(bai, f'canh_{lang}.json')
+    if not os.path.exists(p):
+        return
+    def ts(x):
+        ms = int(round(x * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
+    L = json.load(open(p, encoding='utf-8'))['lines']
+    with open(os.path.join(bai, f'phu-de-{lang}.srt'), 'w', encoding='utf-8') as f:
+        for i, l in enumerate(L, 1):
+            f.write(f"{i}\n{ts(l['t0'])} --> {ts(max(l['t1'] + .4, l['t0'] + 1))}\n{l['text']}\n\n")
 
 
 def tao_youtube_json(bai, ma, en, vi, files):
