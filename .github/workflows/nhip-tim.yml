@@ -1,23 +1,34 @@
 name: Nhip tim 24/7 (tu goi lai, khong phu thuoc cron)
-# Lich cron cua GitHub hay tre/bo lo -> vong nay chay ~5h50, moi 60 phut goi "Day chuyen", het vong tu goi lai chinh no.
+# Vong ~5h50: moi 5 phut doc lenh "duyet <ma>" tu Telegram -> dang; moi 60 phut goi "Day chuyen". Het vong tu goi lai.
 # Repo cong khai -> khong ton phut. Tat: Actions > workflow nay > Disable.
 on:
   workflow_dispatch:
   schedule:
     - cron: '41 */6 * * *'   # du phong: neu vong bi dut thi cron mo lai
 concurrency: { group: nhip-tim, cancel-in-progress: true }
-permissions: { actions: write, contents: read }
+permissions: { actions: write, contents: write }
 jobs:
   vong:
     runs-on: ubuntu-latest
     timeout-minutes: 355
-    env: { GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}' }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          for i in 1 2 3 4 5; do
-            gh workflow run day-chuyen.yml -R "$R" && echo "$(date -u) da goi day chuyen ($i)"
-            sleep 3600
+          git config user.name "Duyet (Actions)"; git config user.email "actions@users.noreply.github.com"
+          for i in $(seq 0 69); do
+            git pull -q --rebase --autostash origin main || true
+            python3 scripts/duyet.py || true
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A && git commit -qm "Duyet qua Telegram" && for k in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+            fi
+            [ $((i % 12)) = 0 ] && gh workflow run day-chuyen.yml -R "$R" && echo "$(date -u) goi day chuyen"
+            sleep 300
           done
-          gh workflow run day-chuyen.yml -R "$R" || true
       - if: always()
         run: gh workflow run nhip-tim.yml -R "$R"

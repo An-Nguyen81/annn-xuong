@@ -24,7 +24,9 @@ def main():
         f = (glob.glob(os.path.join(kq, m['file'])) or [None])[0]
         if not f:
             print('Không thấy file', m['file']); continue
-        st = {'privacyStatus': 'private' if m.get('publishAt') else os.environ.get('YT_PRIVACY', 'private'),
+        if os.environ.get('YT_DANG_NGAY') == '1':  # An da duyet -> cong khai ngay, bo lich
+            m['publishAt'] = None
+        st = {'privacyStatus': 'private' if m.get('publishAt') else os.environ.get('YT_PRIVACY', 'public' if os.environ.get('YT_DANG_NGAY') == '1' else 'private'),
               'selfDeclaredMadeForKids': bool(m.get('madeForKids', True)), 'containsSyntheticMedia': True}
         if m.get('publishAt'):
             st['publishAt'] = m['publishAt']

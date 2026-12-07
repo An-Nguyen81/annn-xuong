@@ -6,6 +6,7 @@ on:
     inputs:
       bai: { description: 'Thu muc bai/tap (chua youtube.json)', required: true }
       tag: { description: 'Release tag trong kho', required: true }
+      kenh: { description: 'nhac (Ga Nu Na) | phim (Xom Minh TV)', required: false, default: 'nhac' }
 concurrency: { group: dang-youtube, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -15,7 +16,9 @@ jobs:
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN: ${{ (github.event.inputs.kenh == 'phim') && secrets.YT_REFRESH_TOKEN_PHIM || secrets.YT_REFRESH_TOKEN }}
+      YT_DANG_NGAY: '1'
+      KENH: ${{ github.event.inputs.kenh || 'nhac' }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -25,10 +28,12 @@ jobs:
         id: dk
         run: |
           ok=1
-          [ -n "$YT_REFRESH_TOKEN" ] || { echo "Chua co YT_* secrets"; ok=0; }
-          [ "${{ vars.YT_DA_AUDIT }}" = "1" ] || [ "${{ vars.YT_CHO_PHEP_CHUA_AUDIT }}" = "1" ] || { echo "Du an API chua audit"; ok=0; }
-          [ -f "${{ github.event.inputs.bai }}/youtube.json" ] || { echo "Thieu youtube.json"; ok=0; }
+          ly=""
+          [ -n "$YT_REFRESH_TOKEN" ] || { ly="chưa có khoá đăng của kênh $KENH (chạy yt_auth.py bằng tài khoản kênh đó)"; ok=0; }
+          [ "${{ vars.YT_DA_AUDIT }}" = "1" ] || [ "${{ vars.YT_CHO_PHEP_CHUA_AUDIT }}" = "1" ] || { ly="$ly; Google chưa duyệt audit API (đăng qua API sẽ bị khoá riêng tư)"; ok=0; }
+          [ -f "${{ github.event.inputs.bai }}/youtube.json" ] || { ly="$ly; thiếu youtube.json"; ok=0; }
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ $ok = 0 ]; then node scripts/tg.mjs "⏸ Đã nhận duyệt $(basename "${{ github.event.inputs.bai }}") nhưng chưa tự đăng được: ${ly#; }. Sản phẩm vẫn trong kho; Claude đăng tay giúp được khi An bảo." || true; fi
       - uses: actions/setup-python@v5
         if: steps.dk.outputs.ok == '1'
         with: { python-version: '3.12' }
@@ -41,4 +46,8 @@ jobs:
           git config user.name "Dang YouTube (Actions)"; git config user.email "actions@users.noreply.github.com"
           git add "${{ github.event.inputs.bai }}/youtube_ket_qua.json"; git commit -qm "YouTube: $(basename "${{ github.event.inputs.bai }}")"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
-          node scripts/tg.mjs "📺 Đã tải lên YouTube (Ga Nu Na): $(python -c "import json;print(' | '.join(x['url']+' '+str(x.get('publishAt') or '') for x in json.load(open('${{ github.event.inputs.bai }}/youtube_ket_qua.json'))))")"
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md; ma=$(basename "${{ github.event.inputs.bai }}")
+          links=$(python -c "import json;print(' '.join(x['url'] for x in json.load(open('${{ github.event.inputs.bai }}/youtube_ket_qua.json'))))")
+          sed -i "/| $ma |/ s/| đã duyệt[^|]*|/| đã đăng $(TZ=Asia/Ho_Chi_Minh date +%d\/%m) $links |/" "$K"; git add "$K"; git commit -qm "Kho: da dang $ma" || true
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+          node scripts/tg.mjs "📺 Đã đăng YouTube ($KENH): $(python -c "import json;print(' | '.join(x['url']+' '+str(x.get('publishAt') or '') for x in json.load(open('${{ github.event.inputs.bai }}/youtube_ket_qua.json'))))")"

@@ -35,7 +35,7 @@ jobs:
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
           git add "$K" "$BAI"/youtube.json "$BAI"/*.jpg; git commit -q -m "Kho: MV $ma"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
-          gh workflow run dang-youtube.yml -f bai="$BAI" -f tag="$tag" || true
+          [ "${{ vars.TU_DANG }}" = "1" ] && gh workflow run dang-youtube.yml -f bai="$BAI" -f tag="$tag" -f kenh=nhac || true
       - name: Gui Telegram (Short + MV)
         if: always()
         env:
@@ -48,7 +48,7 @@ jobs:
           if [ -z "${{ steps.kho.outputs.tag }}" ]; then
             curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=❌ Dựng MV $ma lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null; exit 0
           fi
-          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }}" >/dev/null || true
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }} 👉 Trả lời: duyet $ma  → tự đăng bản dài + Shorts." >/dev/null || true
           c=$(ls "$BAI"/*_THUMB_16x9.jpg | head -1); [ -f "$c" ] && curl -s --retry 3 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=Thumbnail $ma" "https://api.telegram.org/bot$TOKEN/sendPhoto" >/dev/null || true
           for f in "$BAI"/*_SHORT_*.mp4 "$BAI"/*_MV_*.mp4; do
             g="$f"

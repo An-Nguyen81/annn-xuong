@@ -120,7 +120,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           b="${{ steps.kho.outputs.bai }}"
-          gh workflow run dang-youtube.yml -f bai="$b" -f tag="${{ steps.kho.outputs.tag }}" || true
+          [ "${{ vars.TU_DANG }}" = "1" ] && gh workflow run dang-youtube.yml -f bai="$b" -f tag="${{ steps.kho.outputs.tag }}" -f kenh=$(case "$b" in *PHIM*) echo phim;; *) echo nhac;; esac) || true
           if [ -f "$b/youtube.json" ] && [ "${{ vars.YT_DA_AUDIT }}" != "1" ]; then
             node -e 'const m=require(process.argv[1]);console.log("📋 GÓI ĐĂNG YOUTUBE (dán khi tải lên kênh Ga Nu Na):\n\n"+m.map(x=>`🎬 ${x.file}\nTIÊU ĐỀ: ${x.title}\nMÔ TẢ:\n${x.description}\nTHẺ: ${(x.tags||[]).join(", ")}\nGiờ đăng gợi ý: ${x.publishAt||"-"}`).join("\n\n———\n\n"))' "$PWD/$b/youtube.json" > /tmp/goi.txt
             node scripts/tg.mjs "$(cat /tmp/goi.txt)" || true
@@ -136,7 +136,7 @@ jobs:
           [ -n "$TOKEN" ] || exit 0
           link="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           g=$(head -1 kq/giong.txt 2>/dev/null)
-          if [ "${{ job.status }}" = "success" ]; then msg="🎬 Dựng xong ${{ steps.tap.outputs.ten }} – video gửi ngay dưới đây. ${g} Đã cất vào kho: ${{ steps.kho.outputs.url }} (chưa đăng, chờ An có kênh)."
+          if [ "${{ job.status }}" = "success" ]; then msg="🎬 Dựng xong ${{ steps.tap.outputs.ten }} – video gửi ngay dưới đây. ${g} Đã cất vào kho: ${{ steps.kho.outputs.url }} (chưa đăng). 👉 Trả lời: duyet ${{ steps.tap.outputs.ten }}  → tự đăng bản dài + Shorts."
           else msg="❌ Dựng ${{ steps.tap.outputs.ten }} lỗi. Xem log: $link"; fi
           curl -s --retry 3 --max-time 600 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$msg" >/dev/null || true
           t="${{ steps.kq.outputs.trailer }}"
