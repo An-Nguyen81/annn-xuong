@@ -69,9 +69,13 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
           m="${{ vars.GEMINI_MODEL }}"
-          set -o pipefail
-          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo ${m:+-m "$m"} -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini.log
-          grep -qiE "quota|RESOURCE_EXHAUSTED|429|not running in a trusted" /tmp/gemini.log && { echo "::warning::Gemini het luot hom nay"; exit 1; } || true
+          for lan in 1 2 3; do
+            timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo ${m:+-m "$m"} -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini.log && ok=1 || ok=0
+            grep -qiE "high demand|UNAVAILABLE|503|critical error" /tmp/gemini.log || break
+            echo "Gemini qua tai (503), cho 4 phut roi thu lai ($lan/3)"; sleep 240; ok=0
+          done
+          [ "$ok" = 1 ] || exit 1
+          grep -qiE "quota|RESOURCE_EXHAUSTED|429|not running in a trusted|critical error" /tmp/gemini.log && { echo "::warning::Gemini het luot / loi"; exit 1; } || true
 
       - name: Gemini du phong (model nhe, quota rieng)
         id: gemini2
@@ -82,7 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
-          m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-2.5-flash-lite' }}"
+          m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-3.5-flash-lite' }}"
           set -o pipefail
           timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini2.log
           grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini2.log && exit 1 || true
