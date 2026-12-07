@@ -1,0 +1,60 @@
+name: Dung MV nhac (tu dong, khong AI)
+run-name: "Dung MV: ${{ inputs.bai }}"
+# Dung MV tu file nhac + loi + storyboard bang _tools/mv_tu_dong.py (khong dung AI -> khong bao gio het quota).
+# Ra: MV EN + MV VI 16:9, Shorts 9:16, thumbnail, bia doc, youtube.json -> Releases (kho) -> Telegram -> dang YouTube khi da audit.
+on:
+  workflow_dispatch:
+    inputs:
+      bai: { description: 'Thu muc bai, vd ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/TT-20261207', required: true }
+concurrency: { group: dung-mv, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+jobs:
+  mv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { BAI: '${{ inputs.bai }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cai dat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install -q pillow
+      - name: Dung MV
+        run: python ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/mv_tu_dong.py "$BAI"
+      - name: Kho (Releases) + ghi KHO_SAN_PHAM
+        id: kho
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          ma=$(basename "$BAI"); tag="kho-$ma-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
+          gh release create "$tag" "$BAI"/*_MV_*.mp4 "$BAI"/*_SHORT_*.mp4 "$BAI"/*_THUMB_16x9.jpg "$BAI"/*_COVER_9x16.jpg --title "Ga Nu Na – $ma" --notes "MV $ma dựng tự động $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG."
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "url=$url" >> "$GITHUB_OUTPUT"
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (nhạc) | $ma | $(cd "$BAI" && ls *_MV_*.mp4 *_SHORT_*.mp4 | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$K" "$BAI"/youtube.json "$BAI"/*.jpg; git commit -q -m "Kho: MV $ma"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run dang-youtube.yml -f bai="$BAI" -f tag="$tag" || true
+      - name: Gui Telegram (Short + MV)
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TOKEN" ] || exit 0
+          ma=$(basename "$BAI")
+          if [ -z "${{ steps.kho.outputs.tag }}" ]; then
+            curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=❌ Dựng MV $ma lỗi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null; exit 0
+          fi
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎵 MV $ma xong (bản EN + VI + Shorts). Kho: ${{ steps.kho.outputs.url }}" >/dev/null
+          c=$(ls "$BAI"/*_THUMB_16x9.jpg | head -1); [ -f "$c" ] && curl -s --retry 3 -F "chat_id=$CHAT" -F "photo=@$c" -F "caption=Thumbnail $ma" "https://api.telegram.org/bot$TOKEN/sendPhoto" >/dev/null || true
+          for f in "$BAI"/*_SHORT_*.mp4 "$BAI"/*_MV_*.mp4; do
+            g="$f"
+            if [ $(stat -c%s "$f") -ge 49000000 ]; then
+              d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+              vb=$(( 44000000 * 8 / (${d:-240} + 1) / 1000 - 96 )); g="/tmp/xem-$(basename "$f")"
+              ffmpeg -y -loglevel error -i "$f" -vf "scale=-2:720" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart "$g" || continue
+            fi
+            curl -s --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$g" -F "supports_streaming=true" -F "caption=$(basename "$f")" "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
+          done

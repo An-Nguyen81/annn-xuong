@@ -8,7 +8,7 @@ Workflow tạo nhạc gọi tác vụ này kèm ghi chú = thư mục bài (vd A
 song.md, storyboard.md, song_en.json, song_vi.json, audio/*.mp3 (ACE-Step; tên file có chứa EN/VI hoặc theo thứ tự song_en, song_vi). Không có mp3 → báo bao-cao/am-nhac/mv-<YYYY-MM-DD>.md "chưa có nhạc" và dừng.
 
 ## Làm
-1. Đọc kỹ mẫu phim đã dựng được: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/XCG-T01/hoathinh/ (build.sh, index.html, main.js, toon.js, cast.js, sets.js, story.js, sheet.js, phat_hanh.json) và _tools/phat_hanh.py. Thư viện: git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar /tmp/lemo, đọc AGENTS.md, DIRECTOR.md, core/render/video.mjs, core/render/mux.sh.
+1. Đọc kỹ mẫu phim đã dựng được: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/XCG-T01/hoathinh/ (build.sh, index.html, main.js, toon.js, cast.js, sets.js, story.js, sheet.js, phat_hanh.json) và _tools/phat_hanh.py. Thư viện: git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar .lemo (TRONG thư mục repo, Gemini không đọc được /tmp), đọc AGENTS.md, DIRECTOR.md, core/render/video.mjs, core/render/mux.sh.
 2. Tạo B/hoathinh/ (dự án Lemo mới, KHÔNG sửa XCG-T01): copy khung (index.html, main.js, toon.js, sheet.js, fonts/) rồi viết mới:
    - cast.js: 4 nhân vật Tini Town vẽ bằng code, chuyển động thật (nhảy theo nhịp, vẫy, chơi nhạc cụ riêng, nhép miệng khi hát).
    - sets.js: 3–5 bối cảnh pastel theo storyboard.md.

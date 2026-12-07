@@ -59,7 +59,7 @@ jobs:
           sed -i "s|TACVU|${{ steps.tv.outputs.t }}|" /tmp/prompt.txt
           echo "Ghi chú cho lần chạy này: ${{ github.event.inputs.ghi_chu || 'không có' }}" >> /tmp/prompt.txt
 
-      - name: Gemini lam viec (mien phi – Google AI Studio)
+      - name: Gemini lam viec (mien phi – model lite, quota/ngay lon)
         id: gemini
         if: steps.ai.outputs.gemini == '1'
         continue-on-error: true
@@ -68,16 +68,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
-          m="${{ vars.GEMINI_MODEL }}"
-          for lan in 1 2 3; do
-            timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo ${m:+-m "$m"} -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini.log && ok=1 || ok=0
-            grep -qiE "high demand|UNAVAILABLE|503|critical error" /tmp/gemini.log || break
-            echo "Gemini qua tai (503), cho 4 phut roi thu lai ($lan/3)"; sleep 240; ok=0
+          # Free tier: flash chi ~20 luot/ngay (khong du cho agent) -> lite lam chinh. Loi gioi han/phut thi cho roi thu lai.
+          m="${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}"
+          ok=0
+          for lan in 1 2 3 4 5; do
+            timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.log 2>&1; rc=$?
+            grep -vE '^\s+at ' /tmp/gemini.log | tail -40
+            if grep -qiE "per day|PerDay|TerminalQuota|daily" /tmp/gemini.log; then echo "::warning::$m het luot ngay"; break; fi
+            if [ $rc = 0 ] && ! grep -qiE "critical error|RESOURCE_EXHAUSTED|429|503" /tmp/gemini.log; then ok=1; break; fi
+            [ -n "$(git status --porcelain)" ] && grep -qiE "per minute|PerMinute|503|high demand" /tmp/gemini.log && echo "Da co tien do, thu tiep de lam not"
+            echo "Gioi han/phut hoac qua tai – cho 90s roi thu lai ($lan/5)"; sleep 90
           done
-          [ "$ok" = 1 ] || exit 1
-          grep -qiE "quota|RESOURCE_EXHAUSTED|429|not running in a trusted|critical error" /tmp/gemini.log && { echo "::warning::Gemini het luot / loi"; exit 1; } || true
+          [ $ok = 1 ] || [ -n "$(git status --porcelain)" ] || exit 1
 
-      - name: Gemini du phong (model nhe, quota rieng)
+      - name: Gemini du phong (flash, ~20 luot/ngay)
         id: gemini2
         if: steps.ai.outputs.gemini == '1' && steps.gemini.outcome == 'failure'
         continue-on-error: true
@@ -86,9 +90,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
-          m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-3.5-flash-lite' }}"
-          set -o pipefail
-          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" 2>&1 | tee /tmp/gemini2.log
+          m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-3.8-flash' }}"
+          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini2.log 2>&1
+          grep -vE '^\s+at ' /tmp/gemini2.log | tail -30
           grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini2.log && exit 1 || true
 
       - name: Luu vao repo

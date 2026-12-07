@@ -125,7 +125,7 @@ jobs:
       - name: Dung video bai hat (MV)
         if: steps.luu.outputs.c != '' && steps.luu.outputs.c != '0'
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh workflow run dau-nao.yml -f tac_vu=mv-nhac -f ghi_chu="${{ steps.bai.outputs.d }}"
+        run: gh workflow run dung-mv.yml -f bai="${{ steps.bai.outputs.d }}"
 
       - name: Gui Telegram
         if: always() && steps.bai.outputs.d != ''

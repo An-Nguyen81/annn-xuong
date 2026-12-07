@@ -25,7 +25,7 @@ SP_HOM_NAY=$(grep -c "^| $HOM_NAY |" "$KHO" 2>/dev/null || echo 0)
 log "Sản phẩm hôm nay trong kho: $SP_HOM_NAY"
 
 # ===== LÀN NHẠC: viết bài → tạo nhạc → dựng MV =====
-if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "mv-nhac"; then
+if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "Dung MV"; then
   log "Làn nhạc đang có việc chạy – chờ"
 else
   viec=""
@@ -36,15 +36,14 @@ else
     fi
     ma=$(basename "$d")
     if grep -q "| $ma |" "$KHO" 2>/dev/null; then continue; fi      # đã có MV trong kho
-    if [ ! -f "$d/hoathinh/RENDER" ]; then viec="mv:$d"
-    elif dang_chay "Dung phim"; then viec="cho"
-    elif [ "$(gio_tu_lan_cuoi 'mv-nhac')" -ge 3 ]; then viec="mv:$d"   # dựng lỗi/không ra → mv-nhac đọc log và sửa
+    if dang_chay "Dung MV"; then viec="cho"
+    elif [ "$(gio_tu_lan_cuoi "Dung MV: $d")" -ge 3 ]; then viec="mv:$d"
     else viec="cho"; fi
     break
   done
   case "$viec" in
     nhac:*) chay tao-nhac.yml -f bai="${viec#nhac:}";;
-    mv:*)   chay dau-nao.yml -f tac_vu=mv-nhac -f ghi_chu="${viec#mv:}";;
+    mv:*)   chay dung-mv.yml -f bai="${viec#mv:}";;
     cho)    log "Bài đang dở (chờ nhạc/MV) – chờ";;
     *)      # không còn bài dở → viết bài mới nếu chưa đủ KPI hôm nay (tối đa 2 bài/ngày)
             n=$(ls -d $K/*/TT-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d)* 2>/dev/null | wc -l)

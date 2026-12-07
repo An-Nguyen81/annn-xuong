@@ -1,0 +1,23 @@
+name: Nhip tim 24/7 (tu goi lai, khong phu thuoc cron)
+# Lich cron cua GitHub hay tre/bo lo -> vong nay chay ~5h50, moi 60 phut goi "Day chuyen", het vong tu goi lai chinh no.
+# Repo cong khai -> khong ton phut. Tat: Actions > workflow nay > Disable.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 */6 * * *'   # du phong: neu vong bi dut thi cron mo lai
+concurrency: { group: nhip-tim, cancel-in-progress: true }
+permissions: { actions: write, contents: read }
+jobs:
+  vong:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}' }
+    steps:
+      - run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run day-chuyen.yml -R "$R" && echo "$(date -u) da goi day chuyen ($i)"
+            sleep 3600
+          done
+          gh workflow run day-chuyen.yml -R "$R" || true
+      - if: always()
+        run: gh workflow run nhip-tim.yml -R "$R"
