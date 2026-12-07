@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:05,000
+Tini says: Marching time!
+
+2
+00:00:05,000 --> 00:00:10,000
+Ready? Let's go!
+
+3
+00:00:10,000 --> 00:00:15,000
+March, march, animal march!
+
+4
+00:00:15,000 --> 00:00:20,000
+Left, right, left, right, step in line!
+
+5
+00:00:20,000 --> 00:00:25,000
+March, march, animal march!
+
+6
+00:00:25,000 --> 00:00:30,000
+Tini Town is looking fine!
+
+7
+00:00:30,000 --> 00:00:35,000
+Tini chick goes chick, chick, chick
+
+8
+00:00:35,000 --> 00:00:40,000
+Shaking tambourine so quick!
+
+9
+00:00:40,000 --> 00:00:45,000
+Bobo elephant goes toot, toot, toot
+
+10
+00:00:45,000 --> 00:00:50,000
+Big blue steps in shiny boot!
