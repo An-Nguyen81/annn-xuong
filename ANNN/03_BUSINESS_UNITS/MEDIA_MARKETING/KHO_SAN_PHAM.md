@@ -1,0 +1,5 @@
+# KHO SẢN PHẨM – video đã dựng xong, chờ đăng
+
+| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |
+|---|---|---|---|---|---|
+| 2026-12-07 | Ga Nu Na (nhạc) | TT-20261207 | TT-20261207_MV_EN.mp4 TT-20261207_MV_VI.mp4 TT-20261207_SHORT_EN.mp4  | [tải](https://github.com/An-Nguyen81/annn-xuong/releases/tag/kho-TT-20261207-20261207-1833) | chưa đăng |
