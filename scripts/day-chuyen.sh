@@ -31,6 +31,7 @@ else
   viec=""
   for d in $(ls -d $K/*/TT-* 2>/dev/null | sort -r); do
     ls "$d"/song_*.json >/dev/null 2>&1 || continue
+    [ -f "$d/BO_QUA.md" ] && continue
     if ! ls "$d"/audio/*.mp3 >/dev/null 2>&1; then
       if [ "$(gio_tu_lan_cuoi 'Tao nhac')" -ge 3 ]; then viec="nhac:$d"; else viec="cho"; fi; break
     fi

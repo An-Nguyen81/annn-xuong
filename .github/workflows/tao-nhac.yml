@@ -44,14 +44,27 @@ jobs:
             for j in $(ls -d ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/*/TT-* 2>/dev/null | sort -r); do
               ls "$j"/song_*.json >/dev/null 2>&1 || continue
               ls "$j"/audio/*.mp3 >/dev/null 2>&1 && continue
+              [ -f "$j/BO_QUA.md" ] && continue
               d="$j"; break
             done
           fi
           [ -n "$d" ] || echo "Khong co bai nao can tao nhac"
+          # sua JSON AI viet hong (dau \ la) de khong chet ca lan tao nhac
+          for s in "$d"/song_*.json; do [ -f "$s" ] && python - "$s" <<'PY'
+          import json, re, sys
+          p = sys.argv[1]; t = open(p, encoding='utf-8').read()
+          try:
+              json.loads(t)
+          except Exception:
+              t2 = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', t)
+              json.loads(t2, strict=False); open(p, 'w', encoding='utf-8').write(t2); print('da sua JSON', p)
+          PY
+          done
           echo "d=$d" >> "$GITHUB_OUTPUT"
 
       - name: Nguon 1+2 – fal.ai roi Hugging Face Space
         if: steps.bai.outputs.d != ''
+        continue-on-error: true
         run: |
           pip install -q gradio_client fal-client
           d="${{ steps.bai.outputs.d }}"; mkdir -p kq
@@ -73,7 +86,7 @@ jobs:
 
       - name: Kiem tra con thieu nhac
         id: thieu
-        if: steps.bai.outputs.d != ''
+        if: always() && steps.bai.outputs.d != ''
         run: |
           d="${{ steps.bai.outputs.d }}"; t=0
           for s in "$d"/song_*.json; do
@@ -112,7 +125,7 @@ jobs:
 
       - name: Luu file nhac vao repo
         id: luu
-        if: steps.bai.outputs.d != ''
+        if: always() && steps.bai.outputs.d != ''
         run: |
           d="${{ steps.bai.outputs.d }}"; mkdir -p "$d/audio"; c=0
           for f in kq/*.mp3; do [ -f "$f" ] && cp "$f" "$d/audio/" && c=$((c+1)); done
