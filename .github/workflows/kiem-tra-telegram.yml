@@ -5,9 +5,10 @@ jobs:
   kt:
     runs-on: ubuntu-latest
     steps:
-      - env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
+      - env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}', HF: '${{ secrets.HF_TOKEN }}' }
         run: |
           t=$(printf %s "$TOKEN" | tr -d "[:space:]")
           echo "do dai token: ${#t}; co dau ':' : $(case $t in *:*) echo co;; *) echo khong;; esac); bat dau bang 'bot': $(case $t in bot*) echo CO;; *) echo khong;; esac)"
           echo "do dai chat id: ${#CHAT}"
+          h=$(printf %s "$HF" | tr -d "[:space:]"); echo "HF_TOKEN do dai: ${#h}"; [ -n "$h" ] && curl -s -H "Authorization: Bearer $h" https://huggingface.co/api/whoami-v2 | python3 -c "import json,sys;j=json.load(sys.stdin);print('HF tai khoan:',j.get('name'),'| loai:',j.get('type'),'| loi:',j.get('error'))" || true
           curl -s "https://api.telegram.org/bot$t/getMe" | head -c 200 | sed -E 's/"first_name":"[^"]*"/"first_name":"..."/'; echo
