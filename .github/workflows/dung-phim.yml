@@ -87,6 +87,15 @@ jobs:
           ls -la kq
           t=$(ls kq/*railer*.mp4 2>/dev/null | head -1); echo "trailer=$t" >> "$GITHUB_OUTPUT"
 
+      - name: QC tu dong (nghe lai thoai vs phu de, thuat ngu vs chu tren hinh)
+        id: qc
+        run: |
+          pip install -q faster-whisper
+          f=$(ls kq/*FINAL*.mp4 2>/dev/null | grep -v -i trailer | head -1); s=$(ls kq/*.srt 2>/dev/null | head -1)
+          [ -n "$f" ] && [ -n "$s" ] || { echo "kq=dat chua kiem duoc" >> "$GITHUB_OUTPUT"; exit 0; }
+          r=$(python scripts/kiem_phim.py "$f" "$s" "${{ steps.tap.outputs.dir }}" kq/QC.md | tail -1); echo "$r"; cat kq/QC.md | head -40
+          echo "kq=${r#KQ }" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
           name: phim-${{ steps.tap.outputs.ten }}
@@ -101,13 +110,18 @@ jobs:
           ten="${{ steps.tap.outputs.ten }}"; d="${{ steps.tap.outputs.dir }}"
           case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Ga Nu Na Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim)";; esac
           tag="kho-$ten-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
-          files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt 2>/dev/null | tr '\n' ' ')
+          files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt kq/QC.md 2>/dev/null | tr '\n' ' ')
           gh release create "$tag" $files --title "$kenh – $ten" --notes "Sản phẩm $kenh $ten dựng $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG – chờ An có kênh và duyệt." || { echo "release loi"; exit 0; }
           url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"; echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "bai=$(dirname "$d")" >> "$GITHUB_OUTPUT"
           K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
           [ -f "$K" ] || printf '# KHO SẢN PHẨM – video đã dựng xong, chờ đăng\n\nMỗi dòng 1 sản phẩm. File tải ở link Releases. Đăng xong thì sửa "chưa đăng" thành ngày đăng + link.\n\n| Ngày dựng | Kênh | Mã | File | Tải | Trạng thái |\n|---|---|---|---|---|---|\n' > "$K"
-          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | $kenh | $ten | $(ls kq/*.mp4 | xargs -n1 basename | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
+          qc="${{ steps.qc.outputs.kq }}"; tt="chưa đăng"
+          if [ "${qc%% *}" = "can-sua" ]; then
+            tt="cần sửa (QC)"
+            mkdir -p viec; printf -- '- [ ] %s | PHIM %s CẦN SỬA (QC tự động): %s – xem kq QC.md trong kho %s. Tác vụ phim làm việc này TRƯỚC khi làm tập mới.\n' "$(TZ=Asia/Ho_Chi_Minh date +%F)" "$ten" "${qc#can-sua }" "$url" >> viec/sua-phim.md; git add viec/sua-phim.md
+          fi
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | $kenh | $ten | $(ls kq/*.mp4 | xargs -n1 basename | tr '\n' ' ') | [tải]($url) | $tt |" >> "$K"
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
           git add "$K"; git commit -q -m "Kho: $ten"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
@@ -136,7 +150,8 @@ jobs:
           [ -n "$TOKEN" ] || exit 0
           link="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           g=$(head -1 kq/giong.txt 2>/dev/null)
-          if [ "${{ job.status }}" = "success" ]; then msg="🎬 Dựng xong ${{ steps.tap.outputs.ten }} – video gửi ngay dưới đây. ${g} Đã cất vào kho: ${{ steps.kho.outputs.url }} (chưa đăng). 👉 Trả lời: duyet ${{ steps.tap.outputs.ten }}  → tự đăng bản dài + Shorts."
+          qc="${{ steps.qc.outputs.kq }}"; case "$qc" in can-sua*) qcm="⚠️ QC: CẦN SỬA – ${qc#can-sua } → hệ thống tự sửa ở lượt phim kế tiếp, CHƯA nên duyệt.";; *) qcm="✅ QC tự động: đạt (lời khớp tiếng, thuật ngữ khớp hình).";; esac
+          if [ "${{ job.status }}" = "success" ]; then msg="$qcm 🎬 Dựng xong ${{ steps.tap.outputs.ten }} – video gửi ngay dưới đây. ${g} Đã cất vào kho: ${{ steps.kho.outputs.url }} (chưa đăng). 👉 Trả lời: duyet ${{ steps.tap.outputs.ten }}  → tự đăng bản dài + Shorts."
           else msg="❌ Dựng ${{ steps.tap.outputs.ten }} lỗi. Xem log: $link"; fi
           curl -s --retry 3 --max-time 600 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$msg" >/dev/null || true
           t="${{ steps.kq.outputs.trailer }}"

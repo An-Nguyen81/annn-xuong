@@ -2,8 +2,8 @@
 Kênh phim ngắn ANNN · v1.1 · 2026-12-03 · Tên kênh: **Xóm Cảnh Giác** (An đã chốt)
 
 ## 1. Thông điệp xuyên suốt
-**"Tỉnh táo là thắng – bắt được thì giao Quân Triều Đình."**
-Mỗi tập cảnh báo **một thủ đoạn có thật** (bắt cóc trẻ em, lừa đảo, dàn cảnh tai nạn). Trẻ và người lớn phản ứng đúng, bọn gian thất bại một cách lố bịch, bị người dân giữ lại rồi giao cho Quân Triều Đình.
+**"Tỉnh táo là thắng – bắt được thì giao chú công an."**
+Mỗi tập cảnh báo **một thủ đoạn có thật** (bắt cóc trẻ em, lừa đảo, dàn cảnh tai nạn). Trẻ và người lớn phản ứng đúng, bọn gian thất bại một cách lố bịch, bị người dân giữ lại rồi giao cho chú công an.
 
 ## 2. Thông số
 | Mục | Chốt |
@@ -24,7 +24,7 @@ Mỗi tập cảnh báo **một thủ đoạn có thật** (bắt cóc trẻ em,
 | **Mẹ Hạnh** | Mẹ của Nu và Gu. Kỹ tính, dạy con quy tắc an toàn | Hoài My |
 | **Ba Tuấn** | Ba của Nu và Gu. Tốt bụng nhưng hay quên, tạo nhiều tình huống hài | Nam Minh |
 | **Bà 4** | Bán nước mía đầu hẻm, đội nón lá. "Camera sống" của xóm, giọng to, cây chổi là vũ khí | Hoài My, trầm |
-| **Quân Triều Đình** | Lực lượng công an khu vực (xóm gọi vui là "Quân Triều Đình"). Đội trưởng **Triều**, mặc quân phục xanh, đến cuối mỗi tập nhận người và nhắc luật | Nam Minh, chắc giọng |
+| **chú công an** | Lực lượng công an khu vực (xóm gọi vui là "chú công an"). Đội trưởng **Triều**, mặc quân phục xanh, đến cuối mỗi tập nhận người và nhắc luật | Nam Minh, chắc giọng |
 | **Cô Lan** | Cô giáo chủ nhiệm của Nu | Hoài My |
 | **Chú Sáu xe ôm** | Đứng đường đầu hẻm, phản xạ nhanh, hay giữ kẻ gian | Nam Minh |
 | **Chị Mai tạp hoá** | Tiệm có camera, chuyên trích xuất camera làm bằng chứng | Hoài My |
@@ -46,7 +46,7 @@ Mục đích của bọn gian là kiếm tiền bất chính: đòi tiền chu�
 1. Thủ đoạn chỉ thể hiện ở **mức nhận diện**, đủ để người xem nhận ra dấu hiệu. Không trình bày thành "cách làm" chi tiết.
 2. **Không** cảnh trẻ bị hại thân thể, bị trói, đánh, gây mê; không máu; không mổ xẻ hay nội tạng.
 3. Kẻ gian thất bại bằng **hài hình thể**: trượt vỏ chuối, kẹt cửa, bị Lu đuổi, bị Bà 4 cầm chổi chặn đường.
-4. Khi bị bắt, người dân **giữ lại, không đánh**. Quân Triều Đình chốt: "Bắt được thì giao Quân Triều Đình, đánh người là mình cũng phạm luật."
+4. Khi bị bắt, người dân **giữ lại, không đánh**. chú công an chốt: "Bắt được thì giao chú công an, đánh người là mình cũng phạm luật."
 5. Cuối mỗi tập: trẻ an toàn + "3 điều cần nhớ" + "Ba mẹ nên dạy con" + gọi **113** (công an) và **111** (tổng đài bảo vệ trẻ em).
 6. Không dùng tên, ảnh hay địa danh của vụ án có thật; chỉ lấy dạng thủ đoạn mà cơ quan chức năng và báo chí đã cảnh báo.
 
@@ -74,7 +74,7 @@ Mục đích của bọn gian là kiếm tiền bất chính: đòi tiền chu�
 | 6 | Con đang ở đâu? | Gọi điện tống tiền giả cho mẹ Hạnh: "con chị đang bị bắt" | Bình tĩnh gọi con/trường, báo 113, không chuyển tiền |
 | 7 | Bạn mới trong game | Người lạ kết bạn với Gu trong game, hẹn gặp ngoài đời | Không hẹn gặp bạn quen trên mạng; kể với ba mẹ |
 | 8 | Bính sứ ở ngã tư | Hai Mập lao vào xe Ba Tuấn, giả gãy chân đòi tiền; camera hành trình lật tẩy | Lắp camera hành trình; không "giải quyết riêng", gọi 113 |
-| 9 | Rầm! Ai ném? | Ba Gầy ném đá vào xe tạo tiếng va chạm giả để đòi bồi thường | Xuống xe kiểm tra, xem camera, gọi Quân Triều Đình |
+| 9 | Rầm! Ai ném? | Ba Gầy ném đá vào xe tạo tiếng va chạm giả để đòi bồi thường | Xuống xe kiểm tra, xem camera, gọi chú công an |
 | 10 | Người cứu giả | Kịch hai lớp: Hai Mập doạ Nu, Dì Bảy "giải cứu" rồi dụ đi | Người "cứu" lạ cũng là người lạ; tìm người tin cậy đã biết |
 | 11 | Nhờ chỉ đường | Người lạ trên xe hơi nhờ Nu lên xe chỉ đường | Người lớn không nhờ trẻ con chỉ đường; đứng xa xe, chạy đi |
 | 12 | Nhà giàu bị nhòm | Bọn gian theo dõi để bắt cóc đòi tiền chuộc | Không khoe thông tin gia đình lên mạng; camera, hàng xóm để ý |
@@ -92,7 +92,7 @@ Mục đích của bọn gian là kiếm tiền bất chính: đòi tiền chu�
 | Thử thách | 2:30–4:00 | Kẻ gian tiếp cận, nhân vật nhận ra dấu hiệu lạ |
 | Phản ứng đúng | 4:00–4:45 | Từ chối, chạy, hét, tìm người tin cậy, gọi 113 |
 | Rượt đuổi hài | 4:45–5:30 | Bọn gian tự vấp ngã, bị giữ lại |
-| Giao Quân Triều Đình | 5:30–6:00 | Nhận người, câu chốt về luật |
+| Giao chú công an | 5:30–6:00 | Nhận người, câu chốt về luật |
 | Bài học | 6:00–6:45 | 3 điều cần nhớ + Ba mẹ nên dạy con + 113 / 111 |
 
 ## 8. Âm thanh & phụ đề
@@ -104,3 +104,9 @@ Mục đích của bọn gian là kiếm tiền bất chính: đòi tiền chu�
 - Kể theo hướng "nhận diện → phản ứng đúng → an toàn" để giảm rủi ro bị giới hạn quảng cáo.
 - Dùng hoạt hình, không dùng hình trẻ thật; bật nhãn nội dung AI nếu dùng hình AI.
 - Mô tả video luôn ghi: "Phim hoạt hình mô phỏng nhằm mục đích cảnh báo. Gặp tình huống nghi vấn, gọi 113."
+
+
+## THUẬT NGỮ CHUẨN (08/12/2026 – QC tự động quét bảng này; dòng "CẤM" xuất hiện ở thoại hoặc chữ trên hình là phim KHÔNG ĐẠT)
+Lý do: phim dạy trẻ gọi đúng người giúp mình. Hình, thẻ cuối và số 113 đều là "Công an" nên thoại phải gọi đúng như vậy.
+| CẤM: Quân Triều Đình | CHUẨN: chú công an / công an phường |
+| CẤM: Triều Đình | CHUẨN: công an |

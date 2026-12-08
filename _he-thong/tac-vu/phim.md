@@ -13,6 +13,15 @@
 Nhân vật chuyển động thật – KHÔNG ảnh tĩnh + lồng tiếng. Mỗi tối đẩy tập kế tiếp tiến lên. MỤC TIÊU: mỗi tập ra phim gửi An càng sớm càng tốt.
 F=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN. ĐỌC TRƯỚC: $F/SCRIPTS/BAT_COC_TRE_EM/SERIES_BIBLE.md, TAP_01_CHU_LA_BAN_CUA_ME.md, $F/PRODUCTION/LAM_PHIM_T01_CLAUDE_CODE.md, $F/PRODUCTION/XCG-T01/hoathinh/ (build.sh, cast.js, sets.js, story.js, toon.js, lines_vi.json, events.json, music/score.py, voice.py, mix.py, edl.py, trailer.py), $F/PRODUCTION/XCG-T01/REVIEW-*.md, blueprint MMO Factory.
 
+## ƯU TIÊN 0 – SỬA LỖI QC (làm TRƯỚC mọi tập mới)
+- Đọc viec/sua-phim.md. Còn dòng "- [ ]" → mở QC.md của bản đó (trong kho Releases / kq) và sửa TẬN GỐC trong $F/PRODUCTION/XCG-T0N/hoathinh/: câu phụ đề lệch tiếng → sửa lines_vi.json/subs/edl cho khớp; thuật ngữ cấm → thay ở thoại VÀ chữ trên hình (sets.js/story.js/cast.js). Ghi lại RENDER (ngày giờ mới) để dựng lại, đánh "- [x]" dòng đó + ghi đã sửa gì.
+- QC tự động chạy sau mỗi lần dựng (nghe lại phim + quét thuật ngữ). Chỉ coi tập là xong khi QC "đạt".
+
+## LUẬT KHỚP LỜI – HÌNH (bắt buộc)
+- Chữ trên hình (biển hiệu, bảng, xe, thẻ) phải hỗ trợ đúng câu thoại/lời dẫn đang nói ở cảnh đó. Không để biển ghi nội dung khác (vd lời "kẹt xe" mà biển ghi "ĐỘI MŨ BẢO HIỂM").
+- Tên người/lực lượng/địa danh: dùng ĐÚNG bảng "THUẬT NGỮ CHUẨN" trong SERIES_BIBLE.md, giống nhau ở thoại, phụ đề, nhãn người nói, chữ trên hình, thẻ cuối.
+- Nhãn người nói ở phụ đề = đúng nhân vật đang mở miệng trên hình.
+
 ## Xác định tập: N = tập nhỏ nhất chưa có $F/PRODUCTION/XCG-T0N/DONE. Làm các chặng LIÊN TIẾP trong 1 lần chạy nếu kịp (A → B → C), tối đa tới khi ghi RENDER:
 - Chặng A (chưa có kịch bản): viết $F/SCRIPTS/BAT_COC_TRE_EM/TAP_0N_<ten>.md (bản đăng ~5–6 phút + trailer dọc ~56s), ít thoại, an toàn trẻ em. Ghi viec/cho-an-duyet.md "Duyệt kịch bản XCG-T0N" (không cần chờ, làm tiếp B).
 - Chặng B (chưa có $F/PRODUCTION/XCG-T0N/hoathinh/): dựng mã phim theo cấu trúc T01 – copy khung XCG-T01/hoathinh, viết lại cast/sets/story/lines_vi.json/events/score/edl/trailer; build.sh đổi đầu ra XOM_CANH_GIAC_T0N_FINAL.mp4/.srt. Kiểm: node --check *.js, python -m py_compile *.py, JSON hợp lệ.
