@@ -25,7 +25,7 @@ SP_HOM_NAY=$(grep -c "^| $HOM_NAY |" "$KHO" 2>/dev/null || echo 0)
 log "Sản phẩm hôm nay trong kho: $SP_HOM_NAY"
 
 # ===== LÀN NHẠC: viết bài → tạo nhạc → dựng MV =====
-if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "Dung MV"; then
+if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "Dung MV" || dang_chay "MV3D"; then
   log "Làn nhạc đang có việc chạy – chờ"
 else
   viec=""
@@ -44,7 +44,7 @@ else
   done
   case "$viec" in
     nhac:*) chay tao-nhac.yml -f bai="${viec#nhac:}";;
-    mv:*)   chay dung-mv.yml -f bai="${viec#mv:}";;
+    mv:*)   chay dung-mv-3d.yml -f bai="${viec#mv:}";;
     cho)    log "Bài đang dở (chờ nhạc/MV) – chờ";;
     *)      # không còn bài dở → viết bài mới nếu chưa đủ KPI hôm nay (tối đa 2 bài/ngày)
             n=$(ls -d $K/*/TT-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d)* 2>/dev/null | wc -l)

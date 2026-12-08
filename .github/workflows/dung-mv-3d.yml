@@ -1,0 +1,114 @@
+name: Dung MV 3D Ga Nu Na (Blender, render song song)
+run-name: "MV3D: ${{ inputs.bai }}"
+# 1) Tach giong + can loi cuong buc (phu de khop tung chu) + do lon giong (nhep mieng)
+# 2) 15 may/ngon ngu render 3D Cycles song song (repo cong khai -> mien phi)
+# 3) Ghep video + Shorts + thumbnail -> kho (Releases) -> Telegram
+on:
+  workflow_dispatch:
+    inputs:
+      bai: { description: 'Thu muc bai', required: true }
+      mau: { description: 'So mau Cycles (chat luong)', default: '12' }
+concurrency: { group: dung-mv-3d, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+env:
+  BAI: ${{ inputs.bai }}
+  T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+jobs:
+  chuan-bi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs stable-ts
+      - id: p
+        run: |
+          for lang in en vi; do
+            a=$(ls "$BAI"/audio/*_${lang^^}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
+            rm -rf /tmp/sep; python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang
+          done
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, glob
+          b = os.environ['BAI']; parts = []
+          for lang in ('en', 'vi'):
+              p = f'{b}/canh_{lang}.json'
+              if not os.path.exists(p): continue
+              n = int(json.load(open(p))['dur'] * 24); step = -(-n // 15)
+              parts += [{'lang': lang, 'a': i, 'b': min(n, i + step)} for i in range(0, n, step)]
+          print('parts=' + json.dumps(parts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: canh, path: "${{ env.BAI }}/*_*.json\n${{ env.BAI }}/phu-de-*.srt" }
+
+  render:
+    needs: chuan-bi
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        p: ${{ fromJson(needs.chuan-bi.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: canh, path: "${{ env.BAI }}" }
+      - run: sudo apt-get install -y -qq fonts-noto-core >/dev/null; pip install -q bpy pillow
+      - run: MAU=${{ inputs.mau || '12' }} python $T/mv3d.py "$BAI" ${{ matrix.p.lang }} ${{ matrix.p.a }} ${{ matrix.p.b }} khung
+      - uses: actions/upload-artifact@v4
+        with: { name: "k-${{ matrix.p.lang }}-${{ matrix.p.a }}", path: khung/, retention-days: 3 }
+
+  ghep:
+    needs: [chuan-bi, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: canh, path: "${{ env.BAI }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "k-*", path: kk }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null; pip install -q pillow
+      - id: ghep
+        run: |
+          ma=$(basename "$BAI"); echo "ma=$ma" >> "$GITHUB_OUTPUT"
+          for lang in en vi; do
+            L=${lang^^}; a=$(ls "$BAI"/audio/*_${L}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
+            mkdir -p f$lang; for d in kk/k-$lang-*; do mv $d/*.jpg f$lang/; done
+            ffmpeg -y -loglevel error -framerate 24 -pattern_type glob -i "f$lang/k_*.jpg" -i "$a" -vf "scale=1920:1080:flags=lanczos" \
+              -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$BAI/${ma}_MV_${L}.mp4"
+            # Shorts 9:16: khung 16:9 dat giua nen mau, doan diep khuc dau tien 45s
+            s0=$(python -c "import json;L=json.load(open('$BAI/canh_$lang.json'))['lines'];print(max(0,L[min(4,len(L)-1)]['t0']-1))")
+            ffmpeg -y -loglevel error -ss $s0 -t 45 -i "$BAI/${ma}_MV_${L}.mp4" -filter_complex \
+              "color=c=#FFD23A:s=1080x1920:d=45[bg];[0:v]scale=1080:-2[v];[bg][v]overlay=0:(H-h)/2" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -shortest "$BAI/${ma}_SHORT_${L}.mp4"
+            [ -f "$BAI/${ma}_THUMB_16x9.jpg" ] || cp "f$lang/$(ls f$lang | sed -n '200p')" "$BAI/${ma}_THUMB_16x9.jpg"
+          done
+          ls -la "$BAI"/*.mp4
+          python - <<'PY'
+          import importlib.util, json, os, glob
+          b = os.environ['BAI']; ma = os.path.basename(b)
+          sp = importlib.util.spec_from_file_location('m', os.environ['T'] + '/mv_tu_dong.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+          h = open(f'{b}/song.md', encoding='utf-8').readline().lstrip('# ').split('–', 1)[-1]; en, vi = [x.strip() for x in (h.split('/', 1) + [h])[:2]]
+          json.dump(m.tao_youtube_json(b, ma, en, vi, sorted(glob.glob(f'{b}/{ma}_*.mp4'))), open(f'{b}/youtube.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+      - name: Kho + Telegram
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ma=${{ steps.ghep.outputs.ma }}; tag="kho-$ma-3d-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
+          gh release create "$tag" "$BAI"/${ma}_*.mp4 "$BAI"/${ma}_THUMB_16x9.jpg --title "Ga Nu Na 3D – $ma" --notes "MV 3D $ma"
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          sed -i "/| $ma |/ s/| chưa đăng |/| bản cũ – đã thay bằng bản mới |/" "$K"
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (nhạc) | $ma | $(cd "$BAI" && ls ${ma}_*.mp4 | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$K" "$BAI"/*.json "$BAI"/phu-de-*.srt "$BAI"/*.jpg; git commit -qm "Kho: MV 3D $ma"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          q=$(python -c "import json;print(' | '.join(f\"{l.upper()}: khớp {len(json.load(open('$BAI/canh_'+l+'.json'))['lines'])} dòng\" for l in ['en','vi'] if __import__('os').path.exists('$BAI/canh_'+l+'.json')))")
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 MV 3D $ma xong ($q). Kho: $url 👉 Trả lời: duyet $ma" >/dev/null || true
+          gh workflow run gui-telegram.yml -f tag="$tag" || true

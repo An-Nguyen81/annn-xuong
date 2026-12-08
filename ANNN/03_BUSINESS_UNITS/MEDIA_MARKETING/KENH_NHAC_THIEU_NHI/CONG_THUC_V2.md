@@ -41,7 +41,8 @@ Nguồn: TIME (Cocomelon), NPR, LA Times/UC, BigThink & The Wire (Baby Shark), T
 - Luôn tích cực, có 1 thói quen/bài học tốt. Không doạ nạt, không kẹo bánh làm phần thưởng chính.
 
 ### B4. Âm nhạc (thẻ style cho ACE-Step)
-`children's song, nursery rhyme, bright cheerful female lead vocal, clear diction, simple melody, major key, ukulele, xylophone, glockenspiel, hand claps, kids choir on chorus, <BPM> bpm, <khuôn>`.
+**GIỌNG HÁT BẮT BUỘC LÀ TRẺ EM (5–7 tuổi).** Cấm "female vocal", "male vocal", "woman", "man". Thẻ giọng trẻ em luôn đứng ĐẦU chuỗi style.
+`sung entirely by a young child, 6 year old kid singer, high-pitched childlike voice, cute innocent kid vocal, no adult vocals, children's song, nursery rhyme, clear diction, simple melody, major key, ukulele, xylophone, glockenspiel, hand claps, kids choir on chorus, <BPM> bpm, <khuôn>`.
 Thêm theo khuôn: ngủ → "soft lullaby, music box, gentle"; nhảy → "k-pop kids dance beat, punchy"; Zenón → "cumbia / disco kids remix".
 
 ### B5. Hình (MV)

@@ -57,7 +57,12 @@ jobs:
               json.loads(t)
           except Exception:
               t2 = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', t)
-              json.loads(t2, strict=False); open(p, 'w', encoding='utf-8').write(t2); print('da sua JSON', p)
+              json.loads(t2, strict=False); open(p, 'w', encoding='utf-8').write(t2); print('da sua JSON', p); t = t2
+          d = json.loads(t, strict=False)
+          G = 'sung entirely by a young child, 6 year old kid singer, high-pitched childlike voice, cute innocent kid vocal, kids choir, no adult vocals'
+          st = re.sub(r'[^,]*\b(female|male|woman|man|adult)\b[^,]*vocals?[^,]*,?', '', d.get('style', ''), flags=re.I)
+          if 'young child' not in st:
+              d['style'] = G + ', ' + st.strip(' ,'); json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('ep giong tre em', p)
           PY
           done
           echo "d=$d" >> "$GITHUB_OUTPUT"
@@ -138,7 +143,7 @@ jobs:
       - name: Dung video bai hat (MV)
         if: steps.luu.outputs.c != '' && steps.luu.outputs.c != '0'
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh workflow run dung-mv.yml -f bai="${{ steps.bai.outputs.d }}"
+        run: gh workflow run dung-mv-3d.yml -f bai="${{ steps.bai.outputs.d }}"
 
       - name: Gui Telegram
         if: always() && steps.bai.outputs.d != ''

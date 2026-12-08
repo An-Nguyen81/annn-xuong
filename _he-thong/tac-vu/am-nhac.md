@@ -16,6 +16,7 @@ M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI. ĐỌC TRƯ�
 
 ## 2. Viết bộ bài (trong thư mục bài)
 - song.md: dòng 1 '# TT-<ngày> – <Tên EN> / <Tên VI>'; dòng 'Khuôn: <tên khuôn>'. Lời đúng LUẬT B3: bài 2:00–2:45, EN ≤160 chữ, VI ≤190 tiếng, dòng 4–7 từ, điệp khúc 4 dòng lặp y hệt ≥3 lần, móc câu tượng thanh, intro jingle 'Ga Nu Na!', outro 'Bye bye! Ga Nu Na!'. Lời VI viết để HÁT (không dịch máy). Ghi key, BPM theo khuôn, hợp âm, động tác tay cho trẻ bắt chước.
+- GIỌNG HÁT LÀ TRẺ EM: style luôn bắt đầu bằng "sung entirely by a young child, 6 year old kid singer, high-pitched childlike voice, cute innocent kid vocal, kids choir, no adult vocals". Cấm chữ female/male/woman/man vocal.
 - KHÔNG còn viết phu-de-*.srt bằng tay (hệ thống tự căn theo giọng hát thật). Storyboard theo mục B5.
 - QUYEN.md (original: ngày, tác giả "ANNN", đã đối chiếu bài nổi tiếng nào; dân gian: quyền từng lớp, thiếu bằng chứng thì "CHƯA DÙNG" và chuyển original).
 - prompt-nhac.md (EN + VI), storyboard.md (tiêu đề cảnh dạng '## Cảnh N · m:ss–m:ss · Intro/Verse/Chorus/Bridge/Outro', mỗi cảnh: nhân vật, động tác, Màu:), phan-phoi.md (YouTube dài 16:9 + Shorts, Facebook, TikTok: tiêu đề, mô tả, hashtag, thumbnail brief, giờ đăng), QC.md (điểm /10).
