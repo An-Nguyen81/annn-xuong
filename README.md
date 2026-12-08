@@ -1,7 +1,7 @@
 # annn-xuong – Xưởng sản xuất MMO (chạy 24/7 miễn phí)
 
 Repo công khai để GitHub Actions chạy không giới hạn phút. Chỉ chứa nội dung 2 kênh:
-- **Tini Town** – nhạc thiếu nhi (EN + VI): `ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/`
+- **Ga Nu Na Town** – nhạc thiếu nhi (EN + VI): `ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/`
 - **Xóm Cảnh Giác** – phim hoạt hình ngắn an toàn trẻ em: `ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/`
 
 ## Dây chuyền

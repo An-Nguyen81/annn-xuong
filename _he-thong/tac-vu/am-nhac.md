@@ -1,4 +1,4 @@
-# Kênh Âm Nhạc Tini Town – sáng tác + RA BÀI HÁT (dây chuyền liên tục gọi, tối đa 2 bài/ngày)
+# Kênh Âm Nhạc Ga Nu Na Town – sáng tác + RA BÀI HÁT (dây chuyền liên tục gọi, tối đa 2 bài/ngày)
 
 ## LUẬT ANNN
 - Đọc _he-thong/QUY_TAC_LOI.md và ANNN/00_CORE/APPROVAL_POLICY/GATEGUARD.md. KHÔNG ghi vào ANNN/00_CORE. Không sửa/xoá file cũ.
@@ -7,7 +7,7 @@
 - Nguồn nhạc: ORIGINAL (lưu bản gốc + ngày) hoặc dân gian/công cộng/được cấp phép (hồ sơ quyền 4 lớp: lời, bản phối, bản ghi âm, hình; không mặc định dân gian là tự do). Made for Kids.
 
 Vai: Music Director + Songwriter + Animation Director + Distribution (soạn). Mỗi ngày 1 BỘ BÀI HÁT HOÀN CHỈNH và workflow sẽ TỰ TẠO FILE NHẠC gửi An.
-M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI. ĐỌC TRƯỚC TIÊN và TUÂN THỦ TUYỆT ĐỐI: $K/CONG_THUC_V2.md (công thức học từ Cocomelon, Baby Shark, ChuChu, LooLoo, Zenón…). Sau đó đọc: $M/KE_HOACH_2_KENH_MMO.md, $K/NHAN_VAT.md (Tini, BoBo, Mây, Rô-bô Bíp – giữ đúng tạo hình), ANNN/02_KNOWLEDGE_OS/SOP/SO_TAY_NHAC_LY_THIEU_NHI.md, ANNN/02_KNOWLEDGE_OS/RESEARCH/MEGAHIT/, $M/IDEAS/ mới nhất, blueprint MMO Factory, các bài trong $K/ORIGINAL/ và $K/TRADITIONAL_LICENSED/ (không lặp chủ đề), mẫu $K/SCRIPTS/THU-ACESTEP-01/song_en.json.
+M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI. ĐỌC TRƯỚC TIÊN và TUÂN THỦ TUYỆT ĐỐI: $K/CONG_THUC_V2.md (công thức học từ Cocomelon, Baby Shark, ChuChu, LooLoo, Zenón…). Sau đó đọc: $M/KE_HOACH_2_KENH_MMO.md, $K/NHAN_VAT.md (Ga Na, BoBo, Mây, Rô-bô Bíp – giữ đúng tạo hình), ANNN/02_KNOWLEDGE_OS/SOP/SO_TAY_NHAC_LY_THIEU_NHI.md, ANNN/02_KNOWLEDGE_OS/RESEARCH/MEGAHIT/, $M/IDEAS/ mới nhất, blueprint MMO Factory, các bài trong $K/ORIGINAL/ và $K/TRADITIONAL_LICENSED/ (không lặp chủ đề), mẫu $K/SCRIPTS/THU-ACESTEP-01/song_en.json.
 
 ## 1. Chọn ý tưởng + khuôn bài
 - Xem các bài đã có trong $K/ORIGINAL/*/song.md, đọc dòng "Khuôn:" của bài gần nhất. Chọn KHUÔN KHÁC trong 6 khuôn ở CONG_THUC_V2 mục B2 (xoay vòng: Nếp sinh hoạt → Đổi từ đầu khổ → Hỏi–đáp → Đếm/Học → Đồng dao viết lại → Nhảy vận động).

@@ -196,12 +196,12 @@
   {
    "i": 6,
    "sec": "chorus",
-   "text": "Tini Town is full of fun!",
+   "text": "Ga Nu Na is full of fun!",
    "t0": 27.0,
    "t1": 32.88,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 27.0,
      "t1": 27.3
     },
@@ -318,12 +318,12 @@
   {
    "i": 9,
    "sec": "verse",
-   "text": "Tini hops out in her yellow boots",
+   "text": "Ga Na hops out in her yellow boots",
    "t0": 42.07,
    "t1": 44.76,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 42.07,
      "t1": 42.37
     },
@@ -712,12 +712,12 @@
   {
    "i": 20,
    "sec": "chorus",
-   "text": "Tini Town is full of fun!",
+   "text": "Ga Nu Na is full of fun!",
    "t0": 78.01,
    "t1": 79.53,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 78.01,
      "t1": 78.31
     },
@@ -1223,12 +1223,12 @@
   {
    "i": 34,
    "sec": "chorus",
-   "text": "Tini Town is full of fun!",
+   "text": "Ga Nu Na is full of fun!",
    "t0": 108.87,
    "t1": 110.87,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 108.87,
      "t1": 109.17
     },
@@ -1905,12 +1905,12 @@
   {
    "i": 52,
    "sec": "verse",
-   "text": "Tini jumps up, high, so high",
+   "text": "Ga Na jumps up, high, so high",
    "t0": 159.85,
    "t1": 163.47,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 159.85,
      "t1": 160.15
     },
@@ -2075,12 +2075,12 @@
   {
    "i": 57,
    "sec": "chorus",
-   "text": "Tini Town is full of fun!",
+   "text": "Ga Nu Na is full of fun!",
    "t0": 176.02,
    "t1": 179.67,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 176.02,
      "t1": 176.32
     },
@@ -2289,12 +2289,12 @@
   {
    "i": 63,
    "sec": "chorus",
-   "text": "Tini Town is full of fun!",
+   "text": "Ga Nu Na is full of fun!",
    "t0": 198.11,
    "t1": 199.43,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 198.11,
      "t1": 198.41
     },
@@ -2411,7 +2411,7 @@
   {
    "i": 66,
    "sec": "outro",
-   "text": "Bye-bye from Tini Town!",
+   "text": "Bye-bye from Ga Nu Na!",
    "t0": 208.01,
    "t1": 214.71,
    "words": [
@@ -2426,7 +2426,7 @@
      "t1": 210.3
     },
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 212.0,
      "t1": 212.3
     },

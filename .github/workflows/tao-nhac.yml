@@ -1,5 +1,5 @@
 name: Tao nhac (ACE-Step) va gui Telegram
-# Tao file nhac cho bai Tini Town. 3 nguon, tu chuyen khi nguon truoc loi -> khong bi dung:
+# Tao file nhac cho bai Ga Nu Na Town. 3 nguon, tu chuyen khi nguon truoc loi -> khong bi dung:
 #   1. fal.ai ACE-Step 1.5 (neu co secret FAL_KEY) – nhanh, on dinh, ~0,07 USD/bai 4 phut
 #   2. Hugging Face Space ACE-Step (mien phi, hay het quota ZeroGPU / loi khoi dong)
 #   3. Tu chay ACE-Step 1.5 tren may Actions (CPU, mien phi, cham)
@@ -148,7 +148,7 @@ jobs:
           ten=$(basename "${{ steps.bai.outputs.d }}"); n=0; ng=$(sort -u kq/nguon.txt 2>/dev/null | tr '\n' ' ')
           for f in kq/*.mp3; do
             [ -f "$f" ] || continue; n=$((n+1))
-            curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=🎵 Tini Town $ten – $(basename "$f") ($ng). MV đang tự dựng tiếp." \
+            curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=🎵 Ga Nu Na Town $ten – $(basename "$f") ($ng). MV đang tự dựng tiếp." \
               "https://api.telegram.org/bot$TOKEN/sendAudio" >/dev/null || true
           done
           if [ $n = 0 ] && [ "${{ github.event_name }}" != "schedule" ]; then

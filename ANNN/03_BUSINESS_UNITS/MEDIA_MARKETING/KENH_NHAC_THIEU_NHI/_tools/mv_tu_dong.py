@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MV tu dong cho kenh Ga Nu Na (Tini Town) – KHONG can AI, chay mien phi tren GitHub Actions.
+"""MV tu dong cho kenh Ga Nu Na (Ga Nu Na Town) – KHONG can AI, chay mien phi tren GitHub Actions.
 
 Dau vao: thu muc bai (song.md, song_en.json/song_vi.json, audio/*_EN_*.mp3 / *_VI_*.mp3,
 phu-de-en.srt / phu-de-vi.srt, storyboard.md).
@@ -220,7 +220,7 @@ def doc_loi(bai, lang, srt):
 
 SO = {'một': 1, 'one': 1, 'hai': 2, 'two': 2, 'ba': 3, 'three': 3, 'bốn': 4, 'four': 4, 'năm': 5, 'five': 5,
       'sáu': 6, 'six': 6, 'bảy': 7, 'seven': 7, 'tám': 8, 'eight': 8, 'chín': 9, 'nine': 9, 'mười': 10, 'ten': 10}
-TEN_NV = {'tini': r'\btini\b', 'bobo': r'\bbobo\b', 'may': r'\bMây\b|\bMay\b(?! I)', 'bip': r'b[ií]p|robo'}
+TEN_NV = {'tini': r'\bga na\b', 'bobo': r'\bbobo\b', 'may': r'\bMây\b|\bMay\b(?! I)', 'bip': r'b[ií]p|robo'}
 
 
 def y_dong(text):
@@ -475,8 +475,8 @@ def tao_youtube_json(bai, ma, en, vi, files):
     from datetime import datetime, timedelta, timezone
     ngay = datetime.now(timezone.utc).date() + timedelta(days=1)
     tags_en = ['kids songs', 'nursery rhymes', 'children songs', 'songs for kids', 'toddler songs', 'preschool songs', 'learning songs',
-               'sing along', 'kids music', 'baby songs', 'Ga Nu Na', 'Tini Town', 'cartoon for kids', 'dance song for kids', 'counting song']
-    tags_vi = ['nhạc thiếu nhi', 'bài hát thiếu nhi', 'ca nhạc thiếu nhi', 'nhạc cho bé', 'bé học hát', 'hoạt hình ca nhạc', 'Ga Nu Na', 'Tini Town',
+               'sing along', 'kids music', 'baby songs', 'Ga Nu Na', 'Ga Nu Na Town', 'cartoon for kids', 'dance song for kids', 'counting song']
+    tags_vi = ['nhạc thiếu nhi', 'bài hát thiếu nhi', 'ca nhạc thiếu nhi', 'nhạc cho bé', 'bé học hát', 'hoạt hình ca nhạc', 'Ga Nu Na', 'Ga Nu Na Town',
                'thiếu nhi vui nhộn', 'bé nhảy múa', 'nhạc thiếu nhi mới', 'kids songs', 'nursery rhymes', 'nhạc mầm non', 'bé học đếm']
     out = []
     for f in files:
@@ -484,9 +484,9 @@ def tao_youtube_json(bai, ma, en, vi, files):
         t = (en if lang == 'en' else vi)
         title = (f'{t} #Shorts | Ga Nu Na' if short else f'{t} | Kids Songs & Nursery Rhymes | Ga Nu Na') if lang == 'en' else \
                 (f'{t} #Shorts | Ga Nu Na' if short else f'{t} | Nhạc Thiếu Nhi Vui Nhộn | Ga Nu Na')
-        desc = (f"{t} – sing and dance along with Tini, BoBo, Mây and Robo Bip from Tini Town! 🎵\n\n"
+        desc = (f"{t} – sing and dance along with Ga Na, BoBo, Mây and Robo Bip from Ga Nu Na Town! 🎵\n\n"
                 "Subscribe to Ga Nu Na for new kids songs every week 🔔\n\nMade with AI-assisted animation. Original song.\n\n#kidssongs #nurseryrhymes #GaNuNa") if lang == 'en' else \
-               (f"{t} – cùng hát và nhảy với Tini, BoBo, Mây và Rô-bô Bíp ở Tini Town! 🎵\n\n"
+               (f"{t} – cùng hát và nhảy với Ga Na, BoBo, Mây và Rô-bô Bíp ở Ga Nu Na Town! 🎵\n\n"
                 "Đăng ký kênh Ga Nu Na để xem bài mới mỗi tuần 🔔\n\nMade with AI-assisted animation. Bài hát gốc.\n\n#nhacthieunhi #kidssongs #GaNuNa")
         gio = '04:00:00Z' if short else '10:30:00Z'  # 11:00 / 17:30 gio VN
         out.append(dict(file=b, title=title[:100], description=desc, tags=(tags_en if lang == 'en' else tags_vi), categoryId='10',

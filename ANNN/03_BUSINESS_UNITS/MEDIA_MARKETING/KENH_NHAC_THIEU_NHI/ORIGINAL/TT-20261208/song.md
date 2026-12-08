@@ -1,16 +1,18 @@
-# TT-20261208 – Brush Your Teeth, Tini! / Đánh Răng Cùng Tini!
+# TT-20261208 – Brush Your Teeth, Ga Na! / Đánh Răng Cùng Ga Na!
+
+> v2.1 (08/12): đổi nhân vật chính Tini → **Ga Na**, rút lời theo CONG_THUC_V2 (điệp khúc 4 dòng, thêm đoạn hỏi–đáp "Yes, Mama!/Dạ, mẹ ơi!"). LỜI CHUẨN để hát = song_en.json / song_vi.json.
 
 **Original ANNN · 2026-12-08 · Made for Kids**
 
 ## Thông số
 - Key C major · 92 BPM · 4/4 · ~2:15 (135s) · hợp âm: C–F–G–C (chorus), Am–F–G–C (verse) · chorus nâng tông +1 cung (D major) ở chorus cuối
 - Motif chorus: 'Brush, brush, brush your teeth' = nốt C4–C4–E4–G4; đỉnh giai điệu E5 ở chữ 'teeth'
-- Nhạc cụ theo nhân vật: Tini tambourine, Bobo trumpet (toot), Mây ukulele, Rô-bô Bíp xylophone (soft lullaby / morning routine vibe)
+- Nhạc cụ theo nhân vật: Ga Na tambourine, Bobo trumpet (toot), Mây ukulele, Rô-bô Bíp xylophone (soft lullaby / morning routine vibe)
 
 ## Cấu trúc
 | Đoạn | Thời lượng |
 |---|---|
-| Intro (Tini gọi thức dậy, jingle) | 0:00–0:10 |
+| Intro (Ga Na gọi thức dậy, jingle) | 0:00–0:10 |
 | Chorus hook | 0:10–0:30 |
 | Verse 1: Lấy bàn chải, bóp kem | 0:30–0:55 |
 | Chorus | 0:55–1:15 |
@@ -30,12 +32,12 @@ Ready? Let's go! Brush, brush!
 Brush, brush, brush your teeth!
 Up and down, and underneath!
 Brush, brush, brush your teeth!
-Tini Town has shining teeth!
+Ga Nu Na has shining teeth!
 Front and back and all around
 Happy smiles are safe and sound!
 
 [verse]
-Tini squeezes paste so sweet
+Ga Na squeezes paste so sweet
 Pea-sized blob on toothbrush neat
 Bobo holds his little cup
 Swish and spit, now drink it up!
@@ -46,7 +48,7 @@ Bip the robot glows inside!
 Brush, brush, brush your teeth!
 Up and down, and underneath!
 Brush, brush, brush your teeth!
-Tini Town has shining teeth!
+Ga Nu Na has shining teeth!
 Front and back and all around
 Happy smiles are safe and sound!
 
@@ -60,7 +62,7 @@ Healthy teeth all day long!
 Brush, brush, brush your teeth!
 Up and down, and underneath!
 Brush, brush, brush your teeth!
-Tini Town has shining teeth!
+Ga Nu Na has shining teeth!
 Front and back and all around
 Happy smiles are safe and sound!
 
@@ -81,12 +83,12 @@ Sẵn sàng chưa? Chải răng thôi!
 Chải, chải, chải răng xinh!
 Trên và dưới, thật sạch tinh!
 Chải, chải, chải răng xinh!
-Tini Town cười lung linh!
+Ga Nu Na cười lung linh!
 Trước và sau, vòng quanh ngoan
 Nụ cười tươi thật an toàn!
 
 [verse]
-Tini lấy kem thơm ngoan
+Ga Na lấy kem thơm ngoan
 Hạt đậu nhỏ trên bàn chải
 Bobo nâng ly nước mát
 Súc miệng khè, nhổ ra nào!
@@ -97,7 +99,7 @@ Rô-bô Bíp sáng lóa bề!
 Chải, chải, chải răng xinh!
 Trên và dưới, thật sạch tinh!
 Chải, chải, chải răng xinh!
-Tini Town cười lung linh!
+Ga Nu Na cười lung linh!
 Trước và sau, vòng quanh ngoan
 Nụ cười tươi thật an toàn!
 
@@ -111,7 +113,7 @@ Răng khỏe mạnh suốt ngày qua!
 Chải, chải, chải răng xinh!
 Trên và dưới, thật sạch tinh!
 Chải, chải, chải răng xinh!
-Tini Town cười lung linh!
+Ga Nu Na cười lung linh!
 Trước và sau, vòng quanh ngoan
 Nụ cười tươi thật an toàn!
 

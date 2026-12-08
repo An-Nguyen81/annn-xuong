@@ -19,7 +19,7 @@ Bài hát gốc 4–5 phút cho trẻ 2–6 tuổi, **tiếng Anh trước, ti�
 ### 1.2 Tên kênh ⚠️ (An chốt 1)
 | # | Tên | Ghi chú |
 |---|---|---|
-| A (mặc định) | **Tini Town Songs** / bản Việt **Xóm Nhạc Tini** | Gắn với linh vật Tini, "Town/Xóm" nối với Xóm Cảnh Giác |
+| A (mặc định) | **Ga Nu Na Town Songs** / bản Việt **Xóm Nhạc Ga Na** | Gắn với linh vật Ga Na, "Town/Xóm" nối với Xóm Cảnh Giác |
 | B | BoBo & Friends Sing | Dễ đọc với trẻ, nhưng "& Friends" rất phổ biến |
 | C | Little Mây Melodies | Mềm, hợp bài ru; khó đọc với khán giả quốc tế |
 Trước khi chốt: An tìm tên trên YouTube xem có kênh trùng không.
@@ -37,22 +37,22 @@ Xem `KENH_NHAC_THIEU_NHI/NHAN_VAT.md` (4 nhân vật, ⚠️ chờ An duyệt t�
 | T5 An toàn (nối kênh phim) | 10% | mật khẩu gia đình, không đi với người lạ, qua đường, nước – lửa |
 
 ### 1.5 Khung 1 bài (bám Sổ tay nhạc lý `02_KNOWLEDGE_OS/SOP/SO_TAY_NHAC_LY_THIEU_NHI.md`)
-Điệp khúc xuất hiện ≤ 15 giây · lặp từ khoá 3–4 lần · có đoạn vận động/đếm · điệp khúc cuối nâng tông · outro linh vật vẫy tay + câu chào cố định **"Bye-bye from Tini Town!" / "Tạm biệt Xóm Nhạc Tini!"**.
+Điệp khúc xuất hiện ≤ 15 giây · lặp từ khoá 3–4 lần · có đoạn vận động/đếm · điệp khúc cuối nâng tông · outro linh vật vẫy tay + câu chào cố định **"Bye-bye from Ga Nu Na Town!" / "Tạm biệt Xóm Nhạc Ga Na!"**.
 
 ### 1.6 Lịch 4 tuần đầu (2 bài/tuần + 4 Shorts/tuần)
 | Tuần | Bài 1 | Bài 2 |
 |---|---|---|
-| 1 (7–13/12) | K1-01 **Brush, Brush, Tini!** – T1 đánh răng, 120 BPM | K1-02 **Ten Little Lights** – T2 đếm 1–10 bằng đèn Giáng sinh, 110 BPM |
+| 1 (7–13/12) | K1-01 **Brush, Brush, Ga Na!** – T1 đánh răng, 120 BPM | K1-02 **Ten Little Lights** – T2 đếm 1–10 bằng đèn Giáng sinh, 110 BPM |
 | 2 (14–20/12) | K1-03 **Colors on the Christmas Tree** – T2+T4 màu sắc | K1-04 **Family Password Song** – T5 mật khẩu gia đình (nối tập 1 Xóm Cảnh Giác) |
-| 3 (21–27/12) | K1-05 **We Wish You a Tini Christmas** – T4, giai điệu dân gian hết bản quyền, lời mới | K1-06 **Bubble Bath Time** – T1 tắm |
+| 3 (21–27/12) | K1-05 **We Wish You a Ga Na Christmas** – T4, giai điệu dân gian hết bản quyền, lời mới | K1-06 **Bubble Bath Time** – T1 tắm |
 | 4 (28/12–3/1) | K1-07 **Countdown to New Year** – T2+T4 đếm ngược 10→1 | K1-08 **Rainbow Veggies** – T1 ăn rau theo màu |
 Sau tuần 4: Phòng Sáng tạo tự xếp bài theo tỷ lệ tuyến ở 1.4 + số liệu thật; tháng 1 chuẩn bị 2 bài Tết (đăng trước Tết ≥ 10 ngày).
 
 ### 1.7 Bộ nhận diện kênh (agent soạn brief, An làm trên Canva)
-- Avatar: mặt Tini cười to trên nền vàng nắng.
+- Avatar: mặt Ga Na cười to trên nền vàng nắng.
 - Banner: 4 linh vật đứng trên ngọn đồi hình nốt nhạc, chữ tên kênh bo tròn.
 - Playlist: Thói quen bé ngoan · Học mà chơi · Bài hát Giáng sinh & Năm mới · Bé an toàn.
-- Mô tả kênh 2 dòng: "Original songs for little ones, ages 2–6. Sing, dance and learn healthy habits with Tini and friends!" / bản Việt tương ứng.
+- Mô tả kênh 2 dòng: "Original songs for little ones, ages 2–6. Sing, dance and learn healthy habits with Ga Na and friends!" / bản Việt tương ứng.
 
 ### 1.8 Việc của An mỗi bài
 Tạo nhạc có giọng hát (công cụ nhạc AI – chờ An duyệt chi phí; chưa có thì làm bản nhạc nền + giọng đọc để thử) · tạo hình theo prompt trong storyboard · dựng/duyệt · đăng.

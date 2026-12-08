@@ -256,12 +256,12 @@
   {
    "i": 6,
    "sec": "chorus",
-   "text": "Tini Town vui quá trời!",
+   "text": "Ga Nu Na vui quá trời!",
    "t0": 25.85,
    "t1": 28.5,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 25.85,
      "t1": 26.15
     },
@@ -368,12 +368,12 @@
   {
    "i": 9,
    "sec": "verse",
-   "text": "Tini mang ủng vàng xinh",
+   "text": "Ga Na mang ủng vàng xinh",
    "t0": 33.08,
    "t1": 35.23,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 33.08,
      "t1": 33.38
     },
@@ -782,12 +782,12 @@
   {
    "i": 20,
    "sec": "chorus",
-   "text": "Tini Town vui quá trời!",
+   "text": "Ga Nu Na vui quá trời!",
    "t0": 62.16,
    "t1": 64.3,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 62.16,
      "t1": 62.46
     },
@@ -1313,12 +1313,12 @@
   {
    "i": 34,
    "sec": "chorus",
-   "text": "Tini Town vui quá trời!",
+   "text": "Ga Nu Na vui quá trời!",
    "t0": 99.54,
    "t1": 101.69,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 99.54,
      "t1": 99.84
     },
@@ -1970,12 +1970,12 @@
   {
    "i": 52,
    "sec": "verse",
-   "text": "Tini nhảy cao thật cao",
+   "text": "Ga Na nhảy cao thật cao",
    "t0": 137.86,
    "t1": 139.6,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 137.86,
      "t1": 138.16
     },
@@ -2165,12 +2165,12 @@
   {
    "i": 57,
    "sec": "chorus",
-   "text": "Tini Town vui quá trời!",
+   "text": "Ga Nu Na vui quá trời!",
    "t0": 163.99,
    "t1": 166.74,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 163.99,
      "t1": 164.29
     },
@@ -2399,12 +2399,12 @@
   {
    "i": 63,
    "sec": "chorus",
-   "text": "Tini Town vui quá trời!",
+   "text": "Ga Nu Na vui quá trời!",
    "t0": 208.81,
    "t1": 210.82,
    "words": [
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 208.81,
      "t1": 209.11
     },
@@ -2511,7 +2511,7 @@
   {
    "i": 66,
    "sec": "outro",
-   "text": "Tạm biệt từ Tini Town!",
+   "text": "Tạm biệt từ Ga Nu Na!",
    "t0": 215.26,
    "t1": 222.19,
    "words": [
@@ -2531,7 +2531,7 @@
      "t1": 221.49
     },
     {
-     "w": "Tini",
+     "w": "Ga Na",
      "t0": 221.54,
      "t1": 221.84
     },

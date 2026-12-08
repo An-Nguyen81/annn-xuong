@@ -1,11 +1,11 @@
 # Storyboard TT-20261207
-Karaoke: chữ tô từng từ theo nhịp; cắt cảnh đúng phách mạnh; không nhấp nháy >3 lần/giây. Tini xuất hiện trong 5 giây đầu.
+Karaoke: chữ tô từng từ theo nhịp; cắt cảnh đúng phách mạnh; không nhấp nháy >3 lần/giây. Ga Na xuất hiện trong 5 giây đầu.
 
 **Prompt chuẩn (dán đầu mọi prompt):** 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text
 
 ## Cảnh 1 · 0:00–0:10 · Intro
-- Hành động: Tini nhảy vào khung, vẫy tambourine, nói 'Ready? Let's go!'. Cửa sổ có mưa nhẹ.
-- Góc máy: Rộng → cận Tini
+- Hành động: Ga Na nhảy vào khung, vẫy tambourine, nói 'Ready? Let's go!'. Cửa sổ có mưa nhẹ.
+- Góc máy: Rộng → cận Ga Na
 - Màu: Vàng/xanh pastel
 - Prompt hình: 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text, a round fluffy yellow baby chick (#FFD23A) with a small orange beak and tiny orange feet, holding a red tambourine wearing small yellow rain boots, jumping at a rainy window, soft rain
 
@@ -16,7 +16,7 @@ Karaoke: chữ tô từng từ theo nhịp; cắt cảnh đúng phách mạnh; k
 - Prompt hình: 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text, a round fluffy yellow baby chick (#FFD23A) with a small orange beak and tiny orange feet, holding a red tambourine, a small baby elephant in sky blue (#6BB8FF) with pink inner ears and a short trunk shaped like a little trumpet, a baby sheep with cloud-like cream white wool and a pink face (#FF9EC7), holding a tiny pink ukulele, a tiny box-shaped robot in mint (#7CF5D2) and silver with xylophone keys on its belly and a round antenna jumping in a shiny puddle together in rain boots, sparkles
 
 ## Cảnh 3 · 0:30–0:55 · Verse 1
-- Hành động: Tini gõ tambourine; BoBo thổi kèn; Mây khoác áo mưa mây; Bíp nghiêng ăng-ten hỏi 'Why?'.
+- Hành động: Ga Na gõ tambourine; BoBo thổi kèn; Mây khoác áo mưa mây; Bíp nghiêng ăng-ten hỏi 'Why?'.
 - Góc máy: Cận từng nhân vật 3–4s
 - Màu: Màu riêng từng bạn
 - Prompt hình: 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text, a small baby elephant in sky blue (#6BB8FF) with pink inner ears and a short trunk shaped like a little trumpet tooting trumpet trunk in the rain
@@ -58,7 +58,7 @@ Karaoke: chữ tô từng từ theo nhịp; cắt cảnh đúng phách mạnh; k
 - Prompt hình: 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text, all four characters jumping high with colourful water sparkles under a rainbow
 
 ## Cảnh 10 · 3:50–4:00 · Outro
-- Hành động: Vẫy chào: 'Bye-bye from Tini Town!' BoBo toot, Bíp bíp, Mây 'So soft, so kind!'.
+- Hành động: Vẫy chào: 'Bye-bye from Ga Nu Na Town!' BoBo toot, Bíp bíp, Mây 'So soft, so kind!'.
 - Góc máy: Rộng
 - Màu: Pastel ấm
 - Prompt hình: 3D cute toy-like character render, soft rounded vinyl material, big bean-shaped black eyes with one white highlight, pink cheeks, pastel simple background, bright even lighting, children's music video style, no text, a round fluffy yellow baby chick (#FFD23A) with a small orange beak and tiny orange feet, holding a red tambourine waving goodbye under the rainbow

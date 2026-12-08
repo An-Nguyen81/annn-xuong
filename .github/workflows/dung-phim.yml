@@ -99,7 +99,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           ten="${{ steps.tap.outputs.ten }}"; d="${{ steps.tap.outputs.dir }}"
-          case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Tini Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim)";; esac
+          case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Ga Nu Na Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim)";; esac
           tag="kho-$ten-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
           files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt 2>/dev/null | tr '\n' ' ')
           gh release create "$tag" $files --title "$kenh – $ten" --notes "Sản phẩm $kenh $ten dựng $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG – chờ An có kênh và duyệt." || { echo "release loi"; exit 0; }

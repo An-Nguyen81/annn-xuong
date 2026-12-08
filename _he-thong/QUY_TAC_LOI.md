@@ -14,7 +14,7 @@ ANNN KHÔNG xây lại từ số 0. Mọi việc là MỞ RỘNG một hệ đã
 CORE SYSTEM (giữ nguyên) · ANNN Business (BĐS, thương hiệu, khách) · Media & Marketing (content, SEO, social) · Đá – Trà – Tử Vi · MMO Factory · OpenClaw Orchestration (điều phối xuyên suốt).
 
 ## MMO Factory = 2 kênh ĐỘC LẬP (không gộp thương hiệu, chiến lược, dữ liệu, nhân vật, tài sản)
-| | Kênh 01 – Kids Music (Tini Town) | Kênh 02 – Short Film (Xóm Cảnh Giác) |
+| | Kênh 01 – Kids Music (Ga Nu Na Town) | Kênh 02 – Short Film (Xóm Cảnh Giác) |
 |---|---|---|
 | Nội dung | Âm nhạc, hoạt hình | Phim kể chuyện |
 | Nhân vật | Hoạt hình độc quyền | Nhân vật điện ảnh nhất quán |

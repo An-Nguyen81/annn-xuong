@@ -17,7 +17,7 @@ v1 · 2026-12-04 · Bản khởi điểm do Claude soạn từ kiến thức nh�
 - Từ khoá chính lặp 3–4 lần trong điệp khúc và đặt ở phách mạnh.
 - Mỗi câu ứng 1 động tác làm theo được (vỗ tay, nhảy, đánh răng, chỉ màu…).
 - Đếm và gọi tên rõ ràng, chậm hơn ở lần đầu, nhanh dần ở lần lặp (hiệu ứng "tăng tốc" trẻ rất thích).
-- Câu gọi tham gia: "Can you…?", "Sing with me!", "Con làm cùng Tini nha!".
+- Câu gọi tham gia: "Can you…?", "Sing with me!", "Con làm cùng Ga Na nha!".
 - Bản Việt: viết lại cho đúng thanh điệu với giai điệu (thanh sắc/hỏi đặt ở nốt đi lên, huyền/nặng ở nốt đi xuống), không dịch từng chữ.
 
 ## 3. Cấu trúc 4–5 phút
@@ -30,7 +30,7 @@ v1 · 2026-12-04 · Bản khởi điểm do Claude soạn từ kiến thức nh�
 | Bridge vận động/đếm | 8–16 | Nhanh dần hoặc "dừng – đi" (freeze dance) |
 | Verse 3 → Điệp khúc | 8 + 8 | Hành động 3 |
 | Điệp khúc cuối nâng tông +1 cung | 8–16 | Cao trào |
-| Outro | 4–8 | "Bye-bye from Tini Town!" |
+| Outro | 4–8 | "Bye-bye from Ga Nu Na Town!" |
 Để đủ 4–5 phút: lặp vòng verse–điệp khúc với động tác/con vật mới, hoặc ghép bản "chậm → nhanh". Không kéo dài bằng nhạc không lời > 8 ô nhịp.
 
 ## 4. Phối khí

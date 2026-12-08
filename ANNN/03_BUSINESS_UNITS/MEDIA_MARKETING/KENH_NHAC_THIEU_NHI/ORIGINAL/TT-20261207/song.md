@@ -5,12 +5,12 @@
 ## Thông số
 - Key G major · 118 BPM · 4/4 · ~4:00 (240s) · hợp âm: G–C–D–G (chorus), Em–C–D–G (bridge/verse dịu) · chorus nâng tông +1 cung (A major) ở chorus cuối
 - Motif chorus: 'Splish, splash' = nốt D4–D4 rồi nhảy quãng 4 lên G4 (gọi), 'puddle jump' đi bậc xuống B4→G4; đỉnh giai điệu A4 ở chữ 'jump'
-- Nhạc cụ theo nhân vật: Tini tambourine, BoBo kèn trumpet (toot), Mây ukulele, Rô-bô Bíp xylophone
+- Nhạc cụ theo nhân vật: Ga Na tambourine, BoBo kèn trumpet (toot), Mây ukulele, Rô-bô Bíp xylophone
 
 ## Cấu trúc
 | Đoạn | Thời lượng |
 |---|---|
-| Intro (Tini chào, hé motif) | 0:00–0:10 |
+| Intro (Ga Na chào, hé motif) | 0:00–0:10 |
 | Chorus hook | 0:10–0:30 |
 | Verse 1 giới thiệu 4 bạn | 0:30–0:55 |
 | Chorus | 0:55–1:15 |
@@ -32,12 +32,12 @@ Ready? Let's go! Splish, splash!
 Splish, splash, puddle jump!
 Jump, jump, jump, jump, jump!
 Splish, splash, puddle jump!
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 Two little boots go stomp, stomp, stomp
 Hold a grown-up's hand and jump!
 
 [verse]
-Tini hops out in her yellow boots
+Ga Na hops out in her yellow boots
 Pitter-patter, tap, tap, tap
 Bobo toots his trumpet nose
 Toot-toot-toot, the rain says clap!
@@ -50,7 +50,7 @@ Why does rain fall from the sky?
 Splish, splash, puddle jump!
 Jump, jump, jump, jump, jump!
 Splish, splash, puddle jump!
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 Two little boots go stomp, stomp, stomp
 Hold a grown-up's hand and jump!
 
@@ -68,7 +68,7 @@ Jump along, show me how!
 Splish, splash, puddle jump!
 Jump, jump, jump, jump, jump!
 Splish, splash, puddle jump!
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 Two little boots go stomp, stomp, stomp
 Hold a grown-up's hand and jump!
 
@@ -90,14 +90,14 @@ Bobo toots a rainbow song
 Green and blue and purple, bold
 Bip counts colors, one, two, three
 Seven colors, shining bright
-Tini jumps up, high, so high
+Ga Na jumps up, high, so high
 Everybody, wave goodbye to the rain!
 
 [chorus]
 Splish, splash, puddle jump!
 Jump, jump, jump, jump, jump!
 Splish, splash, puddle jump!
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 Two little boots go stomp, stomp, stomp
 Hold a grown-up's hand and jump!
 
@@ -105,12 +105,12 @@ Hold a grown-up's hand and jump!
 Splish, splash, puddle jump!
 Jump, jump, jump, jump, jump!
 Splish, splash, puddle jump!
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 Two little boots go stomp, stomp, stomp
 Hold a grown-up's hand and jump!
 
 [outro]
-Bye-bye from Tini Town!
+Bye-bye from Ga Nu Na!
 Toot-toot! Bip-bip! So soft, so kind!
 See you next time, splish, splash!
 ```
@@ -126,12 +126,12 @@ Sẵn sàng? Đi nào! Chút chít!
 Nhảy vũng nước, bì bõm bì bõm!
 Nhảy nhảy nhảy nhảy nhảy!
 Nhảy vũng nước, bì bõm bì bõm!
-Tini Town vui quá trời!
+Ga Nu Na vui quá trời!
 Đôi ủng nhỏ dậm dậm dậm
 Nắm tay mẹ nhảy cùng con!
 
 [verse]
-Tini mang ủng vàng xinh
+Ga Na mang ủng vàng xinh
 Tí tách tí tách gõ nhịp
 BoBo thổi kèn toot toot
 Mưa rơi vỗ tay theo nè
@@ -144,7 +144,7 @@ Tại sao mưa rơi xuống đây?
 Nhảy vũng nước, bì bõm bì bõm!
 Nhảy nhảy nhảy nhảy nhảy!
 Nhảy vũng nước, bì bõm bì bõm!
-Tini Town vui quá trời!
+Ga Nu Na vui quá trời!
 Đôi ủng nhỏ dậm dậm dậm
 Nắm tay mẹ nhảy cùng con!
 
@@ -162,7 +162,7 @@ Nhảy theo mình nào!
 Nhảy vũng nước, bì bõm bì bõm!
 Nhảy nhảy nhảy nhảy nhảy!
 Nhảy vũng nước, bì bõm bì bõm!
-Tini Town vui quá trời!
+Ga Nu Na vui quá trời!
 Đôi ủng nhỏ dậm dậm dậm
 Nắm tay mẹ nhảy cùng con!
 
@@ -184,14 +184,14 @@ BoBo thổi kèn toot toot
 Bài ca cầu vồng nhiều màu
 Bíp đếm màu một hai ba
 Bảy sắc màu lấp lánh
-Tini nhảy cao thật cao
+Ga Na nhảy cao thật cao
 Cả nhà vẫy tay chào mưa!
 
 [chorus]
 Nhảy vũng nước, bì bõm bì bõm!
 Nhảy nhảy nhảy nhảy nhảy!
 Nhảy vũng nước, bì bõm bì bõm!
-Tini Town vui quá trời!
+Ga Nu Na vui quá trời!
 Đôi ủng nhỏ dậm dậm dậm
 Nắm tay mẹ nhảy cùng con!
 
@@ -199,12 +199,12 @@ Nắm tay mẹ nhảy cùng con!
 Nhảy vũng nước, bì bõm bì bõm!
 Nhảy nhảy nhảy nhảy nhảy!
 Nhảy vũng nước, bì bõm bì bõm!
-Tini Town vui quá trời!
+Ga Nu Na vui quá trời!
 Đôi ủng nhỏ dậm dậm dậm
 Nắm tay mẹ nhảy cùng con!
 
 [outro]
-Tạm biệt từ Tini Town!
+Tạm biệt từ Ga Nu Na!
 Toot-toot! Bíp-bíp! Nhẹ nhàng nha!
 Hẹn gặp lại, bì bõm!
 ```

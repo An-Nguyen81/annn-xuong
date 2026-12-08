@@ -20,14 +20,14 @@ Nguồn: TIME (Cocomelon), NPR, LA Times/UC, BigThink & The Wire (Baby Shark), T
 ## B. CÔNG THỨC KẾT HỢP CHO GA NU NA
 
 ### B1. Vũ trụ nhân vật (cố định, như Cocomelon/Zenón)
-- Tini Town: Tini (gà con vàng, trống lắc), BoBo (voi xanh, kèn), Mây (cừu mây hồng, ukulele), Rô-bô Bíp (robot bạc hà, xylophone).
-- Thêm "nhà Tini": Mẹ Gà, Ba Gà, em bé Nu (dùng cho bài nếp sinh hoạt).
-- Mỗi nhân vật có câu cửa miệng và âm thanh riêng: Tini "chíp chíp!", BoBo "tu tu!", Mây "êm ơi~", Bíp "bíp bíp!".
+- Ga Nu Na Town: Ga Na (gà con vàng, trống lắc), BoBo (voi xanh, kèn), Mây (cừu mây hồng, ukulele), Rô-bô Bíp (robot bạc hà, xylophone).
+- Thêm "nhà Ga Na": Mẹ Gà, Ba Gà, em bé Nu (dùng cho bài nếp sinh hoạt).
+- Mỗi nhân vật có câu cửa miệng và âm thanh riêng: Ga Na "chíp chíp!", BoBo "tu tu!", Mây "êm ơi~", Bíp "bíp bíp!".
 
 ### B2. 6 khuôn bài (xoay vòng, không lặp khuôn 2 bài liền)
-1. **NẾP SINH HOẠT** (kiểu Cocomelon): tắm, đánh răng, ăn rau, đi ngủ, dọn đồ chơi, rửa tay. Nhịp CHẬM 88–100 BPM, ấm áp. Có "dỗ dành": Tini dỗ em Nu, em Nu đáp "Dạ dạ!" (kiểu "Yes Yes").
-2. **GIA ĐÌNH / ĐỔI TỪ ĐẦU KHỔ** (kiểu Baby Shark): khổ 1 Tini, khổ 2 BoBo, khổ 3 Mây, khổ 4 Bíp, khổ cuối cả nhà. Mỗi khổ 4 dòng, dòng 1–3 lặp, có tiếng tượng thanh làm móc câu. 110–125 BPM. Nâng tông ở khổ cuối.
-3. **HỎI – ĐÁP** (kiểu Johny Johny): "Tini ơi? – Dạ mẹ ơi! / Ăn kẹo hả? – Không ạ!". Đáp gọn 2–3 tiếng, trẻ hét theo được.
+1. **NẾP SINH HOẠT** (kiểu Cocomelon): tắm, đánh răng, ăn rau, đi ngủ, dọn đồ chơi, rửa tay. Nhịp CHẬM 88–100 BPM, ấm áp. Có "dỗ dành": Ga Na dỗ em Nu, em Nu đáp "Dạ dạ!" (kiểu "Yes Yes").
+2. **GIA ĐÌNH / ĐỔI TỪ ĐẦU KHỔ** (kiểu Baby Shark): khổ 1 Ga Na, khổ 2 BoBo, khổ 3 Mây, khổ 4 Bíp, khổ cuối cả nhà. Mỗi khổ 4 dòng, dòng 1–3 lặp, có tiếng tượng thanh làm móc câu. 110–125 BPM. Nâng tông ở khổ cuối.
+3. **HỎI – ĐÁP** (kiểu Johny Johny): "Ga Na ơi? – Dạ mẹ ơi! / Ăn kẹo hả? – Không ạ!". Đáp gọn 2–3 tiếng, trẻ hét theo được.
 4. **ĐẾM / HỌC** (kiểu Five Little Ducks): đếm lùi 5→0 hoặc màu, hình, con vật, chữ cái. Mỗi khổ trừ 1, kết thúc có hậu.
 5. **ĐỒNG DAO VIẾT LẠI TÍCH CỰC** (kiểu ChuChu): chỉ dùng đồng dao Việt thật sự công cộng (ghi QUYEN.md). Đổi kết buồn thành bài học tốt.
 6. **NHẢY – VẬN ĐỘNG** (kiểu Baby Shark Dance / Zenón): mỗi khổ 1 động tác (vỗ tay, nhún, xoay, giơ tay). Lời là chỉ dẫn động tác. Beat K-pop/cumbia vui. 118–128 BPM.

@@ -24,7 +24,7 @@ Splish, splash, puddle jump!
 
 7
 00:00:27,000 --> 00:00:33,280
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 
 8
 00:00:32,880 --> 00:00:38,140
@@ -36,7 +36,7 @@ Hold a grown-up's hand and jump!
 
 10
 00:00:42,070 --> 00:00:45,160
-Tini hops out in her yellow boots
+Ga Na hops out in her yellow boots
 
 11
 00:00:46,060 --> 00:00:50,650
@@ -80,7 +80,7 @@ Splish, splash, puddle jump!
 
 21
 00:01:18,010 --> 00:01:19,930
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 
 22
 00:01:19,470 --> 00:01:21,630
@@ -136,7 +136,7 @@ Splish, splash, puddle jump!
 
 35
 00:01:48,870 --> 00:01:51,270
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 
 36
 00:01:50,870 --> 00:01:53,970
@@ -208,7 +208,7 @@ Seven colors, shining bright
 
 53
 00:02:39,850 --> 00:02:43,870
-Tini jumps up, high, so high
+Ga Na jumps up, high, so high
 
 54
 00:02:43,470 --> 00:02:47,490
@@ -228,7 +228,7 @@ Splish, splash, puddle jump!
 
 58
 00:02:56,020 --> 00:03:00,070
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 
 59
 00:02:59,670 --> 00:03:07,150
@@ -252,7 +252,7 @@ Splish, splash, puddle jump!
 
 64
 00:03:18,110 --> 00:03:19,830
-Tini Town is full of fun!
+Ga Nu Na is full of fun!
 
 65
 00:03:19,330 --> 00:03:23,320
@@ -264,7 +264,7 @@ Hold a grown-up's hand and jump!
 
 67
 00:03:28,010 --> 00:03:35,110
-Bye-bye from Tini Town!
+Bye-bye from Ga Nu Na!
 
 68
 00:03:35,220 --> 00:03:39,570

@@ -36,7 +36,7 @@ else
       if [ "$(gio_tu_lan_cuoi 'Tao nhac')" -ge 3 ]; then viec="nhac:$d"; else viec="cho"; fi; break
     fi
     ma=$(basename "$d")
-    if grep -q "| $ma |" "$KHO" 2>/dev/null; then continue; fi      # đã có MV trong kho
+    if grep "| $ma |" "$KHO" 2>/dev/null | grep -qv "bản cũ"; then continue; fi      # đã có MV trong kho
     if dang_chay "Dung MV"; then viec="cho"
     elif [ "$(gio_tu_lan_cuoi "Dung MV: $d")" -ge 3 ]; then viec="mv:$d"
     else viec="cho"; fi

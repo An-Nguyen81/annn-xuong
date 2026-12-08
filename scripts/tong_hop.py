@@ -51,10 +51,10 @@ def mm(x):
 chuong = '\n'.join(f'{mm(a)} {b}' for a, b in chap)
 if lang == 'EN':
     title = f'Ga Nu Na Kids Songs Compilation | {phut} Minutes of Nursery Rhymes & Sing Along'
-    desc = f"{phut} minutes of fun kids songs with Tini, BoBo, Mây and Robo Bip! 🎵\n\n{chuong}\n\nSubscribe to Ga Nu Na 🔔\nMade with AI-assisted animation. Original songs.\n#kidssongs #nurseryrhymes #GaNuNa"
+    desc = f"{phut} minutes of fun kids songs with Ga Na, BoBo, Mây and Robo Bip! 🎵\n\n{chuong}\n\nSubscribe to Ga Nu Na 🔔\nMade with AI-assisted animation. Original songs.\n#kidssongs #nurseryrhymes #GaNuNa"
 else:
     title = f'Liên Khúc Nhạc Thiếu Nhi Ga Nu Na | {phut} Phút Vui Nhộn Cho Bé'
-    desc = f"{phut} phút nhạc thiếu nhi vui nhộn cùng Tini, BoBo, Mây và Rô-bô Bíp! 🎵\n\n{chuong}\n\nĐăng ký Ga Nu Na nhé 🔔\nMade with AI-assisted animation. Bài hát gốc.\n#nhacthieunhi #lienkhucthieunhi #GaNuNa"
+    desc = f"{phut} phút nhạc thiếu nhi vui nhộn cùng Ga Na, BoBo, Mây và Rô-bô Bíp! 🎵\n\n{chuong}\n\nĐăng ký Ga Nu Na nhé 🔔\nMade with AI-assisted animation. Bài hát gốc.\n#nhacthieunhi #lienkhucthieunhi #GaNuNa"
 # thumbnail: anh bia bai dau + chu "<phut> MIN"
 th = f'{ra}/GANUNA_TONG_HOP_THUMB.jpg'
 try:
@@ -69,6 +69,6 @@ except Exception as e:
     print('thumb loi', e); th = None
 json.dump([dict(file=os.path.basename(out), title=title[:100], description=desc[:4900], categoryId='10', madeForKids=True,
                 lang=lang.lower(), thumbnail=os.path.basename(th) if th else None,
-                tags=['kids songs compilation', 'nursery rhymes', 'children songs', 'Ga Nu Na', 'Tini Town', 'nhạc thiếu nhi', 'liên khúc thiếu nhi'])],
+                tags=['kids songs compilation', 'nursery rhymes', 'children songs', 'Ga Nu Na', 'Ga Nu Na Town', 'nhạc thiếu nhi', 'liên khúc thiếu nhi'])],
           open(f'{ra}/youtube.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'OK {out} {phut} phut, {len(goc_p)} bai x {vong} vong')

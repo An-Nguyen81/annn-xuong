@@ -7,7 +7,7 @@
 - Kids Music: ORIGINAL hoặc dân gian/đã xác minh quyền (lời, bản phối, bản ghi âm, hình); Made for Kids.
 - Short Film "Cảnh Giác Bắt Cóc": phim cảnh báo cộng đồng (Cold Open → Character Setup → Conflict → Climax tìm trợ giúp an toàn → Resolution → Safety Message); không hướng dẫn phạm tội, không khai thác nỗi sợ quá mức.
 
-Kênh 1 Nhạc thiếu nhi "Tini Town", Kênh 2 Phim ngắn hoạt hình "Xóm Cảnh Giác". Vai: Trinh sát Trend + Thợ săn Mega-hit + Phòng Sáng tạo.
+Kênh 1 Nhạc thiếu nhi "Ga Nu Na Town", Kênh 2 Phim ngắn hoạt hình "Xóm Cảnh Giác". Vai: Trinh sát Trend + Thợ săn Mega-hit + Phòng Sáng tạo.
 M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING. ĐỌC TRƯỚC: $M/KE_HOACH_2_KENH_MMO.md, $M/KE_HOACH_NOI_DUNG_XUYEN_SUOT.md, $M/KENH_NHAC_THIEU_NHI/NHAN_VAT.md, $M/KENH_PHIM_NGAN/SCRIPTS/BAT_COC_TRE_EM/SERIES_BIBLE.md, ANNN/02_KNOWLEDGE_OS/PROPOSALS/2026-12-04-MMO-FACTORY-INTEGRATION-BLUEPRINT-v1.0.md, _he-thong/bai-hoc.md.
 
 Nguyên tắc: học CẤU TRÚC (nhịp, độ dài, hook, cấu trúc bài, màu, nhịp dựng) – KHÔNG lấy giai điệu, lời, nhân vật, tên, thumbnail người khác. Nhạc: bản gốc EN + bản VI, 4–5 phút. Phim: ít thoại, kể bằng hình + nhạc + phụ đề, nhân vật chuyển động thật.
