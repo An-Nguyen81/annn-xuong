@@ -201,7 +201,7 @@
   "id": "L22",
   "scene": "s06",
   "who": "GUA",
-  "text": "Có người lạ ở cổng trường. Báo Quân Triều Đình ngay!",
+  "text": "Có người lạ ở cổng trường. Báo chú công an ngay!",
   "voice": "vi-VN-NamMinhNeural",
   "rate": "+0%",
   "pitch": "-6Hz"
@@ -255,7 +255,7 @@
   "id": "L28",
   "scene": "s08",
   "who": "B4",
-  "text": "Khoan! Giữ lại thôi, chờ Quân Triều Đình. Đánh người là mình cũng bị phạt đó!",
+  "text": "Khoan! Giữ lại thôi, chờ chú công an. Đánh người là mình cũng bị phạt đó!",
   "voice": "vi-VN-HoaiMyNeural",
   "rate": "-8%",
   "pitch": "-30Hz"
@@ -264,7 +264,7 @@
   "id": "L29",
   "scene": "s09",
   "who": "QTD",
-  "text": "Cảm ơn bà con đã giữ người mà không đánh. Bắt được thì giao Quân Triều Đình, đánh người là mình cũng phạm luật.",
+  "text": "Cảm ơn bà con đã giữ người mà không đánh. Bắt được thì giao chú công an, đánh người là mình cũng phạm luật.",
   "voice": "vi-VN-NamMinhNeural",
   "rate": "-5%",
   "pitch": "-15Hz"

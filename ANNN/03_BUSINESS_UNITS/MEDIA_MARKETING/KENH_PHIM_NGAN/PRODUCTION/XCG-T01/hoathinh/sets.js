@@ -177,7 +177,7 @@ export function yard(t, o = {}) {
 export function intersection(t, o = {}) {
   bands(['#a8a8b8', '#b8b8c4', '#c8c8d0'], -500, 380);
   for (let i = 0; i < 10; i++) { const x = -600 + i * 360, h = 420 + hash(i * 2.7) * 250; box(x, 560 - h, 340, h, ['#9a9aac', '#b0a8a0', '#a0aab0'][i % 3], { lw: 5 }); for (let k = 0; k < 6; k++) box(x + 30 + (k % 3) * 100, 600 - h + Math.floor(k / 3) * 120, 60, 70, '#d8e8f0', { lw: 4 }); }
-  shape(rr(1300, 120, 520, 160, 10), { fill: '#fff6d8', lw: 6 }); text('ĐỘI MŨ BẢO HIỂM!', 1560, 200, { font: '800 48px "Baloo 2"', fill: '#2f7fd8' });
+  shape(rr(1300, 120, 520, 160, 10), { fill: '#fff6d8', lw: 6 }); text('KẸT XE', 1560, 200, { font: '800 48px "Baloo 2"', fill: '#2f7fd8' });
   // đèn giao thông
   push(); translate(2050, 900); box(-10, -620, 20, 620, '#3a3a4a'); box(-50, -760, 100, 230, '#2b2440');
   dot(0, -720, 26, '#ff3a3a'); dot(0, -645, 26, '#5a4a2a'); dot(0, -570, 26, '#2a4a2a');

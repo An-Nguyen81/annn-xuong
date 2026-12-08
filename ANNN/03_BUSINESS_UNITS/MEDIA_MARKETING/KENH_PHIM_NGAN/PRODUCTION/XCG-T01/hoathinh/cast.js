@@ -24,7 +24,7 @@ export const C = {
 // tên + màu thẻ phụ đề
 export const WHO = {
   NU: ['Bé Nu', '#ff5fa2'], MOM: ['Mẹ', '#ff8a3a'], DAD: ['Ba', '#3d7bff'], HM: ['Hai Mập', '#ff4a2a'], BG: ['Ba Gầy', '#2fae4e'],
-  B4: ['Bà 4', '#9a4fd8'], TEA: ['Cô Lan', '#e8434f'], GUA: ['Chú bảo vệ', '#7a8a2a'], QTD: ['Quân Triều Đình', '#2e7d4f'], PAR: ['Phụ huynh', '#7b8498'],
+  B4: ['Bà 4', '#9a4fd8'], TEA: ['Cô Lan', '#e8434f'], GUA: ['Chú bảo vệ', '#7a8a2a'], QTD: ['Chú công an', '#2e7d4f'], PAR: ['Phụ huynh', '#7b8498'],
   NAR: ['Dẫn truyện', '#e0a800'], CHORUS: ['Cô Lan & Bà 4', '#c2439a'],
 };
 
