@@ -72,7 +72,7 @@ jobs:
           m="${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}"
           ok=0
           for lan in 1 2 3 4 5; do
-            timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.log 2>&1; rc=$?
+            rc=0; timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.log 2>&1 || rc=$?
             grep -vE '^\s+at ' /tmp/gemini.log | tail -40
             if grep -qiE "per day|PerDay|TerminalQuota|daily" /tmp/gemini.log; then echo "::warning::$m het luot ngay"; break; fi
             if [ $rc = 0 ] && ! grep -qiE "critical error|RESOURCE_EXHAUSTED|429|503" /tmp/gemini.log; then ok=1; break; fi
@@ -91,7 +91,7 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
           m="${{ vars.GEMINI_MODEL_DU_PHONG || 'gemini-3.8-flash' }}"
-          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini2.log 2>&1
+          timeout 140m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "$m" -p "$(cat /tmp/prompt.txt)" > /tmp/gemini2.log 2>&1 || echo "gemini2 rc=$?"
           grep -vE '^\s+at ' /tmp/gemini2.log | tail -30
           grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini2.log && exit 1 || true
 
