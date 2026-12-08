@@ -1,0 +1,35 @@
+name: Kiem phim (loi thoai vs phu de, whisper)
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: 'Link mp4', required: true }
+      srt: { description: 'Link srt', required: true }
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper
+          curl -sL "${{ inputs.url }}" -o p.mp4; curl -sL "${{ inputs.srt }}" -o p.srt
+          ffmpeg -v error -i p.mp4 -f s16le -ac 1 -ar 16000 a.raw
+          python - <<'PY'
+          import re, difflib, numpy as np
+          from faster_whisper import WhisperModel
+          a = np.fromfile('a.raw', np.int16).astype(np.float32) / 32768
+          segs, _ = WhisperModel('medium', device='cpu', compute_type='int8').transcribe(a, language='vi', word_timestamps=True, condition_on_previous_text=False)
+          W = [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
+          def ts(x): h, m, s = x.split(':'); return int(h)*3600 + int(m)*60 + float(s.replace(',', '.'))
+          n = lambda s: re.sub(r'[^\w ]', '', s.lower()).split()
+          bad = 0
+          for b in re.split(r'\n\s*\n', open('p.srt', encoding='utf-8').read().strip()):
+              l = b.splitlines()
+              if len(l) < 3: continue
+              t0, t1 = [ts(x.strip()) for x in l[1].split('-->')]; txt = ' '.join(l[2:])
+              nghe = ' '.join(w for w, s, e in W if e > t0 - .3 and s < t1 + .3)
+              r = difflib.SequenceMatcher(None, n(txt), n(nghe)).ratio()
+              flag = 'LECH' if r < .5 else 'ok  '
+              bad += r < .5
+              print(f'{flag} {t0:6.1f}s {r:.2f} | PD: {txt[:70]} | NGHE: {nghe[:70]}')
+          print('TONG LECH:', bad)
+          PY
