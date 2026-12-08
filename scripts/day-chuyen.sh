@@ -62,3 +62,6 @@ fi
 
 # ===== BÁO CÁO TĂNG TRƯỞNG: 1 lần/ngày khoảng 8h sáng VN =====
 if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" = "08" ] && [ "$(gio_tu_lan_cuoi 'Thong ke kenh')" -ge 20 ]; then chay thong-ke-kenh.yml; fi
+
+# ===== TỔNG HỢP: Chủ nhật ~10h VN, mỗi tuần 1 lần (tự bỏ qua nếu chưa đủ 5 bài) =====
+if [ "$(TZ=Asia/Ho_Chi_Minh date +%u%H)" = "710" ] && [ "$(gio_tu_lan_cuoi 'Tong hop')" -ge 100 ]; then chay tong-hop.yml -f lang=EN; chay tong-hop.yml -f lang=VI; fi

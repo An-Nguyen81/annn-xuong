@@ -354,6 +354,24 @@ def dung(bai, lang, audio, srt, out, W, H, t0=0.0, t1=None, ten_bai='', dang_ky=
         for x, y, v in giot:
             yy = (y + t * H * v) % H; xx = (x - t * 40) % W
             d.line((xx, yy, xx - 6 * s, yy + 22 * s), fill=(220, 235, 255, 170), width=max(2, int(2 * s)))
+        # MAY QUAY (kieu Cocomelon): moi cau hat doi khung toan -> trung -> can nguoi dang hat, chuyen muot 0.5s
+        if sub and ve:
+            k = subs.index(sub)
+            shot = ('rong', 'trung', 'can')[k % 3] if 'chorus' not in sec else ('rong', 'trung')[k % 2]
+            z1 = {'rong': 1.0, 'trung': 1.22, 'can': 1.5}[shot]
+            j = next((q for q, tn in enumerate(nv) if nv_dong and tn == nv_dong[0]), k % len(ve))
+            img_, cx_, y_, w_, base_, _ = ve[min(j, len(ve) - 1)]
+            tx, ty = (W / 2, H / 2) if shot == 'rong' else (cx_, (y_ + base_) / 2)
+            e = min(1, (t - sub[0]) / .5); e = e * e * (3 - 2 * e)
+            pz = getattr(dung, '_cam', (1.0, W / 2, H / 2))
+            z = pz[0] + (z1 - pz[0]) * e; ccx = pz[1] + (tx - pz[1]) * e; ccy = pz[2] + (ty - pz[2]) * e
+            if e >= 1:
+                dung._cam = (z1, tx, ty)
+            if z > 1.01:
+                cw, ch = W / z, H / z
+                x0 = min(max(0, ccx - cw / 2), W - cw); y0 = min(max(0, ccy - ch / 2), H - ch)
+                fr = fr.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+                d = ImageDraw.Draw(fr)
         # logo kenh
         chu_vien(d, (24 * s, 18 * s), 'Ga Nu Na', fsm, hexc('#FFD23A'), w=int(3 * s))
         # tieu de dau bai

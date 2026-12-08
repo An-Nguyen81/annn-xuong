@@ -1,0 +1,36 @@
+name: Video tong hop Ga Nu Na (30-60 phut)
+run-name: "Tong hop ${{ inputs.lang || 'EN' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      lang: { description: 'EN hoac VI', default: 'EN' }
+      toi_thieu: { description: 'So bai toi thieu', default: '5' }
+permissions: { contents: write }
+jobs:
+  th:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LANGX: ${{ inputs.lang || 'EN' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null && pip install -q pillow
+      - id: lam
+        run: |
+          python scripts/tong_hop.py "$LANGX" kq "${{ inputs.toi_thieu || '5' }}" | tee /tmp/th.log
+          [ -f kq/GANUNA_TONG_HOP_$LANGX.mp4 ] && echo "co=1" >> "$GITHUB_OUTPUT" || true
+      - if: steps.lam.outputs.co == '1'
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          tag="kho-TONGHOP-$LANGX-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
+          gh release create "$tag" kq/GANUNA_TONG_HOP_$LANGX.mp4 kq/GANUNA_TONG_HOP_THUMB.jpg kq/youtube.json --title "Ga Nu Na – Tổng hợp $LANGX" --notes "$(tail -1 /tmp/th.log)"
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (tổng hợp) | TONGHOP-$LANGX | GANUNA_TONG_HOP_$LANGX.mp4 | [tải]($url) | chưa đăng |" >> "$K"
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$K" && git commit -qm "Kho: tong hop $LANGX" && for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+          [ -n "$TOKEN" ] && curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=📼 Video tổng hợp Ga Nu Na $LANGX xong: $(tail -1 /tmp/th.log). Kho: $url 👉 Trả lời: duyet TONGHOP-$LANGX" >/dev/null || true
