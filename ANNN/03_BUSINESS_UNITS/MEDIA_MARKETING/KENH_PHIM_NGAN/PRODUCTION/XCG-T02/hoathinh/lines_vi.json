@@ -1,0 +1,218 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Kẹo ngon và chó con dễ thương… có phải bẫy không?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s02",
+  "who": "TI",
+  "text": "Mệt quá, đói quá. Ước gì có cây kem hay viên kẹo ngọt lịm lúc này!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s02",
+  "who": "GU",
+  "text": "Ai kêu mải đá banh không chịu mang nước. Thôi nghỉ một lát đi.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s02",
+  "who": "NU",
+  "text": "Mẹ dặn rồi, không được ăn đồ lạ ai cho ngoài đường đâu đó Tí.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s02",
+  "who": "TI",
+  "text": "Biết rồi, tớ nói giỡn thôi mà.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Bọn trẻ con đứa nào chẳng thích kẹo ngọt với chó con. Đặt cái bẫy này ở công viên thì thế nào cũng dính câu.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s03",
+  "who": "BG",
+  "text": "Đại ca cao kiến quá! Dụ được đứa nào là bắt lên xe chở đi ngay.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s03",
+  "who": "BA4",
+  "text": "Hai thằng mặc áo bông hoa kia nhìn mặt gian xảo thế nhờ. Lại định dở trò gì đây.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "-5%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s04",
+  "who": "HM",
+  "text": "Chào mấy đứa nhỏ! Chú mới mua bịch kẹo ngon lắm nè, với lại có chú cún con ngoan lắm, tụi con muốn ôm thử không? Lại đây chú cho!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s04",
+  "who": "TI",
+  "text": "Chó thật hả chú? Cho cháu xem với ạ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s04",
+  "who": "NU",
+  "text": "Tí dừng lại! Mẹ dạy rồi, người lạ cho quà hay rủ đi xem thú cưng tuyệt đối không được nhận, không được đi theo!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+45Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s04",
+  "who": "HM",
+  "text": "Ơ hay con bé này, chú là người tốt mà, chú thương thiếu nhi nên cho quà thôi.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L12",
+  "scene": "s04",
+  "who": "BG",
+  "text": "Đúng rồi, nhận đi cháu, sợ gì.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L13",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Không nhận! Không đi! Chú là người lạ!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+12%",
+  "pitch": "+50Hz"
+ },
+ {
+  "id": "L14",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Bà 4 ơi! Có người lạ cho kẹo dụ dỗ bọn con!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+50Hz"
+ },
+ {
+  "id": "L15",
+  "scene": "s05",
+  "who": "BA4",
+  "text": "Á à, cái bọn gian này! Lại dám giở trò dụ trẻ con trong xóm tao à!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L16",
+  "scene": "s06",
+  "who": "NAR",
+  "text": "Bọn gian hoảng hốt bỏ chạy nhưng vấp ngã và bị chú chó Lu chặn lại!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L17",
+  "scene": "s07",
+  "who": "CA",
+  "text": "Cảm ơn bà con đã kịp thời phát hiện và giữ người. Nhớ kỹ: Bắt được thì giao chú công an, tuyệt đối không được tự ý hành hung người khác.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L18",
+  "scene": "s07",
+  "who": "HM",
+  "text": "Khổ quá, tại con kẹo với con chó giả hại bọn cháu…",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-20Hz"
+ },
+ {
+  "id": "L19",
+  "scene": "s07",
+  "who": "TI",
+  "text": "Tớ suýt nữa thì dính bẫy vì thèm kẹo. Cảm ơn Nu đã cứu tớ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L20",
+  "scene": "s07",
+  "who": "NU",
+  "text": "Lần sau nhớ kỹ nha Tí, không ăn quà người lạ cho!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+5%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L21",
+  "scene": "s08",
+  "who": "NU",
+  "text": "Tuyệt đối không nhận kẹo, bánh, đồ chơi hay quà từ người lạ. Không đi theo người lạ dù họ nói cho xem thú cưng hay đồ đẹp. Khi bị tiếp cận, hét to, chạy ngay về nơi đông người hoặc tìm người quen.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L22",
+  "scene": "s08",
+  "who": "MOM",
+  "text": "Nhắc con nguyên tắc '3 không với người lạ': Không đi theo – Không nhận quà – Không mở cửa. Dạy con luôn chơi ở khu vực có thể quan sát thấy người quen, ba mẹ.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L23",
+  "scene": "s08",
+  "who": "NAR",
+  "text": "Gặp tình huống nghi vấn: gọi 113. Tổng đài bảo vệ trẻ em: 111.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]

@@ -6,6 +6,8 @@ An duyệt: đổi `- [ ]` thành `- [x]`.
 - [ ] 2026-12-08 | Nguồn 3 | Nghe & duyệt TT-20261208 Brush Your Teeth, Ga Na! / Đánh Răng Cùng Ga Na! | file nhạc gửi Telegram → duyệt thì làm hình theo storyboard → đăng 3 nền tảng
 - [ ] 2026-12-08 | Nguồn 3 | Nghe & duyệt TT-20261208-2 What Color Is This, Ga Na? / Màu Gì Thế Nhỉ, Ga Na? | file nhạc gửi Telegram → duyệt thì làm hình theo storyboard → đăng 3 nền tảng
 - [ ] 2026-12-08 | Kênh Phim | Duyệt & đăng XCG-T01 (phim đã gửi Telegram) | Chú là bạn của mẹ | Xóm Cảnh Giác Tập 1
-- [ ] 2026-12-08 | Kênh Phim | Duyệt kịch bản XCG-T02 | Kẹo và chú chó con | Xóm Cảnh Giác Tập 2
+- [x] 2026-12-08 | Kênh Phim | Duyệt kịch bản XCG-T02 | Kẹo và chú chó con | Xóm Cảnh Giác Tập 2
+- [ ] 2026-12-09 | Kênh Phim | Duyệt & đăng XCG-T02 (phim đã gửi Telegram) | Kẹo và chú chó con | Xóm Cảnh Giác Tập 2
+
 
 
