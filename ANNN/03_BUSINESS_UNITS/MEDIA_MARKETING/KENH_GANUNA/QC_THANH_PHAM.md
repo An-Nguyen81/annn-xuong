@@ -4,8 +4,8 @@ Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh b
 ## A. Máy tự kiểm (script, chạy mỗi tập)
 | # | Kiểm | Ngưỡng | Mức |
 |---|---|---|---|
-| A1 | Khung hình | 1080×1920 (9:16) cho tập/teaser; 1920×1080 cho tổng hợp | Chặn |
-| A2 | Độ dài | Tập chính 5–8 phút; Reels cắt 30–60s; teaser 10–20s; tổng hợp 20–30 phút | Chặn |
+| A1 | Khung hình | 1920×1080 (16:9) cho tập dài/tổng hợp YouTube; 1080×1920 (9:16) cho bản 90s | Chặn |
+| A2 | Độ dài | Tập YouTube 5–8 phút (16:9); bản Reels/TikTok/IG/X 75–90s (9:16), mỗi bản trọn 1 mạch; tổng hợp 20–30 phút | Chặn |
 | A3 | Âm lượng | −14 LUFS ±1, đỉnh ≤ −1 dB, không có đoạn câm > 2s | Chặn |
 | A4 | Khung đen/đứng hình | Không có đoạn đen > 0,5s (trừ chuyển cảnh chủ đích), không khung lặp > 1,5s | Chặn |
 | A5 | Nhịp cắt | Trung bình 1,5–3s/cảnh (đo đổi cảnh) | Cảnh báo |

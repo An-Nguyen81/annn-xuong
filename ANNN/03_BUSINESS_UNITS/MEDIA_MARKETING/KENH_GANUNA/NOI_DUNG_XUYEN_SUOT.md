@@ -20,7 +20,9 @@ Người xem mục tiêu: bố mẹ, anh chị 20–45 tuổi (Facebook/TikTok),
   - Hồi 2 (1:30–5:00): 3 chặng leo thang, mỗi chặng 3–4 gag nhân–quả; Ga bảo vệ em trước "thế giới" (Bự, chó Mực, ngỗng, sóng biển…); điểm thấp nhất: một sự cố thật (Na lạc, mưa bão, mất đồ quý) – Ga cục súc không giải quyết được.
   - Hồi 3 (5:00–7:30): giải quyết bằng tình anh em (Na dùng chính trò quậy để cứu anh, hoặc Ga hy sinh món mình thích); cú troll nhẹ cuối; cảnh ấm kết.
   - Thông điệp sâu, thể hiện bằng hình, không giảng: tình anh em, chia sẻ, dũng cảm, xin lỗi, thương người già, bảo vệ thiên nhiên làng biển.
-- **Cắt từ mỗi tập dài:** 3–4 Reels/Shorts 30–60s (gag hay nhất) + teaser → kéo người xem về tập dài.
+- **PHÂN KÊNH (An chốt 10/12/2026):**
+  - **YouTube = phim dài** 5–8 phút (16:9) + tổng hợp 20–30 phút.
+  - **Facebook Reels / TikTok / Instagram Reels / X / YouTube Shorts = nhiều bản ~90s (9:16) tách từ mỗi tập dài.** Mỗi tập tách 3–5 bản 75–90s, MỖI BẢN TRỌN 1 MẠCH (hook 3s → gag leo thang → cú troll/kết), đứng riêng xem vẫn hiểu; ghi "Phần x/y" + tên tập để kéo người xem đi tiếp. Đăng rải 2–3 bản/ngày.
 - **Tổng hợp** Chủ nhật: gộp 3–4 tập thành 20–30 phút (giờ xem cao).
 - Nhịp: 1 tập dài/ngày khi dây chuyền ổn định (tối thiểu 4 tập/tuần) + Reels mỗi ngày.
 - Đặt tên: "GaNuNa Tập <số> | <tên tập>" + câu tâm trạng cố định trên bản 9:16.
