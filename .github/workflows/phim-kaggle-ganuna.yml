@@ -1,0 +1,39 @@
+name: GaNuNa phim that (Kaggle GPU mien phi - Wan 2.2)
+on:
+  workflow_dispatch:
+    inputs:
+      gpu: { default: 'NvidiaTeslaT4' }
+permissions: { contents: write }
+concurrency: { group: kaggle-ganuna }
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle
+    steps:
+      - uses: actions/checkout@v4
+      - name: Day kernel len Kaggle
+        run: |
+          [ -n "$KAGGLE_KEY" ] || { echo "CHUA CO KAGGLE_KEY"; exit 1; }
+          pip install -q kaggle
+          mkdir -p kk && cp $K/chay.py kk/
+          cat > kk/kernel-metadata.json <<J
+          {"id":"$KAGGLE_USERNAME/ganuna-phim","title":"ganuna-phim","code_file":"chay.py","language":"python","kernel_type":"script",
+           "is_private":true,"enable_gpu":true,"enable_internet":true,"machine_shape":"${{ inputs.gpu }}","dataset_sources":[],"competition_sources":[],"kernel_sources":[]}
+          J
+          kaggle kernels push -p kk
+      - name: Cho chay xong
+        run: |
+          for i in $(seq 1 330); do sleep 60; s=$(kaggle kernels status $KAGGLE_USERNAME/ganuna-phim 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
+          mkdir -p ra && kaggle kernels output $KAGGLE_USERNAME/ganuna-phim -p ra || true
+          ls -la ra ra/clip 2>/dev/null; tail -c 3000 ra/*.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: kaggle-clip, path: ra/, retention-days: 14 }
+      - name: Gui Telegram
+        if: always()
+        env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
+        run: |
+          for f in ra/clip/*.mp4; do [ -f "$f" ] && curl -s -F chat_id=$CHAT -F video=@$f -F caption="GaNuNa canh thu $(basename $f) - Wan 2.2 tren Kaggle" https://api.telegram.org/bot$TG/sendVideo >/dev/null; done; true

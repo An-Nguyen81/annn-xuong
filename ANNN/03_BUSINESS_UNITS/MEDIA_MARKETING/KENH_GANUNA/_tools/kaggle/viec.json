@@ -1,0 +1,6 @@
+{"w": 832, "h": 480, "frames": 81, "fps": 16, "gioi_han_giay": 28000,
+ "shots": [
+  {"id": "s01", "anh": "ASSETS/goc/boi_canh_lang_v1.png", "prompt": "slow drone push-in over a cozy Vietnamese seaside village, trees swaying, waves rolling, birds flying"},
+  {"id": "s02", "anh": "ASSETS/goc/ga_v1.png", "prompt": "the chubby boy grins, flexes his arm proudly, then laughs and blows his whistle, puffed cheeks"},
+  {"id": "s04", "anh": "ASSETS/goc/na_toan_than_v1.png", "prompt": "the little girl giggles mischievously, hops in place, pigtails bounce, then winks at the camera"}
+ ]}
