@@ -16,7 +16,15 @@ bai, lang, f0, f1, ra = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv
 DOC = '--doc' in sys.argv
 FPS = 24
 os.makedirs(ra, exist_ok=True)
-song = json.load(open(f'{bai}/song_{lang}.json', encoding='utf-8'))
+def doc_json(p):
+    t = open(p, encoding='utf-8').read()
+    try:
+        return json.loads(t)
+    except Exception:
+        return json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', t), strict=False)
+
+
+song = doc_json(f'{bai}/song_{lang}.json')
 bpm = float(song.get('bpm') or 100)
 canh = json.load(open(f'{bai}/canh_{lang}.json', encoding='utf-8'))
 lines = [(l['t0'], max(l['t1'] + .35, l['t0'] + 1), l['text'], l['words']) for l in canh['lines']]
@@ -29,10 +37,37 @@ TEN = {'tini': r'\bga na\b', 'bobo': r'\bbobo\b', 'may': r'\bMây\b|\bMay\b(?! I
 
 # ---------------- dung canh (giong het o moi may -> cac doan noi lien mach)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-nv3d.canh_san(mua=mua)
+CANH_TEN = os.environ.get('CANH') or nv3d.chon_canh(song.get('lyrics', '') + ' ' + sb)
+if CANH_TEN == 'san':
+    nv3d.canh_san(mua=mua)
+else:
+    w = bpy.data.worlds.new('W'); bpy.context.scene.world = w; w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[0].default_value = (*nv3d.hex2('#FFF6EE'), 1)
+    nv3d.CANH[CANH_TEN]()
+print('BOI CANH:', CANH_TEN)
 X = {'tini': -2.7, 'bobo': -.9, 'may': .9, 'bip': 2.7}
 NVS = {k: nv3d.NV[k]((X[k], .2 if k != 'tini' else 0, 0), 1.0 if k == 'tini' else .95) for k in X}
+DV = {k: nv3d.do_vat(NVS[k][1], k) for k in NVS}
+for k in DV:
+    for v in DV[k].values():
+        nv3d.hien(v, False)
+HD = {'danh_rang': r'răng|bàn chải|chải|brush|teeth|tooth|scrub',
+      'rua': r'rửa|xà phòng|bọt|tắm|wash|soap|bubble|bath|splash|rinse|súc',
+      'an': r'\băn\b|nhai|măm|yum|\beat|munch|chew|spoon|cơm',
+      'ngu': r'ngủ|mơ|ngáp|sleep|dream|yawn|night night|nhắm mắt',
+      'vay': r'chào|hello|\bhi\b|bye|tạm biệt|good morning|wave'}
+
+
+def hanh_dong(tl):
+    return next((k for k, rx in HD.items() if re.search(rx, tl, re.I)), None)
+
+
 cam, dich = nv3d.den_va_may((0, -9, 2.0), (0, 0, 1.3), 38)
+if CANH_TEN != 'san':  # trong nha: giam sang cho khoi chay trang
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .25 if CANH_TEN == 'phong_ngu' else .45
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT':
+            o.data.energy *= (.35 if CANH_TEN == 'phong_ngu' else .55)
 nv3d.cai_render(1280, 720, int(os.environ.get('MAU', 12)))
 sc = bpy.context.scene
 
@@ -75,12 +110,14 @@ def dat_khung(t):
     tl = (l[2].lower() if l else '')
     nhay = bool(re.search(r'nhảy|jump|hop|bounce|dance|múa', tl))
     votay = bool(re.search(r'vỗ tay|clap', tl))
+    hd = hanh_dong(tl) if l else None
     beat = t * bpm / 60
     for k, (g, p) in NVS.items():
         ph = beat + {'tini': 0, 'bobo': .25, 'may': .5, 'bip': .75}[k] * (0 if chorus else 1)
         n = abs(math.sin(math.pi * ph))
-        cao = (.45 if nhay or chorus else .18)
         lead = k in hat
+        lam = hd if (lead or chorus) else None
+        cao = 0 if lam == 'ngu' else (.45 if nhay or chorus else .18)
         s0 = (1.0 if k == 'tini' else .95) * (1.12 if lead and not chorus else 1)
         g.scale = (s0, s0, s0)
         g.location = (X[k] * (.92 if lead and len(hat) == 1 else 1), (-.6 if lead and len(hat) == 1 else .2 if k != 'tini' else 0), cao * n)
@@ -94,9 +131,26 @@ def dat_khung(t):
         # chop mat ~ moi 3.3s (lech nhau)
         c = (t + X[k] * .7) % 3.3
         for mt in p['mat']:
-            mt.scale = (1, 1, .12 if c < .12 else 1)
-        # tay
-        if votay:
+            mt.scale = (1, 1, .1 if (c < .12 or lam == 'ngu') else 1)
+        nv3d.hien(DV[k]['ban_chai'], lam == 'danh_rang')
+        nv3d.hien(DV[k]['bong'], lam == 'rua')
+        nv3d.hien(DV[k]['thia'], lam == 'an')
+        # tay: hanh dong theo loi (danh rang / rua / an / ngu / vay) truoc, roi moi den vo tay / nhay
+        p['tay_p'].scale = (1, 1, 1.8 if lam in ('danh_rang', 'an') else 1)  # tay keo dai dua do vat len mieng (kieu hoat hinh)
+        if lam == 'danh_rang':
+            p['tay_p'].rotation_euler = (-1.9, 0, .35 * math.sin(2 * math.pi * t * 4))
+            p['tay_t'].rotation_euler = (0, .2, 0)
+        elif lam == 'rua':
+            o = .35 * math.sin(2 * math.pi * t * 3)
+            p['tay_p'].rotation_euler = (-1.3, 0, o); p['tay_t'].rotation_euler = (-1.3, 0, -o)
+        elif lam == 'an':
+            p['tay_p'].rotation_euler = (-1.5 - .4 * abs(math.sin(math.pi * beat)), 0, 0); p['tay_t'].rotation_euler = (0, .2, 0)
+        elif lam == 'ngu':
+            p['tay_p'].rotation_euler = (-.3, 0, 0); p['tay_t'].rotation_euler = (-.3, 0, 0)
+            p['dau'].rotation_euler = (0, .35, 0)
+        elif lam == 'vay':
+            p['tay_p'].rotation_euler = (0, -2.6 + .4 * math.sin(2 * math.pi * t * 2.5), 0); p['tay_t'].rotation_euler = (0, .3, 0)
+        elif votay:
             a = .9 + .5 * abs(math.sin(math.pi * beat * 2))
             p['tay_t'].rotation_euler = (0, -a, 0); p['tay_p'].rotation_euler = (0, a, 0)
         elif chorus or nhay:

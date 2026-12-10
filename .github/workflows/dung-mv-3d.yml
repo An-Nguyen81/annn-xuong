@@ -16,21 +16,30 @@ env:
 jobs:
   chuan-bi:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      qc: ${{ steps.p.outputs.qc }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs stable-ts
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs stable-ts librosa unidecode soundfile
       - id: p
         run: |
+          qc=""
           for lang in en vi; do
             a=$(ls "$BAI"/audio/*_${lang^^}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
-            rm -rf /tmp/sep; python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang
+            # 1) giong tre em (tach giong, doi formant, nang tong) -> 2) can loi theo giong da doi
+            python $T/giong_tre.py "$a" $lang | tee -a /tmp/qc.log
+            VOC=/tmp/voc_$lang.wav python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang | tee -a /tmp/qc.log
           done
+          echo "qc=$(grep -E '^(GIONG|KQ)' /tmp/qc.log | tr '\n' ' ' | cut -c1-600)" >> "$GITHUB_OUTPUT"
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, glob
+          import json, os
           b = os.environ['BAI']; parts = []
           for lang in ('en', 'vi'):
               p = f'{b}/canh_{lang}.json'
@@ -40,7 +49,12 @@ jobs:
           print('parts=' + json.dumps(parts))
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: canh, path: "${{ env.BAI }}/*_*.json\n${{ env.BAI }}/phu-de-*.srt" }
+        with:
+          name: canh
+          path: |
+            ${{ env.BAI }}/*_*.json
+            ${{ env.BAI }}/phu-de-*.srt
+            ${{ env.BAI }}/audio/
 
   render:
     needs: chuan-bi
@@ -108,9 +122,9 @@ jobs:
           sed -i "/| $ma |/ s/| chưa đăng |/| bản cũ – đã thay bằng bản mới |/" "$K"
           echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | Ga Nu Na (nhạc) | $ma | $(cd "$BAI" && ls ${ma}_*.mp4 | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> "$K"
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
-          git add "$K" "$BAI"/*.json "$BAI"/phu-de-*.srt "$BAI"/*.jpg; git commit -qm "Kho: MV 3D $ma"
+          git add "$K" "$BAI"/*.json "$BAI"/phu-de-*.srt "$BAI"/*.jpg "$BAI"/audio; git commit -qm "Kho: MV 3D $ma"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
           TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
           q=$(python -c "import json;print(' | '.join(f\"{l.upper()}: khớp {len(json.load(open('$BAI/canh_'+l+'.json'))['lines'])} dòng\" for l in ['en','vi'] if __import__('os').path.exists('$BAI/canh_'+l+'.json')))")
-          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 MV 3D $ma xong ($q). Kho: $url 👉 Trả lời: duyet $ma" >/dev/null || true
+          curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 MV 3D $ma xong. QC: ${{ needs.chuan-bi.outputs.qc }} | Kho: $url 👉 Trả lời: duyet $ma" >/dev/null || true
           gh workflow run gui-telegram.yml -f tag="$tag" || true

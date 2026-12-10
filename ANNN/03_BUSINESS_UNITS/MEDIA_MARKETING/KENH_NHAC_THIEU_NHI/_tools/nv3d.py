@@ -242,3 +242,127 @@ def cai_render(w=1280, h=720, mau=48, eng='CYCLES'):
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     sc.render.film_transparent = False
+
+
+# ---------------------------------------------------------------- BOI CANH THEO CHU DE BAI (hoc Cocomelon: bai danh rang -> phong tam, bai ngu -> phong ngu ...)
+def _nhom(ham):
+    """Chay ham dung canh, tra ve danh sach object moi tao (de bat/tat theo doan)."""
+    cu = set(bpy.data.objects)
+    ham()
+    return [o for o in bpy.data.objects if o not in cu]
+
+
+def hop(ten, pos, sc, mat, bev=.08, cha=None):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=pos); o = bpy.context.object; o.name = ten; o.scale = sc
+    m = o.modifiers.new('b', 'BEVEL'); m.width = bev; m.segments = 4
+    o.data.materials.append(mat); bpy.ops.object.shade_smooth()
+    if cha: o.parent = cha
+    return o
+
+
+def tru(ten, r, h, pos, rot=(0, 0, 0), mat=None, cha=None):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=pos, rotation=rot, vertices=32)
+    o = bpy.context.object; o.name = ten
+    m = o.modifiers.new('b', 'BEVEL'); m.width = min(r, h) * .3; m.segments = 3
+    if mat: o.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    if cha: o.parent = cha
+    return o
+
+
+def _tuong(mau_tuong, mau_san, ke=None):
+    hop('tuong', (0, 3.2, 3), (18, .2, 7), vl('tuong_' + mau_tuong, hex2(mau_tuong), rough=.8, coat=0), .02)
+    hop('nen', (0, -2, .01), (18, 11, .02), vl('san_' + mau_san, hex2(mau_san), rough=.6, coat=.2), .01)
+    if ke:  # gach o vuong / soc tuong
+        for i in range(-8, 9):
+            hop(f'ke{i}', (i, 3.08, 3), (.04, .02, 7), vl('ke', hex2(ke), rough=.8, coat=0), .005)
+        for j in range(7):
+            hop(f'keN{j}', (0, 3.08, .5 + j), (18, .02, .04), vl('ke', hex2(ke), rough=.8, coat=0), .005)
+
+
+def canh_phong_tam():
+    trang = vl('su_trang', hex2('#FFFFFF'), rough=.15, coat=1)
+    _tuong('#BFE9FF', '#E7F7FF', '#A6DCF5')
+    # bon rua + voi + guong + coc ban chai + khan + bong xa phong tren tuong
+    hop('bon_rua', (0, 2.6, 1.2), (2.4, .9, .35), trang, .15)
+    tru('chan_bon', .25, 1.1, (0, 2.7, .55), mat=trang)
+    tru('voi', .07, .5, (0, 2.95, 1.55), mat=vl('inox', (.8, .82, .85), rough=.1, coat=1))
+    hop('guong_vien', (0, 3.05, 3.0), (2.2, .08, 1.8), vl('vien_hong', hex2('#FF9EC7'), coat=.8), .3)
+    hop('guong', (0, 3.0, 3.0), (1.9, .05, 1.5), vl('kinh', hex2('#DDF4FF'), rough=.02, coat=1), .25)
+    tru('coc', .18, .38, (-.9, 2.55, 1.58), mat=vl('coc_vang', hex2('#FFD23A'), coat=.8))
+    for k, c in enumerate(('#FF5A5A', '#6BB8FF', '#7CF5D2')):
+        tru(f'cb{k}', .03, .55, (-.95 + k * .06, 2.55, 1.85), (0, (k - 1) * .25, 0), vl(f'cbm{k}', hex2(c), coat=.8))
+    for k, (x, c) in enumerate(((-6, '#FFB3CF'), (-4.8, '#7CF5D2'), (5, '#FFD23A'))):
+        hop(f'khan{k}', (x, 3.0, 2.6), (.9, .08, 1.4), vl(f'khan{k}', hex2(c), rough=.9, coat=0), .1)
+    bb = vl('bong_xp', hex2('#E8F8FF'), rough=0, coat=1)
+    for k, (x, z, r) in enumerate(((-3, 4.5, .35), (-2.4, 5.2, .22), (3.2, 4.8, .3), (4, 5.6, .2), (2.6, 5.9, .15))):
+        cau(f'bongtuong{k}', r, (x, 3.0, z), mat=bb)
+    # tham tam tron truoc mat
+    cau('tham', 2.2, (0, -.3, .02), (1.6, .9, .01), vl('tham', hex2('#FFD8E6'), rough=.9, coat=0))
+
+
+def canh_phong_ngu():
+    _tuong('#C9B8FF', '#F2E2C4')
+    hop('cua_so', (3.5, 3.05, 3.6), (2.6, .05, 2.2), vl('troi_dem', hex2('#2A2F6B'), rough=.5, coat=0, emit=hex2('#2A2F6B')), .2)
+    cau('trang', .45, (4.2, 2.98, 4.1), (1, .2, 1), vl('trang_sang', hex2('#FFF2A8'), emit=hex2('#FFF2A8')))
+    for k, (x, z) in enumerate(((2.8, 4.3), (3.2, 3.0), (4.6, 3.1), (2.5, 2.9), (3.8, 4.5))):
+        cau(f'sao{k}', .08, (x, 2.98, z), mat=vl('sao', hex2('#FFFFFF'), emit=hex2('#FFFFFF')))
+    hop('giuong', (-3.6, 2.2, .45), (3.4, 1.8, .7), vl('giuong', hex2('#8FD3FF'), rough=.7, coat=.1), .25)
+    hop('chan', (-3.6, 2.0, .9), (3.3, 1.6, .25), vl('chan_hong', hex2('#FFB3CF'), rough=.9, coat=0), .12)
+    cau('goi', .45, (-4.6, 2.6, 1.1), (1.3, .7, .45), vl('goi', hex2('#FFFFFF'), rough=.9, coat=0))
+    tru('den_ngu', .35, .5, (0, 2.8, 1.6), mat=vl('den_ngu', hex2('#FFE08A'), emit=hex2('#FFE08A')))
+    hop('tu_dau', (0, 2.8, .65), (.9, .7, 1.3), vl('go', hex2('#E8A86B'), rough=.7, coat=.1))
+
+
+def canh_bep():
+    _tuong('#FFE3C2', '#FFF6E8', '#F9CF9F')
+    hop('ban', (0, 1.9, .75), (7, 1.4, .12), vl('ban_go', hex2('#E8A86B'), rough=.6, coat=.2), .05)
+    for x in (-3.2, 3.2):
+        tru(f'chan_ban{x}', .1, .75, (x, 1.9, .37), mat=vl('ban_go', hex2('#E8A86B')))
+    for k, (x, c) in enumerate(((-2.4, '#FF5A5A'), (-.8, '#FFD23A'), (.8, '#7CCB7A'), (2.4, '#FF9A3A'))):
+        tru(f'dia{k}', .45, .06, (x, 1.8, .85), mat=vl('dia', hex2('#FFFFFF'), coat=1))
+        cau(f'qua{k}', .22, (x, 1.8, 1.05), mat=vl(f'qua{k}', hex2(c), coat=.8))
+    hop('tu_bep', (0, 3.0, 3.6), (8, .4, 1.6), vl('tu_bep', hex2('#8FD3FF'), coat=.3), .1)
+
+
+CANH = {'san': None, 'phong_tam': canh_phong_tam, 'phong_ngu': canh_phong_ngu, 'bep': canh_bep}
+TU_CANH = {
+    'phong_tam': r'răng|bàn chải|đánh răng|tắm|rửa|xà phòng|teeth|tooth|brush|bath|wash|soap|bubble|bọt',
+    'phong_ngu': r'ngủ|giường|chúc ngủ|đêm|mơ|sleep|bed|night|dream|lullaby|goodnight',
+    'bep': r'\băn\b|cơm|rau|trái cây|bữa|uống|\beat\b|yum|food|veggie|fruit|lunch|dinner|breakfast|drink',
+}
+
+
+def chon_canh(loi):
+    import re
+    dem = {k: len(re.findall(rx, loi, re.I)) for k, rx in TU_CANH.items()}
+    k = max(dem, key=dem.get)
+    return k if dem[k] >= 2 else 'san'
+
+
+# ---------------------------------------------------------------- DO VAT CAM TAY (hien dung luc loi nhac toi)
+def do_vat(p, ten_nv):
+    """Gan vao tay phai cua nhan vat: ban chai, thia; bong xa phong quanh 2 tay. Tra ve dict ten -> [objects]."""
+    tp, tt = p['tay_p'], p['tay_t']
+    d = {}
+    # ban chai o dau tay (tay duoc keo dai x1.8 khi chai -> dat o -.47, sau khi keo = -.85), can huong vao giua mat
+    g = rong(ten_nv + '_banchai', (0, 0, -.47), tp); g.scale = (1, 1, 1 / 1.8)
+    tru(ten_nv + '_bc_can', .05, .75, (-.25, 0, 0), (0, math.radians(90), 0), vl('bc_can', hex2('#6BB8FF'), coat=.9), g)
+    hop(ten_nv + '_bc_long', (-.6, 0, .09), (.18, .1, .12), vl('bc_long', (1, 1, 1), rough=.6, coat=0), .02, g)
+    cau(ten_nv + '_kem', .07, (-.6, 0, .17), (1.4, .8, .6), vl('kem_danh_rang', hex2('#A8F0FF'), rough=.3, coat=.5), g)
+    d['ban_chai'] = [g] + list(g.children)
+    g2 = rong(ten_nv + '_thia', (0, 0, -.47), tp); g2.scale = (1, 1, 1 / 1.8)
+    tru(ten_nv + '_thia_can', .04, .55, (-.2, 0, 0), (0, math.radians(90), 0), vl('inox', (.8, .82, .85), rough=.1, coat=1), g2)
+    cau(ten_nv + '_thia_mui', .13, (-.5, 0, 0), (1.2, .9, .35), vl('inox', (.8, .82, .85)), g2)
+    d['thia'] = [g2] + list(g2.children)
+    bb = vl('bong_xp', hex2('#E8F8FF'), rough=0, coat=1)
+    bong = []
+    for k, (x, y, z, r) in enumerate(((-.1, -.15, -.45, .12), (.1, -.2, -.55, .09), (0, -.1, -.35, .07))):
+        bong += [cau(f'{ten_nv}_bongP{k}', r, (x, y, z), mat=bb, cha=tp), cau(f'{ten_nv}_bongT{k}', r, (-x, y, z), mat=bb, cha=tt)]
+    d['bong'] = bong
+    return d
+
+
+def hien(objs, co):
+    for o in objs:
+        o.hide_render = not co
