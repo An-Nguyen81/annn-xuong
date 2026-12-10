@@ -11,7 +11,7 @@ Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh b
 | A5 | Nhịp cắt | Trung bình 1,5–3s/cảnh (đo đổi cảnh) | Cảnh báo |
 | A6 | Chữ trên hình | Chỉ câu tâm trạng + logo; đúng chính tả tiếng Việt (so với kịch bản) | Chặn |
 | A7 | Nhân vật nhất quán | So khung có Na/Ga với ảnh chuẩn (mô hình nhìn ảnh chấm 1–10 "đúng nhân vật?") ≥ 8 | Chặn |
-| A8 | Hook | 3s đầu có nhân vật chính + chuyển động rõ | Cảnh báo |
+| A8 | Hook | Có hook 20–40s đầu tập gồm cảnh đỉnh của chính tập; 3s đầu có nhân vật chính + chuyển động rõ | Chặn |
 | A9 | File | MP4 H.264 + AAC, < 200 MB, có ảnh bìa 9:16 và 16:9 | Chặn |
 
 ## B. Mắt người/AI xem lại (chấm 20 khung + nghe tiếng)
