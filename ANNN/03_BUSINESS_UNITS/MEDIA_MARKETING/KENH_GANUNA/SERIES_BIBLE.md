@@ -2,14 +2,23 @@
 Ưu tiên số 1 của MMO. Xóm Cảnh Giác tạm dừng, làm sau.
 Ảnh gốc nhân vật (An giao): `NHAN_VAT/na_nu_goc.png`. Công thức viral: `../KENH_PHIM_NGAN/CONG_THUC_HOAT_HINH_VIRAL.md`.
 
-## 1. Nhân vật (đề xuất tên – An chốt)
-| Nhân vật | Ngoại hình (KHÓA, giữ y hệt mọi tập) | Tính cách / vai |
+## 1. Nhân vật (An chốt 10/12/2026)
+| Nhân vật | Ngoại hình hoạt hình (KHÓA, giữ y hệt mọi tập) | Tính cách / vai |
 |---|---|---|
-| **Bé Na** – nhân vật chính (bên trái ảnh) | Bé gái ~3 tuổi, tóc nâu mái bằng, 2 túm buộc thun hồng, mắt nâu rất to, má phúng phính. Váy hai dây trắng hoa hồng, nơ hoa + bèo tím chéo ngực, quần short tím. Vòng cổ hạt hổ phách, khuyên tai vàng nhỏ, lắc tay bạc. | Quậy, tò mò, nhanh tay, tự tin tuyệt đối. Gây ra mọi rắc rối nhưng không ác, luôn hồn nhiên. Kiểu "bé quậy + người lớn nhẫn nại". |
-| **Bé Nu** – em/bạn thân (bên phải ảnh) | Bé gái ~3 tuổi, 2 túm tóc cao, tóc rối nhẹ. Áo thun trắng tay vàng in thỏ, ly inox in thỏ + ống hút xanh lá. Vòng cổ hạt hổ phách, lắc tay hạt hồng. | Điềm tĩnh, ham ăn uống, "phản ứng mặt" đỉnh (nhìn camera, nhún vai, hút nước rột rột). Là "khán giả" và miếng hài phản ứng. |
-| **Gà Ga** (đề xuất, cần vẽ) | Gà trống to béo gấp 3 lần bé, lông cam đỏ, mào to, đeo tạp dề. | Hiền, nhẫn nại, luôn là người "chịu trận" và dọn hậu quả. Tương phản to–nhỏ tạo hài. |
-- **Học** động lực "bé con tinh nghịch + bạn to xác nhẫn nại" của Masha and the Bear. **Không sao chép**: không khăn trùm đầu, không váy hồng kiểu Masha, không con gấu, không câu cửa miệng, không nhạc/hình của show đó.
-- Nét nhận diện của Na: túm tóc + bèo tím + nụ cười há miệng. Mỗi tập phải thấy rõ ít nhất 1 lần.
+| **Na** – nhân vật chính 1, em gái (~3 tuổi) | Theo ảnh `NHAN_VAT/na_nu_goc.png` (bé bên trái): tóc nâu mái bằng, 2 túm buộc thun hồng, mắt nâu rất to, má phúng phính. Váy trắng hoa hồng, nơ hoa + bèo tím chéo ngực, quần short tím, vòng cổ hạt hổ phách. Đi dép nhựa kem. | Quậy, tò mò, nhanh tay, tự tin tuyệt đối. Gây ra mọi rắc rối nhưng hồn nhiên. Hay "troll" anh Ga rồi cười khanh khách. |
+| **Ga** – nhân vật chính 2, anh trai (~8 tuổi) | Cùng phong cách 3D với Na. Bé trai tóc đen ngắn, mặt tròn, mắt một mí híp khi cười, dáng mũm mĩm. Áo ba lỗ vàng in số to, quần jean lửng xanh, dép quai ngang rằn ri. Tư thế quen: khoanh tay/ưỡn ngực đứng chắn trước em. | Vui vẻ, thương em vô điều kiện. CHỈ hiền với Na; với cả thế giới thì cục súc, mặt hầm hầm. Luôn lao ra bảo vệ Na trong mọi vụ quậy (dù Na là thủ phạm), rồi thường bị chính Na troll. |
+| **Nu** – phụ (bé bên phải ảnh gốc), dùng sau | Áo thun trắng tay vàng in thỏ, ly inox + ống hút xanh. | Điềm tĩnh, ham ăn, nhìn camera phản ứng. |
+
+### Động lực hài lõi (lặp lại mọi tập)
+1. Na quậy → gây chuyện với "thế giới" (chó hàng xóm, bạn lớn, ông bán kem, con gà, máy giặt…).
+2. Ga xuất hiện, mặt cục súc, đứng chắn trước em, doạ cả thế giới lùi lại (cận mặt Ga hầm hầm + nhạc "trùm").
+3. Quay sang Na: mặt Ga đổi 180 độ, hiền như cục bột.
+4. Twist: Na troll lại Ga (đổ kem lên đầu, khoá cửa nhốt anh ngoài, lấy dép anh chạy) → Ga méo mặt nhưng vẫn cười, bế em lên. Kết ôm nhau.
+- Tương phản "cục súc với thế giới – cục bột với em" là miếng hài nhận diện của kênh (giống động lực bé quậy + người lớn nhẫn nại, nhưng nhân vật, trang phục, bối cảnh Việt 100% của mình; không lấy gì từ Masha).
+- Không bạo lực thật: Ga doạ bằng mặt, dáng, tiếng gầm hài; không đánh ai.
+
+### Quy tắc ảnh thật
+- Ảnh chụp thật của các bé chỉ dùng nội bộ làm tham chiếu khi tạo nhân vật hoạt hình, KHÔNG đưa vào repo công khai, không đăng. Kênh chỉ đăng phiên bản hoạt hình 3D.
 
 ## 2. Định dạng tập
 - Không thoại (chỉ tiếng cười bé, "ơ!", "hihi"), tiếng động hoạt hình + nhạc nền vui → xem không cần tiếng, đi mọi nước.
@@ -18,16 +27,16 @@
 - Gom 5 tập → bản tổng hợp 5–10 phút cho YouTube/Facebook (giờ xem dài).
 
 ## 3. 10 ý tập đầu
-1. Na "giúp" Gà Ga làm bánh sinh nhật → bột bay khắp bếp, Nu ngồi hút nước nhìn.
-2. Na tưới cây bằng vòi nước → tưới luôn Gà Ga, Nu bung dù.
-3. Na trốn ngủ trưa: giả ngủ, mở 1 mắt, rón rén… Gà Ga cũng giả ngủ chờ.
-4. Na nuôi "thú cưng" là quả dưa hấu lăn mất xuống dốc.
-5. Na và Nu tranh cây kem cuối cùng → con mèo hàng xóm ăn mất.
-6. Na lái xe đồ chơi chở Gà Ga, phanh gấp.
-7. Na làm "tiệm làm tóc" cho Gà Ga → mào dựng ngược.
-8. Na chơi trốn tìm, trốn ở chỗ ai cũng thấy.
-9. Na tập thể dục theo TV, Gà Ga bắt chước, sập ghế.
-10. Ngày mưa: Na nhảy vũng nước, Nu đứng khô ráo trong ủng.
+1. Na giật kem của thằng nhóc to xác → Ga chắn, gầm, thằng nhóc bỏ chạy → Na úp luôn cây kem lên đầu Ga.
+2. Con chó hàng xóm sủa Na → Ga sủa lại to hơn, chó cụp đuôi → Na đi theo con chó, bỏ rơi anh.
+3. Na leo cây thông Noel trang trí → cả cây đổ, chú bảo vệ chạy tới → Ga đứng chắn nhận hết, Na đội nón ông già Noel cười.
+4. Na "cắt tóc" cho Ga khi anh ngủ → Ga soi gương, mặt sát khí → thấy Na cầm kéo cười → tha.
+5. Ga xếp hàng mua trà sữa, Na cắt hàng → cả hàng nhìn → Ga quay lại lườm cả hàng → Na uống hết ly của anh.
+6. Na thả bóng bay của bạn → Ga trèo cột điện lấy → Na đã chơi bóng khác.
+7. Ga đá banh với bọn lớn, Na ôm banh chạy → Ga cản cả đội → Na sút vào mặt anh.
+8. Na bấm thang máy hết các tầng → hàng xóm giận → Ga đứng chắn, cúi chào từng tầng.
+9. Ngày mưa: Na nhảy vũng nước té nước bà bán xôi → Ga che dù cho bà, Na té tiếp vào anh.
+10. Na lạc trong siêu thị → Ga lùng sục cả siêu thị như phim hành động → Na đang ngồi ăn thử ở quầy.
 
 ## 4. Sản xuất (miễn phí, giữ nhân vật nhất quán)
 1. Từ ảnh gốc làm bảng nhân vật (trước/nghiêng/sau, 6 biểu cảm) bằng công cụ tạo ảnh giữ nhân vật (Gemini/Nano Banana, Google Flow "ingredients"). An duyệt bảng → khóa.
