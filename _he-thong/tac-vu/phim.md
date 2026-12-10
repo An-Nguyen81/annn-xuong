@@ -33,3 +33,4 @@ Giới hạn: nội dung và nhân vật gốc, không dùng nhân vật/nhạc 
 
 ## Bắt buộc thêm
 Ghi youtube.json theo luật _CHUNG.md (mỗi file video đầu ra 1 mục: bản dài EN, bản VI nếu có, Short). Thiếu youtube.json là chưa xong.
+- CÔNG THỨC VIRAL (bắt buộc đọc trước khi viết tập/series mới): ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/CONG_THUC_HOAT_HINH_VIRAL.md – không thoại, gag nhân–quả bằng đồ vật, cận mặt biểu cảm cực đoan, cắt 1,5–2s/cảnh, cast cố định có nét phóng đại, câu tâm trạng cố định cho người 30–45 tuổi, 90–180s.
