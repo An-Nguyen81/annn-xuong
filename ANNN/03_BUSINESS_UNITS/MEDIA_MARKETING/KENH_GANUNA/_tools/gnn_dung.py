@@ -15,7 +15,7 @@ spec_path, RA = sys.argv[1], sys.argv[2]
 NHAP = '--nhap' in sys.argv
 os.makedirs(RA, exist_ok=True)
 SPEC = json.load(open(spec_path, encoding='utf-8'))
-W, H = (854, 480) if NHAP else (1280, 720)
+W, H = (854, 480) if NHAP else (1920, 1080)
 FPS = 12 if NHAP else 24
 FONT = os.path.join(KENH, '..', 'KENH_PHIM_NGAN', 'PRODUCTION', 'XCG-T03', 'hoathinh', 'fonts', 'baloo2.ttf')
 if not os.path.exists(FONT):
@@ -66,7 +66,7 @@ def nen(name):
                 if os.path.exists(q):
                     p = q
         im = Image.open(p).convert('RGB')
-        r = max(W * 1.6 / im.width, H * 1.6 / im.height)
+        r = max(W * 1.6 / im.width, H * 1.6 / im.height, 1.0)
         _cache[k] = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
     return _cache[k]
 
@@ -438,7 +438,7 @@ def dung_doan(shots, ten, hook=False):
     for s in shots:
         n = int(round(s['dur'] * FPS))
         for i in range(n):
-            khung(s, i / FPS).save(os.path.join(fdir, f'{k:06d}.jpg'), quality=90); k += 1
+            khung(s, i / FPS).save(os.path.join(fdir, f'{k:06d}.jpg'), quality=96); k += 1
         for name, tt in s.get('sfx', []):
             x = SFX[name]() * .8; o = int((t0 + tt) * SR); aud[o:o + len(x)] += x[:len(aud) - o]
         if s.get('music'):
@@ -451,8 +451,8 @@ def dung_doan(shots, ten, hook=False):
     with wave.open(wp, 'w') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix[:int(total * SR)] * 32767).astype(np.int16).tobytes())
     out = os.path.join(RA, ten + '.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(fdir, '%06d.jpg'), '-i', wp, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(fdir, '%06d.jpg'), '-i', wp, '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', out], check=True)
     subprocess.run(['rm', '-rf', fdir])
     return out
 
@@ -502,6 +502,6 @@ for i, pt in enumerate(SPEC.get('parts', []), 1):
           f"drawtext=fontfile='{FONT}':text='{cap}':fontcolor=white:fontsize=64:borderw=4:bordercolor=black:x=(w-tw)/2:y=330,"
           f"drawtext=fontfile='{FONT}':text='{tag}':fontcolor=0xFFE03C:fontsize=46:borderw=3:bordercolor=black:x=(w-tw)/2:y=1500,"
           f"drawtext=fontfile='{FONT}':text='GaNuNa':fontcolor=white:fontsize=56:borderw=3:bordercolor=black:x=(w-tw)/2:y=1620")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], check=True)
     os.remove(v); ket.append(out); print('XONG', out)
 json.dump(ket, open(os.path.join(RA, 'ket_qua.json'), 'w'))

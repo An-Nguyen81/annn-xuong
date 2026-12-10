@@ -5,13 +5,13 @@ on:
     inputs:
       tap: { description: 'File kich ban may (json) trong KENH_GANUNA/TAP', required: true, default: 'gnn001.json' }
 concurrency: { group: dung-ganuna, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 env:
   K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA
 jobs:
   dung:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix: { phan: [0, 1, 2, 3, 4] }
@@ -44,4 +44,5 @@ jobs:
           git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"; git add $KHO; git commit -qm "Kho: GaNuNa $ma"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
           TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
-          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 GaNuNa $ma xong: phim dài YouTube + 4 bản 90s. Kho: $url 👉 Xem rồi trả lời: duyet $ma" >/dev/null || true
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 GaNuNa $ma xong (Full HD 1080p): phim dài YouTube + 4 bản 90s. Bản gốc chất lượng cao tải ở kho: $url 👉 Xem rồi trả lời: duyet $ma" >/dev/null || true
+          gh workflow run gui-telegram.yml -f tag="$tag" || true
