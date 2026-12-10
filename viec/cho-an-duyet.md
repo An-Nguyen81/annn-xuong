@@ -10,9 +10,9 @@ An duyệt: đổi `- [ ]` thành `- [x]`.
 - [x] 2026-12-08 | Kênh Phim | Duyệt kịch bản XCG-T02 | Kẹo và chú chó con | Xóm Cảnh Giác Tập 2
 - [x] 2026-12-09 | Kênh Phim | Duyệt & đăng XCG-T02 (phim đã gửi Telegram) | Kẹo và chú chó con | Xóm Cảnh Giác Tập 2
 - [x] 2026-12-09 | Kênh Phim | Duyệt kịch bản XCG-T03 | Shipper gõ cửa | Xóm Cảnh Giác Tập 3
-- [ ] 2026-12-09 | Kênh Phim | Duyệt & đăng XCG-T03 (phim đã gửi Telegram) | Shipper gõ cửa | Xóm Cảnh Giác Tập 3
+- [x] 2026-12-09 | Kênh Phim | Duyệt & đăng XCG-T03 (phim đã gửi Telegram) | Shipper gõ cửa | Xóm Cảnh Giác Tập 3
 - [x] 2026-12-09 | Kênh Phim | Duyệt kịch bản XCG-T04 | Lạc ở siêu thị | Xóm Cảnh Giác Tập 4
-
-
-
-
+- [x] 2026-12-10 | Kênh Phim | Duyệt & đăng XCG-T04 (phim đã gửi Telegram) | Lạc ở siêu thị | Xóm Cảnh Giác Tập 4
+- [x] 2026-12-10 | Kênh Phim | Duyệt kịch bản XCG-T05 | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
+- [x] 2026-12-11 | Kênh Phim | Duyệt & đăng XCG-T05 (phim đã gửi Telegram) | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
+- [ ] 2026-12-11 | Kênh Phim | Duyệt kịch bản XCG-T06 | Con đang ở đâu? | Xóm Cảnh Giác Tập 6

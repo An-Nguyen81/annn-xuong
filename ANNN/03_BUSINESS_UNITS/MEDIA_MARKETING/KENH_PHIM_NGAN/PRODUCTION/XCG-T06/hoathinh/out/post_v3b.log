@@ -1,0 +1,24 @@
+== mux full (đã xong)
+== edl
+ffmpeg -y -v error -ss 5.0 …
+ffmpeg -y -v error -i D:\AI - Agent\n8n-Monica-Roadmap\ANNN\03_BUSINESS_UNITS\MEDIA_MARKETING\KENH_PHIM_NGAN\PRODUCTION\XCG-T01\hoathinh\mix.wav …
+0:00.0  HOOK: bàn tay đeo găng chìa vào
+0:01.8  HOOK: "Chú là bạn thân của mẹ con nè" → "Mẹ con tên gì?" → "chị Mẹ!"
+0:15.3  HOOK: đóng băng + câu hỏi của tập
+0:19.3  nhạc hiệu rút gọn (logo + tên tập)
+0:28.0  bếp → hẻm → bọn gian → Bà 4
+1:58.0  tua thời gian rút gọn
+2:06.0  tan trường → đối chất → phản ứng → rượt → giao người → ba tới
+4:54.0  thẻ 3 điều cần nhớ
+5:12.6  thẻ 113 / 111
+5:22.8  thẻ cuối + Gâu
+tổng 327.0 s
+== mux cut
+mux.sh: note: the audio (327.000000 s) is shorter than the video (327.083333 s); padding it with silence
+/d/AI - Agent/n8n-Monica-Roadmap/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/XCG-T01/hoathinh/../XOM_CANH_GIAC_T01_FINAL.mp4
+    I:         -14.2 LUFS
+    LRA:         8.0 LU
+    Peak:       -1.4 dBFS
+== trailer
+D:\AI - Agent\n8n-Monica-Roadmap\ANNN\03_BUSINESS_UNITS\MEDIA_MARKETING\KENH_PHIM_NGAN\PRODUCTION\XCG-T01\TRAILER_DOC_60S.mp4 56.0 s
+ALL DONE

@@ -1,0 +1,23 @@
+XÓM CẢNH GIÁC – Tập 1 "Chú là bạn của mẹ" — tài sản bên thứ ba dùng trong phim
+
+HÌNH ẢNH
+- Toàn bộ nhân vật, bối cảnh, đạo cụ: vẽ bằng code trong dự án (cast.js, sets.js, main.js). Không dùng ảnh/clip bên ngoài.
+
+PHÔNG CHỮ
+- Baloo 2 — Ek Type. SIL Open Font License 1.1 (fonts/OFL-baloo2.txt). https://github.com/EkType/Baloo2
+- VT323 — Peter Hull. SIL Open Font License 1.1. https://fonts.google.com/specimen/VT323
+
+GIỌNG ĐỌC
+- Microsoft Edge neural TTS qua thư viện edge-tts (LGPL-3.0, https://github.com/rany2/edge-tts):
+  vi-VN-HoaiMyNeural (Mẹ, Bé Nu, Bà 4, Cô Lan), vi-VN-NamMinhNeural (Dẫn truyện, Ba, Hai Mập, Ba Gầy, Chú bảo vệ, Quân Triều Đình, Phụ huynh).
+  Đây là dịch vụ trực tuyến của Microsoft: tự kiểm tra điều khoản sử dụng của Microsoft trước khi dùng thương mại / bật kiếm tiền.
+- Kiểm tra lời thoại: faster-whisper (MIT, https://github.com/SYSTRAN/faster-whisper), mô hình Whisper small/medium (MIT, OpenAI).
+
+NHẠC & HIỆU ỨNG ÂM THANH
+- Nhạc gốc và toàn bộ SFX được tổng hợp bằng code trong dự án (music/score.py, mix.py; dùng hàm tiện ích core/audio/sfx.py của Lemo-Opuscar). Không dùng nhạc/sample bên ngoài.
+
+CÔNG CỤ DỰNG
+- Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar) — xem LICENSE của thư viện.
+- ffmpeg (LGPL/GPL), Node.js + Chromium headless (render khung hình), numpy/scipy/soundfile/soxr/Pillow.
+
+Nội dung kịch bản: SERIES_BIBLE.md + TAP_01_CHU_LA_BAN_CUA_ME.md của kênh. Người phát hành chịu trách nhiệm về tư liệu sử dụng trong phim.

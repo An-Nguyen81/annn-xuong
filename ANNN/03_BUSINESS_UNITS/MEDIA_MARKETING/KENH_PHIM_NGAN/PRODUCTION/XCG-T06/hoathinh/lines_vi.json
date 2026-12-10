@@ -1,0 +1,110 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Cuộc gọi tống tiền giả danh bắt cóc đe dọa phụ huynh… cẩn thận lừa đảo!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s02",
+  "who": "HM",
+  "text": "Muốn con sống thì chuyển ngay năm mươi triệu, cấm báo công an!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "-15Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s02",
+  "who": "MOM",
+  "text": "Mẹ cứu con! Ôi con tôi...",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s03",
+  "who": "TM",
+  "text": "Chiêu này khối phụ huynh mất bình tĩnh chuyển tiền nhanh lắm, tha hồ kiếm lớn!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Đại ca cao kiến quá! Giả giọng khóc lóc thế này ai mà không sợ!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s04",
+  "who": "B4",
+  "text": "Hạnh ơi có chuyện gì mà khóc ngất dữ vậy con?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+12%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s04",
+  "who": "MOM",
+  "text": "Bà ơi chúng nó bắt cóc con tôi rồi! Đòi năm mươi triệu chuộc con!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s05",
+  "who": "B4",
+  "text": "Bình tĩnh con ơi! Bọn lừa đảo bây giờ hay dùng AI giả giọng tống tiền. Gọi điện kiểm tra trường ngay!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s05",
+  "who": "TEA",
+  "text": "Dạ thưa chị Hạnh, bé Nu và bé Gu vẫn đang ngồi tô màu ngoan ngoãn ở lớp mà chị?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s06",
+  "who": "B4",
+  "text": "Alo, tao gọi công an phường tới hốt chúng mày ngay đây, bọn lừa đảo!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s07",
+  "who": "QTD",
+  "text": "Bắt được kẻ gian thì giữ lại giao chú công an, không tự ý đánh người nhé!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s08",
+  "who": "NAR",
+  "text": "Tỉnh táo là thắng – bắt được thì giao chú công an. Ba mẹ hãy nhắc con mỗi ngày nhé!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]

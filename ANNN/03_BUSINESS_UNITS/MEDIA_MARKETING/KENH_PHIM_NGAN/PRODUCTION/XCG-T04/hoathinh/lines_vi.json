@@ -1,0 +1,137 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Người lạ giả dạng ở siêu thị… cẩn thận mất tích!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s02",
+  "who": "NU",
+  "text": "Siêu thị đông quá, nhiều đồ chơi đẹp ghê!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+5%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s02",
+  "who": "GU",
+  "text": "Mẹ dặn rồi mà, không được đi rời tay ba mẹ đâu Nu.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s02",
+  "who": "MH",
+  "text": "Mẹ đang bận chọn rau củ ở đằng kia, con đừng chạy lung tung nhé.",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s03",
+  "who": "TM",
+  "text": "Bọn mình lảng vảng khu đồ chơi đi, thế nào cũng có đứa bé sơ hở.",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-8%",
+  "pitch": "-25Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Đại ca cao kiến quá! Bế xốc lên đòi tiền chuộc hoặc bán luôn!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+18%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s04",
+  "who": "HM",
+  "text": "Nu ơi, mẹ bảo cô ra đón con ra quầy thu ngân gấp kìa, đi theo cô!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s04",
+  "who": "NU",
+  "text": "Cô là ai? Con không quen cô!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s05",
+  "who": "HM",
+  "text": "Cháu nó bướng bỉnh ấy mà!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+8%",
+  "pitch": "+15Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Cứu với! Tôi không quen người này! Đây không phải mẹ tôi!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+20%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s06",
+  "who": "BV",
+  "text": "Khoan đã, dừng lại! Cháu bé nói không quen cô!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s06",
+  "who": "CM",
+  "text": "Ê, đây là bé Nu con nhà chị Hạnh xóm tôi mà! Cô là ai định làm gì cháu?",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+12%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L12",
+  "scene": "s07",
+  "who": "BA4",
+  "text": "Á à, định bắt cóc trẻ con trong siêu thị à!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L13",
+  "scene": "s08",
+  "who": "DT",
+  "text": "Bắt được kẻ gian thì giữ lại giao chú công an, không tự ý đánh người nhé!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L14",
+  "scene": "s09",
+  "who": "NAR",
+  "text": "Bắt được thì giao chú công an. Ba mẹ hãy nhắc con mỗi ngày nhé!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]
