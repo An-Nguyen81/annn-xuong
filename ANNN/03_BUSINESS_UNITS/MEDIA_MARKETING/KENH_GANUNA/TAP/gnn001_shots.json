@@ -1,0 +1,332 @@
+{
+ "refs": {
+  "na": "../NHAN_VAT/na_nu_goc.png",
+  "ga": "../ASSETS/goc/ga_v1.png",
+  "bu": "../ASSETS/goc/phu_bu_v1.png",
+  "muc": "../ASSETS/goc/phu_muc_v1.png"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "refs": [],
+   "khung": "Wide aerial view of a cozy red-tile-roof fishing village by the sea, rice fields, casuarina trees on the sea dike, basket boats on the beach. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "slow drone push-in over the village, leaves swaying, waves rolling, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s02",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) squats in a brick-paved front yard polishing a pink ceramic piggy bank with a kite sticker, dreamy smile. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he rubs the piggy bank lovingly, then hugs it and smiles dreamily, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s03",
+   "refs": [
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) lies flat on a bamboo mat on a porch, fanning herself with a conical hat, sweaty and bored. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she fans herself lazily, sighs, kicks her feet, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s04",
+   "refs": [
+    "na"
+   ],
+   "khung": "Close-up of Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) sitting up suddenly, eyes wide, ears perked, hearing a bell. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she bolts upright, eyes go huge with excitement, hair pigtails bounce, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s05",
+   "refs": [],
+   "khung": "an old Vietnamese ice-cream seller with white mustache, straw hat, white shirt, riding a bicycle with a mint-green wooden ice cream box pedals slowly down a narrow village dirt road between hibiscus hedges, ringing the bell. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the old man pedals forward, rings the bell, smiles warmly, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s06",
+   "refs": [
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) presses her face against a bamboo fence, staring at something off screen with huge hungry eyes, drooling. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she presses closer, swallows hard, licks her lips, eyes sparkle, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s07",
+   "refs": [
+    "bu"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) hands coins to the old ice-cream seller and receives a giant three-scoop ice cream cone; the seller shows the empty box. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the teen grabs the huge ice cream triumphantly, the old man shrugs showing the empty box, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s08",
+   "refs": [
+    "bu"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) smugly licks a giant three-scoop ice cream cone very slowly, one eyebrow raised, on the village road. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he licks the ice cream slowly and smugly, wiggles his eyebrows at the camera, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s09",
+   "refs": [
+    "bu",
+    "na"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) holds a giant ice cream high above his head while Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) jumps trying to reach it. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the little girl hops again and again reaching up, the teen laughs holding it higher, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s10",
+   "refs": [
+    "na"
+   ],
+   "khung": "Close-up of Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) with trembling lip and teary eyes, about to cry. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "her lip quivers, big tears well up, she turns her head toward home, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s11",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Close-up of Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) in the yard, his face turning from happy to furious, eyes narrowed, red angry glow. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "his smile drops, eyes narrow, nostrils flare, dramatic push-in, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s12",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) walks out of a green metal gate in slow motion like an action hero, chickens flapping away, dust rising. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "slow-motion heroic walk toward camera, chickens scatter, ground shakes, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s13",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) blows his whistle and flexes his arm in a heroic stance on the village road. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he blows the whistle with puffed cheeks, flexes, dust swirls around him, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s14",
+   "refs": [
+    "ga",
+    "bu"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) towers over Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) who is much shorter; the teen smirks down at him while licking ice cream. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the teen first trembles then laughs, realizing the boy is shorter, keeps licking, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s15",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) climbs onto the shoulders of Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) to look taller, both wobbling, facing a tall teen. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the girl climbs up, they wobble back and forth trying to look tall, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s16",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) and Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) topple over together onto the dirt road, legs in the air, comic dust cloud. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "they lose balance and fall over comically, dust puffs, they lie dazed, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s17",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) sits holding his pink piggy bank, looking at a kite sticker on it, hesitating. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he looks at the piggy bank, then off screen at his sister, makes a determined face, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s18",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) smashes a pink piggy bank on the brick yard, coins bursting out everywhere. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he lifts and smashes the piggy bank, coins burst and bounce, a chicken pecks one coin, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s19",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) pedals an old bicycle fast along a seaside dike with Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) on the back seat, black dog chasing. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "fast tracking shot, pedaling hard, the girl cheers, the dog runs behind barking, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s20",
+   "refs": [
+    "ga"
+   ],
+   "khung": "On a sandy beach the old ice-cream seller opens his mint-green box showing it empty to Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) who looks shocked. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the old man opens the empty box, the boy's jaw drops, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s21",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) kneels dramatically on the sand, arms up to the sky; Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) pats his shoulder, then runs off with his coins to a cotton candy stall. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the boy wails to the sky, the girl pats him, grabs his coins and runs to buy cotton candy, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s22",
+   "refs": [
+    "bu",
+    "ga"
+   ],
+   "khung": "On the beach Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) with his ice cream challenges Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) to a race, pointing at a basket boat. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the teen points and grins, the chubby boy clenches fists, determined, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s23",
+   "refs": [
+    "ga",
+    "bu"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) and Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) sprint along the beach side by side, sand flying, basket boats in background. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "fast race, sand kicks up, the tall teen pulls ahead with long legs, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s24",
+   "refs": [
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) giggles mischievously holding a small cartoon crab, sneaking it toward a sandal on the beach. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she tiptoes and drops the crab into the teen's sandal, giggling, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s25",
+   "refs": [
+    "bu",
+    "muc"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) hops around wildly with a crab on his toe while Muc (the scruffy black dog from the reference, red collar with bell) leaps up to snatch his ice cream. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the teen dances in pain, the dog leaps, the ice cream flies into the air, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s26",
+   "refs": [],
+   "khung": "A giant three-scoop ice cream cone falling in slow motion toward the sand on a beach. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "slow-motion fall, the ice cream spins and splats onto the sand, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s27",
+   "refs": [
+    "bu",
+    "na"
+   ],
+   "khung": "Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts) sits on the sand crying like a little kid; Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) cries too; a black dog droops its ears. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "both cry with big tears, the dog lowers its ears sadly, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s28",
+   "refs": [
+    "ga"
+   ],
+   "khung": "Close-up of Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) looking at the crying teen with sudden understanding and kindness. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "his face softens, he takes a deep breath and smiles gently, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s29",
+   "refs": [],
+   "khung": "an old Vietnamese ice-cream seller with white mustache, straw hat, white shirt, riding a bicycle with a mint-green wooden ice cream box rides back onto the beach with a full mint-green ice cream box, ringing the bell. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "he pedals in cheerfully, rings the bell, opens the box full of ice cream, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s30",
+   "refs": [
+    "ga",
+    "bu"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) hands an ice cream cone to the crying Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts), who looks surprised. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the boy offers the ice cream, the teen hesitates, then accepts shyly and scratches his head, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s31",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) offers her ice cream cone to Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) who has none, sweet sunset light on the sea dike. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "the girl holds out her ice cream, the boy is touched, leans down, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s32",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) smashes an ice cream cone onto the face of Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace), ice cream dripping, she laughs. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she smashes the ice cream onto his face and runs away giggling, he blinks with ice cream dripping, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s33",
+   "refs": [
+    "ga",
+    "bu"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) with ice cream on his face laughs together with Bu (the tall skinny teen boy from the reference: spiky gel hair, red tank top, dark shorts); a black dog licks his cheek. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "they burst out laughing, the dog licks the ice cream off his cheek, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s34",
+   "refs": [
+    "ga",
+    "na"
+   ],
+   "khung": "Ga (the chubby boy from the reference: spiky black hair, yellow tank top with number 8, denim shorts, camo slides, whistle necklace) carries Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) piggyback walking along the sea dike at sunset, a kite flying in the orange sky. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "slow walk away from camera, the girl waves, kite drifts in the sky, warm sunset, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  },
+  {
+   "id": "s35",
+   "refs": [
+    "na"
+   ],
+   "khung": "Close-up of Na (the little girl from the reference: pigtails with pink ties, white dress with pink flowers and purple ruffle, purple shorts) at sunset winking at the camera with a cheeky grin. 3D Pixar animation film still, warm golden afternoon light, northern Vietnamese coastal village, cinematic composition, 16:9.",
+   "chuyen_dong": "she winks and giggles at the camera, smooth Pixar-style character animation, expressive faces, cinematic camera",
+   "giay": 5
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+name: GaNuNa phim that (GPU Modal - Qwen Image Edit + Wan 2.2)
+on:
+  workflow_dispatch:
+    inputs:
+      kich_ban: { default: 'gnn001_shots.json' }
+      chi: { description: 'Chi dung mot so shot (vd s01,s12), bo trong = tat ca', default: '' }
+permissions: { contents: write, actions: write }
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          [ -n "$MODAL_TOKEN_ID" ] || { echo "CHUA CO MODAL TOKEN"; exit 1; }
+          pip install -q modal && cd $K/_tools && modal run gpu_phim.py --kich-ban ../TAP/${{ inputs.kich_ban }} --ra $GITHUB_WORKSPACE/clip --chi "${{ inputs.chi }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: clip-gpu, path: clip/, retention-days: 14 }
