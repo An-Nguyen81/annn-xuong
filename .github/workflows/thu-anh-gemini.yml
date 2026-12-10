@@ -1,14 +1,33 @@
-name: Thu tao anh (Gemini API / HF)
+name: Thu tao anh (HF Kontext / Pollinations)
 on: { workflow_dispatch: {} }
 jobs:
   thu:
     runs-on: ubuntu-latest
     steps:
-      - env: { K: '${{ secrets.GEMINI_API_KEY }}' }
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client
+      - env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+        continue-on-error: true
         run: |
-          curl -s "https://generativelanguage.googleapis.com/v1beta/models?key=$K&pageSize=200" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(m['name'],m.get('supportedGenerationMethods')) for m in d.get('models',[]) if 'image' in m['name'] or 'imagen' in m['name']];print(d.get('error'))"
-          for M in gemini-2.5-flash-image gemini-3-pro-image-preview gemini-3.1-flash-image-preview; do
-            echo "== $M"
-            curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent?key=$K" -H 'Content-Type: application/json' \
-              -d '{"contents":[{"parts":[{"text":"3D Pixar style cute chubby boy, yellow tank top, waving, white background"}]}]}' | python3 -c "import json,sys;d=json.load(sys.stdin);print(str(d)[:400] if 'error' in d else [list(p.keys()) for c in d.get('candidates',[]) for p in c['content']['parts']])"
-          done
+          mkdir -p ra; curl -sL "https://res.cloudinary.com/riuukp0q/image/upload/w_1024/v1796888047/ganuna/ga_v1.png" -o ga.png
+          python - <<'PY'
+          import os, shutil, time
+          from gradio_client import Client, handle_file
+          for sp in ['black-forest-labs/FLUX.1-Kontext-Dev','Qwen/Qwen-Image-Edit']:
+              try:
+                  t=time.time(); c=Client(sp, token=os.environ['HF_TOKEN'])
+                  print(sp, c.view_api(return_format='dict')['named_endpoints'].keys())
+                  if 'Kontext' in sp:
+                      r=c.predict(input_image=handle_file('ga.png'), prompt='same boy, same outfit, running fast to the right, full body, side view, white background, 3D Pixar style', api_name='/infer')
+                  else:
+                      r=c.predict(image=handle_file('ga.png'), prompt='same boy, same outfit, running fast to the right, full body, side view, white background', api_name='/infer')
+                  p=r[0] if isinstance(r,(list,tuple)) else r
+                  p=p if isinstance(p,str) else p.get('path')
+                  shutil.copy(p, f"ra/{sp.split('/')[0]}.png"); print('OK', sp, round(time.time()-t), 's')
+              except Exception as e: print('LOI', sp, repr(e)[:300])
+          PY
+      - continue-on-error: true
+        run: |
+          curl -sL -m 120 "https://image.pollinations.ai/prompt/3D%20Pixar%20style%20chubby%20Vietnamese%20boy%20yellow%20tank%20top%20number%208%20running%20full%20body?model=flux&width=768&height=1024&nologo=true&seed=7" -o ra/pollinations.jpg; file ra/*; ls -la ra
+      - uses: actions/upload-artifact@v4
+        with: { name: thu-anh, path: ra/ }
