@@ -1,0 +1,9 @@
+name: Do GPU Modal
+on: workflow_dispatch
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q modal && modal run ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/gpu_do.py
