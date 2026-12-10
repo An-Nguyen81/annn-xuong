@@ -6,7 +6,7 @@
 | Nhân vật | Ngoại hình hoạt hình (KHÓA, giữ y hệt mọi tập) | Tính cách / vai |
 |---|---|---|
 | **Na** – nhân vật chính 1, em gái (~3 tuổi) | Theo ảnh `NHAN_VAT/na_nu_goc.png` (bé bên trái): tóc nâu mái bằng, 2 túm buộc thun hồng, mắt nâu rất to, má phúng phính. Váy trắng hoa hồng, nơ hoa + bèo tím chéo ngực, quần short tím, vòng cổ hạt hổ phách. Đi dép nhựa kem. | Quậy, tò mò, nhanh tay, tự tin tuyệt đối. Gây ra mọi rắc rối nhưng hồn nhiên. Hay "troll" anh Ga rồi cười khanh khách. |
-| **Ga** – nhân vật chính 2, anh trai (~8 tuổi) | Cùng phong cách 3D với Na. Bé trai tóc đen ngắn, mặt tròn, mắt một mí híp khi cười, dáng mũm mĩm. Áo ba lỗ vàng in số to, quần jean lửng xanh, dép quai ngang rằn ri. Tư thế quen: khoanh tay/ưỡn ngực đứng chắn trước em. | Vui vẻ, thương em vô điều kiện. CHỈ hiền với Na; với cả thế giới thì cục súc, mặt hầm hầm. Luôn lao ra bảo vệ Na trong mọi vụ quậy (dù Na là thủ phạm), rồi thường bị chính Na troll. |
+| **Ga** – nhân vật chính 2, anh trai (~8 tuổi) | Ảnh chuẩn v1: https://res.cloudinary.com/riuukp0q/image/upload/v1796888047/ganuna/ga_v1.png (tóc đen dựng, mũm mĩm, gồng tay khoe cơ, còi đeo cổ, giọt mồ hôi). Cùng phong cách 3D với Na. Bé trai tóc đen ngắn, mặt tròn, mắt một mí híp khi cười, dáng mũm mĩm. Áo ba lỗ vàng in số to, quần jean lửng xanh, dép quai ngang rằn ri. Tư thế quen: khoanh tay/ưỡn ngực đứng chắn trước em. | Vui vẻ, thương em vô điều kiện. CHỈ hiền với Na; với cả thế giới thì cục súc, mặt hầm hầm. Luôn lao ra bảo vệ Na trong mọi vụ quậy (dù Na là thủ phạm), rồi thường bị chính Na troll. |
 | **Nu** – phụ (bé bên phải ảnh gốc), dùng sau | Áo thun trắng tay vàng in thỏ, ly inox + ống hút xanh. | Điềm tĩnh, ham ăn, nhìn camera phản ứng. |
 
 ### Động lực hài lõi (lặp lại mọi tập)
