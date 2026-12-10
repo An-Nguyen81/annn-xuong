@@ -1,0 +1,33 @@
+# GaNuNa – KIỂM TRA THÀNH PHẨM (QC) – bắt buộc trước khi gửi An duyệt
+Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh báo" ghi vào báo cáo Telegram.
+
+## A. Máy tự kiểm (script, chạy mỗi tập)
+| # | Kiểm | Ngưỡng | Mức |
+|---|---|---|---|
+| A1 | Khung hình | 1080×1920 (9:16) cho tập/teaser; 1920×1080 cho tổng hợp | Chặn |
+| A2 | Độ dài | Tập 60–120s; teaser 10–20s; tổng hợp ≥ 8 phút | Chặn |
+| A3 | Âm lượng | −14 LUFS ±1, đỉnh ≤ −1 dB, không có đoạn câm > 2s | Chặn |
+| A4 | Khung đen/đứng hình | Không có đoạn đen > 0,5s (trừ chuyển cảnh chủ đích), không khung lặp > 1,5s | Chặn |
+| A5 | Nhịp cắt | Trung bình 1,5–3s/cảnh (đo đổi cảnh) | Cảnh báo |
+| A6 | Chữ trên hình | Chỉ câu tâm trạng + logo; đúng chính tả tiếng Việt (so với kịch bản) | Chặn |
+| A7 | Nhân vật nhất quán | So khung có Na/Ga với ảnh chuẩn (mô hình nhìn ảnh chấm 1–10 "đúng nhân vật?") ≥ 8 | Chặn |
+| A8 | Hook | 3s đầu có nhân vật chính + chuyển động rõ | Cảnh báo |
+| A9 | File | MP4 H.264 + AAC, < 200 MB, có ảnh bìa 9:16 và 16:9 | Chặn |
+
+## B. Mắt người/AI xem lại (chấm 20 khung + nghe tiếng)
+1. Câu chuyện đủ 4 nhịp (quậy → Ga doạ → hiền với em → Na troll)? Hiểu được khi tắt tiếng?
+2. Mỗi gag có nhân – quả rõ ràng, có cận mặt phản ứng?
+3. Na, Ga đúng trang phục, đúng tỉ lệ cao thấp, không biến dạng tay/mặt (lỗi AI: 6 ngón, mặt méo, chữ lạ trên áo)?
+4. Bối cảnh đúng Làng Ga Nu Na (mái ngói đỏ, ruộng, vườn, biển), không lẫn cảnh nước ngoài?
+5. Tiếng động khớp hành động (té – "bụp", trượt – "vèo")?
+
+## C. An toàn & chính sách (Chặn)
+- Không bạo lực thật, không máu, không vũ khí thật; Ga chỉ doạ bằng mặt/dáng.
+- Không cảnh trẻ em gặp nguy thật (đuối nước, điện, lửa, độ cao) mà không có người lớn/kết an toàn; không cổ vũ trẻ bắt chước hành vi nguy hiểm.
+- Không chế giễu ngoại hình, khuyết tật, vùng miền.
+- Không logo/thương hiệu/nhân vật/nhạc của người khác; nhạc tự làm (ACE-Step) hoặc thư viện có giấy phép.
+- Bật nhãn "nội dung do AI tạo" khi đăng (Facebook, TikTok, YouTube).
+- Không dùng ảnh thật của trẻ em; chỉ bản hoạt hình.
+
+## D. Kết quả
+Ghi `QC.md` cạnh thành phẩm: điểm từng mục, lỗi, khung lỗi (giây). Telegram: "QC ĐẠT / CẦN SỬA (lý do)". CẦN SỬA → hệ thống tự làm lại shot lỗi (tối đa 2 lần) rồi mới báo An.

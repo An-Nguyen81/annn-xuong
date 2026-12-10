@@ -1,5 +1,6 @@
 # GaNuNa – Kênh kiếm tiền (Facebook Reels + TikTok + YouTube Shorts) – SERIES BIBLE v0.1 (10/12/2026)
 Ưu tiên số 1 của MMO. Xóm Cảnh Giác tạm dừng, làm sau.
+Tài liệu kèm: NOI_DUNG_XUYEN_SUOT.md (nội dung xuyên suốt, mùa 1) · QC_THANH_PHAM.md (kiểm thành phẩm) · TU_LAM_KHONG_CLAUDE.md (An tự làm không cần Claude) · NHAN_VAT/DANH_BA_NHAN_VAT.md
 Ảnh gốc nhân vật (An giao): `NHAN_VAT/na_nu_goc.png`. Công thức viral: `../KENH_PHIM_NGAN/CONG_THUC_HOAT_HINH_VIRAL.md`.
 
 ## 1. Nhân vật (An CHỐT 2 nhân vật chính Na + Ga, 10/12/2026)
@@ -21,6 +22,18 @@ Nhân vật phụ: theo `NHAN_VAT/DANH_BA_NHAN_VAT.md` (chỉ tạo khi kịch b
 
 ### Quy tắc ảnh thật
 - Ảnh chụp thật của các bé chỉ dùng nội bộ làm tham chiếu khi tạo nhân vật hoạt hình, KHÔNG đưa vào repo công khai, không đăng. Kênh chỉ đăng phiên bản hoạt hình 3D.
+
+## 1b. Bối cảnh – LÀNG GA NU NA (An chốt 10/12/2026)
+Làng quê ven biển miền Bắc (cảm hứng vùng quê biển Hải Phòng, tên làng hư cấu). Ảnh chuẩn: https://res.cloudinary.com/riuukp0q/image/upload/v1796889586/ganuna/boi_canh_lang_v1.png
+| Khu | Có gì (đạo cụ cho gag) | Hợp tập |
+|---|---|---|
+| Nhà Ga–Na | Nhà mái ngói đỏ, sân gạch, tường gạch thấp, cổng sắt, giếng, chum nước, xe đạp, chuồng gà vịt | Gag ở nhà, giờ cơm, ngủ trưa |
+| Vườn | Chuối, ổi, rau luống, giàn mướp, bù nhìn, vòi tưới, ao cá nhỏ | Hái trộm ổi, tưới cây, bắt gà |
+| Ruộng | Lúa xanh/vàng theo mùa, bờ đê đất, trâu, cò, ếch, máy cày nhỏ | Thả diều, bắt ếch, mùa gặt |
+| Đê + biển | Đê kè đá, hàng phi lao, bãi cát, thuyền thúng, thuyền gỗ xanh đỏ, sóng, cua còng | Xây lâu đài cát, đẩy thuyền thúng, đào còng |
+| Chợ cá + làng | Sạp cá dù xanh, rổ cá, cân, quán nước chè, trường làng, đình làng | Đi chợ với bà, đám đông, Tết |
+- Thời tiết/mùa: nắng chiều vàng là mặc định; có mưa phùn, gió mùa, bão nhẹ, mùa gặt, Tết, Trung thu → tập theo mùa.
+- Luôn giữ: tông nắng ấm, màu tươi, nhà mái ngói đỏ + biển xanh làm nhận diện kênh.
 
 ## 2. Định dạng tập
 - Không thoại (chỉ tiếng cười bé, "ơ!", "hihi"), tiếng động hoạt hình + nhạc nền vui → xem không cần tiếng, đi mọi nước.
