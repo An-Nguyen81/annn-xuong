@@ -25,7 +25,9 @@ SP_HOM_NAY=$(grep -c "^| $HOM_NAY |" "$KHO" 2>/dev/null || echo 0)
 log "Sản phẩm hôm nay trong kho: $SP_HOM_NAY"
 
 # ===== LÀN NHẠC: viết bài → tạo nhạc → dựng MV =====
-if dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "Dung MV" || dang_chay "MV3D"; then
+if [ -f "$K/DUNG_KENH.md" ]; then
+  log "Kênh nhạc Ga Nu Na ĐÃ DỪNG theo lệnh An (DUNG_KENH.md) – bỏ qua"
+elif dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang_chay "Dung MV" || dang_chay "MV3D"; then
   log "Làn nhạc đang có việc chạy – chờ"
 else
   viec=""

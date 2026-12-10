@@ -5,8 +5,9 @@ name: Tao nhac (ACE-Step) va gui Telegram
 #   3. Tu chay ACE-Step 1.5 tren may Actions (CPU, mien phi, cham)
 # Co nhac -> luu repo -> gui Telegram -> kich hoat dung MV (mv-nhac).
 on:
-  schedule:
-    - cron: '37 */3 * * *'   # 3 tieng/lan: bai nao co song_*.json ma chua co nhac thi tao
+  # schedule DA TAT 10/12/2026: An dung kenh nhac Ga Nu Na
+  # schedule:
+  #   - cron: '37 */3 * * *'   # 3 tieng/lan: bai nao co song_*.json ma chua co nhac thi tao
   workflow_dispatch:
     inputs:
       bai:
