@@ -1,0 +1,34 @@
+name: Tai asset GaNuNa (Cloudinary + Pollinations mien phi)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          A=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/ASSETS; mkdir -p $A/goc $A/nen $A/dao_cu
+          C=https://res.cloudinary.com/riuukp0q/image/upload/w_1400
+          for x in v1796888047/ganuna/ga_v1 v1796888274/ganuna/phu_muc_v1 v1796888301/ganuna/phu_bu_v1 v1796889586/ganuna/boi_canh_lang_v1 v1796894529/ganuna/na_toan_than_v1; do curl -sfL "$C/$x.png" -o "$A/goc/$(basename $x).png"; done
+          S="3D Pixar animated movie still, warm golden afternoon sunlight, vibrant colors, soft shadows, highly detailed, cinematic"
+          N="no people, no characters, no text, no watermark"
+          P() { u=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$2"); for i in 1 2 3; do curl -sfL -m 180 "https://image.pollinations.ai/prompt/$u?model=flux&width=$3&height=$4&nologo=true&seed=$5" -o "$1" && [ $(stat -c%s "$1") -gt 20000 ] && break; sleep 10; done; echo "$1 $(stat -c%s $1 2>/dev/null)"; }
+          P $A/nen/san_nha.jpg "Northern Vietnamese countryside house front yard seen at child eye level: red brick paved yard, old red tile roof house, green metal gate, bamboo fence, big clay water jar, potted plants, chickens. $S. $N" 1344 768 11
+          P $A/nen/duong_lang.jpg "Narrow dirt village road in coastal northern Vietnam at child eye level, hibiscus hedges on both sides, red tile roofs, electric poles, sea glimpse at the end. $S. $N" 1344 768 12
+          P $A/nen/bo_de.jpg "Sea dike in northern Vietnam fishing village at eye level: stone embankment path on top, row of casuarina trees, calm blue sea on one side, green rice fields on the other. $S. $N" 1344 768 13
+          P $A/nen/bai_bien.jpg "Sandy beach of a Vietnamese fishing village at eye level, round bamboo basket boats on the sand, colorful wooden fishing boats, small cotton candy stall with umbrella, gentle waves. $S. $N" 1344 768 14
+          P $A/nen/hoang_hon_de.jpg "Sea dike in a Vietnamese village at sunset, orange purple sky reflected in the sea, silhouettes of casuarina trees, warm nostalgic mood. $S. $N" 1344 768 15
+          P $A/nen/toan_canh.jpg "Aerial wide view of a cozy northern Vietnamese coastal village at noon, rice fields, red tile roof houses, gardens, sea dike, beach with basket boats. $S. $N" 1344 768 16
+          W="isolated on plain white background, 3D Pixar style render, soft studio light, no text"
+          P $A/dao_cu/heo_dat.jpg "A cute pink ceramic piggy bank with a small kite sticker on its side, $W" 768 768 21
+          P $A/dao_cu/heo_vo.jpg "A pink ceramic piggy bank broken into pieces with coins bursting out, $W" 768 768 22
+          P $A/dao_cu/kem_3_tang.jpg "A giant three scoop ice cream cone, pink strawberry, white vanilla, brown chocolate scoops, waffle cone, $W" 768 768 23
+          P $A/dao_cu/thuyen_thung.jpg "A round Vietnamese woven bamboo basket boat, $W" 768 768 24
+          P $A/dao_cu/xe_kem.jpg "An old Vietnamese bicycle carrying a wooden ice cream box painted mint green with a small bell, $W" 768 768 25
+          P $A/dao_cu/ong_tu.jpg "A friendly thin old Vietnamese man about 65 with white mustache, old green pith helmet, faded white shirt, rolled trousers, sandals, standing full body smiling, $W" 768 1024 26
+          P $A/dao_cu/cua.jpg "A small cartoon beach crab with funny big eyes raising its claws, $W" 768 768 27
+          P $A/dao_cu/keo_bong.jpg "A big pink cotton candy on a stick, $W" 768 768 28
+          ls -la $A/*
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add $A; git commit -qm "GaNuNa: asset tap 1" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
