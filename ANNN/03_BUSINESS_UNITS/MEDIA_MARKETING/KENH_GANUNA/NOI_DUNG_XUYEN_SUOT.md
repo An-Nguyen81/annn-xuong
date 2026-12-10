@@ -13,15 +13,18 @@ Người xem mục tiêu: bố mẹ, anh chị 20–45 tuổi (Facebook/TikTok),
 | C. Ngày đặc biệt / theo mùa | 15% | Noel, Tết, Trung thu, mùa gặt, ngày bão, ngày hội làng | Tết: Na đốt pháo giấy, Ga che cả làng |
 | D. Khoảnh khắc ấm (kết mùa) | 15% | Ít gag hơn, nhiều cảm xúc, nhạc nhẹ; giữ chân người xem, tăng chia sẻ | Ga cõng Na ngủ quên trên đê lúc hoàng hôn |
 
-## 3. Định dạng & nhịp đăng
-- **Tập chính** 60–120s, 6–10 gag, không thoại. 1 tập/ngày (giới hạn lượt tạo clip miễn phí); khi có ngân sách: 2 tập/ngày.
-- **Teaser** 10–20s cắt từ tập (cú troll cuối) đăng trước 3 tiếng.
-- **Tổng hợp** mỗi Chủ nhật: gộp 5–7 tập thành 8–12 phút (YouTube + Facebook video dài, giờ xem cao).
-- **Ảnh tĩnh** 1/ngày cho Facebook (khoảnh khắc hài + câu caption hỏi khán giả) – Facebook trả tiền cả ảnh.
-- Giờ đăng gợi ý (giờ VN): 11:30 và 19:30; tổng hợp Chủ nhật 9:00.
-- Đặt tên: "GaNuNa #<số tập> | <tình huống> 😂" + câu tâm trạng cố định trên video.
+## 3. Định dạng & nhịp đăng (An chốt 10/12/2026: PHIM DÀI, NỘI DUNG SÂU)
+- **Tập chính 5–8 phút** (16:9 cho Facebook video dài/YouTube + bản 9:16), có cốt truyện trọn vẹn 3 hồi, không thoại hoặc rất ít tiếng (tiếng cười, "ơ", "hihi"):
+  - Hồi 1 (0–1:30): mở bằng cú hook hài; thiết lập mong muốn của Na hoặc Ga trong ngày (VD Na muốn có kem, Ga muốn được làm "anh hùng của làng").
+  - Hồi 2 (1:30–5:00): 3 chặng leo thang, mỗi chặng 3–4 gag nhân–quả; Ga bảo vệ em trước "thế giới" (Bự, chó Mực, ngỗng, sóng biển…); điểm thấp nhất: một sự cố thật (Na lạc, mưa bão, mất đồ quý) – Ga cục súc không giải quyết được.
+  - Hồi 3 (5:00–7:30): giải quyết bằng tình anh em (Na dùng chính trò quậy để cứu anh, hoặc Ga hy sinh món mình thích); cú troll nhẹ cuối; cảnh ấm kết.
+  - Thông điệp sâu, thể hiện bằng hình, không giảng: tình anh em, chia sẻ, dũng cảm, xin lỗi, thương người già, bảo vệ thiên nhiên làng biển.
+- **Cắt từ mỗi tập dài:** 3–4 Reels/Shorts 30–60s (gag hay nhất) + teaser → kéo người xem về tập dài.
+- **Tổng hợp** Chủ nhật: gộp 3–4 tập thành 20–30 phút (giờ xem cao).
+- Nhịp: 1 tập dài/ngày khi dây chuyền ổn định (tối thiểu 4 tập/tuần) + Reels mỗi ngày.
+- Đặt tên: "GaNuNa Tập <số> | <tên tập>" + câu tâm trạng cố định trên bản 9:16.
 
-## 4. Mùa 1 (12/2026 – 02/2027): "Mùa đông ở Làng Ga Nu Na" – 60 tập
+## 4. Mùa 1 (12/2026 – 02/2027): "Mùa đông ở Làng Ga Nu Na" – 40 tập dài
 | Tuần | Chủ đề | Mốc |
 |---|---|---|
 | 1 (10–16/12) | Giới thiệu: Na, Ga, chó Mực, Bự, làng biển | Tập 1: "Cây kem của Bự" |

@@ -35,7 +35,7 @@ Làng quê ven biển miền Bắc (cảm hứng vùng quê biển Hải Phòng,
 - Thời tiết/mùa: nắng chiều vàng là mặc định; có mưa phùn, gió mùa, bão nhẹ, mùa gặt, Tết, Trung thu → tập theo mùa.
 - Luôn giữ: tông nắng ấm, màu tươi, nhà mái ngói đỏ + biển xanh làm nhận diện kênh.
 
-## 2. Định dạng tập
+## 2. Định dạng tập (CẬP NHẬT 10/12: tập chính dài 5–8 phút, 3 hồi, nội dung sâu – xem NOI_DUNG_XUYEN_SUOT.md mục 3; phần dưới áp dụng cho Reels cắt ra)
 - Không thoại (chỉ tiếng cười bé, "ơ!", "hihi"), tiếng động hoạt hình + nhạc nền vui → xem không cần tiếng, đi mọi nước.
 - 60–120s/tập, 6–10 gag nhân–quả bằng đồ vật trong nhà/xóm Việt (bánh, kem, vòi nước, quạt, nồi cơm, xe đạp, chó mèo hàng xóm), cắt 1,5–3s/cảnh, cận mặt phản ứng mỗi 2–3 cảnh, kết bằng "đảo vị thế" hoặc ôm nhau cười.
 - Bản 9:16 cho Reels/TikTok/Shorts; câu tâm trạng cố định trên đầu nhắm người lớn ("Con gái nhà ai mà quậy vậy trời 😂", "Ai có con như này giơ tay"); logo GaNuNa.

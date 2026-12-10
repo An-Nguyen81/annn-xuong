@@ -5,7 +5,7 @@ Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh b
 | # | Kiểm | Ngưỡng | Mức |
 |---|---|---|---|
 | A1 | Khung hình | 1080×1920 (9:16) cho tập/teaser; 1920×1080 cho tổng hợp | Chặn |
-| A2 | Độ dài | Tập 60–120s; teaser 10–20s; tổng hợp ≥ 8 phút | Chặn |
+| A2 | Độ dài | Tập chính 5–8 phút; Reels cắt 30–60s; teaser 10–20s; tổng hợp 20–30 phút | Chặn |
 | A3 | Âm lượng | −14 LUFS ±1, đỉnh ≤ −1 dB, không có đoạn câm > 2s | Chặn |
 | A4 | Khung đen/đứng hình | Không có đoạn đen > 0,5s (trừ chuyển cảnh chủ đích), không khung lặp > 1,5s | Chặn |
 | A5 | Nhịp cắt | Trung bình 1,5–3s/cảnh (đo đổi cảnh) | Cảnh báo |
@@ -15,7 +15,7 @@ Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh b
 | A9 | File | MP4 H.264 + AAC, < 200 MB, có ảnh bìa 9:16 và 16:9 | Chặn |
 
 ## B. Mắt người/AI xem lại (chấm 20 khung + nghe tiếng)
-1. Câu chuyện đủ 4 nhịp (quậy → Ga doạ → hiền với em → Na troll)? Hiểu được khi tắt tiếng?
+1. Tập dài đủ 3 hồi (mong muốn → 3 chặng leo thang + sự cố → giải quyết bằng tình anh em) và thông điệp rõ bằng hình? Mỗi chặng đủ 4 nhịp (quậy → Ga doạ → hiền với em → Na troll)? Hiểu được khi tắt tiếng?
 2. Mỗi gag có nhân – quả rõ ràng, có cận mặt phản ứng?
 3. Na, Ga đúng trang phục, đúng tỉ lệ cao thấp, không biến dạng tay/mặt (lỗi AI: 6 ngón, mặt méo, chữ lạ trên áo)?
 4. Bối cảnh đúng Làng Ga Nu Na (mái ngói đỏ, ruộng, vườn, biển), không lẫn cảnh nước ngoài?

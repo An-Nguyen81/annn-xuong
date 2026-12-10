@@ -1,0 +1,18 @@
+name: Lay anh GaNuNa (Cloudinary -> repo)
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  lay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          D=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/ASSETS/goc; mkdir -p $D
+          B=https://res.cloudinary.com/riuukp0q/image/upload
+          for x in v1796888047/ganuna/ga_v1 v1796888274/ganuna/phu_muc_v1 v1796888301/ganuna/phu_bu_v1 v1796889586/ganuna/boi_canh_lang_v1 v1796889948/ganuna/page_avatar_v1 v1796889984/ganuna/page_cover_v1; do
+            curl -sfL "$B/w_1600/$x.png" -o "$D/$(basename $x).png"; done
+          ls -la $D
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add $D; git commit -qm "GaNuNa: anh goc tu Cloudinary" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
