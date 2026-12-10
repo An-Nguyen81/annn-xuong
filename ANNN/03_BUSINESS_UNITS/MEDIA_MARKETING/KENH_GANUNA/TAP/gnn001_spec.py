@@ -69,7 +69,7 @@ s16 = shot(8, 'duong_lang', [a('ga', .32, GA, 'fall', fall_rot=95, **{'to': 8}),
 s17 = shot(12, 'san_nha', [a('ga', .4, GA * 1.2, 'idle', y=1.05)], [p('heo_dat', .55, .24, y=.85)],
            [fx('bubble', on='ga', prop='kem_3_tang', dx=.6, dy=.0, **{'from': 6, 'to': 11})], [('sad', 2), ('ting', 6)], music='am', cam={'zoom': [1.0, 1.2]})
 s18 = shot(8, 'san_nha', [a('ga', .4, GA, 'menace', **{'to': 2.2}), a('ga', .4, GA, 'laugh', **{'from': 2.2})],
-           [p('heo_dat', .58, .18, y=.9, **{'to': 2.2}), p('heo_vo', .58, .18, y=.93, **{'from': 2.2})],
+           [p('heo_dat', .58, .18, y=.9, **{'to': 2.2}), p('heo_vo', .6, .14, y=.95, rot=95, alpha=.85, **{'from': 2.2})],
            [fx('coins', on='heo_vo', dy=.3, **{'from': 2.2, 'to': 4.5}), fx('flash', **{'from': 2.2, 'to': 2.6})], [('whoosh', 1.6), ('crash', 2.2), ('coins', 2.3)], music='duoi',
            cam={'shake': [2.2, 3.0, 1.5]})
 s19 = shot(15, 'bo_de', [a('ga', [-.3, 1.3], GA, 'run', speed=1.3), a('na', [-.38, 1.22], NA, 'bounce', y=F - .18), a('muc', [-.7, 1.1], MUC, 'run', speed=1.6, **{'from': 4})],
@@ -125,7 +125,8 @@ spec = {
         'muc': {'img': 'goc/phu_muc_v1.png', 'rig': {'eyes': [[.21, .29, .02], [.36, .29, .02]]}},
         'tu': {'img': 'dao_cu/ong_tu.jpg', 'rig': {}},
     },
-    'props': {k: f'dao_cu/{k}.jpg' for k in ('heo_dat', 'heo_vo', 'kem_3_tang', 'thuyen_thung', 'xe_kem', 'cua', 'keo_bong')},
+    'props': dict({k: f'dao_cu/{k}.jpg' for k in ('heo_dat', 'kem_3_tang', 'thuyen_thung', 'xe_kem', 'cua', 'keo_bong')}, heo_vo='dao_cu/heo_dat.jpg'),
+    'crop': dict({k: [0, 0, 1, .91] for k in ('heo_dat', 'heo_vo', 'kem_3_tang', 'thuyen_thung', 'xe_kem', 'cua', 'keo_bong', 'tu')}),
     'hook': [[s13, 1.5, 2.5], [s25, 4.5, 2.5], [s18, 1.6, 2.4], [s32, 2.5, 2.6]],
     'hook_text': 'Ai ăn được cây kem cuối cùng?',
     'shots': S,

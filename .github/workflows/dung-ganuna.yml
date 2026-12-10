@@ -1,0 +1,47 @@
+name: Dung phim GaNuNa (cat dan 3D, mien phi)
+run-name: "GaNuNa: ${{ inputs.tap }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tap: { description: 'File kich ban may (json) trong KENH_GANUNA/TAP', required: true, default: 'gnn001.json' }
+concurrency: { group: dung-ganuna, cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { phan: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q "rembg[cpu]" pillow numpy
+      - run: python $K/_tools/gnn_dung.py "$K/TAP/${{ inputs.tap }}" ra --phan ${{ matrix.phan }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "gnn-${{ matrix.phan }}", path: "ra/*.mp4", retention-days: 7 }
+  kho:
+    needs: dung
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "gnn-*", path: kq, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ls -la kq; ma=$(basename "${{ inputs.tap }}" .json | tr a-z A-Z); tag="kho-$ma-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
+          cd kq; for f in *.mp4; do mv "$f" "${ma}_$f"; done; cd ..
+          gh release create "$tag" kq/*.mp4 --title "GaNuNa – $ma" --notes "Phim dai YouTube (16:9) + cac ban 90s (9:16) Reels/TikTok/IG/X/Shorts"
+          url="${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"
+          KHO=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          echo "| $(TZ=Asia/Ho_Chi_Minh date '+%F') | GaNuNa | $ma | $(ls kq | tr '\n' ' ') | [tải]($url) | chưa đăng |" >> $KHO
+          git config user.name "Kho (Actions)"; git config user.email "actions@users.noreply.github.com"; git add $KHO; git commit -qm "Kho: GaNuNa $ma"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=🎬 GaNuNa $ma xong: phim dài YouTube + 4 bản 90s. Kho: $url 👉 Xem rồi trả lời: duyet $ma" >/dev/null || true

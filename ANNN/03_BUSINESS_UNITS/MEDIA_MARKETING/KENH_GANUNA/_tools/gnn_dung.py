@@ -375,6 +375,10 @@ def noise(d, lp=None):
     return x
 
 
+def dat(x, off, n):
+    o = np.zeros(n); off = int(off * SR); k = max(0, min(len(x), n - off)); o[off:off + k] = x[:k]; return o
+
+
 SFX = {
     'boing': lambda: osc(lambda t: 220 + 500 * np.abs(np.sin(t * 30)) * np.exp(-t * 4), .45, 'tri') * env(int(.45 * SR), r=5),
     'thud': lambda: osc(lambda t: 90 * np.exp(-t * 8) + 40, .35) * env(int(.35 * SR), r=10) * 1.4 + noise(.35, 400) * env(int(.35 * SR), r=18) * .6,
@@ -382,7 +386,7 @@ SFX = {
     'ting': lambda: (osc(1568, 1.0) + .6 * osc(2349, 1.0) + .3 * osc(3136, 1.0)) * env(int(1.0 * SR), r=4) * .4,
     'bell': lambda: sum(osc(f, .9) * env(int(.9 * SR), r=5) for f in (1318, 1760, 2637)) * .25,
     'bark': lambda: np.concatenate([osc(lambda t: 520 - 300 * t, .14, 'sq') * env(int(.14 * SR), r=12) * .7, np.zeros(int(.08 * SR)), osc(lambda t: 500 - 300 * t, .14, 'sq') * env(int(.14 * SR), r=12) * .7]),
-    'coins': lambda: sum(np.pad(osc(random.uniform(2500, 4200), .25) * env(int(.25 * SR), r=14), (int(i * .05 * SR), 0))[:int(1.2 * SR)] for i in range(14)) * .25,
+    'coins': lambda: sum(dat(osc(random.uniform(2500, 4200), .25) * env(int(.25 * SR), r=14), i * .05, int(1.2 * SR)) for i in range(14)) * .25,
     'crash': lambda: noise(.7) * env(int(.7 * SR), r=6) * .7 + osc(150, .7) * env(int(.7 * SR), r=9) * .5,
     'slurp': lambda: noise(.6, 900) * (0.5 + .5 * np.sin(np.linspace(0, 30, int(.6 * SR)))) * .5,
     'gulp': lambda: osc(lambda t: 300 - 200 * t, .25) * env(int(.25 * SR), r=10) * .8,
@@ -392,7 +396,7 @@ SFX = {
     'wave': lambda: noise(2.5, 300) * np.sin(np.linspace(0, np.pi, int(2.5 * SR))) * .6,
     'pinch': lambda: np.concatenate([osc(2400, .05, 'sq') * env(int(.05 * SR), r=60), np.zeros(int(.06 * SR)), osc(2600, .05, 'sq') * env(int(.05 * SR), r=60)]) * .6,
     'sad': lambda: osc(lambda t: 400 - 150 * t, 1.2, 'tri') * env(int(1.2 * SR), r=1.5) * .4,
-    'tada': lambda: sum(np.pad(osc(f, .6, 'tri') * env(int(.6 * SR), r=3), (int(i * .12 * SR), 0))[:int(1.0 * SR)] for i, f in enumerate((523, 659, 784, 1047))) * .35,
+    'tada': lambda: sum(dat(osc(f, .6, 'tri') * env(int(.6 * SR), r=3), i * .12, int(1.2 * SR)) for i, f in enumerate((523, 659, 784, 1047))) * .35,
 }
 
 NOTE = lambda n: 440 * 2 ** ((n - 69) / 12)
@@ -475,8 +479,12 @@ if hook_shots:
     hook_shots.append({'dur': 1.6, 'bg': SPEC.get('logo_bg', shots[0]['bg']), 'music': None, 'sfx': [['tada', 0]], 'fade_out': .3,
                        'fx': [{'type': 'text', 'text': 'GaNuNa', 'y': .38, 'size': .16}], 'tone': [255, 200, 120]})
 phan = SPEC.get('only')
+for i, x in enumerate(sys.argv):
+    if x == '--phan': phan = [int(sys.argv[i + 1])]
+import re
+BO_EMOJI = lambda x: re.sub(r'[^\w\s.,!?…–\-/()%]', '', x).strip()
 ket = []
-if not phan:
+if not phan or 0 in phan:
     ket.append(dung_doan(hook_shots + shots, 'tap_16x9'))
     print('XONG tap', ket[-1])
 # Bản 90s 9:16: mỗi phần = khoảng shot, có hook 3s
@@ -488,8 +496,8 @@ for i, pt in enumerate(SPEC.get('parts', []), 1):
     h['sfx'] = [[x, y - ht] for x, y in h.get('sfx', []) if ht <= y < ht + hd]
     v = dung_doan([h] + seg, f'phan{i}_16x9')
     out = os.path.join(RA, f'phan{i}_9x16.mp4')
-    cap = pt.get('caption', SPEC.get('caption_916', ''))
-    tag = f"Phần {i}/{len(SPEC['parts'])} – {SPEC['title']}"
+    cap = BO_EMOJI(pt.get('caption', SPEC.get('caption_916', '')))
+    tag = BO_EMOJI(f"Phần {i}/{len(SPEC['parts'])} – {SPEC['title']}")
     vf = (f"scale=1080:-2,pad=1080:1920:0:(1920-ih)/2:black,"
           f"drawtext=fontfile='{FONT}':text='{cap}':fontcolor=white:fontsize=64:borderw=4:bordercolor=black:x=(w-tw)/2:y=330,"
           f"drawtext=fontfile='{FONT}':text='{tag}':fontcolor=0xFFE03C:fontsize=46:borderw=3:bordercolor=black:x=(w-tw)/2:y=1500,"

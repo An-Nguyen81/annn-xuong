@@ -75,12 +75,62 @@
  },
  "props": {
   "heo_dat": "dao_cu/heo_dat.jpg",
-  "heo_vo": "dao_cu/heo_vo.jpg",
   "kem_3_tang": "dao_cu/kem_3_tang.jpg",
   "thuyen_thung": "dao_cu/thuyen_thung.jpg",
   "xe_kem": "dao_cu/xe_kem.jpg",
   "cua": "dao_cu/cua.jpg",
-  "keo_bong": "dao_cu/keo_bong.jpg"
+  "keo_bong": "dao_cu/keo_bong.jpg",
+  "heo_vo": "dao_cu/heo_dat.jpg"
+ },
+ "crop": {
+  "heo_dat": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "heo_vo": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "kem_3_tang": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "thuyen_thung": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "xe_kem": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "cua": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "keo_bong": [
+   0,
+   0,
+   1,
+   0.91
+  ],
+  "tu": [
+   0,
+   0,
+   1,
+   0.91
+  ]
  },
  "hook": [
   [
@@ -1073,9 +1123,11 @@
     },
     {
      "id": "heo_vo",
-     "x": 0.58,
-     "y": 0.93,
-     "s": 0.18,
+     "x": 0.6,
+     "y": 0.95,
+     "s": 0.14,
+     "rot": 95,
+     "alpha": 0.85,
      "from": 2.2
     }
    ],
