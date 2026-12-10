@@ -1,0 +1,14 @@
+name: Thu tao anh (Gemini API / HF)
+on: { workflow_dispatch: {} }
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { K: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          curl -s "https://generativelanguage.googleapis.com/v1beta/models?key=$K&pageSize=200" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(m['name'],m.get('supportedGenerationMethods')) for m in d.get('models',[]) if 'image' in m['name'] or 'imagen' in m['name']];print(d.get('error'))"
+          for M in gemini-2.5-flash-image gemini-3-pro-image-preview gemini-3.1-flash-image-preview; do
+            echo "== $M"
+            curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent?key=$K" -H 'Content-Type: application/json' \
+              -d '{"contents":[{"parts":[{"text":"3D Pixar style cute chubby boy, yellow tank top, waving, white background"}]}]}' | python3 -c "import json,sys;d=json.load(sys.stdin);print(str(d)[:400] if 'error' in d else [list(p.keys()) for c in d.get('candidates',[]) for p in c['content']['parts']])"
+          done

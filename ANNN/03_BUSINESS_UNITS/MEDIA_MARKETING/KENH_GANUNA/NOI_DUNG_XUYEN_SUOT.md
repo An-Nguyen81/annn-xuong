@@ -15,8 +15,8 @@ Người xem mục tiêu: bố mẹ, anh chị 20–45 tuổi (Facebook/TikTok),
 
 ## 3. Định dạng & nhịp đăng (An chốt 10/12/2026: PHIM DÀI, NỘI DUNG SÂU)
 - **Tập chính 5–8 phút** (16:9 cho Facebook video dài/YouTube + bản 9:16), có cốt truyện trọn vẹn 3 hồi, không thoại hoặc rất ít tiếng (tiếng cười, "ơ", "hihi"):
-  - **HOOK ĐẦU TẬP 20–40s (bắt buộc, An chốt):** cắt sẵn 3–5 khoảnh khắc đỉnh nhất của chính tập (cú troll, Ga sát khí, sự cố) dồn dập 2–4s/cảnh + 1 câu hỏi gợi tò mò trên màn hình ("Chuyện gì đã xảy ra với cây kem?") → logo GaNuNa 2s → vào truyện. Hệ thống tự dựng hook từ timeline (như bản cắt "giữ chân" của Xóm Cảnh Giác).
-  - Hồi 1 (0:40–1:30): thiết lập mong muốn của Na hoặc Ga trong ngày (VD Na muốn có kem, Ga muốn được làm "anh hùng của làng").
+  - **HOOK ĐẦU TẬP 10s (bắt buộc, An chốt 10/12):** 3–4 khoảnh khắc đỉnh nhất của chính tập (cú troll, Ga sát khí, sự cố) dồn dập 2–3s/cảnh + 1 câu hỏi gợi tò mò trên màn hình ("Chuyện gì đã xảy ra với cây kem?") → logo GaNuNa 2s → vào truyện. Hệ thống tự dựng hook từ timeline (như bản cắt "giữ chân" của Xóm Cảnh Giác).
+  - Hồi 1 (0:12–1:30): thiết lập mong muốn của Na hoặc Ga trong ngày (VD Na muốn có kem, Ga muốn được làm "anh hùng của làng").
   - Hồi 2 (1:30–5:00): 3 chặng leo thang, mỗi chặng 3–4 gag nhân–quả; Ga bảo vệ em trước "thế giới" (Bự, chó Mực, ngỗng, sóng biển…); điểm thấp nhất: một sự cố thật (Na lạc, mưa bão, mất đồ quý) – Ga cục súc không giải quyết được.
   - Hồi 3 (5:00–7:30): giải quyết bằng tình anh em (Na dùng chính trò quậy để cứu anh, hoặc Ga hy sinh món mình thích); cú troll nhẹ cuối; cảnh ấm kết.
   - Thông điệp sâu, thể hiện bằng hình, không giảng: tình anh em, chia sẻ, dũng cảm, xin lỗi, thương người già, bảo vệ thiên nhiên làng biển.
