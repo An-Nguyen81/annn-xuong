@@ -1,0 +1,2337 @@
+{
+ "title": "Cây Kem Của Bự",
+ "cast": {
+  "ga": {
+   "img": "goc/ga_v1.png",
+   "rig": {
+    "neck": 0.3,
+    "eyes": [
+     [
+      0.4,
+      0.215,
+      0.022
+     ],
+     [
+      0.62,
+      0.215,
+      0.022
+     ]
+    ],
+    "mouth": [
+     0.5,
+     0.255,
+     0.09
+    ]
+   }
+  },
+  "na": {
+   "img": "goc/na_toan_than_v1.png",
+   "rig": {}
+  },
+  "bu": {
+   "img": "goc/phu_bu_v1.png",
+   "rig": {
+    "neck": 0.25,
+    "eyes": [
+     [
+      0.45,
+      0.165,
+      0.012
+     ],
+     [
+      0.57,
+      0.165,
+      0.012
+     ]
+    ],
+    "mouth": [
+     0.51,
+     0.2,
+     0.06
+    ]
+   }
+  },
+  "muc": {
+   "img": "goc/phu_muc_v1.png",
+   "rig": {
+    "eyes": [
+     [
+      0.21,
+      0.29,
+      0.02
+     ],
+     [
+      0.36,
+      0.29,
+      0.02
+     ]
+    ]
+   }
+  },
+  "tu": {
+   "img": "dao_cu/ong_tu.jpg",
+   "rig": {}
+  }
+ },
+ "props": {
+  "heo_dat": "dao_cu/heo_dat.jpg",
+  "heo_vo": "dao_cu/heo_vo.jpg",
+  "kem_3_tang": "dao_cu/kem_3_tang.jpg",
+  "thuyen_thung": "dao_cu/thuyen_thung.jpg",
+  "xe_kem": "dao_cu/xe_kem.jpg",
+  "cua": "dao_cu/cua.jpg",
+  "keo_bong": "dao_cu/keo_bong.jpg"
+ },
+ "hook": [
+  [
+   12,
+   1.5,
+   2.5
+  ],
+  [
+   24,
+   4.5,
+   2.5
+  ],
+  [
+   17,
+   1.6,
+   2.4
+  ],
+  [
+   31,
+   2.5,
+   2.6
+  ]
+ ],
+ "hook_text": "Ai ăn được cây kem cuối cùng?",
+ "shots": [
+  {
+   "dur": 6,
+   "bg": "toan_canh",
+   "actors": [],
+   "props": [],
+   "fx": [],
+   "sfx": [
+    [
+     "wave",
+     0.5
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "panx": [
+     -0.3,
+     0.2
+    ]
+   },
+   "fade_in": 0.6
+  },
+  {
+   "dur": 9,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.45,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "idle",
+     "face": {
+      "blush": 1
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "heo_dat",
+     "x": 0.62,
+     "y": 0.93,
+     "s": 0.22
+    }
+   ],
+   "fx": [
+    {
+     "type": "bubble",
+     "on": "ga",
+     "prop": "kem_3_tang",
+     "dx": 0.5,
+     "dy": 0.0,
+     "from": 0,
+     "to": 0
+    },
+    {
+     "type": "hearts",
+     "on": "heo_dat",
+     "dy": 0.0,
+     "from": 3,
+     "to": 8
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     3
+    ],
+    [
+     "ting",
+     6
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "zoom": [
+     1.05,
+     1.2
+    ]
+   }
+  },
+  {
+   "dur": 6,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.5,
+     "y": 0.98,
+     "s": 0.4,
+     "act": "idle",
+     "rot": -80,
+     "face": {
+      "closed": 1
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "na",
+     "dx": 0.3,
+     "dy": 0.1
+    },
+    {
+     "type": "zzz",
+     "on": "na",
+     "dx": 0.6,
+     "dy": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     1
+    ],
+    [
+     "whoosh",
+     3
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "zoom": 1.3,
+    "pany": 0.2
+   }
+  },
+  {
+   "dur": 4,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "jump",
+     "face": {
+      "mouth": "o"
+     },
+     "from": 1.0
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "shock",
+     "on": "na",
+     "dy": 0.0,
+     "from": 1.0,
+     "to": 2.5
+    },
+    {
+     "type": "flash",
+     "from": 1.0,
+     "to": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.2
+    ],
+    [
+     "bell",
+     0.7
+    ],
+    [
+     "boing",
+     1.0
+    ]
+   ],
+   "cam": {
+    "zoom": [
+     1.2,
+     1.4
+    ]
+   }
+  },
+  {
+   "dur": 7,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "tu",
+     "x": [
+      1.2,
+      0.55
+     ],
+     "y": 0.95,
+     "s": 0.8,
+     "act": "walk",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "sfx": [
+    [
+     "bell",
+     0.5
+    ],
+    [
+     "bell",
+     2.5
+    ],
+    [
+     "bell",
+     4.5
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "zoom": 1.05
+   }
+  },
+  {
+   "dur": 6,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.5,
+     "y": 1.05,
+     "s": 0.5599999999999999,
+     "act": "idle",
+     "face": {
+      "mouth": "o"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "bubble",
+     "on": "na",
+     "prop": "kem_3_tang",
+     "dx": 0.6,
+     "dy": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "gulp",
+     2.0
+    ],
+    [
+     "gulp",
+     4.0
+    ]
+   ],
+   "cam": {
+    "zoom": [
+     1.3,
+     1.5
+    ],
+    "pany": [
+     0.1,
+     0.15
+    ]
+   }
+  },
+  {
+   "dur": 11,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "tu",
+     "x": 0.65,
+     "y": 0.95,
+     "s": 0.8,
+     "act": "idle",
+     "flip": true
+    },
+    {
+     "id": "bu",
+     "x": [
+      -0.2,
+      0.38
+     ],
+     "y": 0.95,
+     "s": 0.78,
+     "act": "walk",
+     "to": 4
+    },
+    {
+     "id": "bu",
+     "x": 0.38,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "idle",
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 4
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.38,
+     "y": 0.62,
+     "s": 0.14,
+     "from": 5
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "on": "kem_3_tang",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "type": "sad",
+     "from": 99
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.5
+    ],
+    [
+     "coins",
+     4.2
+    ],
+    [
+     "tada",
+     5
+    ],
+    [
+     "sad",
+     8.5
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 8,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "bu",
+     "x": 0.62,
+     "y": 1.05,
+     "s": 0.9359999999999999,
+     "act": "bounce",
+     "face": {
+      "mouth": "smile"
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.7,
+     "y": 0.55,
+     "s": 0.17
+    }
+   ],
+   "fx": [],
+   "sfx": [
+    [
+     "slurp",
+     1.0
+    ],
+    [
+     "slurp",
+     3.5
+    ],
+    [
+     "slurp",
+     6.0
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "zoom": 1.15
+   }
+  },
+  {
+   "dur": 10,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "bu",
+     "x": 0.62,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "face": {
+      "mouth": "smile"
+     }
+    },
+    {
+     "id": "na",
+     "x": 0.36,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "jump",
+     "face": {
+      "mouth": "o"
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.66,
+     "y": 0.2,
+     "s": 0.14
+    }
+   ],
+   "fx": [],
+   "sfx": [
+    [
+     "boing",
+     1
+    ],
+    [
+     "boing",
+     2.2
+    ],
+    [
+     "boing",
+     3.4
+    ],
+    [
+     "boing",
+     4.6
+    ],
+    [
+     "boing",
+     5.8
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 6,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.5,
+     "y": 1.08,
+     "s": 0.6400000000000001,
+     "act": "cry",
+     "face": {
+      "mouth": "o"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "tears",
+     "on": "na",
+     "dy": 0.25,
+     "from": 1.5
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     1.0
+    ]
+   ],
+   "music": "buon",
+   "cam": {
+    "zoom": 1.2
+   }
+  },
+  {
+   "dur": 5,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.5,
+     "y": 1.15,
+     "s": 0.9299999999999999,
+     "act": "menace",
+     "face": {}
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "anger",
+     "on": "ga",
+     "dx": 0.75,
+     "dy": 0.05,
+     "from": 1.5
+    },
+    {
+     "type": "vignette",
+     "from": 1.5
+    }
+   ],
+   "sfx": [
+    [
+     "drum",
+     1.5
+    ],
+    [
+     "drum",
+     2.5
+    ],
+    [
+     "drum",
+     3.5
+    ]
+   ],
+   "music": "trum",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.25
+    ]
+   }
+  },
+  {
+   "dur": 8,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "ga",
+     "x": [
+      -0.2,
+      0.3
+     ],
+     "y": 0.95,
+     "s": 0.62,
+     "act": "walk",
+     "speed": 0.5,
+     "to": 5
+    },
+    {
+     "id": "ga",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "land",
+     "from": 5
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "idle",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.66,
+     "y": 0.42,
+     "s": 0.12
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "on": "ga",
+     "dy": 0.95,
+     "from": 0,
+     "to": 8
+    },
+    {
+     "type": "vignette"
+    }
+   ],
+   "sfx": [
+    [
+     "drum",
+     0.5
+    ],
+    [
+     "drum",
+     1.7
+    ],
+    [
+     "drum",
+     2.9
+    ],
+    [
+     "drum",
+     4.1
+    ],
+    [
+     "thud",
+     5
+    ]
+   ],
+   "music": "trum",
+   "cam": {
+    "shake": [
+     0,
+     6,
+     1.0
+    ]
+   }
+  },
+  {
+   "dur": 6,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.45,
+     "y": 1.05,
+     "s": 0.775,
+     "act": "menace",
+     "face": {
+      "mouth": "o"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "dust",
+     "on": "ga",
+     "dy": 0.9
+    },
+    {
+     "type": "anger",
+     "on": "ga",
+     "dx": 0.75,
+     "dy": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "pinch",
+     0.5
+    ],
+    [
+     "drum",
+     1.5
+    ],
+    [
+     "whoosh",
+     2.5
+    ]
+   ],
+   "music": "trum",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "shake": [
+     0.5,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "dur": 10,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "idle"
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "shake",
+     "flip": true,
+     "to": 4
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 4
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.66,
+     "y": 0.42,
+     "s": 0.12
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "bu",
+     "dx": 0.6,
+     "dy": 0.05,
+     "to": 4
+    },
+    {
+     "type": "shock",
+     "on": "ga",
+     "from": 5,
+     "to": 7
+    }
+   ],
+   "sfx": [
+    [
+     "slurp",
+     6
+    ],
+    [
+     "slurp",
+     8
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 12,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.32,
+     "y": 0.95,
+     "s": [
+      [
+       0,
+       0.62
+      ],
+      [
+       0.3,
+       0.6572
+      ],
+      [
+       1,
+       0.6572
+      ]
+     ],
+     "act": "shake"
+    },
+    {
+     "id": "na",
+     "x": [
+      0.1,
+      0.32
+     ],
+     "y": 0.95,
+     "s": 0.4,
+     "act": "run",
+     "to": 5
+    },
+    {
+     "id": "na",
+     "x": 0.32,
+     "y": 0.34279999999999994,
+     "s": 0.4,
+     "act": "laugh",
+     "from": 5
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "ga",
+     "dx": 0.65,
+     "dy": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     2
+    ],
+    [
+     "boing",
+     5
+    ],
+    [
+     "pop",
+     7
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 8,
+   "bg": "duong_lang",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.32,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "fall",
+     "fall_rot": 95,
+     "to": 8
+    },
+    {
+     "id": "na",
+     "x": [
+      0.32,
+      0.2
+     ],
+     "y": 0.95,
+     "s": 0.4,
+     "act": "fall",
+     "fall_rot": -60
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "flip": true,
+     "face": {
+      "mouth": "o"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "dust",
+     "on": "ga",
+     "dy": 0.95,
+     "from": 0.3,
+     "to": 3
+    }
+   ],
+   "sfx": [
+    [
+     "crash",
+     0.3
+    ],
+    [
+     "thud",
+     0.5
+    ],
+    [
+     "boing",
+     1.5
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "shake": [
+     0.3,
+     1.2,
+     1.5
+    ]
+   }
+  },
+  {
+   "dur": 12,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 1.05,
+     "s": 0.744,
+     "act": "idle"
+    }
+   ],
+   "props": [
+    {
+     "id": "heo_dat",
+     "x": 0.55,
+     "y": 0.85,
+     "s": 0.24
+    }
+   ],
+   "fx": [
+    {
+     "type": "bubble",
+     "on": "ga",
+     "prop": "kem_3_tang",
+     "dx": 0.6,
+     "dy": 0.0,
+     "from": 6,
+     "to": 11
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     2
+    ],
+    [
+     "ting",
+     6
+    ]
+   ],
+   "music": "am",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "dur": 8,
+   "bg": "san_nha",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "menace",
+     "to": 2.2
+    },
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "laugh",
+     "from": 2.2
+    }
+   ],
+   "props": [
+    {
+     "id": "heo_dat",
+     "x": 0.58,
+     "y": 0.9,
+     "s": 0.18,
+     "to": 2.2
+    },
+    {
+     "id": "heo_vo",
+     "x": 0.58,
+     "y": 0.93,
+     "s": 0.18,
+     "from": 2.2
+    }
+   ],
+   "fx": [
+    {
+     "type": "coins",
+     "on": "heo_vo",
+     "dy": 0.3,
+     "from": 2.2,
+     "to": 4.5
+    },
+    {
+     "type": "flash",
+     "from": 2.2,
+     "to": 2.6
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     1.6
+    ],
+    [
+     "crash",
+     2.2
+    ],
+    [
+     "coins",
+     2.3
+    ]
+   ],
+   "music": "duoi",
+   "cam": {
+    "shake": [
+     2.2,
+     3.0,
+     1.5
+    ]
+   }
+  },
+  {
+   "dur": 15,
+   "bg": "bo_de",
+   "actors": [
+    {
+     "id": "ga",
+     "x": [
+      -0.3,
+      1.3
+     ],
+     "y": 0.95,
+     "s": 0.62,
+     "act": "run",
+     "speed": 1.3
+    },
+    {
+     "id": "na",
+     "x": [
+      -0.38,
+      1.22
+     ],
+     "y": 0.77,
+     "s": 0.4,
+     "act": "bounce"
+    },
+    {
+     "id": "muc",
+     "x": [
+      -0.7,
+      1.1
+     ],
+     "y": 0.95,
+     "s": 0.36,
+     "act": "run",
+     "speed": 1.6,
+     "from": 4
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "speed"
+    },
+    {
+     "type": "dust",
+     "on": "ga",
+     "dy": 0.95
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.5
+    ],
+    [
+     "bark",
+     5
+    ],
+    [
+     "bark",
+     6
+    ],
+    [
+     "bark",
+     9
+    ],
+    [
+     "bell",
+     12
+    ]
+   ],
+   "music": "duoi",
+   "cam": {
+    "panx": [
+     -0.2,
+     0.2
+    ]
+   }
+  },
+  {
+   "dur": 10,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "tu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.8,
+     "act": "idle",
+     "flip": true
+    },
+    {
+     "id": "ga",
+     "x": [
+      -0.2,
+      0.35
+     ],
+     "y": 0.95,
+     "s": 0.62,
+     "act": "run",
+     "to": 3
+    },
+    {
+     "id": "ga",
+     "x": 0.35,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "idle",
+     "face": {
+      "mouth": "o"
+     },
+     "from": 3
+    }
+   ],
+   "props": [
+    {
+     "id": "xe_kem",
+     "x": 0.82,
+     "y": 0.95,
+     "s": 0.32
+    },
+    {
+     "id": "thuyen_thung",
+     "x": 0.15,
+     "y": 0.98,
+     "s": 0.18
+    }
+   ],
+   "fx": [
+    {
+     "type": "shock",
+     "on": "ga",
+     "from": 5,
+     "to": 7
+    }
+   ],
+   "sfx": [
+    [
+     "wave",
+     0
+    ],
+    [
+     "pop",
+     5
+    ],
+    [
+     "sad",
+     6
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 15,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "cry",
+     "rot": 0,
+     "face": {
+      "mouth": "o"
+     },
+     "to": 8
+    },
+    {
+     "id": "na",
+     "x": 0.62,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "idle",
+     "to": 8
+    },
+    {
+     "id": "na",
+     "x": [
+      0.62,
+      1.2
+     ],
+     "y": 0.95,
+     "s": 0.4,
+     "act": "run",
+     "from": 8,
+     "to": 11
+    },
+    {
+     "id": "na",
+     "x": 0.75,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "laugh",
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 11
+    }
+   ],
+   "props": [
+    {
+     "id": "keo_bong",
+     "x": 0.79,
+     "y": 0.66,
+     "s": 0.14,
+     "from": 11
+    }
+   ],
+   "fx": [
+    {
+     "type": "tears",
+     "on": "ga",
+     "dy": 0.25,
+     "to": 8
+    },
+    {
+     "type": "sparkle",
+     "on": "keo_bong",
+     "from": 11
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     0.5
+    ],
+    [
+     "pop",
+     6
+    ],
+    [
+     "whoosh",
+     8
+    ],
+    [
+     "coins",
+     10
+    ],
+    [
+     "tada",
+     11
+    ]
+   ],
+   "music": "buon"
+  },
+  {
+   "dur": 10,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "bu",
+     "x": [
+      1.2,
+      0.7
+     ],
+     "y": 0.95,
+     "s": 0.78,
+     "act": "walk",
+     "flip": true,
+     "to": 4
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 4
+    },
+    {
+     "id": "ga",
+     "x": 0.35,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "menace"
+    },
+    {
+     "id": "na",
+     "x": 0.2,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "idle"
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.66,
+     "y": 0.42,
+     "s": 0.12,
+     "from": 4
+    },
+    {
+     "id": "thuyen_thung",
+     "x": 0.5,
+     "y": 0.7,
+     "s": 0.16
+    }
+   ],
+   "fx": [
+    {
+     "type": "anger",
+     "on": "ga",
+     "dx": 0.75,
+     "dy": 0.05,
+     "from": 5
+    }
+   ],
+   "sfx": [
+    [
+     "wave",
+     0
+    ],
+    [
+     "drum",
+     6
+    ],
+    [
+     "drum",
+     7
+    ]
+   ],
+   "music": "trum"
+  },
+  {
+   "dur": 15,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "ga",
+     "x": [
+      0.1,
+      0.8
+     ],
+     "y": 0.95,
+     "s": 0.62,
+     "act": "run",
+     "speed": 1.4
+    },
+    {
+     "id": "bu",
+     "x": [
+      0.1,
+      0.95
+     ],
+     "y": 0.95,
+     "s": 0.78,
+     "act": "run",
+     "speed": 1.6
+    },
+    {
+     "id": "na",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "laugh",
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 6
+    }
+   ],
+   "props": [
+    {
+     "id": "cua",
+     "x": [
+      0.3,
+      0.9
+     ],
+     "y": 0.95,
+     "s": 0.07,
+     "from": 7
+    }
+   ],
+   "fx": [
+    {
+     "type": "speed"
+    },
+    {
+     "type": "dust",
+     "on": "ga",
+     "dy": 0.95
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "pinch",
+     8
+    ],
+    [
+     "pinch",
+     9
+    ]
+   ],
+   "music": "duoi",
+   "cam": {
+    "panx": [
+     -0.15,
+     0.15
+    ]
+   }
+  },
+  {
+   "dur": 12,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "bu",
+     "x": 0.55,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "jump",
+     "speed": 1.5,
+     "face": {
+      "mouth": "shout"
+     }
+    },
+    {
+     "id": "muc",
+     "x": [
+      -0.2,
+      0.45
+     ],
+     "y": 0.95,
+     "s": 0.36,
+     "act": "run",
+     "speed": 1.8,
+     "from": 3
+    },
+    {
+     "id": "ga",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "shake"
+    }
+   ],
+   "props": [
+    {
+     "id": "cua",
+     "x": 0.55,
+     "y": 0.95,
+     "s": 0.07
+    },
+    {
+     "id": "kem_3_tang",
+     "x": 0.62,
+     "y": [
+      0.45,
+      0.1
+     ],
+     "s": 0.12,
+     "rot": [
+      0,
+      360
+     ],
+     "from": 6
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "on": "bu",
+     "dy": 0.95
+    },
+    {
+     "type": "shock",
+     "on": "ga"
+    }
+   ],
+   "sfx": [
+    [
+     "pinch",
+     0.5
+    ],
+    [
+     "boing",
+     1.2
+    ],
+    [
+     "bark",
+     3
+    ],
+    [
+     "bark",
+     3.6
+    ],
+    [
+     "crash",
+     6
+    ],
+    [
+     "whoosh",
+     6.5
+    ]
+   ],
+   "music": "duoi",
+   "cam": {
+    "shake": [
+     6,
+     8,
+     1.2
+    ]
+   }
+  },
+  {
+   "dur": 8,
+   "bg": "bai_bien",
+   "actors": [],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.5,
+     "y": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.97
+      ]
+     ],
+     "s": 0.22,
+     "rot": [
+      0,
+      540
+     ],
+     "ease": "in"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "from": 7.3,
+     "to": 7.8
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     0.5
+    ],
+    [
+     "splat",
+     7.4
+    ]
+   ],
+   "music": "buon",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.25
+    ]
+   }
+  },
+  {
+   "dur": 15,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "bu",
+     "x": 0.62,
+     "y": 0.98,
+     "s": 0.6240000000000001,
+     "act": "cry",
+     "face": {
+      "mouth": "o"
+     }
+    },
+    {
+     "id": "na",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 0.4,
+     "act": "cry",
+     "face": {
+      "mouth": "o"
+     }
+    },
+    {
+     "id": "muc",
+     "x": 0.85,
+     "y": 0.95,
+     "s": 0.36,
+     "act": "idle",
+     "rot": 8
+    },
+    {
+     "id": "ga",
+     "x": 0.45,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "tears",
+     "on": "bu",
+     "dy": 0.2
+    },
+    {
+     "type": "tears",
+     "on": "na",
+     "dy": 0.25
+    },
+    {
+     "type": "sweat",
+     "on": "ga",
+     "dx": 0.65,
+     "dy": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     1
+    ],
+    [
+     "sad",
+     6
+    ]
+   ],
+   "music": "buon"
+  },
+  {
+   "dur": 10,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.5,
+     "y": 1.15,
+     "s": 0.9299999999999999,
+     "act": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "sfx": [
+    [
+     "ting",
+     6
+    ]
+   ],
+   "music": "am",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "dur": 8,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "tu",
+     "x": [
+      1.3,
+      0.75
+     ],
+     "y": 0.95,
+     "s": 0.8,
+     "act": "walk",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "xe_kem",
+     "x": [
+      1.45,
+      0.88
+     ],
+     "y": 0.95,
+     "s": 0.32,
+     "to": 8
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "x": 0.75,
+     "y": 0.5,
+     "from": 5
+    }
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.5
+    ],
+    [
+     "bell",
+     2
+    ],
+    [
+     "bell",
+     3.5
+    ],
+    [
+     "tada",
+     6
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 12,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "bounce"
+    },
+    {
+     "id": "tu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.8,
+     "act": "idle",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     }
+    },
+    {
+     "id": "bu",
+     "x": 0.9,
+     "y": 0.98,
+     "s": 0.6240000000000001,
+     "act": "idle",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.48,
+     "y": 0.5,
+     "s": 0.12,
+     "from": 4
+    },
+    {
+     "id": "kem_3_tang",
+     "x": [
+      0.48,
+      0.85
+     ],
+     "y": 0.5,
+     "s": 0.12,
+     "from": 8
+    }
+   ],
+   "fx": [
+    {
+     "type": "coins",
+     "on": "ga",
+     "dy": 0.4,
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "sfx": [
+    [
+     "coins",
+     1
+    ],
+    [
+     "pop",
+     4
+    ],
+    [
+     "pop",
+     8
+    ]
+   ],
+   "music": "am"
+  },
+  {
+   "dur": 10,
+   "bg": "bai_bien",
+   "actors": [
+    {
+     "id": "bu",
+     "x": 0.62,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "idle",
+     "flip": true,
+     "face": {
+      "blush": 1
+     }
+    },
+    {
+     "id": "ga",
+     "x": 0.38,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "idle",
+     "face": {
+      "blush": 1
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": 0.58,
+     "y": 0.42,
+     "s": 0.12
+    }
+   ],
+   "fx": [
+    {
+     "type": "hearts",
+     "x": 0.5,
+     "y": 0.35,
+     "from": 5
+    }
+   ],
+   "sfx": [
+    [
+     "ting",
+     5
+    ]
+   ],
+   "music": "am"
+  },
+  {
+   "dur": 12,
+   "bg": "bo_de",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.58,
+     "y": 1.03,
+     "s": 0.5599999999999999,
+     "act": "idle",
+     "face": {
+      "blush": 1
+     }
+    },
+    {
+     "id": "ga",
+     "x": 0.32,
+     "y": 1.07,
+     "s": 0.775,
+     "act": "idle"
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": [
+      0.66,
+      0.48
+     ],
+     "y": 0.6,
+     "s": 0.14,
+     "from": 3
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "x": 0.48,
+     "y": 0.45,
+     "from": 6
+    }
+   ],
+   "sfx": [
+    [
+     "ting",
+     6
+    ]
+   ],
+   "music": "am",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ]
+   }
+  },
+  {
+   "dur": 10,
+   "bg": "bo_de",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 1.07,
+     "s": 0.775,
+     "act": "idle",
+     "to": 4
+    },
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 1.07,
+     "s": 0.775,
+     "act": "shake",
+     "face": {
+      "mouth": "o"
+     },
+     "from": 4
+    },
+    {
+     "id": "na",
+     "x": 0.6,
+     "y": 1.03,
+     "s": 0.5599999999999999,
+     "act": "idle",
+     "to": 4.5
+    },
+    {
+     "id": "na",
+     "x": [
+      0.6,
+      1.3
+     ],
+     "y": 1.03,
+     "s": 0.5599999999999999,
+     "act": "run",
+     "face": {
+      "mouth": "smile"
+     },
+     "from": 4.5
+    }
+   ],
+   "props": [
+    {
+     "id": "kem_3_tang",
+     "x": [
+      0.55,
+      0.43
+     ],
+     "y": [
+      0.6,
+      0.3
+     ],
+     "s": 0.14,
+     "rot": [
+      0,
+      180
+     ],
+     "from": 2,
+     "to": 4
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "from": 4,
+     "to": 4.4
+    },
+    {
+     "type": "sweat",
+     "on": "ga",
+     "dx": 0.65,
+     "dy": 0.05,
+     "from": 4.5
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     3
+    ],
+    [
+     "splat",
+     4
+    ],
+    [
+     "whoosh",
+     5
+    ]
+   ],
+   "music": "vui",
+   "cam": {
+    "shake": [
+     4,
+     5,
+     1.5
+    ]
+   }
+  },
+  {
+   "dur": 8,
+   "bg": "bo_de",
+   "actors": [
+    {
+     "id": "ga",
+     "x": 0.4,
+     "y": 0.95,
+     "s": 0.62,
+     "act": "laugh",
+     "face": {
+      "mouth": "smile"
+     }
+    },
+    {
+     "id": "bu",
+     "x": 0.7,
+     "y": 0.95,
+     "s": 0.78,
+     "act": "laugh",
+     "flip": true,
+     "face": {
+      "mouth": "smile"
+     }
+    },
+    {
+     "id": "muc",
+     "x": 0.2,
+     "y": 0.95,
+     "s": 0.36,
+     "act": "jump"
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "hearts",
+     "x": 0.4,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "bark",
+     1
+    ],
+    [
+     "pop",
+     3
+    ]
+   ],
+   "music": "vui"
+  },
+  {
+   "dur": 15,
+   "bg": "hoang_hon_de",
+   "actors": [
+    {
+     "id": "ga",
+     "x": [
+      0.0,
+      0.55
+     ],
+     "y": 0.95,
+     "s": 0.62,
+     "act": "walk",
+     "speed": 0.5
+    },
+    {
+     "id": "na",
+     "x": [
+      0.0,
+      0.55
+     ],
+     "y": 0.6499999999999999,
+     "s": 0.4,
+     "act": "bounce"
+    },
+    {
+     "id": "bu",
+     "x": [
+      -0.15,
+      0.4
+     ],
+     "y": 0.95,
+     "s": 0.78,
+     "act": "walk",
+     "speed": 0.5
+    },
+    {
+     "id": "muc",
+     "x": [
+      0.15,
+      0.75
+     ],
+     "y": 0.95,
+     "s": 0.36,
+     "act": "run",
+     "speed": 0.7
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "sparkle",
+     "x": 0.8,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "wave",
+     0
+    ],
+    [
+     "wave",
+     6
+    ]
+   ],
+   "music": "am",
+   "fade_out": 1.2
+  },
+  {
+   "dur": 8,
+   "bg": "hoang_hon_de",
+   "actors": [
+    {
+     "id": "na",
+     "x": 0.5,
+     "y": 1.08,
+     "s": 0.6400000000000001,
+     "act": "laugh",
+     "face": {
+      "mouth": "smile"
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    {
+     "type": "text",
+     "text": "Tập sau: Ga muốn làm anh hùng của làng!",
+     "y": 0.08,
+     "size": 0.06,
+     "from": 3
+    }
+   ],
+   "sfx": [
+    [
+     "ting",
+     2
+    ],
+    [
+     "tada",
+     3
+    ]
+   ],
+   "music": "vui",
+   "fade_out": 1
+  }
+ ],
+ "parts": [
+  {
+   "shots": [
+    3,
+    15
+   ],
+   "hook": [
+    15,
+    0.0,
+    3
+   ],
+   "caption": "Có đứa em như này thì làm anh khổ lắm 😂"
+  },
+  {
+   "shots": [
+    16,
+    20
+   ],
+   "hook": [
+    17,
+    1.6,
+    3
+   ],
+   "caption": "Đập heo đất vì em… và cái kết 😂"
+  },
+  {
+   "shots": [
+    21,
+    26
+   ],
+   "hook": [
+    24,
+    4,
+    3
+   ],
+   "caption": "Cuộc đua trên bãi biển 🦀🍦"
+  },
+  {
+   "shots": [
+    27,
+    34
+   ],
+   "hook": [
+    31,
+    2.5,
+    3
+   ],
+   "caption": "Phần thưởng của anh trai 🍦😂"
+  }
+ ]
+}
