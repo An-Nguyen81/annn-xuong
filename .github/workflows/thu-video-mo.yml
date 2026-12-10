@@ -1,0 +1,35 @@
+name: Thu tao video AI ma nguon mo (Wan 2.2 / LTX tren HF)
+on: { workflow_dispatch: {} }
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: pip install -q gradio_client
+      - env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+        run: |
+          mkdir -p ra; curl -sL "https://res.cloudinary.com/riuukp0q/image/upload/c_fill,w_832,h_480,g_auto/v1796889948/ganuna/page_avatar_v1.png" -o anh.png
+          python - <<'PY'
+          import os, shutil, time
+          from gradio_client import Client, handle_file
+          P = "The chubby boy laughs and bounces happily while the little girl on his back raises her ice cream and giggles, he spins around once, sunny Vietnamese seaside village, smooth 3D Pixar animation, expressive faces"
+          for sp in ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'multimodalart/wan2-2-fast', 'Lightricks/ltx-video-distilled']:
+              try:
+                  t = time.time(); c = Client(sp, token=os.environ['HF_TOKEN'])
+                  ep = c.view_api(return_format='dict')['named_endpoints']; print(sp, list(ep.keys()))
+                  name = '/generate_video' if '/generate_video' in ep else list(ep.keys())[0]
+                  params = [p['parameter_name'] for p in ep[name]['parameters']]; print(params)
+                  kw = {}
+                  for p in params:
+                      if 'image' in p and 'end' not in p and 'last' not in p: kw[p] = handle_file('anh.png')
+                      elif p in ('prompt', 'input_prompt'): kw[p] = P
+                  r = c.predict(**kw, api_name=name)
+                  v = r[0] if isinstance(r, (list, tuple)) else r
+                  v = v.get('video', v) if isinstance(v, dict) else v
+                  shutil.copy(v, f"ra/{sp.split('/')[-1]}.mp4"); print('OK', sp, round(time.time() - t), 's')
+              except Exception as e:
+                  print('LOI', sp, repr(e)[:400])
+          PY
+          ls -la ra
+      - uses: actions/upload-artifact@v4
+        with: { name: video-thu, path: ra/ }
