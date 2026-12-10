@@ -1,0 +1,36 @@
+# GNN-001 "Cây kem của Bự" — Lịch quay bằng Google Flow (Veo 3.1 Lite)
+
+Dự án Flow: https://flow.google.com/project/f0ef8945-436e-4e07-be7d-dbeaa5d7c729 (tài khoản an.nguyennhu2021)
+Mỗi ngày 50 credit miễn phí = 5 clip Lite 8s (10 credit/clip). Đã bật "Luôn phê duyệt trong dự án" (chỉ tiêu credit free).
+Cách làm: gõ vào khung Agent của dự án: "make N more 8-second 16:9 shots ... Veo 3.1 Lite ... for each shot first make a 16:9 start frame with Nano Banana 3 from the references, then animate" + mô tả từng SHOT trên CÙNG 1 dòng (không xuống dòng, Enter sẽ gửi luôn).
+Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_muc_v1, boi_canh_lang_v1.
+
+| Clip | Shot kịch bản | Nội dung | Trạng thái |
+|---|---|---|---|
+| C01 | s02–s03 | Ga xoa heo đất, Na chọc má | XONG 10/12 |
+| C02 | s03–s06 | Na nằm chiếu buồn chán → nghe chuông → bám hàng rào thèm kem | XONG 10/12 |
+| C03 | s07–s09 | Bự mua cây kem cuối, liếm khoe, giơ cao, Na nhảy với | XONG 10/12 |
+| C04 | s10–s11 | Na mếu khóc → Ga nổi giận | XONG 10/12 |
+| C05 | s12–s13 | Ga bước ra cổng như anh hùng, thổi còi | XONG 10/12 |
+| C06 | s01 | Toàn cảnh làng biển từ trên cao, đẩy vào | 11/12 |
+| C07 | s14 | Bự cao lừng lững, Ga thấp, Bự cười khẩy liếm kem | 11/12 |
+| C08 | s15–s16 | Na leo lên vai Ga cho cao, lảo đảo, ngã chổng vó | 11/12 |
+| C09 | s17–s18 | Ga nhìn heo đất do dự → đập heo, xu văng tung toé, gà mổ xu | 11/12 |
+| C10 | s19 | Ga đạp xe chở Na dọc đê biển, chó Mực đuổi theo | 11/12 |
+| C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | 12/12 |
+| C12 | s22 | Bự thách Ga chạy đua trên bãi biển | 12/12 |
+| C13 | s23 | Ga và Bự chạy đua, cát tung, Bự vượt lên | 12/12 |
+| C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | 12/12 |
+| C15 | s25 | Bự nhảy loạn vì cua kẹp, Mực phóng lên đớp, kem bay | 12/12 |
+| C16 | s26 | Cây kem rơi chậm xuống cát (slow-motion) | 13/12 |
+| C17 | s27 | Bự ngồi khóc như em bé, Na cũng khóc, Mực cụp tai | 13/12 |
+| C18 | s28–s29 | Ga mềm lòng; ông Tư quay lại với thùng kem đầy | 13/12 |
+| C19 | s30 | Ga đưa kem cho Bự, Bự ngượng gãi đầu nhận | 13/12 |
+| C20 | s31 | Na đưa kem của mình cho Ga trên đê lúc hoàng hôn | 13/12 |
+| C21 | s32 | Na úp kem vào mặt Ga rồi chạy, Ga chớp mắt kem chảy | 14/12 |
+| C22 | s33 | Ga, Bự cười lăn, Mực liếm kem trên má Ga | 14/12 |
+| C23 | s34 | Ga cõng Na trên đê lúc hoàng hôn, diều bay | 14/12 |
+| C24 | s35 | Na nháy mắt với khán giả | 14/12 |
+| C25 | hook phụ | Cận Ga mặt dính kem + Na cười — cho hook 10s & bìa | 14/12 |
+
+Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, nhạc/SFX/phụ đề) + 4 bản 90s 9:16 → gửi Telegram "duyet GNN001".
