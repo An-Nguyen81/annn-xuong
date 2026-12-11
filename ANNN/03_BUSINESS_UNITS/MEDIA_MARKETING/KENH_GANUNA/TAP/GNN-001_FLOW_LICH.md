@@ -30,10 +30,10 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C19 | s30 | Ga đưa kem cho Bự, Bự ngượng gãi đầu nhận | XONG 11/12 (Meta AI) |
 | C20 | s31 | Na đưa kem của mình cho Ga trên đê lúc hoàng hôn | XONG 11/12 (Meta AI) |
 | C21 | s32 | Na úp kem vào mặt Ga rồi chạy, Ga chớp mắt kem chảy | XONG 11/12 (Meta AI) |
-| C22 | s33 | Ga, Bự cười lăn, Mực liếm kem trên má Ga | 14/12 |
-| C23 | s34 | Ga cõng Na trên đê lúc hoàng hôn, diều bay | 14/12 |
+| C22 | s33 | Ga, Bự cười lăn, Mực liếm kem trên má Ga | XONG 11/12 (PixVerse) |
+| C23 | s34 | Ga cõng Na trên đê lúc hoàng hôn, diều bay | XONG 11/12 (Vidu 1080p) |
 | C24 | s35 | Na nháy mắt với khán giả | XONG 11/12 (Dreamina) |
-| C25 | hook phụ | Cận Ga mặt dính kem + Na cười — cho hook 10s & bìa | 14/12 |
+| C25 | hook phụ | Cận Ga mặt dính kem + Na cười — cho hook 10s & bìa | XONG 11/12 (cắt từ C21) |
 
 Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, nhạc/SFX/phụ đề) + 4 bản 90s 9:16 → gửi Telegram "duyet GNN001".
 
@@ -43,3 +43,5 @@ Chrome chặn tải nhiều file tự động. Cách chắc ăn: trong trang Dre
 Kling (Chrome đã đăng nhập): Kling 4.0 Flash, Omni reference, 720p 5s 16:9 = 30 credit/clip; tài khoản free chỉ có ~66 credit, không có credit hằng ngày. Tải: mở clip → nút Download (mỗi lần bấm 1 file) → Downloads\kling_*.mp4. Có watermark nhỏ góc phải dưới — cắt khi dựng.
 
 Meta AI (meta.ai, Chrome đã đăng nhập annnguyennhu): MIỄN PHÍ, video 10s 1280x720 có tiếng, ~10 video/ngày rồi báo hết lượt. Cách: Đoạn chat mới → file_upload ảnh khung đầu vào file-input ẩn → gõ "Animate this image into a 16:9 video, ..." → Enter → chờ ~60s → nút COPY tạm (clipboard src video) → PowerShell D:\For Claude Desktop\GaNuNa\lay_clip.ps1 -name Cxx -cap "..." (tự tải + gửi Telegram). Khung đầu = khung cuối clip trước để giữ mạch. Luôn ghi rõ trang phục Na (váy trắng hoa tím, viền tím) vì Meta hay đổi áo.
+
+PixVerse (Chrome): 30 credit free/ngày + 60 ban đầu, V6 540p 5s = 38 credit. Vidu: 1 lượt free trial 1080p, sau đó 12 credit. Hailuo: bắt bấm Confirm điều khoản Omni Reference (An tự bấm). Grok Imagine: trang trắng, chưa dùng được. Bản dựng: THANH_PHAM/GNN001_ban_nhap_v2_16x9.mp4 (3:05), P1/P2 9x16.
