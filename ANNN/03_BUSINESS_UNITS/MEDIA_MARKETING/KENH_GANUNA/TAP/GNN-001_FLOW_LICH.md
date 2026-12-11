@@ -22,7 +22,7 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | XONG 11/12 (Kling) |
 | C12 | s22 | Bự thách Ga chạy đua trên bãi biển | XONG 11/12 (Meta AI) |
 | C13 | s23 | Ga và Bự chạy đua, cát tung, Bự vượt lên | XONG 11/12 (Meta AI) |
-| C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | LÀM LẠI (Meta AI: Na sai áo — mặc áo vàng của Ga; phải váy trắng hoa tím) |
+| C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | XONG (Hailuo H3, đúng váy, có cua; crop 16:9) |
 | C15 | s25 | Bự nhảy loạn vì cua kẹp, Mực phóng lên đớp, kem bay | XONG 11/12 (Meta AI) |
 | C16 | s26 | Cây kem rơi chậm xuống cát (slow-motion) | XONG 11/12 (Meta AI) |
 | C17 | s27 | Bự ngồi khóc như em bé, Na cũng khóc, Mực cụp tai | XONG 11/12 (Meta AI) |
@@ -52,3 +52,12 @@ PixVerse (Chrome): 30 credit free/ngày + 60 ban đầu, V6 540p 5s = 38 credit.
 - Thứ tự mới: hook → C06 → C01 → C02 → C03 → C04 → C05 → C07 → C09 → C10 → C11 → C13 → C15 → C16 → C17 → C18 → C19 → C20 → C21 → C22 → C23.
 - Đã có lời dẫn + phụ đề tiếng Việt (TAP/gnn001_loi_dan.json, audio_gnn001/).
 - Thiếu để đạt 5–8 phút: thêm B-roll (cloud) + cảnh mới (C14 Na bắt cua, C08/C12 làm lại đúng bối cảnh). CHỜ DUYỆT bản v3.
+
+## Bản dựng v4 — THOẠI NHÂN VẬT (2026-12-11)
+- An: "Film hoạt hình chứ không phải review" → bỏ người dẫn, dùng thoại nhân vật.
+- Thoại: `TAP/gnn001_thoai.json` (45 câu: seg, at, who, text) → TTS `tts-ganuna.yml` giọng theo nhân vật → `TAP/audio_gnn001_thoai/`.
+- Giọng: Na = HoaiMy +38Hz; Ga = NamMinh +58Hz; Bự = NamMinh +22Hz; ông Tư = NamMinh -14Hz.
+- Phụ đề ASS có tên người nói, màu riêng (Na hồng, Ga vàng, Bự đỏ, Tư xanh lá). Câu dài hơn cảnh → giữ khung cuối (tpad clone) cho đủ thoại.
+- Thứ tự: h1–h4, b01–b07, b09–b11, b13, b14x(C14), b14–b18, b19t, b20, b22, b23. Dài 2:46.
+- Thành phẩm: THANH_PHAM\GNN001_v4_16x9.mp4, _xem.mp4, _P1_9x16 (80s), _P2_9x16 (85s). Đã gửi Telegram. CHỜ DUYỆT.
+- Chưa đạt 5–8 phút: chờ B-roll cloud + cảnh mới.

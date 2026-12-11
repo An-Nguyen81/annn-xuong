@@ -38,3 +38,11 @@ Ghi `QC.md` cạnh thành phẩm: điểm từng mục, lỗi, khung lỗi (giâ
 - Khung đầu của clip image-to-video thường là ảnh tham chiếu khác cảnh → cắt bỏ 1–3s đầu nếu còn ảnh cũ.
 - Bản dài BẮT BUỘC có LỜI DẪN TIẾNG VIỆT (edge-tts vi-VN-HoaiMyNeural, workflow tts-ganuna.yml, file TAP/gnn0xx_loi_dan.json) + PHỤ ĐỀ TIẾNG VIỆT cháy hình (ASS, DejaVu Sans đậm, vàng viền đen, dưới giữa) khớp lời dẫn; tiếng gốc của clip hạ ~-7dB và nén theo lời dẫn (sidechain) để che tiếng nước ngoài nếu có.
 - Bản 9:16 cắt từ bản dài đã có phụ đề.
+
+## C. Thoại nhân vật (bắt buộc từ GNN-001 v4)
+- KHÔNG dùng người dẫn chuyện. Mỗi tập có `TAP/gnn0xx_thoai.json` [{id, seg, at, who, text}], who ∈ Na/Ga/Bự/Tư.
+- Chạy `tts-ganuna.yml` với `file=gnn0xx_thoai.json` → `TAP/audio_gnn0xx_thoai/`.
+- Cắt lặng đầu/cuối mp3, xếp câu nối tiếp không đè nhau; cảnh thiếu thời lượng thì giữ khung cuối.
+- Phụ đề: "Tên: lời", tên có màu theo nhân vật. Âm gốc 0.4, ducking theo thoại, loudnorm -16.
+- QC: lưới khung ở thời điểm từng câu thoại — đúng người nói đang ở trong hình.
+- Chuyển file về máy: đóng gói tar rồi split (file mp4 split thẳng bị hỏng khi commit), kiểm MD5.
