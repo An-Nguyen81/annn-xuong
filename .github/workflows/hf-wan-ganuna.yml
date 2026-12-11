@@ -1,0 +1,48 @@
+name: GaNuNa clip Wan 2.2 tren HF ZeroGPU (mien phi)
+on: { workflow_dispatch: {} }
+jobs:
+  hf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+        run: |
+          mkdir -p ra
+          python - <<'PY'
+          import os, json, shutil, time
+          from PIL import Image
+          from gradio_client import Client, handle_file
+          K = os.environ['K']; job = json.load(open(f"{K}/_tools/hf_viec.json"))
+          SP = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'multimodalart/wan2-2-fast']
+          for s in job['shots']:
+              im = Image.open(f"{K}/{s['anh']}").convert('RGB'); W, H = 832, 480
+              r = max(W / im.width, H / im.height); im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
+              l, t = (im.width - W) // 2, (im.height - H) // 2; im.crop((l, t, l + W, t + H)).save('in.png')
+              ok = False
+              for sp in SP:
+                  try:
+                      c = Client(sp, token=os.environ['HF_TOKEN']); ep = c.view_api(return_format='dict')['named_endpoints']
+                      name = '/generate_video' if '/generate_video' in ep else list(ep)[0]
+                      kw = {}
+                      for p in [x['parameter_name'] for x in ep[name]['parameters']]:
+                          if 'image' in p and 'end' not in p and 'last' not in p: kw[p] = handle_file('in.png')
+                          elif p in ('prompt', 'input_prompt'): kw[p] = s['prompt']
+                          elif 'duration' in p: kw[p] = 5
+                      t0 = time.time(); res = c.predict(**kw, api_name=name)
+                      v = res[0] if isinstance(res, (list, tuple)) else res
+                      v = v.get('video', v) if isinstance(v, dict) else v
+                      shutil.copy(v, f"ra/{s['id']}.mp4"); print('OK', s['id'], sp, round(time.time() - t0), 's'); ok = True; break
+                  except Exception as e: print('LOI', s['id'], sp, repr(e)[:300])
+              if not ok and 'quota' in str(locals().get('e', '')).lower(): print('HET QUOTA'); break
+          PY
+          ls -la ra
+      - uses: actions/upload-artifact@v4
+        with: { name: hf-clip, path: ra/, retention-days: 14 }
+      - if: always()
+        env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
+        run: |
+          TG=$(printf %s "$TG" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          for f in ra/*.mp4; do [ -f "$f" ] && curl -s -o /dev/null -w "tg %{http_code}\n" -F chat_id=$CHAT -F video=@$f -F supports_streaming=true -F caption="GaNuNa $(basename $f .mp4) - Wan 2.2 (HF ZeroGPU)" https://api.telegram.org/bot$TG/sendVideo; done; true
