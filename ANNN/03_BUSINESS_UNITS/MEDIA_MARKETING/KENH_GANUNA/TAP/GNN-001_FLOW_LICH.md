@@ -18,8 +18,8 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C07 | s14 | Bự cao lừng lững, Ga thấp, Bự cười khẩy liếm kem | XONG 11/12 (Dreamina) |
 | C08 | s15–s16 | Na leo lên vai Ga cho cao, lảo đảo, ngã chổng vó | XONG 11/12 (Dreamina) |
 | C09 | s17–s18 | Ga nhìn heo đất do dự → đập heo, xu văng tung toé, gà mổ xu | XONG 11/12 (Dreamina) |
-| C10 | s19 | Ga đạp xe chở Na dọc đê biển, chó Mực đuổi theo | 11/12 |
-| C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | 12/12 |
+| C10 | s19 | Ga đạp xe chở Na dọc đê biển, chó Mực đuổi theo | XONG 11/12 (Kling) |
+| C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | XONG 11/12 (Kling) |
 | C12 | s22 | Bự thách Ga chạy đua trên bãi biển | 12/12 |
 | C13 | s23 | Ga và Bự chạy đua, cát tung, Bự vượt lên | 12/12 |
 | C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | 12/12 |
@@ -39,3 +39,5 @@ Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, n
 
 ## Cách tải clip về máy An (đã chạy được 11/12)
 Chrome chặn tải nhiều file tự động. Cách chắc ăn: trong trang Dreamina/Flow, chèn 1 nút tạm bằng JS, onclick = navigator.clipboard.writeText(danh sách "i <src video>"), bấm nút bằng computer left_click (có user gesture), rồi PowerShell: Get-Clipboard → Invoke-WebRequest từng URL → D:\For Claude Desktop\GaNuNa\GNN001\Cxx.mp4, xong Set-Clipboard " " và xoá nút. Gửi Telegram: curl.exe sendVideo, token từ biến môi trường User TELEGRAM_BOT_TOKEN, chat_id 8708580470.
+
+Kling (Chrome đã đăng nhập): Kling 4.0 Flash, Omni reference, 720p 5s 16:9 = 30 credit/clip; tài khoản free chỉ có ~66 credit, không có credit hằng ngày. Tải: mở clip → nút Download (mỗi lần bấm 1 file) → Downloads\kling_*.mp4. Có watermark nhỏ góc phải dưới — cắt khi dựng.
