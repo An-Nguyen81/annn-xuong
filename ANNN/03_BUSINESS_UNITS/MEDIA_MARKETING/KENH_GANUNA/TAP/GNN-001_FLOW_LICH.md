@@ -1,4 +1,6 @@
-# GNN-001 "Cây kem của Bự" — Lịch quay bằng Google Flow (Veo 3.1 Lite)
+# GNN-001 "Cây kem của Bự"
+
+File clip: D:\For Claude Desktop\GaNuNa\GNN001\Cxx.mp4 (máy An). Dreamina free: chỉ Seedance 1.0 Fast / Video 1.0 (không có dấu ✦), chế độ Khung hình đầu, 60 credit/clip, 300 credit free. — Lịch quay bằng Google Flow (Veo 3.1 Lite)
 
 Dự án Flow: https://flow.google.com/project/f0ef8945-436e-4e07-be7d-dbeaa5d7c729 (tài khoản an.nguyennhu2021)
 Mỗi ngày 50 credit miễn phí = 5 clip Lite 8s (10 credit/clip). Đã bật "Luôn phê duyệt trong dự án" (chỉ tiêu credit free).
@@ -12,10 +14,10 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C03 | s07–s09 | Bự mua cây kem cuối, liếm khoe, giơ cao, Na nhảy với | XONG 10/12 |
 | C04 | s10–s11 | Na mếu khóc → Ga nổi giận | XONG 10/12 |
 | C05 | s12–s13 | Ga bước ra cổng như anh hùng, thổi còi | XONG 10/12 |
-| C06 | s01 | Toàn cảnh làng biển từ trên cao, đẩy vào | 11/12 |
-| C07 | s14 | Bự cao lừng lững, Ga thấp, Bự cười khẩy liếm kem | 11/12 |
-| C08 | s15–s16 | Na leo lên vai Ga cho cao, lảo đảo, ngã chổng vó | 11/12 |
-| C09 | s17–s18 | Ga nhìn heo đất do dự → đập heo, xu văng tung toé, gà mổ xu | 11/12 |
+| C06 | s01 | Toàn cảnh làng biển từ trên cao, đẩy vào | XONG 11/12 (Dreamina) |
+| C07 | s14 | Bự cao lừng lững, Ga thấp, Bự cười khẩy liếm kem | XONG 11/12 (Dreamina) |
+| C08 | s15–s16 | Na leo lên vai Ga cho cao, lảo đảo, ngã chổng vó | XONG 11/12 (Dreamina) |
+| C09 | s17–s18 | Ga nhìn heo đất do dự → đập heo, xu văng tung toé, gà mổ xu | XONG 11/12 (Dreamina) |
 | C10 | s19 | Ga đạp xe chở Na dọc đê biển, chó Mực đuổi theo | 11/12 |
 | C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | 12/12 |
 | C12 | s22 | Bự thách Ga chạy đua trên bãi biển | 12/12 |
@@ -30,7 +32,7 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C21 | s32 | Na úp kem vào mặt Ga rồi chạy, Ga chớp mắt kem chảy | 14/12 |
 | C22 | s33 | Ga, Bự cười lăn, Mực liếm kem trên má Ga | 14/12 |
 | C23 | s34 | Ga cõng Na trên đê lúc hoàng hôn, diều bay | 14/12 |
-| C24 | s35 | Na nháy mắt với khán giả | 14/12 |
+| C24 | s35 | Na nháy mắt với khán giả | XONG 11/12 (Dreamina) |
 | C25 | hook phụ | Cận Ga mặt dính kem + Na cười — cho hook 10s & bìa | 14/12 |
 
 Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, nhạc/SFX/phụ đề) + 4 bản 90s 9:16 → gửi Telegram "duyet GNN001".
