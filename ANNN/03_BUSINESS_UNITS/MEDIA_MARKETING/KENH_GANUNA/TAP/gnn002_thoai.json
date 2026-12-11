@@ -1,0 +1,303 @@
+[
+ {
+  "id": "t00",
+  "seg": "h1",
+  "at": 0.2,
+  "who": "Ga",
+  "text": "Bay rồi! Anh là anh hùng!"
+ },
+ {
+  "id": "t01",
+  "seg": "h2",
+  "at": 0.2,
+  "who": "Bự",
+  "text": "Buông ra!"
+ },
+ {
+  "id": "t02",
+  "seg": "h3",
+  "at": 0.2,
+  "who": "Na",
+  "text": "Nón của Na!"
+ },
+ {
+  "id": "t03",
+  "seg": "C02",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Hết tiền mua diều rồi..."
+ },
+ {
+  "id": "t04",
+  "seg": "C02",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "A! Tự làm!"
+ },
+ {
+  "id": "t05",
+  "seg": "C03",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Nan tre, giấy báo, chỉ của bà... đủ rồi!"
+ },
+ {
+  "id": "t06",
+  "seg": "C03",
+  "at": 4.5,
+  "who": "Na",
+  "text": "Cơm này ngon ghê."
+ },
+ {
+  "id": "t07",
+  "seg": "C03",
+  "at": 6.5,
+  "who": "Ga",
+  "text": "Na! Đó là hồ dán mà!"
+ },
+ {
+  "id": "t08",
+  "seg": "C04",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Na vẽ anh Ga nè!"
+ },
+ {
+  "id": "t09",
+  "seg": "C04",
+  "at": 3.5,
+  "who": "Ga",
+  "text": "Sao răng anh to vậy?"
+ },
+ {
+  "id": "t10",
+  "seg": "C04",
+  "at": 6.0,
+  "who": "Ga",
+  "text": "Diều của anh hùng đây!"
+ },
+ {
+  "id": "t11",
+  "seg": "C05",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Bay đi! Bay đi!"
+ },
+ {
+  "id": "t12",
+  "seg": "C05",
+  "at": 4.5,
+  "who": "Ga",
+  "text": "Ui da!"
+ },
+ {
+  "id": "t13",
+  "seg": "C06",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Tránh ra, diều rồng của tao đây!"
+ },
+ {
+  "id": "t14",
+  "seg": "C06",
+  "at": 4.0,
+  "who": "Bự",
+  "text": "Diều gì như cái bánh đa!"
+ },
+ {
+  "id": "t15",
+  "seg": "C07",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Nói lại coi!"
+ },
+ {
+  "id": "t16",
+  "seg": "C08",
+  "at": 0.4,
+  "who": "Ga",
+  "text": "Na ơi, đưa anh cái diều nha."
+ },
+ {
+  "id": "t17",
+  "seg": "C08",
+  "at": 3.5,
+  "who": "Na",
+  "text": "Hì hì, diều êm quá!"
+ },
+ {
+  "id": "t18",
+  "seg": "C09",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Phù... phù..."
+ },
+ {
+  "id": "t19",
+  "seg": "C09",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Bay rồi! Bay rồi!"
+ },
+ {
+  "id": "t20",
+  "seg": "C10",
+  "at": 0.4,
+  "who": "Ga",
+  "text": "Thấy chưa? Anh hùng của làng đó!"
+ },
+ {
+  "id": "t21",
+  "seg": "C10",
+  "at": 4.0,
+  "who": "Na",
+  "text": "Anh Ga giỏi quá!"
+ },
+ {
+  "id": "t22",
+  "seg": "C11",
+  "at": 0.4,
+  "who": "Bự",
+  "text": "Buông ra! Dây của tao!"
+ },
+ {
+  "id": "t23",
+  "seg": "C11",
+  "at": 3.5,
+  "who": "Ga",
+  "text": "Mày kéo sát vô chứ ai!"
+ },
+ {
+  "id": "t24",
+  "seg": "C12",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Nón của Na! Anh Ga ơi!"
+ },
+ {
+  "id": "t25",
+  "seg": "C13",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Kệ cái diều!"
+ },
+ {
+  "id": "t26",
+  "seg": "C13",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Bắt được rồi!"
+ },
+ {
+  "id": "t27",
+  "seg": "C14",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Diều của tao..."
+ },
+ {
+  "id": "t28",
+  "seg": "C15",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Nón đây, đội vô kẻo lạnh."
+ },
+ {
+  "id": "t29",
+  "seg": "C15",
+  "at": 4.0,
+  "who": "Bự",
+  "text": "Mất cả hai cái rồi..."
+ },
+ {
+  "id": "t30",
+  "seg": "C16",
+  "at": 0.4,
+  "who": "Tư",
+  "text": "Mấy đứa đứng xa ra, để ông khều cho."
+ },
+ {
+  "id": "t31",
+  "seg": "C16",
+  "at": 5.0,
+  "who": "Ga",
+  "text": "Con cảm ơn ông Tư!"
+ },
+ {
+  "id": "t32",
+  "seg": "C17",
+  "at": 0.4,
+  "who": "Bự",
+  "text": "Rách rồi... lấy đuôi diều tao vá nè."
+ },
+ {
+  "id": "t33",
+  "seg": "C17",
+  "at": 4.5,
+  "who": "Ga",
+  "text": "Thiệt hả? Cảm ơn mày!"
+ },
+ {
+  "id": "t34",
+  "seg": "C18",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Hai con bay cạnh nhau đẹp ghê."
+ },
+ {
+  "id": "t35",
+  "seg": "C18",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Ừ, đẹp hơn bay một mình."
+ },
+ {
+  "id": "t36",
+  "seg": "C19",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Mực thả diều nè!"
+ },
+ {
+  "id": "t37",
+  "seg": "C19",
+  "at": 3.0,
+  "who": "Ga",
+  "text": "Mựcccc! Quay lại!"
+ },
+ {
+  "id": "t38",
+  "seg": "C19",
+  "at": 6.0,
+  "who": "Na",
+  "text": "Hì hì hì!"
+ },
+ {
+  "id": "t39",
+  "seg": "C20",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Tặng anh Ga nè."
+ },
+ {
+  "id": "t40",
+  "seg": "C20",
+  "at": 3.0,
+  "who": "Ga",
+  "text": "Anh... hùng? Anh là anh hùng thiệt hả?"
+ },
+ {
+  "id": "t41",
+  "seg": "C20",
+  "at": 6.5,
+  "who": "Na",
+  "text": "Anh hùng của Na!"
+ },
+ {
+  "id": "t42",
+  "seg": "C21",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Suỵt... tập sau Na quậy nữa nha!"
+ }
+]
