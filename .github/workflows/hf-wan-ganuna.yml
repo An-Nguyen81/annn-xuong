@@ -1,5 +1,6 @@
 name: GaNuNa clip Wan 2.2 tren HF ZeroGPU (mien phi)
 on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   hf:
     runs-on: ubuntu-latest
@@ -39,6 +40,13 @@ jobs:
               if not ok and 'quota' in str(locals().get('e', '')).lower(): print('HET QUOTA'); break
           PY
           ls -la ra
+      - name: Dua clip len kho release ganuna-clip
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ls ra/*.mp4 >/dev/null 2>&1 || exit 0
+          gh release view ganuna-clip -R ${{ github.repository }} >/dev/null 2>&1 || gh release create ganuna-clip -R ${{ github.repository }} -t "GaNuNa clip cloud" -n "Clip Kaggle/HF tu dong" 
+          for f in ra/*.mp4; do n=$(basename $f .mp4); cp $f /tmp/${n}_$(date +%m%d%H%M).mp4; gh release upload ganuna-clip /tmp/${n}_$(date +%m%d%H%M).mp4 -R ${{ github.repository }} --clobber; done
       - uses: actions/upload-artifact@v4
         with: { name: hf-clip, path: ra/, retention-days: 14 }
       - if: always()

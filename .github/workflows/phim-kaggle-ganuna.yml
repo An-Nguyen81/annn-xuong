@@ -33,6 +33,13 @@ jobs:
           mkdir -p ra && kaggle kernels output $KAGGLE_USERNAME/ganuna-phim -p ra || true
           ls -la ra ra/clip 2>/dev/null || true
           for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | tail -60; done || true
+      - name: Dua clip len kho release ganuna-clip
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ls ra/clip/*.mp4 >/dev/null 2>&1 || exit 0
+          gh release view ganuna-clip -R ${{ github.repository }} >/dev/null 2>&1 || gh release create ganuna-clip -R ${{ github.repository }} -t "GaNuNa clip cloud" -n "Clip Kaggle/HF tu dong" 
+          for f in ra/clip/*.mp4; do n=$(basename $f .mp4); cp $f /tmp/${n}_$(date +%m%d%H%M).mp4; gh release upload ganuna-clip /tmp/${n}_$(date +%m%d%H%M).mp4 -R ${{ github.repository }} --clobber; done
       - uses: actions/upload-artifact@v4
         with: { name: kaggle-clip, path: ra/, retention-days: 14 }
       - name: Gui Telegram

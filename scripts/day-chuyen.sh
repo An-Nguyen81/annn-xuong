@@ -63,6 +63,17 @@ else
   chay dau-nao.yml -f tac_vu=phim
 fi
 
+
+# ===== LÀN GANUNA (cloud GPU miễn phí): Kaggle Wan 2.2 mỗi 6h, HF ZeroGPU mỗi 3h =====
+G=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA
+if [ -f "$G/DUNG_KENH.md" ]; then log "GaNuNa dừng"
+else
+  if dang_chay "Kaggle GPU"; then log "Kaggle đang chạy – chờ"
+  elif [ "$(gio_tu_lan_cuoi 'Kaggle GPU')" -ge "${GIO_KAGGLE:-6}" ]; then chay phim-kaggle-ganuna.yml; fi
+  if dang_chay "HF ZeroGPU"; then log "HF đang chạy – chờ"
+  elif [ "$(gio_tu_lan_cuoi 'HF ZeroGPU')" -ge "${GIO_HF:-3}" ]; then chay hf-wan-ganuna.yml; fi
+fi
+
 # ===== BÁO CÁO TĂNG TRƯỞNG: 1 lần/ngày khoảng 8h sáng VN =====
 if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" = "08" ] && [ "$(gio_tu_lan_cuoi 'Thong ke kenh')" -ge 20 ]; then chay thong-ke-kenh.yml; fi
 

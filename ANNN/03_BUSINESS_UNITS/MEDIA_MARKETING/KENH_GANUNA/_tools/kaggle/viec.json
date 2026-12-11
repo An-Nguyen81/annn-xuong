@@ -1,6 +1,6 @@
 {"w": 832, "h": 480, "frames": 81, "fps": 16, "gioi_han_giay": 28000,
  "shots": [
-  {"id": "s01", "anh": "ASSETS/goc/boi_canh_lang_v1.png", "prompt": "slow drone push-in over a cozy Vietnamese seaside village, trees swaying, waves rolling, birds flying"},
-  {"id": "s02", "anh": "ASSETS/goc/ga_v1.png", "prompt": "the chubby boy grins, flexes his arm proudly, then laughs and blows his whistle, puffed cheeks"},
-  {"id": "s04", "anh": "ASSETS/goc/na_toan_than_v1.png", "prompt": "the little girl giggles mischievously, hops in place, pigtails bounce, then winks at the camera"}
+  {"id": "BR01_lang_sang", "anh": "ASSETS/goc/boi_canh_lang_v1.png", "prompt": "early morning mist over a Vietnamese seaside fishing village, roosters on red tile roofs, smoke rising from kitchens, gentle camera pan, 3D Pixar animated film"},
+  {"id": "BR02_bien_trua", "anh": "ASSETS/goc/boi_canh_lang_v1.png", "prompt": "hot noon over the village beach, basket boats rocking on sparkling waves, seagulls gliding, slow push-in, 3D Pixar animated film"},
+  {"id": "BR03_hoang_hon", "anh": "ASSETS/goc/boi_canh_lang_v1.png", "prompt": "orange sunset over the sea dike and rice fields, casuarina trees swaying, kites in the sky, slow crane up, 3D Pixar animated film"}
  ]}
