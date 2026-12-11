@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           pip install -q edge-tts
-          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/TAP; f=$K/${{ inputs.file }}; out=$K/audio_$(basename $f _loi_dan.json); mkdir -p $out
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/TAP; f=$K/${{ inputs.file }}; b=$(basename $f .json); out=$K/audio_${b%_loi_dan}; mkdir -p $out
           python3 - "$f" "$out" "${{ inputs.giong }}" <<'PY'
           import json, sys, asyncio, edge_tts
           f, out, v = sys.argv[1:4]
           async def go():
+              VO={'Na':('vi-VN-HoaiMyNeural','+12%','+38Hz'),'Ga':('vi-VN-NamMinhNeural','+6%','+58Hz'),'Bự':('vi-VN-NamMinhNeural','+4%','+22Hz'),'Tư':('vi-VN-NamMinhNeural','-6%','-14Hz')}
               for x in json.load(open(f)):
-                  await edge_tts.Communicate(x['text'], v, rate='+8%', pitch='+12Hz').save(f"{out}/{x['id']}.mp3")
+                  vv,r,p=VO.get(x.get('who'),(v,'+8%','+12Hz'))
+                  await edge_tts.Communicate(x['text'], vv, rate=r, pitch=p).save(f"{out}/{x['id']}.mp3")
           asyncio.run(go())
           PY
           ls -la $out

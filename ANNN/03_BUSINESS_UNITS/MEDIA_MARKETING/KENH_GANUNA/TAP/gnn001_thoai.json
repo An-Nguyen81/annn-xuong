@@ -1,0 +1,317 @@
+[
+ {
+  "id": "t00",
+  "seg": "h1",
+  "at": 0.2,
+  "who": "Na",
+  "text": "Anh Ga ơi... há miệng ra!"
+ },
+ {
+  "id": "t01",
+  "seg": "h2",
+  "at": 0.2,
+  "who": "Bự",
+  "text": "Áaa! Kem của tui!"
+ },
+ {
+  "id": "t02",
+  "seg": "h4",
+  "at": 0.3,
+  "who": "Na",
+  "text": "Hì hì!"
+ },
+ {
+  "id": "t03",
+  "seg": "b02",
+  "at": 0.4,
+  "who": "Ga",
+  "text": "Heo ơi, mập lên nha. Cuối tháng anh mua xe đạp mới!"
+ },
+ {
+  "id": "t04",
+  "seg": "b02",
+  "at": 5.2,
+  "who": "Na",
+  "text": "Anh Ga!"
+ },
+ {
+  "id": "t05",
+  "seg": "b02",
+  "at": 6.3,
+  "who": "Ga",
+  "text": "Á! Giật cả mình!"
+ },
+ {
+  "id": "t06",
+  "seg": "b03",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Nóng quá trời ơi..."
+ },
+ {
+  "id": "t07",
+  "seg": "b03",
+  "at": 3.0,
+  "who": "Tư",
+  "text": "Kem đây! Kem mát lạnh đây!"
+ },
+ {
+  "id": "t08",
+  "seg": "b03",
+  "at": 5.6,
+  "who": "Na",
+  "text": "Kem!!!"
+ },
+ {
+  "id": "t09",
+  "seg": "b04",
+  "at": 0.3,
+  "who": "Bự",
+  "text": "Ông ơi, cây cuối này của con nha!"
+ },
+ {
+  "id": "t10",
+  "seg": "b04",
+  "at": 3.0,
+  "who": "Tư",
+  "text": "Hết sạch rồi đó con."
+ },
+ {
+  "id": "t11",
+  "seg": "b04",
+  "at": 5.0,
+  "who": "Bự",
+  "text": "Muốn ăn hả? Nhón chân lên coi!"
+ },
+ {
+  "id": "t12",
+  "seg": "b05t",
+  "at": 0.2,
+  "who": "Na",
+  "text": "Huhu... anh Ga ơiii!"
+ },
+ {
+  "id": "t13",
+  "seg": "b06",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Đứa nào làm em tao khóc?!"
+ },
+ {
+  "id": "t14",
+  "seg": "b07",
+  "at": 0.4,
+  "who": "Bự",
+  "text": "Là tao đó, nhóc lùn!"
+ },
+ {
+  "id": "t15",
+  "seg": "b07",
+  "at": 2.9,
+  "who": "Ga",
+  "text": "Ơ... sao mày cao dữ vậy..."
+ },
+ {
+  "id": "t16",
+  "seg": "b09",
+  "at": 0.3,
+  "who": "Ga",
+  "text": "Heo ơi, xin lỗi nha... vì em gái!"
+ },
+ {
+  "id": "t17",
+  "seg": "b09",
+  "at": 3.5,
+  "who": "Na",
+  "text": "Hoan hô anh Ga!"
+ },
+ {
+  "id": "t18",
+  "seg": "b10",
+  "at": 0.3,
+  "who": "Ga",
+  "text": "Bám chắc nha Na! Đuổi theo xe kem!"
+ },
+ {
+  "id": "t19",
+  "seg": "b10",
+  "at": 3.0,
+  "who": "Na",
+  "text": "Nhanh lên anh ơi!"
+ },
+ {
+  "id": "t20",
+  "seg": "b11",
+  "at": 0.3,
+  "who": "Tư",
+  "text": "Hết rồi con ơi, hết sạch rồi!"
+ },
+ {
+  "id": "t21",
+  "seg": "b11",
+  "at": 2.3,
+  "who": "Ga",
+  "text": "Khônggg!"
+ },
+ {
+  "id": "t22",
+  "seg": "b11",
+  "at": 3.6,
+  "who": "Na",
+  "text": "Tiền này... em giữ nha!"
+ },
+ {
+  "id": "t23",
+  "seg": "b13",
+  "at": 0.4,
+  "who": "Bự",
+  "text": "Đua không nhóc? Ai thua làm chó con!"
+ },
+ {
+  "id": "t24",
+  "seg": "b13",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Đua thì đua!"
+ },
+ {
+  "id": "t25",
+  "seg": "b13",
+  "at": 7.0,
+  "who": "Bự",
+  "text": "Chậm như rùa!"
+ },
+ {
+  "id": "t26",
+  "seg": "b14x",
+  "at": 1.2,
+  "who": "Na",
+  "text": "Hì hì... có quà cho anh Bự nè!"
+ },
+ {
+  "id": "t27",
+  "seg": "b14",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Kem ngon chưa? Thèm hông?"
+ },
+ {
+  "id": "t28",
+  "seg": "b14",
+  "at": 3.6,
+  "who": "Bự",
+  "text": "Á á! Cái gì kẹp chân tui vậy?!"
+ },
+ {
+  "id": "t29",
+  "seg": "b15",
+  "at": 1.0,
+  "who": "Bự",
+  "text": "Kem của tuiii!"
+ },
+ {
+  "id": "t30",
+  "seg": "b16",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Huhu... cây kem cuối cùng của tui..."
+ },
+ {
+  "id": "t31",
+  "seg": "b16",
+  "at": 6.2,
+  "who": "Ga",
+  "text": "Ờ... tội ghê..."
+ },
+ {
+  "id": "t32",
+  "seg": "b17",
+  "at": 2.0,
+  "who": "Tư",
+  "text": "Kem mới về đây! Đầy thùng luôn!"
+ },
+ {
+  "id": "t33",
+  "seg": "b17",
+  "at": 7.6,
+  "who": "Bự",
+  "text": "Hả?!"
+ },
+ {
+  "id": "t34",
+  "seg": "b18",
+  "at": 0.3,
+  "who": "Ga",
+  "text": "Ông ơi, bán con một cây!"
+ },
+ {
+  "id": "t35",
+  "seg": "b18",
+  "at": 3.0,
+  "who": "Ga",
+  "text": "Nè, cho mày đó. Đừng khóc nữa."
+ },
+ {
+  "id": "t36",
+  "seg": "b18",
+  "at": 6.6,
+  "who": "Bự",
+  "text": "Cảm... cảm ơn nha Ga..."
+ },
+ {
+  "id": "t37",
+  "seg": "b19t",
+  "at": 0.4,
+  "who": "Na",
+  "text": "Anh Ga, em để dành cho anh nè!"
+ },
+ {
+  "id": "t38",
+  "seg": "b19t",
+  "at": 4.2,
+  "who": "Ga",
+  "text": "Na thương anh nhất..."
+ },
+ {
+  "id": "t39",
+  "seg": "b20",
+  "at": 0.2,
+  "who": "Na",
+  "text": "Ăn đi anh!"
+ },
+ {
+  "id": "t40",
+  "seg": "b20",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Na!!!"
+ },
+ {
+  "id": "t41",
+  "seg": "b20",
+  "at": 6.0,
+  "who": "Na",
+  "text": "Hì hì hì!"
+ },
+ {
+  "id": "t42",
+  "seg": "b22",
+  "at": 2.0,
+  "who": "Ga",
+  "text": "Mực! Nhột quá!"
+ },
+ {
+  "id": "t43",
+  "seg": "b23",
+  "at": 0.6,
+  "who": "Na",
+  "text": "Mai mình chơi tiếp nha anh!"
+ },
+ {
+  "id": "t44",
+  "seg": "b23",
+  "at": 3.0,
+  "who": "Ga",
+  "text": "Ừ... nhưng không có kem đâu đó!"
+ }
+]
