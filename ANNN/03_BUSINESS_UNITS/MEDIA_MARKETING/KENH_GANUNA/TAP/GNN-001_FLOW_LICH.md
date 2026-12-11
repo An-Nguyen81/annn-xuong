@@ -45,3 +45,10 @@ Kling (Chrome đã đăng nhập): Kling 4.0 Flash, Omni reference, 720p 5s 16:9
 Meta AI (meta.ai, Chrome đã đăng nhập annnguyennhu): MIỄN PHÍ, video 10s 1280x720 có tiếng, ~10 video/ngày rồi báo hết lượt. Cách: Đoạn chat mới → file_upload ảnh khung đầu vào file-input ẩn → gõ "Animate this image into a 16:9 video, ..." → Enter → chờ ~60s → nút COPY tạm (clipboard src video) → PowerShell D:\For Claude Desktop\GaNuNa\lay_clip.ps1 -name Cxx -cap "..." (tự tải + gửi Telegram). Khung đầu = khung cuối clip trước để giữ mạch. Luôn ghi rõ trang phục Na (váy trắng hoa tím, viền tím) vì Meta hay đổi áo.
 
 PixVerse (Chrome): 30 credit free/ngày + 60 ban đầu, V6 540p 5s = 38 credit. Vidu: 1 lượt free trial 1080p, sau đó 12 credit. Hailuo: bắt bấm Confirm điều khoản Omni Reference (An tự bấm). Grok Imagine: trang trắng, chưa dùng được. Bản dựng: THANH_PHAM/GNN001_ban_nhap_v2_16x9.mp4 (3:05), P1/P2 9x16.
+
+## QC bản dựng v3 (11/12 14:40) — THANH_PHAM/GNN001_v3_16x9.mp4 (2:40) + P1/P2 9x16
+- Bỏ C08 (Na leo vai Ga — quay ở sân nhà, không có Bự, lệch mạch) và C12 (Bự thách đua — quay ở sân nhà sau cảnh bãi biển, lệch bối cảnh) → LÀM LẠI ở bối cảnh đường làng/bãi biển nếu cần.
+- C04 cắt còn 3s đầu (phần sau Ga sai mặt, áo xám). C20 bỏ 2.7s đầu (còn khung sân nhà ban ngày). C24 không dùng cuối phim (ban ngày sau cảnh hoàng hôn), chỉ dùng trong hook.
+- Thứ tự mới: hook → C06 → C01 → C02 → C03 → C04 → C05 → C07 → C09 → C10 → C11 → C13 → C15 → C16 → C17 → C18 → C19 → C20 → C21 → C22 → C23.
+- Đã có lời dẫn + phụ đề tiếng Việt (TAP/gnn001_loi_dan.json, audio_gnn001/).
+- Thiếu để đạt 5–8 phút: thêm B-roll (cloud) + cảnh mới (C14 Na bắt cua, C08/C12 làm lại đúng bối cảnh). CHỜ DUYỆT bản v3.

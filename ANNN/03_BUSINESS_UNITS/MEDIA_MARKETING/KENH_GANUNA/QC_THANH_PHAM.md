@@ -31,3 +31,10 @@ Thành phẩm chỉ được gửi khi QUA HẾT mục "Chặn". Mục "Cảnh b
 
 ## D. Kết quả
 Ghi `QC.md` cạnh thành phẩm: điểm từng mục, lỗi, khung lỗi (giây). Telegram: "QC ĐẠT / CẦN SỬA (lý do)". CẦN SỬA → hệ thống tự làm lại shot lỗi (tối đa 2 lần) rồi mới báo An.
+
+## B. Kiểm tra mạch truyện bản dựng (bắt buộc, thêm 11/12/2026 sau QC GNN-001)
+- Xuất lưới 3 khung (đầu/giữa/cuối) cho MỌI đoạn, đọc theo thứ tự kịch bản, trả lời: bối cảnh có nhảy vô lý không (sân nhà ↔ bãi biển ↔ đê)? giờ trong ngày có nhảy (trưa ↔ hoàng hôn) không? nhân vật có đúng mặt + đúng áo không?
+- Đoạn nào sai bối cảnh / sai nhân vật / nhân vật lạ → CẮT phần sai (trim) hoặc BỎ cả đoạn, ghi vào lịch "LÀM LẠI: <lý do>". Không để rời rạc.
+- Khung đầu của clip image-to-video thường là ảnh tham chiếu khác cảnh → cắt bỏ 1–3s đầu nếu còn ảnh cũ.
+- Bản dài BẮT BUỘC có LỜI DẪN TIẾNG VIỆT (edge-tts vi-VN-HoaiMyNeural, workflow tts-ganuna.yml, file TAP/gnn0xx_loi_dan.json) + PHỤ ĐỀ TIẾNG VIỆT cháy hình (ASS, DejaVu Sans đậm, vàng viền đen, dưới giữa) khớp lời dẫn; tiếng gốc của clip hạ ~-7dB và nén theo lời dẫn (sidechain) để che tiếng nước ngoài nếu có.
+- Bản 9:16 cắt từ bản dài đã có phụ đề.
