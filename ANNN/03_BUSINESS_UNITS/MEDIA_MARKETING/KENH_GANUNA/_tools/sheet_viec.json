@@ -1,0 +1,22 @@
+[
+ {
+  "id": "ga",
+  "ref": "ASSETS/goc/ga_v1.png",
+  "prompt": "Professional 3D animation character model sheet, same Pixar-style 3D rendering as the reference, plain light-grey studio background, soft even lighting. TOP ROW: four full-body views side by side at the same scale: front view, three-quarter view, side profile view, back view. BOTTOM ROW: six head-and-shoulders facial expressions: warm gentle smile, furious tough-guy glare, shocked jaw-drop, suffering smile with ice cream dripping on his head, crying-laughing, heroic shout. Keep the character EXACTLY the same as the reference in every view: chubby 8-year-old Vietnamese boy, short spiky black hair, round face, monolid eyes, yellow sleeveless tank top with big black number 8, whistle necklace, light-blue denim knee shorts, camouflage slide sandals. No text, no letters, no labels, no watermark."
+ },
+ {
+  "id": "bu",
+  "ref": "ASSETS/goc/phu_bu_v1.png",
+  "prompt": "Professional 3D animation character model sheet, same Pixar-style 3D rendering as the reference, plain light-grey studio background, soft even lighting. TOP ROW: four full-body views side by side at the same scale: front view, three-quarter view, side profile view, back view. BOTTOM ROW: six head-and-shoulders facial expressions: smug sneer, laughing mockingly, scared yelp, crying over lost ice cream, surprised, embarrassed grin. Keep the character EXACTLY the same as the reference in every view: tall skinny 11-year-old Vietnamese boy, slicked-up spiky black hair, smug face, red sleeveless tank top, dark shorts, scraped knee, flip-flops, holding an ice cream cone. No text, no letters, no labels, no watermark."
+ },
+ {
+  "id": "muc",
+  "ref": "ASSETS/goc/phu_muc_v1.png",
+  "prompt": "Professional 3D animation character model sheet, same Pixar-style 3D rendering as the reference, plain light-grey studio background, soft even lighting. TOP ROW: four full-body views side by side at the same scale: front view, three-quarter view, side profile view, back view. BOTTOM ROW: six head-and-shoulders facial expressions: fierce barking, happy tongue out, scared ears down, curious head tilt, sleepy, sneaky grin. Keep the character EXACTLY the same as the reference in every view: scruffy black shaggy village dog, one ear up one ear floppy, red collar with small gold bell, big expressive eyes. No text, no letters, no labels, no watermark."
+ },
+ {
+  "id": "tu",
+  "ref": "ASSETS/dao_cu/ong_tu.jpg",
+  "prompt": "Professional 3D animation character model sheet, same Pixar-style 3D rendering as the reference, plain light-grey studio background, soft even lighting. TOP ROW: four full-body views side by side at the same scale: front view, three-quarter view, side profile view, back view. BOTTOM ROW: six head-and-shoulders facial expressions: warm grandfather smile, calling out loudly selling ice cream, surprised, laughing, sorry face, winking. Keep the character EXACTLY the same as the reference in every view: kind old Vietnamese ice-cream seller, conical straw hat, short white beard and moustache, cream short-sleeve shirt, cream trousers, brown sandals, slim build. Render him in the same cute Pixar-style 3D as a family animated film. No text, no letters, no labels, no watermark."
+ }
+]

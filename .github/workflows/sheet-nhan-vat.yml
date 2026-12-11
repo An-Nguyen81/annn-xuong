@@ -1,0 +1,62 @@
+name: GaNuNa bang thiet ke nhan vat (HF free)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow
+      - name: Lay bang Na tu Cloudinary
+        run: |
+          mkdir -p $K/NHAN_VAT/sheet
+          curl -sfL -o $K/NHAN_VAT/sheet/na_v1.png https://res.cloudinary.com/riuukp0q/image/upload/v1796999477/ganuna/sheet_na_v1.png && ls -la $K/NHAN_VAT/sheet
+      - name: Tao bang nhan vat bang HF Spaces (image edit)
+        env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+        run: |
+          python - <<'PY'
+          import os, json, shutil, time
+          from PIL import Image
+          from gradio_client import Client, handle_file
+          K=os.environ['K']; job=json.load(open(f"{K}/_tools/sheet_viec.json"))
+          SP=['black-forest-labs/FLUX.1-Kontext-Dev','Qwen/Qwen-Image-Edit-2509','Qwen/Qwen-Image-Edit','multimodalart/Qwen-Image-Edit-Fast']
+          for s in job:
+              out=f"{K}/NHAN_VAT/sheet/{s['id']}_v1.png"
+              if os.path.exists(out): print('DA CO',out); continue
+              im=Image.open(f"{K}/{s['ref']}").convert('RGB'); H=1024; im=im.resize((int(im.width*H/im.height),H))
+              cv=Image.new('RGB',(1824,H),(222,224,228)); cv.paste(im,((1824-im.width)//2,0)); cv.save('in.png')
+              done=False
+              for sp in SP:
+                  for tok in (os.environ.get('HF_TOKEN') or None, None):
+                      try:
+                          c=Client(sp,token=tok) if tok else Client(sp)
+                          ep=c.view_api(return_format='dict')['named_endpoints']
+                          name=next((n for n in ('/infer','/edit_image','/process','/predict') if n in ep),list(ep)[0])
+                          kw={}
+                          for p in ep[name]['parameters']:
+                              pn=p['parameter_name']; ty=str(p.get('python_type',{}).get('type',''))
+                              if 'image' in pn.lower():
+                                  kw[pn]=[{"image":handle_file('in.png'),"caption":None}] if 'list' in ty.lower() or 'gallery' in str(p.get('component','')).lower() else handle_file('in.png')
+                              elif 'prompt' in pn.lower() and 'neg' not in pn.lower(): kw[pn]=s['prompt']
+                          print('GOI',sp,name,list(kw))
+                          t0=time.time(); r=c.predict(**kw,api_name=name)
+                          v=r[0] if isinstance(r,(list,tuple)) else r
+                          if isinstance(v,list): v=v[0]
+                          if isinstance(v,dict): v=v.get('image',v.get('path',v))
+                          if isinstance(v,dict): v=v.get('path')
+                          Image.open(v).convert('RGB').save(out); print('OK',s['id'],sp,round(time.time()-t0),'s'); done=True; break
+                      except Exception as e: print('LOI',s['id'],sp,'token' if tok else 'anon',repr(e)[:300])
+                  if done: break
+          PY
+          ls -la $K/NHAN_VAT/sheet
+      - name: Luu vao repo
+        run: |
+          git config user.name "ganuna-bot"; git config user.email "bot@users.noreply.github.com"
+          git add $K/NHAN_VAT/sheet; git commit -m "GaNuNa: bang thiet ke nhan vat" || true; git pull --rebase -q; git push -q || true
+      - if: always()
+        env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
+        run: |
+          TG=$(printf %s "$TG" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          for f in $K/NHAN_VAT/sheet/*.png; do [ -f "$f" ] && curl -s -o /dev/null -w "tg %{http_code}\n" -F chat_id=$CHAT -F document=@$f -F caption="GaNuNa - bang thiet ke nhan vat $(basename $f .png)" https://api.telegram.org/bot$TG/sendDocument; done; true
