@@ -1,0 +1,26 @@
+name: GaNuNa loi dan tieng Viet (edge-tts)
+on:
+  workflow_dispatch:
+    inputs:
+      file: { default: 'gnn001_loi_dan.json' }
+      giong: { default: 'vi-VN-HoaiMyNeural' }
+permissions: { contents: write }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q edge-tts
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/TAP; f=$K/${{ inputs.file }}; out=$K/audio_$(basename $f _loi_dan.json); mkdir -p $out
+          python3 - "$f" "$out" "${{ inputs.giong }}" <<'PY'
+          import json, sys, asyncio, edge_tts
+          f, out, v = sys.argv[1:4]
+          async def go():
+              for x in json.load(open(f)):
+                  await edge_tts.Communicate(x['text'], v, rate='+8%', pitch='+12Hz').save(f"{out}/{x['id']}.mp3")
+          asyncio.run(go())
+          PY
+          ls -la $out
+          git config user.name github-actions; git config user.email actions@github.com
+          git add $out && git commit -qm "TTS loi dan $(basename $f)" && git pull -q --rebase && git push -q
