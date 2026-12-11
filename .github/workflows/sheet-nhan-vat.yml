@@ -1,5 +1,7 @@
 name: GaNuNa bang thiet ke nhan vat (HF free)
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch: {}
+  schedule: [ { cron: '50 14 * * *' } ]
 permissions: { contents: write }
 jobs:
   sheet:
@@ -9,10 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
-      - name: Lay bang Na tu Cloudinary
+      - name: Ghi danh sach bang da co
         run: |
-          mkdir -p $K/NHAN_VAT/sheet
-          curl -sfL -o $K/NHAN_VAT/sheet/na_v1.png https://res.cloudinary.com/riuukp0q/image/upload/v1796999477/ganuna/sheet_na_v1.png && ls -la $K/NHAN_VAT/sheet
+          mkdir -p $K/NHAN_VAT/sheet; ls $K/NHAN_VAT/sheet > /tmp/truoc.txt
       - name: Tao bang nhan vat bang HF Spaces (image edit)
         env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
         run: |
@@ -47,7 +48,9 @@ jobs:
                           if isinstance(v,dict): v=v.get('image',v.get('path',v))
                           if isinstance(v,dict): v=v.get('path')
                           Image.open(v).convert('RGB').save(out); print('OK',s['id'],sp,round(time.time()-t0),'s'); done=True; break
-                      except Exception as e: print('LOI',s['id'],sp,'token' if tok else 'anon',repr(e)[:300])
+                      except Exception as e:
+                      print('LOI',s['id'],sp,'token' if tok else 'anon',repr(e)[:300])
+                      if 'quota' in repr(e).lower() and tok is None and sp==SP[0]: pass
                   if done: break
           PY
           ls -la $K/NHAN_VAT/sheet
@@ -59,4 +62,4 @@ jobs:
         env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
         run: |
           TG=$(printf %s "$TG" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
-          for f in $K/NHAN_VAT/sheet/*.png; do [ -f "$f" ] && curl -s -o /dev/null -w "tg %{http_code}\n" -F chat_id=$CHAT -F document=@$f -F caption="GaNuNa - bang thiet ke nhan vat $(basename $f .png)" https://api.telegram.org/bot$TG/sendDocument; done; true
+          for f in $K/NHAN_VAT/sheet/*.png; do grep -qx "$(basename $f)" /tmp/truoc.txt && continue; [ -f "$f" ] && curl -s -o /dev/null -w "tg %{http_code}\n" -F chat_id=$CHAT -F document=@$f -F caption="GaNuNa - bang thiet ke nhan vat $(basename $f .png)" https://api.telegram.org/bot$TG/sendDocument; done; true
