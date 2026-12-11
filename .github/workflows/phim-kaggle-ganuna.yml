@@ -31,7 +31,8 @@ jobs:
         run: |
           for i in $(seq 1 330); do sleep 60; s=$(kaggle kernels status $KAGGLE_USERNAME/ganuna-phim 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
           mkdir -p ra && kaggle kernels output $KAGGLE_USERNAME/ganuna-phim -p ra || true
-          ls -la ra ra/clip 2>/dev/null; tail -c 3000 ra/*.log 2>/dev/null || true
+          ls -la ra ra/clip 2>/dev/null || true
+          python3 -c "import json,glob\nfor f in glob.glob('ra/*.log'):\n  for x in json.load(open(f)): print(x.get('data','').rstrip()[:400])" | tail -60 || true
       - uses: actions/upload-artifact@v4
         with: { name: kaggle-clip, path: ra/, retention-days: 14 }
       - name: Gui Telegram
