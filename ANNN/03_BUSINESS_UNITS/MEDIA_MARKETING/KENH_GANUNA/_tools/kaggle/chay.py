@@ -1,6 +1,11 @@
 # GaNuNa - chay tren Kaggle GPU (mien phi, khong can the): Wan 2.2 TI2V-5B image->video
 import os, json, subprocess, sys, time, glob
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "git+https://github.com/huggingface/diffusers", "transformers", "accelerate", "ftfy", "imageio[ffmpeg]"], check=True)
+import urllib.request
+for u in ["https://pypi.org/simple/diffusers/", "https://github.com", "https://huggingface.co"]:
+    try: urllib.request.urlopen(u, timeout=15); print("NET OK", u, flush=True)
+    except Exception as e: print("NET FAIL", u, repr(e)[:120], flush=True)
+subprocess.run(["nvidia-smi", "-L"])
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers>=0.35", "transformers", "accelerate", "ftfy", "imageio[ffmpeg]"], check=True)
 subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", "https://github.com/An-Nguyen81/annn-xuong", "/kaggle/temp/x"], check=True)
 subprocess.run(["git", "-C", "/kaggle/temp/x", "sparse-checkout", "set", "ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA"], check=True)
 import torch
