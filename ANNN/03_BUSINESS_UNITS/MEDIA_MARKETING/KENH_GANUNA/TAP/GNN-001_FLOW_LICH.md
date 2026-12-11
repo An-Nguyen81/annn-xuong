@@ -36,3 +36,6 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C25 | hook phụ | Cận Ga mặt dính kem + Na cười — cho hook 10s & bìa | 14/12 |
 
 Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, nhạc/SFX/phụ đề) + 4 bản 90s 9:16 → gửi Telegram "duyet GNN001".
+
+## Cách tải clip về máy An (đã chạy được 11/12)
+Chrome chặn tải nhiều file tự động. Cách chắc ăn: trong trang Dreamina/Flow, chèn 1 nút tạm bằng JS, onclick = navigator.clipboard.writeText(danh sách "i <src video>"), bấm nút bằng computer left_click (có user gesture), rồi PowerShell: Get-Clipboard → Invoke-WebRequest từng URL → D:\For Claude Desktop\GaNuNa\GNN001\Cxx.mp4, xong Set-Clipboard " " và xoá nút. Gửi Telegram: curl.exe sendVideo, token từ biến môi trường User TELEGRAM_BOT_TOKEN, chat_id 8708580470.
