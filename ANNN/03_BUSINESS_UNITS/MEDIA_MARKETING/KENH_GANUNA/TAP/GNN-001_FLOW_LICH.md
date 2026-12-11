@@ -20,16 +20,16 @@ Nhân vật tham chiếu trong dự án: ga_v1, na_toan_than_v1, phu_bu_v1, phu_
 | C09 | s17–s18 | Ga nhìn heo đất do dự → đập heo, xu văng tung toé, gà mổ xu | XONG 11/12 (Dreamina) |
 | C10 | s19 | Ga đạp xe chở Na dọc đê biển, chó Mực đuổi theo | XONG 11/12 (Kling) |
 | C11 | s20–s21 | Ông Tư mở thùng rỗng, Ga quỳ gào lên trời, Na cầm xu chạy mua kẹo bông | XONG 11/12 (Kling) |
-| C12 | s22 | Bự thách Ga chạy đua trên bãi biển | 12/12 |
-| C13 | s23 | Ga và Bự chạy đua, cát tung, Bự vượt lên | 12/12 |
-| C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | 12/12 |
-| C15 | s25 | Bự nhảy loạn vì cua kẹp, Mực phóng lên đớp, kem bay | 12/12 |
-| C16 | s26 | Cây kem rơi chậm xuống cát (slow-motion) | 13/12 |
-| C17 | s27 | Bự ngồi khóc như em bé, Na cũng khóc, Mực cụp tai | 13/12 |
-| C18 | s28–s29 | Ga mềm lòng; ông Tư quay lại với thùng kem đầy | 13/12 |
-| C19 | s30 | Ga đưa kem cho Bự, Bự ngượng gãi đầu nhận | 13/12 |
-| C20 | s31 | Na đưa kem của mình cho Ga trên đê lúc hoàng hôn | 13/12 |
-| C21 | s32 | Na úp kem vào mặt Ga rồi chạy, Ga chớp mắt kem chảy | 14/12 |
+| C12 | s22 | Bự thách Ga chạy đua trên bãi biển | XONG 11/12 (Meta AI) |
+| C13 | s23 | Ga và Bự chạy đua, cát tung, Bự vượt lên | XONG 11/12 (Meta AI) |
+| C14 | s24 | Na cười tinh quái thả con cua vào dép Bự | LÀM LẠI (Meta AI: Na sai áo — mặc áo vàng của Ga; phải váy trắng hoa tím) |
+| C15 | s25 | Bự nhảy loạn vì cua kẹp, Mực phóng lên đớp, kem bay | XONG 11/12 (Meta AI) |
+| C16 | s26 | Cây kem rơi chậm xuống cát (slow-motion) | XONG 11/12 (Meta AI) |
+| C17 | s27 | Bự ngồi khóc như em bé, Na cũng khóc, Mực cụp tai | XONG 11/12 (Meta AI) |
+| C18 | s28–s29 | Ga mềm lòng; ông Tư quay lại với thùng kem đầy | XONG 11/12 (Meta AI) |
+| C19 | s30 | Ga đưa kem cho Bự, Bự ngượng gãi đầu nhận | XONG 11/12 (Meta AI) |
+| C20 | s31 | Na đưa kem của mình cho Ga trên đê lúc hoàng hôn | XONG 11/12 (Meta AI) |
+| C21 | s32 | Na úp kem vào mặt Ga rồi chạy, Ga chớp mắt kem chảy | XONG 11/12 (Meta AI) |
 | C22 | s33 | Ga, Bự cười lăn, Mực liếm kem trên má Ga | 14/12 |
 | C23 | s34 | Ga cõng Na trên đê lúc hoàng hôn, diều bay | 14/12 |
 | C24 | s35 | Na nháy mắt với khán giả | XONG 11/12 (Dreamina) |
@@ -41,3 +41,5 @@ Sau khi đủ clip: tải về → dựng bản dài 16:9 (hook 10s + 3 hồi, n
 Chrome chặn tải nhiều file tự động. Cách chắc ăn: trong trang Dreamina/Flow, chèn 1 nút tạm bằng JS, onclick = navigator.clipboard.writeText(danh sách "i <src video>"), bấm nút bằng computer left_click (có user gesture), rồi PowerShell: Get-Clipboard → Invoke-WebRequest từng URL → D:\For Claude Desktop\GaNuNa\GNN001\Cxx.mp4, xong Set-Clipboard " " và xoá nút. Gửi Telegram: curl.exe sendVideo, token từ biến môi trường User TELEGRAM_BOT_TOKEN, chat_id 8708580470.
 
 Kling (Chrome đã đăng nhập): Kling 4.0 Flash, Omni reference, 720p 5s 16:9 = 30 credit/clip; tài khoản free chỉ có ~66 credit, không có credit hằng ngày. Tải: mở clip → nút Download (mỗi lần bấm 1 file) → Downloads\kling_*.mp4. Có watermark nhỏ góc phải dưới — cắt khi dựng.
+
+Meta AI (meta.ai, Chrome đã đăng nhập annnguyennhu): MIỄN PHÍ, video 10s 1280x720 có tiếng, ~10 video/ngày rồi báo hết lượt. Cách: Đoạn chat mới → file_upload ảnh khung đầu vào file-input ẩn → gõ "Animate this image into a 16:9 video, ..." → Enter → chờ ~60s → nút COPY tạm (clipboard src video) → PowerShell D:\For Claude Desktop\GaNuNa\lay_clip.ps1 -name Cxx -cap "..." (tự tải + gửi Telegram). Khung đầu = khung cuối clip trước để giữ mạch. Luôn ghi rõ trang phục Na (váy trắng hoa tím, viền tím) vì Meta hay đổi áo.
