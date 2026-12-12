@@ -1,0 +1,137 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Kết bạn game online hẹn gặp người lạ ngoài đời… cẩn thận bẫy bắt cóc!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s01",
+  "who": "HM",
+  "text": "Ngày mai ra công viên góc cây đa anh cho mười nghìn kim cương hiếm! Nhớ đi một mình nha!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s01",
+  "who": "GU",
+  "text": "Dạ ok anh! Thích quá đi!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s02",
+  "who": "NU",
+  "text": "Ba mẹ dặn không được tin người lạ trên mạng đâu anh Gu!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "pitch": "+15Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s02",
+  "who": "GU",
+  "text": "Em biết gì mà nói, người ta tốt lắm, tặng anh bao nhiêu đồ trong game cơ mà!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+5Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Tao tạo nick ảo kết bạn với mấy đứa trẻ con ham game, dụ ra công viên là dắt đi đòi tiền chuộc!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-20Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s03",
+  "who": "BG",
+  "text": "Đại ca cao tay quá! Dụ trẻ con dễ như trở bàn tay!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s04",
+  "who": "HM",
+  "text": "Chào chú em, lại đây anh tặng kim cương và tài khoản xịn nào!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s04",
+  "who": "GU",
+  "text": "Ơ, sao anh bảo bằng tuổi em mà nhìn già thế?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s05",
+  "who": "NU",
+  "text": "Anh Gu đừng đi theo người đó! Người lạ trên mạng toàn là kẻ xấu giả mạo đấy!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s05",
+  "who": "B4",
+  "text": "Á à, bọn gian mưu mô định dụ dỗ trẻ con à! Chổi đâu đánh chết kẻ gian!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s06",
+  "who": "LU",
+  "text": "Gâu gâu! (Ngoạm chặt quần kẻ gian)",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+20%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L12",
+  "scene": "s07",
+  "who": "QTD",
+  "text": "Bọn lừa đảo giả danh bạn trên mạng dụ dỗ trẻ em đều bị bắt hết! Các cháu tuyệt đối không hẹn gặp người lạ và báo ngay 113!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L13",
+  "scene": "s08",
+  "who": "NAR",
+  "text": "Tỉnh táo là thắng – bắt được thì giao chú công an. Bảo vệ con yêu từ sự cảnh giác!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-5Hz"
+ },
+ {
+  "id": "L14",
+  "scene": "s09",
+  "who": "NAR",
+  "text": "Hết tập bảy: Bạn mới trong game. Hẹn gặp lại trong Xóm Cảnh Giác tập sau!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]

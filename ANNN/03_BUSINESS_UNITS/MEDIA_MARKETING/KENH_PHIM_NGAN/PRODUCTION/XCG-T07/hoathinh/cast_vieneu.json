@@ -1,0 +1,6 @@
+{
+ "_ghi_chu": "Giọng VieNeu-TTS cho từng nhân vật (theo trường who trong lines_vi.json). Đổi tên giọng ở đây rồi dựng lại. Xem danh sách: python _tools/tts_vieneu.py lines_vi.json x --list",
+ "NAR": "Hải Đăng", "MOM": "Ngọc Huyền", "NU": "Quỳnh Anh", "DAD": "Thiện Minh",
+ "HM": "Quốc Tuấn", "BG": "Minh Triết", "B4": "Kim Thanh", "TEA": "Mai Anh",
+ "GUA": "Đức Trí", "PAR": "Thái Sơn", "QTD": "Minh Đức"
+}
