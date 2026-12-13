@@ -16,3 +16,4 @@ An duyệt: đổi `- [ ]` thành `- [x]`.
 - [x] 2026-12-10 | Kênh Phim | Duyệt kịch bản XCG-T05 | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
 - [x] 2026-12-11 | Kênh Phim | Duyệt & đăng XCG-T05 (phim đã gửi Telegram) | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
 - [ ] 2026-12-11 | Kênh Phim | Duyệt kịch bản XCG-T06 | Con đang ở đâu? | Xóm Cảnh Giác Tập 6
+- [ ] 2026-12-13 | Kênh Phim | Duyệt kịch bản XCG-T08 | Bính sứ ở ngã tư | Xóm Cảnh Giác Tập 8

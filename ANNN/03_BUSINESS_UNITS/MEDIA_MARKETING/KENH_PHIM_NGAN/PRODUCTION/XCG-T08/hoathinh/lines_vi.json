@@ -1,0 +1,128 @@
+[
+ {
+  "id": "L00",
+  "scene": "s01",
+  "who": "NAR",
+  "text": "Va chạm giao thông mờ ám ở ngã tư… cẩn thận bẫy 'bính sứ' tống tiền!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L01",
+  "scene": "s01",
+  "who": "HM",
+  "text": "Đâm người ta gãy chân rồi! Đền tiền mười triệu không thì tao gọi côn đồ!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L02",
+  "scene": "s01",
+  "who": "BT",
+  "text": "Trời ơi tôi đi rất chậm mà, sao lại lao vào xe tôi thế này?",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L03",
+  "scene": "s02",
+  "who": "B4",
+  "text": "Dạo này bọn gian hay chơi trò 'bính sứ' ngã tư lắm, con nhớ gắn camera hành trình cẩn thận nha!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L04",
+  "scene": "s02",
+  "who": "BT",
+  "text": "Dạ con biết rồi, xe con có gắn camera hành trình tử tế mà!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "pitch": "+5Hz"
+ },
+ {
+  "id": "L05",
+  "scene": "s03",
+  "who": "HM",
+  "text": "Tao giả vờ ngã lăn ra trước đầu xe, đòi tiền chuộc dễ lắm!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-20Hz"
+ },
+ {
+  "id": "L06",
+  "scene": "s03",
+  "who": "BG",
+  "text": "Đại ca cao tay quá, tài xế hoảng lên là sập bẫy ngay!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L07",
+  "scene": "s04",
+  "who": "HM",
+  "text": "Ôi chân tôi gãy rồi! Đưa năm triệu đây không thì đừng hòng đi đâu!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+10%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "L08",
+  "scene": "s04",
+  "who": "NU",
+  "text": "Ba từ từ đã! Xe mình có camera hành trình cơ mà, sao phải sợ!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+20Hz"
+ },
+ {
+  "id": "L09",
+  "scene": "s05",
+  "who": "B4",
+  "text": "Đứng lại! Tụi này chuyên dàn cảnh bính sứ tống tiền đây mà, camera ghi lại hết rồi!",
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+15%",
+  "pitch": "+10Hz"
+ },
+ {
+  "id": "L10",
+  "scene": "s05",
+  "who": "LU",
+  "text": "Gâu gâu! (Ngoạm chặt ống quần kẻ gian)",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+20%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "L11",
+  "scene": "s06",
+  "who": "QTD",
+  "text": "Đây là thủ đoạn bính sứ dàn cảnh va chạm tống tiền. Tuyệt đối không thỏa thuận riêng, giữ hiện trường và gọi 113 cho chú công an!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "L12",
+  "scene": "s07",
+  "who": "NAR",
+  "text": "Tỉnh táo là thắng – bắt được thì giao chú công an. Lái xe an toàn, bình an mọi nẻo đường!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-5%",
+  "pitch": "-5Hz"
+ },
+ {
+  "id": "L13",
+  "scene": "s08",
+  "who": "NAR",
+  "text": "Hết tập tám: Bính sứ ở ngã tư. Hẹn gặp lại trong Xóm Cảnh Giác tập sau!",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ }
+]

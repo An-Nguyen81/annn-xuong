@@ -1,0 +1,22 @@
+C:\Users\An Nguyen\lemo-opuscar\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\An Nguyen\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\An Nguyen\lemo-opuscar\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\An Nguyen\.cache\huggingface\hub\models--Systran--faster-whisper-medium. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+OK  L04 1.00 | Bí mật nha mẹ. | Bí mật nha mẹ
+OK  L07 0.95 | Kế hoạch hoàn hảo! Tao đóng vai bạn thân của mẹ nó. Con nít nghe nói quen ba mẹ là tin liền. | Kế hoạch hoàn hảo. Tao đóng vai bạn thân của mẹ nó. Còn nít nghe nói quen ba mẹ là tin liền.
+OK  L09 1.00 | Thì... tên là... Mẹ! | thì tên là  Mẹ
+OK  L10 1.00 | Hay quá đại ca! | Hay quá đại ca
+OK  L12 0.91 | Tan trường. Ba của Nu bị kẹt xe ở ngã tư. | Tan trường  Ba của nú bị kẹt xe ở ngã tư
+BAD L14 0.75 | Mẹ con tên gì? | Mẹ Công Tên Gì
+BAD L15 0.50 | Ờ... tên... chị Mẹ! | Ở tên chỉ mẹ
+OK  L19 1.00 | Con không đi với chú! Con không quen chú! | Con không đi với chú  Con không quen chú
+BAD L22 0.73 | Có người lạ ở cổng trường. Báo Quân Triều Đình ngay! | Có người lạ ở cổng trường. Bảo quân triệu định ngay.
+OK  L23 1.00 | Kẻ gian bỏ chạy... nhưng xui tận mạng. | Kẻ gian bỏ chạy nhưng xui tận mạng
+OK  L25 0.80 | Á á á! Vỏ chuối của đứa nào vậy? | Vỏ chuối của đứa nào vậy?
+BAD L32 0.60 | Nu ơi, ba tới rồi! | Nụ ơi, bà tới rồi
+BAD L35 0.00 | Sai! | Tạm biệt
+BAD L35b 0.00 | Sai! | Tạm biệt
+mismatches: 6
