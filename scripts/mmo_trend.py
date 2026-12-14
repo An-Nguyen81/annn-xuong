@@ -34,7 +34,7 @@ def post(url, body, headers=None, timeout=240):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f'HTTP {e.code}: {an(e.read()[:300].decode("utf-8", "ignore"))}') from None
+        raise RuntimeError(f'HTTP {e.code}: {an(e.read()[:900].decode("utf-8", "ignore"))}') from None
 
 
 def tg(txt):
@@ -73,6 +73,12 @@ def gemini(prompt, search=True):
                 loi = e
                 print(f'gemini {m} lan {lan + 1} loi:', an(e))
                 time.sleep(15)
+                if 'HTTP 429' in str(e) and 'PerDay' in str(e):
+                    break
+    if search:
+        print('Tim kiem Google het luot -> chay khong tim kiem')
+        txt, _ = gemini(prompt + '\n\n(LƯU Ý: lần này KHÔNG tìm kiếm được – chỉ viết điều chắc chắn, ghi rõ "chưa cập nhật tuần này", không bịa số.)', search=False)
+        return '> ⚠️ Không tìm kiếm Google được (hết lượt) – nội dung chưa cập nhật tuần này.\n\n' + txt, []
     raise RuntimeError(f'Gemini that bai: {an(loi)}')
 
 
