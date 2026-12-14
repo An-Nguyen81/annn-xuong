@@ -1,0 +1,268 @@
+[
+ {
+  "id": "t00",
+  "seg": "h1",
+  "at": 0.2,
+  "who": "Ga",
+  "text": "Cây thông của anh!"
+ },
+ {
+  "id": "t01",
+  "seg": "h2",
+  "at": 0.2,
+  "who": "Na",
+  "text": "Ông già Noel giống anh Ga ghê!"
+ },
+ {
+  "id": "t02",
+  "seg": "h3",
+  "at": 0.2,
+  "who": "Ga",
+  "text": "Mựcccc!"
+ },
+ {
+  "id": "t03",
+  "seg": "C02",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Nhà mình không có cây thông."
+ },
+ {
+  "id": "t04",
+  "seg": "C02",
+  "at": 3.5,
+  "who": "Ga",
+  "text": "Không có thì… tự làm!"
+ },
+ {
+  "id": "t05",
+  "seg": "C03",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Cành phi lao gió làm gãy nè. Thông của làng biển đó!"
+ },
+ {
+  "id": "t06",
+  "seg": "C03",
+  "at": 5.0,
+  "who": "Na",
+  "text": "Na nhặt vỏ sò!"
+ },
+ {
+  "id": "t07",
+  "seg": "C04",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Treo ớt của bà… treo tất của anh!"
+ },
+ {
+  "id": "t08",
+  "seg": "C04",
+  "at": 4.5,
+  "who": "Ga",
+  "text": "Ơ… tất của anh mà!"
+ },
+ {
+  "id": "t09",
+  "seg": "C05",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Ngôi sao Na vẽ!"
+ },
+ {
+  "id": "t10",
+  "seg": "C05",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Cây thông đẹp nhất làng!"
+ },
+ {
+  "id": "t11",
+  "seg": "C06",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Cây thông gì như cái chổi!"
+ },
+ {
+  "id": "t12",
+  "seg": "C07",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Anh Ga ơi…"
+ },
+ {
+  "id": "t13",
+  "seg": "C07",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Nói lại xem nào!"
+ },
+ {
+  "id": "t14",
+  "seg": "C08",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Cây của Na đẹp nhất làng."
+ },
+ {
+  "id": "t15",
+  "seg": "C08",
+  "at": 4.0,
+  "who": "Na",
+  "text": "Hihi!"
+ },
+ {
+  "id": "t16",
+  "seg": "C09",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Hô hô hô! Ông già Noel đây!"
+ },
+ {
+  "id": "t17",
+  "seg": "C09",
+  "at": 4.5,
+  "who": "Ga",
+  "text": "Đẹp trai quá!"
+ },
+ {
+  "id": "t18",
+  "seg": "C10",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Thư gửi ông già Noel."
+ },
+ {
+  "id": "t19",
+  "seg": "C11",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Na muốn tặng anh… con diều?"
+ },
+ {
+  "id": "t20",
+  "seg": "C11",
+  "at": 4.5,
+  "who": "Ga",
+  "text": "Huhu… cảm động quá!"
+ },
+ {
+  "id": "t21",
+  "seg": "C12",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Ông già Noel làm diều mới cho Na!"
+ },
+ {
+  "id": "t22",
+  "seg": "C13",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Ơ! Cây thông!"
+ },
+ {
+  "id": "t23",
+  "seg": "C14",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Để ông già Noel đỡ!"
+ },
+ {
+  "id": "t24",
+  "seg": "C14",
+  "at": 4.5,
+  "who": "Na",
+  "text": "Ơ… anh Ga?"
+ },
+ {
+  "id": "t25",
+  "seg": "C15",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Hỏng hết rồi…"
+ },
+ {
+  "id": "t26",
+  "seg": "C16",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Ngôi sao bay sang nhà tao nè."
+ },
+ {
+  "id": "t27",
+  "seg": "C16",
+  "at": 4.0,
+  "who": "Bự",
+  "text": "Cho mượn… một ít thôi."
+ },
+ {
+  "id": "t28",
+  "seg": "C17",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Giữ chặt nha Bự!"
+ },
+ {
+  "id": "t29",
+  "seg": "C17",
+  "at": 4.5,
+  "who": "Tư",
+  "text": "Bánh Noel của ông, mỗi đứa một cái!"
+ },
+ {
+  "id": "t30",
+  "seg": "C18",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Cao nữa! Cao nữa!"
+ },
+ {
+  "id": "t31",
+  "seg": "C18",
+  "at": 4.5,
+  "who": "Bự",
+  "text": "Đẹp hơn cây nhà tao rồi."
+ },
+ {
+  "id": "t32",
+  "seg": "C19",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Quà của Na cho anh Ga!"
+ },
+ {
+  "id": "t33",
+  "seg": "C19",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Tất của anh… thủng rồi nè!"
+ },
+ {
+  "id": "t34",
+  "seg": "C20",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Mực làm ông già Noel!"
+ },
+ {
+  "id": "t35",
+  "seg": "C20",
+  "at": 3.5,
+  "who": "Ga",
+  "text": "Mựcccc!"
+ },
+ {
+  "id": "t36",
+  "seg": "C20",
+  "at": 5.5,
+  "who": "Bự",
+  "text": "Kim tuyến của tao!"
+ },
+ {
+  "id": "t37",
+  "seg": "C21",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Na biết ông già Noel là anh Ga mà."
+ }
+]

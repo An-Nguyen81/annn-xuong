@@ -1,5 +1,7 @@
 # GNN-002 "Con diều anh hùng" — LỊCH QUAY (viết 11/12/2026, chờ An duyệt kịch bản cùng GNN-001 v4)
 
+> 14/12/2026 07:20 UTC (lịch tự chạy): CHƯA quay được clip nào — Claude in Chrome không kết nối (đã tự bật Chrome trên máy An, extension vẫn không nhận). TTS thoại gnn002_thoai.json đã chạy → TAP/audio_gnn002_thoai/.
+
 File clip trên máy An: D:\For Claude Desktop\GaNuNa\GNN002\Cxx.mp4 (lay_clip.ps1 -name Cxx -cap "GNN002 Cxx ...", sửa thư mục đích GNN001 → GNN002 trước khi chạy).
 Kịch bản: TAP/GNN-002_CON_DIEU_ANH_HUNG.md · Thoại: TAP/gnn002_thoai.json (seg = mã clip).
 Thứ tự nguồn (free, hết lượt thì chuyển): Meta AI → Google Flow (Veo 3.1 Lite) → PixVerse → Dreamina (Seedance 1.0 Fast) → Kling → Vidu → Hailuo.
