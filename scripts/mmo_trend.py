@@ -48,6 +48,10 @@ def tg(txt):
             print('tg loi', an(e))
 
 
+class HetTimKiem(Exception):
+    pass
+
+
 def gemini(prompt, search=True):
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
             'generationConfig': {'temperature': 0.5, 'maxOutputTokens': 8192}}
@@ -76,9 +80,7 @@ def gemini(prompt, search=True):
                 if 'HTTP 429' in str(e) and 'PerDay' in str(e):
                     break
     if search:
-        print('Tim kiem Google het luot -> chay khong tim kiem')
-        txt, _ = gemini(prompt + '\n\n(LƯU Ý: lần này KHÔNG tìm kiếm được – chỉ viết điều chắc chắn, ghi rõ "chưa cập nhật tuần này", không bịa số.)', search=False)
-        return '> ⚠️ Không tìm kiếm Google được (hết lượt) – nội dung chưa cập nhật tuần này.\n\n' + txt, []
+        raise HetTimKiem(an(loi))
     raise RuntimeError(f'Gemini that bai: {an(loi)}')
 
 
@@ -142,6 +144,9 @@ dòng 1 "📈 MMO {NGAY}"; 3 dòng trend nhạc nóng nhất; 3 dòng trend phim
 if __name__ == '__main__':
     try:
         main()
+    except HetTimKiem:
+        tg(f'⏸ MMO trend {NGAY}: hết lượt tìm kiếm Google miễn phí của Gemini – KHÔNG gửi trend đoán mò. Tự chạy lại lượt sau (06:13 T2/T4/T6) hoặc chạy tay mmo-trend.yml sau 15:00.')
+        print('het luot tim kiem'); sys.exit(0)
     except Exception as e:
         tg(f'❌ MMO trend {NGAY} lỗi: {an(e)[:300]}')
         raise
