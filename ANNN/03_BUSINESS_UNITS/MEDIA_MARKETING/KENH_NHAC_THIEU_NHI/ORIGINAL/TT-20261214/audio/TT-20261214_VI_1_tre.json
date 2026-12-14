@@ -1,0 +1,42 @@
+{
+ "vao": "TT-20261214_VI_1.mp3",
+ "ra": "TT-20261214_VI_1_tre.mp3",
+ "cach": "praat",
+ "formant_x": 1.18,
+ "nang_cung": 0,
+ "f0_truoc_hz": {
+  "trung_vi": 293.4,
+  "trung_binh": 332.6,
+  "p10": 193.6,
+  "p90": 471.2,
+  "so_khung": 1937
+ },
+ "f0_sau_hz": {
+  "trung_vi": 293.4,
+  "trung_binh": 320.8,
+  "p10": 193.6,
+  "p90": 468.5,
+  "so_khung": 1555
+ },
+ "formant_truoc_hz": {
+  "F1": 865.0,
+  "F2": 2149.0,
+  "F3": 3290.0
+ },
+ "formant_sau_hz": {
+  "F1": 786.0,
+  "F2": 1871.0,
+  "F3": 3267.0
+ },
+ "f0_trong_vung_tre_250_400": true,
+ "sai_chu_whisper": {
+  "TT-20261214_VI_1.mp3": 1.277,
+  "vocals.wav": 0.75,
+  "TT-20261214_VI_1_tre.mp3": 0.73,
+  "TT-20261214_VI_1_tre_praat_1.25.mp3": 0.689,
+  "TT-20261214_VI_1_tre_world_1.18.mp3": 0.649,
+  "TT-20261214_VI_1_voc_praat_1.18.wav": 0.824,
+  "TT-20261214_VI_1_voc_praat_1.25.wav": 0.797,
+  "TT-20261214_VI_1_voc_world_1.18.wav": 0.953
+ }
+}
