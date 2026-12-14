@@ -16,3 +16,4 @@
 | 2026-12-13 | Xóm Cảnh Giác (phim) | XCG-T07 |  | [tải](https://github.com/An-Nguyen81/annn-xuong/releases/tag/kho-XCG-T07-20261213-0300) | bỏ – 0 file video, XCG đã dừng, KHÔNG đăng |
 | 2026-12-13 | Xóm Cảnh Giác (phim) | XCG-T08 |  | [tải](https://github.com/An-Nguyen81/annn-xuong/releases/tag/kho-XCG-T08-20261213-1506) | bỏ – 0 file video, XCG đã dừng, KHÔNG đăng |
 | 2026-12-14 | Ga Nu Na (nhạc) | TT-20261210 | TT-20261210_MV_EN.mp4 TT-20261210_MV_VI.mp4 TT-20261210_SHORT_EN.mp4 TT-20261210_SHORT_VI.mp4  | [tải](https://github.com/An-Nguyen81/annn-xuong/releases/tag/kho-TT-20261210-3d-20261214-1913) | bỏ – MV kiểu cũ (hình khối code), An chê 14/12, KHÔNG đăng |
+| 2026-12-15 | Ga Nu Na (nhạc) | TT-20261214 | TT-20261214_MV_VI.mp4 TT-20261214_SHORT_VI.mp4  | [tải](https://github.com/An-Nguyen81/annn-xuong/releases/tag/kho-TT-20261214-3d-20261215-0020) | chưa đăng |
