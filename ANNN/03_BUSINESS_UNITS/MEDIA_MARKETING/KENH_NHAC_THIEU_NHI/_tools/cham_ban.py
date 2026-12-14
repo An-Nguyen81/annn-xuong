@@ -38,13 +38,24 @@ def wer(ref, hyp):
     return d[len(hyp)] / len(ref)
 
 
+def am(f):
+    """Giai ma bang ffmpeg -> float32 16 kHz mono; loi thi tra lai duong dan (faster-whisper tu giai ma).
+    Ly do: faster-whisper + PyAV moi loi "open() got an unexpected keyword argument 'metadata_errors'" (run 49295420627)."""
+    try:
+        import subprocess, numpy as np
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True)
+        return np.frombuffer(r.stdout, dtype=np.float32).copy()
+    except Exception:
+        return f
+
+
 goc = chu(s['lyrics'])
 kq = []
 try:
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get('WHISPER_MODEL', 'small'), device='cpu', compute_type='int8')
     for f in ban:
-        segs, _ = m.transcribe(f, language=lang, beam_size=1, vad_filter=False, condition_on_previous_text=False)
+        segs, _ = m.transcribe(am(f), language=lang, beam_size=1, vad_filter=False, condition_on_previous_text=False)
         nghe = ' '.join(x.text for x in segs)
         w = wer(goc, chu(nghe))
         kq.append({'file': os.path.basename(f), 'sai_chu': round(w, 3), 'nghe': nghe[:300]})

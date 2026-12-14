@@ -1,0 +1,37 @@
+{
+ "_ghi_chu": "Phuong an thu giong cho thu-giong-nhac.yml. Caption < 512 ky tu. C = ban tot nhat cua A + giong_tre_v2 (praat formant 1.18), lam o job tong hop.",
+ "A": {
+  "ten": "be_gai",
+  "mo_ta": "Be gai 6 tuoi hat don (muc C4)",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "none"
+ },
+ "B": {
+  "ten": "hop_xuong",
+  "mo_ta": "Hop xuong tre em dong thanh",
+  "caption": "children's choir, kids singing in unison, group of young children, no vibrato, straight tone, bright high voices, crisp clear diction, no adult vocals, no solo singer, Vietnamese children's song, nursery rhyme chant, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "none"
+ },
+ "C": {
+  "ten": "be_gai_formant",
+  "mo_ta": "A + hau ky formant x1.18 (giong_tre_v2 praat)",
+  "tu": "A",
+  "formant": 1.18
+ },
+ "D": {
+  "ten": "be_gai_lm",
+  "mo_ta": "A + LM 5Hz 1.7B (thinking: LM len ke hoach ma am thanh)",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "E": {
+  "ten": "be_gai_xl",
+  "mo_ta": "A + DiT XL turbo 4B (int8 tren CPU, thu kha thi)",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+  "model": "acestep-v15-xl-turbo",
+  "lm": "none"
+ }
+}

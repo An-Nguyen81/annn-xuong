@@ -1,0 +1,190 @@
+name: Tao nhac thu giong (R&D so sanh phuong an)
+# Bo phan Nhac + Voice R&D (14/12/2026): tao 1 bai bang NHIEU phuong an giong, do khach quan, chon ban tot nhat moi phuong an.
+# Ten workflow co "Tao nhac" -> day-chuyen.sh coi la lan nhac dang chay (khong kich them tao-nhac.yml cung luc).
+# che_do=tao : moi phuong an (A/B/D/E trong <bai>/phuong_an.json) chay song song 1 may CPU: ACE-Step 1.5 Python API (_tools/acestep_local.py)
+#              -> do (_tools/do_giong.py: demucs + F0 + do sang + formant so v1 + vibrato + BPM + LUFS + Whisper small) -> chon ban sai chu thap nhat.
+#              Job tong_hop: C = ban A tot nhat + giong_tre_v2 (formant x1.18); do lai TAT CA ban chon + ban v1 bang Whisper small+medium;
+#              luu <bai>/audio/<ten>_<MA>_<ten_pa>.mp3 + so do JSON + SO_DO_TU_DONG.md. KHONG gui Telegram (nguoi/agent doc so do roi chon).
+# che_do=gui : gui toi da 3 file trong gui_tep (moi dong "duong_dan.mp3|chu thich") qua Telegram cho An.
+# Mien phi (ACE-Step MIT, demucs MIT, faster-whisper MIT), repo public -> phut Actions khong tinh tien. Khong dang bai, khong tao DUYET.md.
+run-name: "Tao nhac thu giong: ${{ inputs.che_do }} ${{ inputs.phuong_an }}"
+on:
+  workflow_dispatch:
+    inputs:
+      bai:
+        description: 'Thu muc bai (co song_vi.json + phuong_an.json)'
+        default: 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/TT-20261215'
+      phuong_an:
+        description: 'Danh sach JSON cac phuong an tao bang ACE-Step (C la hau ky cua A, lam o tong_hop)'
+        default: '["A","B","D","E"]'
+      so_ban:
+        description: 'So ban moi phuong an'
+        default: '4'
+      ngan_sach_phut:
+        description: 'Ngan sach phut tao nhac moi phuong an (tinh tu luc nap model)'
+        default: '170'
+      che_do:
+        description: 'tao | gui'
+        default: 'tao'
+      gui_tep:
+        description: 'che_do=gui: file txt trong repo, moi dong "duong_dan.mp3|chu thich" (toi da 3 dong)'
+        default: ''
+
+concurrency: { group: thu-giong-nhac, cancel-in-progress: false }
+permissions: { contents: write }
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: '1'
+  T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+  REF: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/TT-20261214/audio/TT-20261214_VI_1.mp3
+  BAI: ${{ inputs.bai }}
+
+jobs:
+  tao:
+    if: inputs.che_do == 'tao'
+    strategy:
+      fail-fast: false
+      matrix:
+        ma: ${{ fromJSON(inputs.phuong_an) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      MA: ${{ matrix.ma }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Don dia, them swap (XL 4B can RAM), cai ffmpeg
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+          sudo mkdir -p /mnt/w && sudo chown "$USER" /mnt/w
+          if [ "$MA" = "E" ]; then sudo fallocate -l 24G /mnt/swap2 && sudo chmod 600 /mnt/swap2 && sudo mkswap /mnt/swap2 >/dev/null && sudo swapon /mnt/swap2 || true; fi
+          df -h / /mnt; free -g; nproc
+      - name: Cai ACE-Step 1.5
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"
+          export UV_CACHE_DIR=/mnt/w/uvcache
+          git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /mnt/w/ace && ln -s /mnt/w/ace /tmp/ace
+          (cd /tmp/ace && uv sync -q)
+      - name: Tao ban (phuong an ${{ matrix.ma }})
+        continue-on-error: true
+        run: |
+          export PATH="$HOME/.local/bin:$PATH" UV_CACHE_DIR=/mnt/w/uvcache
+          mkdir -p ra
+          case "$MA" in E) p=35;; D) p=22;; *) p=14;; esac
+          W="$GITHUB_WORKSPACE"
+          (cd /tmp/ace && uv run python "$W/$T/acestep_local.py" "$W/$BAI/song_vi.json" "$W/ra" --ma "$MA" --pa "$W/$BAI/phuong_an.json" \
+             --so-ban "${{ inputs.so_ban }}" --ngan-sach-phut "${{ inputs.ngan_sach_phut }}" --phut-moi-ban $p --ace /tmp/ace) 2>&1 \
+             | grep -vE 'it/s\]|s/it\]|Fetching' | tee ra/log_tao_$MA.txt
+          ls -la ra; free -g; df -h /mnt
+      - name: Do khach quan + chon ban tot nhat
+        if: always()
+        run: |
+          ls ra/*_"$MA"_*.mp3 >/dev/null 2>&1 || { echo "Phuong an $MA khong co ban nao"; exit 0; }
+          rm -rf /mnt/w/ace/checkpoints || true
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile faster-whisper
+          python "$T/do_giong.py" "$BAI/song_vi.json" "ra/do_$MA.json" ra/*_"$MA"_*.mp3 --ref "$REF" --whisper small --tam /mnt/w/dg 2>&1 | grep -E '^(DO|WHISPER|Whisper)' | tee ra/log_do_$MA.txt
+          python - <<'PY'
+          import json, os, shutil
+          ma = os.environ['MA']; bai = os.environ['BAI']
+          pa = json.load(open(f'{bai}/phuong_an.json', encoding='utf-8'))[ma]
+          kq = json.load(open(f'ra/do_{ma}.json', encoding='utf-8'))
+          kq.sort(key=lambda x: x.get('sai_chu_small') if x.get('sai_chu_small') is not None else 9)
+          b = kq[0]; os.makedirs('ra/chon', exist_ok=True)
+          ten = b['file'].rsplit('_', 2)[0]   # TT-20261215_VI
+          dst = f"ra/chon/{ten}_{ma}_{pa['ten']}.mp3"; shutil.copy(f"ra/{b['file']}", dst)
+          json.dump({'ma': ma, 'chon': b['file'], 'luu_thanh': os.path.basename(dst), 'tieu_chi': 'sai_chu_small thap nhat', 'so_ban': len(kq)},
+                    open(f'ra/chon_{ma}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('CHON', b['file'], '->', dst)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pa-${{ matrix.ma }}
+          path: ra/
+          retention-days: 30
+
+  tong_hop:
+    needs: tao
+    if: always() && inputs.che_do == 'tao'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'pa-*', path: ra, merge-multiple: true }
+      - name: Cai cong cu do
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile pyworld faster-whisper
+          ls -la ra ra/chon || true
+      - name: Phuong an C = ban A tot nhat + giong_tre_v2 (formant)
+        continue-on-error: true
+        run: |
+          a=$(ls ra/chon/*_A_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || { echo "Khong co ban A"; exit 0; }
+          fm=$(python -c "import json;print(json.load(open('$BAI/phuong_an.json'))['C'].get('formant',1.18))")
+          o="ra/chon/$(basename "$a" | sed -E 's/_A_[^.]*\.mp3$//')_C_be_gai_formant.mp3"
+          python "$T/giong_tre_v2.py" "$a" "$o" --cach praat --formant "$fm" --tam /tmp/gtC 2>&1 | grep -v '^\$ ' | tee ra/log_C.txt
+          mv "${o%.mp3}.json" ra/giong_tre_C.json || true
+      - name: Do lai tat ca ban chon + ban v1 (Whisper small + medium)
+        run: |
+          ls ra/chon/*.mp3 >/dev/null 2>&1 || { echo "Khong co ban nao"; exit 0; }
+          python "$T/do_giong.py" "$BAI/song_vi.json" ra/so_do_cuoi.json ra/chon/*.mp3 "$REF" --ref "$REF" --whisper small,medium --tam /tmp/dgc 2>&1 | grep -E '^(DO|WHISPER|Whisper)' | tee ra/log_do_cuoi.txt
+          python - <<'PY'
+          import json, os
+          kq = json.load(open('ra/so_do_cuoi.json', encoding='utf-8'))
+          def f(x, k, fmt='{}'):
+              v = x.get(k); return '–' if v is None else fmt.format(v)
+          h = ['| File | Sai chữ small | Sai chữ medium | Hook "nu na" (s) | Giọng vào (s) | F0 trung vị (Hz) | F0 p10–p90 | Độ sáng (Hz) | Formant × so v1 | Rung giọng 4–8 Hz | BPM đo | Dài (s) | LUFS |',
+               '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+          for x in kq:
+              h.append(f"| {x['file']} | {f(x,'sai_chu_small','{:.0%}')} | {f(x,'sai_chu_medium','{:.0%}')} | {f(x,'hook_s')} | {f(x,'giong_vao_s')} | {f(x,'f0_trung_vi')} | "
+                       f"{f(x,'f0_p10')}–{f(x,'f0_p90')} | {f(x,'do_sang_hz')} | {f(x,'formant_x_so_ref')} | {f(x,'rung_giong')} | {f(x,'bpm_do')} | {f(x,'do_dai_s')} | {f(x,'lufs')} |")
+          open('ra/SO_DO_TU_DONG.md', 'w', encoding='utf-8').write(
+              f"# Số đo tự động – {os.path.basename(os.environ['BAI'])} (run {os.environ.get('GITHUB_RUN_ID')})\n"
+              "Do `_tools/do_giong.py`: demucs tách giọng; F0 pyin; độ sáng = spectral centroid giọng tách; formant × = co giãn bao phổ giọng so với giọng v1 TT-20261214_VI_1 (>1 = thanh quản ngắn hơn); "
+              "rung giọng = tỉ lệ năng lượng dao động F0 4–8 Hz (vibrato; thấp = thẳng giọng); sai chữ = WER theo tiếng so lời gốc (Whisper, thấp = rõ hơn); BPM librosa (có thể ra ½ hoặc ×2).\n\n"
+              + '\n'.join(h) + '\n')
+          print(open('ra/SO_DO_TU_DONG.md', encoding='utf-8').read())
+          PY
+          cat ra/SO_DO_TU_DONG.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tong-hop-${{ github.run_id }}
+          path: ra/
+          retention-days: 30
+      - name: Luu ban chon + so do vao repo (khong xoa, khong ghi de ban cu)
+        if: always()
+        run: |
+          ls ra/chon/*.mp3 >/dev/null 2>&1 || exit 0
+          mkdir -p "$BAI/audio"
+          cp ra/chon/*.mp3 "$BAI/audio/"
+          for f in ra/do_*.json ra/tao_*.json ra/chon_*.json ra/so_do_cuoi.json ra/giong_tre_C.json ra/SO_DO_TU_DONG.md ra/log_tao_*.txt; do [ -f "$f" ] && cp "$f" "$BAI/audio/"; done
+          git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$BAI/audio"; git commit -q -m "Thu giong: $(basename "$BAI") ($(ls ra/chon/*.mp3 | wc -l) phuong an, run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 7; done
+
+  gui:
+    if: inputs.che_do == 'gui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gui Telegram (toi da 3 file)
+        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}', G: '${{ inputs.gui_tep }}' }
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          [ -n "$TOKEN" ] && [ -f "$G" ] || { echo "Thieu token hoac file $G"; exit 1; }
+          n=0
+          while IFS='|' read -r f cap; do
+            [ -n "$f" ] && [ -f "$f" ] || continue; n=$((n+1)); [ $n -le 3 ] || break
+            curl -sS --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" --form-string "caption=$cap" "https://api.telegram.org/bot$TOKEN/sendAudio" -o /dev/null -w "gui $(basename "$f") %{http_code}\n"
+          done < "$G"
+          echo "Da gui $n file"
