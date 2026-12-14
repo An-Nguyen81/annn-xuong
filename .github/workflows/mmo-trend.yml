@@ -1,0 +1,35 @@
+name: MMO trend (Gemini + Google Search)
+# Thay tac vu mmo-trend cua dau-nao.yml (Gemini CLI treo 150 phut, 3/3 lan that bai). Script goi thang API, toi da 25 phut, luon bao Telegram.
+on:
+  schedule:
+    - cron: '13 23 * * 0,2,4'   # T2,T4,T6 06:13 gio VN
+  workflow_dispatch:
+concurrency: { group: mmo-trend, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trend + Sang tao + Bao cao
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_MODEL_TREND: ${{ vars.GEMINI_MODEL_TREND }}
+        run: timeout 20m python3 scripts/mmo_trend.py
+      - name: Luu vao repo
+        if: always()
+        run: |
+          git config user.name "MMO trend (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/IDEAS bao-cao/mmo-sang 2>/dev/null || true
+          git diff --cached --quiet && { echo "khong co gi moi"; exit 0; }
+          git commit -qm "MMO trend $(TZ=Asia/Ho_Chi_Minh date +%F)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Bao loi neu bi huy/het gio
+        if: failure() || cancelled()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/tg.mjs "❌ MMO trend lỗi/hết giờ: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"

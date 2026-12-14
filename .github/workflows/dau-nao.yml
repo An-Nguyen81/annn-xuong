@@ -4,8 +4,7 @@ run-name: "Xuong: ${{ inputs.tac_vu || github.event.schedule }} ${{ inputs.ghi_c
 # Khong dung Claude. Repo CONG KHAI -> phut Actions mien phi khong gioi han.
 # Lich (gio VN -> UTC). Nhac + phim KHONG theo gio: do 'Day chuyen san xuat' (day-chuyen.yml) day lien tuc. Moi tac vu = 1 file _he-thong/tac-vu/<ten>.md
 on:
-  schedule:
-    - cron: '13 23 * * 0,2,4'   # T2,T4,T6 06:13 mmo-trend
+  # schedule mmo-trend DA CHUYEN sang mmo-trend.yml (14/12/2026: Gemini CLI treo 150 phut, 3/3 lan that bai)
   workflow_dispatch:
     inputs:
       tac_vu:
