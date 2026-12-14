@@ -1,10 +1,10 @@
 name: Video tong hop Ga Nu Na (30-60 phut)
-run-name: "Tong hop ${{ inputs.lang || 'EN' }}"
+run-name: "Tong hop ${{ inputs.lang || 'VI' }}"
 on:
   workflow_dispatch:
     inputs:
-      lang: { description: 'EN hoac VI', default: 'EN' }
-      toi_thieu: { description: 'So bai toi thieu', default: '5' }
+      lang: { description: 'EN hoac VI', default: 'VI' }
+      toi_thieu: { description: 'So bai DA DANG toi thieu (khong duoi 6)', default: '6' }
 permissions: { contents: write }
 jobs:
   th:
@@ -12,13 +12,25 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
-      LANGX: ${{ inputs.lang || 'EN' }}
+      LANGX: ${{ inputs.lang || 'VI' }}
+      CHI_DA_DANG: '1'   # tong_hop.py chi ghep bai cua kenh da dang/da duyet (LUAT_KIEM_TIEN.md)
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null && pip install -q pillow
-      - id: lam
+      # CHAN (14/12/2026, An duyet): chi lam tong hop khi kenh co >= 6 bai Ga Nu Na DA DANG (KHO_SAN_PHAM.md
+      # trang thai "đã đăng" hoac "đã duyệt"). Tong hop chi dung bai cua chinh kenh (tranh "reused content").
+      - id: chan
         run: |
-          python scripts/tong_hop.py "$LANGX" kq "${{ inputs.toi_thieu || '5' }}" | tee /tmp/th.log
+          K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md
+          can=${{ inputs.toi_thieu || '6' }}; [ "$can" -lt 6 ] && can=6
+          n=$(awk -F'|' '$3 ~ /Ga Nu Na \(nhạc\)/ && $7 ~ /^ *(đã đăng|đã duyệt)/ {gsub(/ /,"",$4); print $4}' "$K" | sort -u | wc -l)
+          echo "Bai Ga Nu Na da dang/da duyet: $n / can $can"
+          if [ "$n" -ge "$can" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "CHUA DU $can bai DA DANG -> khong lam tong hop"; fi
+      - if: steps.chan.outputs.ok == '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null && pip install -q pillow
+      - id: lam
+        if: steps.chan.outputs.ok == '1'
+        run: |
+          python scripts/tong_hop.py "$LANGX" kq 6 | tee /tmp/th.log
           [ -f kq/GANUNA_TONG_HOP_$LANGX.mp4 ] && echo "co=1" >> "$GITHUB_OUTPUT" || true
       - if: steps.lam.outputs.co == '1'
         env:

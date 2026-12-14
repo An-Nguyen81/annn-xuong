@@ -95,6 +95,38 @@ jobs:
           grep -vE '^\s+at ' /tmp/gemini2.log | tail -30
           grep -qiE "quota|RESOURCE_EXHAUSTED|429" /tmp/gemini2.log && exit 1 || true
 
+      - name: Kiem JSON bai nhac ngay tai khau viet (am-nhac)
+        # JSON loi -> nho Gemini viet lai 1 lan -> van loi thi doi ten .loi (khong cho tao-nhac chay) + bao An.
+        if: always() && steps.tv.outputs.t == 'am-nhac'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          kiem() {  # in ra cac file song_*.json moi/sua ma JSON loi
+            git status --porcelain --untracked-files=all | awk '{print $NF}' | grep -E 'KENH_NHAC_THIEU_NHI/.*/song_[a-z]+\.json$' | while read -r f; do
+              python3 -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d.get('ten') and d.get('lyrics') and d.get('style') and d.get('lang'), 'thieu ten/lyrics/style/lang'" "$f" 2>/tmp/jerr || echo "$f: $(tail -1 /tmp/jerr)"
+            done
+          }
+          loi=$(kiem); [ -z "$loi" ] && { echo "JSON bai nhac OK"; } || {
+            echo "JSON loi:"; echo "$loi"
+            if [ -n "$GEMINI_API_KEY" ]; then
+              timeout 20m npx -y @google/gemini-cli@latest --skip-trust --yolo -m "${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}" \
+                -p "Các file JSON lời bài hát sau bị lỗi: $loi . Viết lại TOÀN BỘ từng file cho đúng JSON (giữ nguyên nội dung lời, xuống dòng trong lyrics là \\n, không có dấu \\ lạ). Sau khi ghi, chạy python3 -c \"import json;json.load(open('<file>',encoding='utf-8'))\" để kiểm. Không commit." > /tmp/gemini_json.log 2>&1 || true
+              tail -5 /tmp/gemini_json.log
+            fi
+            loi=$(kiem)
+            if [ -n "$loi" ]; then
+              echo "$loi" | cut -d: -f1 | while read -r f; do mv "$f" "$f.loi"; done
+              node scripts/tg.mjs "⚠️ Bài nhạc viết ra có JSON lỗi, đã đổi tên .loi (không tạo nhạc): $loi" || true
+            fi
+          }
+          # nhac nho ten: "Ga Na" la nhan vat, "Ga Nu Na" chi la ten kenh
+          for f in $(git status --porcelain --untracked-files=all | awk '{print $NF}' | grep -E 'KENH_NHAC_THIEU_NHI/.*/(storyboard\.md|song_vi\.json|song\.md)$'); do
+            grep -nE 'Ga Nu Na,? *(cầm|xuất hiện|nói|hát|nhảy|vỗ|dạy|và|BoBo)' "$f" && echo "::warning::$f dung 'Ga Nu Na' nhu nhan vat (phai la 'Ga Na')" || true
+          done
+
       - name: Luu vao repo
         if: always()
         run: |

@@ -29,13 +29,21 @@ jobs:
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q demucs stable-ts librosa unidecode soundfile
       - id: p
+        env:
+          GIONG_TRE: ${{ vars.GIONG_TRE || '0' }}
         run: |
           qc=""
           for lang in en vi; do
             a=$(ls "$BAI"/audio/*_${lang^^}_*.mp3 2>/dev/null | head -1); [ -n "$a" ] || continue
-            # 1) giong tre em (tach giong, doi formant, nang tong) -> 2) can loi theo giong da doi
-            python $T/giong_tre.py "$a" $lang | tee -a /tmp/qc.log
-            VOC=/tmp/voc_$lang.wav python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang | tee -a /tmp/qc.log
+            # giong_tre.py (doi formant/cao do) TAT mac dinh tu 14/12/2026 (de meo, mo chu – NGHIEN_CUU muc 9.6).
+            # Chi bat khi bien repo GIONG_TRE=1 (An nghe A/B va chon). Tat -> can loi bang demucs tach giong.
+            if [ "${GIONG_TRE:-0}" = "1" ]; then
+              python $T/giong_tre.py "$a" $lang | tee -a /tmp/qc.log
+              VOC=/tmp/voc_$lang.wav python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang | tee -a /tmp/qc.log
+            else
+              rm -rf /tmp/sep   # moi ngon ngu tach giong rieng, khong dung nham vocals.wav cua ngon ngu truoc
+              python $T/canh_loi_v2.py "$a" "$BAI/song_$lang.json" "$BAI" $lang | tee -a /tmp/qc.log
+            fi
           done
           echo "qc=$(grep -E '^(GIONG|KQ)' /tmp/qc.log | tr '\n' ' ' | cut -c1-600)" >> "$GITHUB_OUTPUT"
           python - <<'PY' >> "$GITHUB_OUTPUT"

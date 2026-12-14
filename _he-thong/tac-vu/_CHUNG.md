@@ -20,7 +20,7 @@
 
 ## LUẬT TĂNG TRƯỞNG YOUTUBE (07/12 – An: "đăng là đăng cả Short")
 - Mỗi sản phẩm = 1 bản dài + ít nhất 1–2 Shorts dọc ≤60s (cảnh hook mạnh nhất / điệp khúc). youtube.json phải có mục cho TỪNG file Short, tiêu đề Short có #shorts và mô tả dẫn link về bản dài.
-- Phim: Shorts = trailer dọc (cảnh hồi hộp + bài học); tiêu đề dạng câu hỏi tò mò. Nhạc: Shorts EN + VI đoạn điệp khúc.
+- Phim: Shorts = trailer dọc (cảnh hồi hộp + bài học); tiêu đề dạng câu hỏi tò mò. Nhạc: kênh TIẾNG VIỆT (từ 14/12/2026) – Shorts dọc gốc 9:16 đoạn điệp khúc + động tác; luật kiếm tiền: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/LUAT_KIEM_TIEN.md.
 - Kênh phim là kênh mẹ nhiều series; mỗi series 1 playlist xếp tập cũ→mới; video mới thêm vào playlist series.
 - Made for Kids khai ĐÚNG (hoạt hình thiếu nhi = có). Cấm mọi cách tăng view/sub giả (mua view, sub4sub, bot) – vi phạm chính sách YouTube, mất kênh.
-- Đều đặn: ít nhất 1 tập phim/tuần, 1 bài nhạc/ngày; giờ đăng 17:00–19:00 VN (bản dài), 11:00–12:00 (Shorts).
+- Đều đặn: ít nhất 1 tập phim/tuần; nhạc tối đa 2 bài mới/tuần, bài mới chỉ khi An đã duyệt bài trước (DUYET.md); giờ đăng 17:00–19:00 VN (bản dài), 11:00–12:00 (Shorts).

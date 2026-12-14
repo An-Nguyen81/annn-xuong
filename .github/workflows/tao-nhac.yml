@@ -1,9 +1,16 @@
 name: Tao nhac (ACE-Step) va gui Telegram
-# Tao file nhac cho bai Ga Nu Na Town. 3 nguon, tu chuyen khi nguon truoc loi -> khong bi dung:
-#   1. fal.ai ACE-Step 1.5 (neu co secret FAL_KEY) – nhanh, on dinh, ~0,07 USD/bai 4 phut
-#   2. Hugging Face Space ACE-Step (mien phi, hay het quota ZeroGPU / loi khoi dong)
-#   3. Tu chay ACE-Step 1.5 tren may Actions (CPU, mien phi, cham)
-# Co nhac -> luu repo -> gui Telegram -> kich hoat dung MV (mv-nhac).
+# Tao file nhac cho bai Ga Nu Na (kenh tieng Viet). Cap nhat 14/12/2026 theo NGHIEN_CUU_KENH_LON_2026-12.md muc 9 (An duyet):
+#   - song_vi.json la ban CHINH: tao SO_BAN ban (mac dinh 8), cham tu dong bang Whisper small (ti le sai chu so voi loi goc),
+#     chon 2 ban tot nhat -> luu repo + gui Telegram CA 2 de An nghe. song_en.json (neu co) chi tao 1 ban.
+#   - Prompt rieng tieng Viet (vocal language vi, "Vietnamese children's song, clear Vietnamese diction"), bo chuoi "6 year old" dai.
+#   - fal.ai (TON TIEN) TAT mac dinh: chi chay khi bien repo DUNG_FAL=1 VA co FAL_KEY.
+# Nguon (tu chuyen khi nguon truoc loi/het quota):
+#   1. fal.ai – TAT (DUNG_FAL=1 moi bat)
+#   2. Hugging Face Space ACE-Step (mien phi, ZeroGPU: quota free rat it, thuong het -> chi xin SO_BAN_HF ban/lan, mac dinh 2)
+#   3. Tu chay ACE-Step 1.5 tren may Actions (CPU, mien phi, ~16 phut/ban 2:20 voi turbo) -> lap tung ban toi khi du SO_BAN
+#      hoac het ngan sach thoi gian NGAN_SACH_PHUT. Model: bien ACESTEP_MODEL_LOCAL (mac dinh acestep-v15-turbo).
+#      XL (4B) can GPU 12–20 GB -> KHONG chay noi tren CPU runner; can lam rieng tren Kaggle GPU (chua lam).
+# Co nhac -> luu repo -> gui Telegram -> kich hoat dung MV.
 on:
   # schedule DA TAT 10/12/2026: An dung kenh nhac Ga Nu Na
   # schedule:
@@ -17,6 +24,10 @@ on:
       space:
         description: 'Hugging Face Space ACE-Step'
         default: 'ACE-Step/Ace-Step-v1.5'
+      so_ban:
+        description: 'So ban tao cho song_vi.json (chon 2 ban tot nhat). Bo trong = bien SO_BAN_NHAC hoac 8'
+        required: false
+        default: ''
 
 concurrency: { group: tao-nhac, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
@@ -30,6 +41,11 @@ jobs:
       PYTHONUTF8: '1'
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       FAL_KEY: ${{ secrets.FAL_KEY }}
+      DUNG_FAL: ${{ vars.DUNG_FAL || '0' }}            # fal.ai ton tien: 0 = tat (mac dinh)
+      SO_BAN: ${{ github.event.inputs.so_ban || vars.SO_BAN_NHAC || '8' }}
+      SO_BAN_HF: ${{ vars.SO_BAN_HF || '2' }}           # ZeroGPU free quota nho: xin it ban/lan
+      NGAN_SACH_PHUT: ${{ vars.NGAN_SACH_PHUT_NHAC || '230' }}
+      MODEL_LOCAL: ${{ vars.ACESTEP_MODEL_LOCAL || 'acestep-v15-turbo' }}
       ACESTEP_SPACE: ${{ github.event.inputs.space || 'ACE-Step/Ace-Step-v1.5' }}
       T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
     steps:
@@ -37,12 +53,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
 
-      - name: Chon bai
+      - name: Chon bai + kiem JSON + prompt theo ngon ngu
         id: bai
         run: |
+          echo "BAT_DAU=$(date +%s)" >> "$GITHUB_ENV"
           d="${{ github.event.inputs.bai }}"
           if [ -z "$d" ]; then
-            for j in $(ls -d ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/*/TT-* 2>/dev/null | sort -r); do
+            for j in $(ls -d ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/*/TT-* 2>/dev/null | awk -F/ '{print $NF"\t"$0}' | sort -r | cut -f2); do
               ls "$j"/song_*.json >/dev/null 2>&1 || continue
               ls "$j"/audio/*.mp3 >/dev/null 2>&1 && continue
               [ -f "$j/BO_QUA.md" ] && continue
@@ -50,58 +67,72 @@ jobs:
             done
           fi
           [ -n "$d" ] || echo "Khong co bai nao can tao nhac"
-          # sua JSON AI viet hong (dau \ la) de khong chet ca lan tao nhac
+          mkdir -p kq/tho
+          # JSON phai hop le ngay tu khau viet (dau-nao.yml kiem). O day KHONG va bang regex: loi -> bo file do, bao An.
           for s in "$d"/song_*.json; do [ -f "$s" ] && python - "$s" <<'PY'
-          import json, re, sys
-          p = sys.argv[1]; t = open(p, encoding='utf-8').read()
+          import json, os, re, sys
+          p = sys.argv[1]
           try:
-              json.loads(t)
-          except Exception:
-              t2 = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', t)
-              json.loads(t2, strict=False); open(p, 'w', encoding='utf-8').write(t2); print('da sua JSON', p); t = t2
-          d = json.loads(t, strict=False)
-          G = 'sung entirely by a young child, 6 year old kid singer, high-pitched childlike voice, cute innocent kid vocal, kids choir, no adult vocals'
-          st = re.sub(r'[^,]*\b(female|male|woman|man|adult)\b[^,]*vocals?[^,]*,?', '', d.get('style', ''), flags=re.I)
-          if 'young child' not in st:
-              d['style'] = G + ', ' + st.strip(' ,'); json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('ep giong tre em', p)
+              d = json.loads(open(p, encoding='utf-8').read())
+              assert d.get('ten') and d.get('lyrics') and d.get('style'), 'thieu ten/lyrics/style'
+          except Exception as e:
+              print(f'::error::{p} JSON loi ({e}) – sua o khau viet bai, khong va o day'); os.rename(p, p + '.loi')
+              open('kq/loi.txt', 'a', encoding='utf-8').write(f'{os.path.basename(p)}: {e}\n'); sys.exit(0)
+          lang = 'vi' if p.endswith('song_vi.json') else (d.get('lang') or 'en')
+          d['lang'] = lang                                   # -> tham so "vocal language" cua ACE-Step
+          bo = re.compile(r'young child|year old|childlike|innocent kid|\b(female|male|woman|man|adult)\b', re.I)
+          the = [x.strip() for x in d['style'].split(',') if x.strip() and not bo.search(x)]
+          if lang == 'vi':
+              dau = ["Vietnamese children's song", 'clear Vietnamese diction', 'bright child vocal', 'kids choir on chorus']
+          else:
+              dau = ["children's song", 'clear English diction', 'bright child vocal', 'kids choir on chorus']
+          d['style'] = ', '.join(dau + [x for x in the if x.lower() not in {y.lower() for y in dau}])
+          json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('prompt', lang, '->', d['style'])
           PY
           done
           echo "d=$d" >> "$GITHUB_OUTPUT"
 
-      - name: Nguon 1+2 – fal.ai roi Hugging Face Space
+      - name: Nguon 1+2 – (fal.ai neu DUNG_FAL=1) roi Hugging Face Space
         if: steps.bai.outputs.d != ''
         continue-on-error: true
         run: |
-          pip install -q gradio_client fal-client
-          d="${{ steps.bai.outputs.d }}"; mkdir -p kq
+          pip install -q gradio_client
+          d="${{ steps.bai.outputs.d }}"
           for s in "$d"/song_*.json; do
             [ -f "$s" ] || continue
             n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
-            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && continue
+            ls kq/tho/"$n"_*.mp3 >/dev/null 2>&1 && continue
             echo "== $s"
-            if [ -n "$FAL_KEY" ]; then python "$T/nhac_fal.py" "$s" kq 2>&1 | tee -a kq/nhac.log || true; fi
-            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=fal.ai" >> kq/nguon.txt; continue; }
+            if [ "$DUNG_FAL" = "1" ] && [ -n "$FAL_KEY" ]; then   # TON TIEN – chi khi An bat
+              pip install -q fal-client; python "$T/nhac_fal.py" "$s" kq/tho 2>&1 | tee -a kq/nhac.log || true
+              ls kq/tho/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=fal.ai" >> kq/nguon.txt; continue; }
+            fi
+            case "$s" in *song_vi.json) b=$SO_BAN_HF;; *) b=1;; esac
             for lan in 1 2; do
-              python "$T/acestep_space.py" "$s" kq 2>&1 | tee -a kq/nhac.log || true
-              ls kq/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=HF Space" >> kq/nguon.txt; break; }
+              ACESTEP_BATCH=$b python "$T/acestep_space.py" "$s" kq/tho 2>&1 | tee -a kq/nhac.log || true
+              ls kq/tho/"$n"_*.mp3 >/dev/null 2>&1 && { echo "nguon=HF Space" >> kq/nguon.txt; break; }
               grep -q "ZeroGPU" kq/nhac.log && break
               sleep 120
             done
           done
-          ls -la kq
+          ls -la kq/tho || true
 
-      - name: Kiem tra con thieu nhac
+      - name: Kiem tra con thieu ban
         id: thieu
         if: always() && steps.bai.outputs.d != ''
         run: |
           d="${{ steps.bai.outputs.d }}"; t=0
           for s in "$d"/song_*.json; do
+            [ -f "$s" ] || continue
             n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
-            ls kq/"$n"_*.mp3 >/dev/null 2>&1 || t=1
+            case "$s" in *song_vi.json) can=$SO_BAN;; *) can=1;; esac
+            co=$(ls kq/tho/"$n"_*.mp3 2>/dev/null | wc -l)
+            echo "$n: co $co / can $can"; [ "$co" -lt "$can" ] && t=1
           done
           echo "t=$t" >> "$GITHUB_OUTPUT"
 
-      - name: Nguon 3 – tu chay ACE-Step 1.5 tren may nay (CPU)
+      - name: Nguon 3 – tu chay ACE-Step 1.5 tren may nay (CPU), lap toi du so ban
         if: steps.thieu.outputs.t == '1'
         continue-on-error: true
         run: |
@@ -110,15 +141,35 @@ jobs:
           curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"
           git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /tmp/ace
           (cd /tmp/ace && uv sync)
-          (cd /tmp/ace && nohup uv run acestep --init_service true --config_path acestep-v15-turbo > /tmp/ace.log 2>&1 &)
+          (cd /tmp/ace && nohup uv run acestep --init_service true --config_path "$MODEL_LOCAL" > /tmp/ace.log 2>&1 &)
           ok=0; for i in $(seq 1 120); do curl -s -o /dev/null http://127.0.0.1:7860/ && { ok=1; break; }; sleep 30; done
           tail -20 /tmp/ace.log; [ $ok = 1 ] || { echo "ACE-Step local khong len"; exit 1; }
           d="${{ steps.bai.outputs.d }}"
-          for s in "$d"/song_*.json; do
+          # song_en.json (tuy chon) truoc vi chi 1 ban; song_vi.json lap toi SO_BAN hoac het ngan sach thoi gian
+          for s in $(ls "$d"/song_*.json | grep -v song_vi.json) $(ls "$d"/song_vi.json 2>/dev/null); do
             n=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['ten'])" "$s")
-            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && continue
-            ACESTEP_MODEL= python "$T/acestep_space.py" "$s" kq --space http://127.0.0.1:7860/ 2>&1 | tee -a kq/nhac.log || true
-            ls kq/"$n"_*.mp3 >/dev/null 2>&1 && echo "nguon=ACE-Step tren Actions (CPU)" >> kq/nguon.txt
+            case "$s" in *song_vi.json) can=$SO_BAN;; *) can=1;; esac
+            while :; do
+              co=$(ls kq/tho/"$n"_*.mp3 2>/dev/null | wc -l); [ "$co" -ge "$can" ] && break
+              da=$(( ($(date +%s) - BAT_DAU) / 60 ))
+              [ $((da + 20)) -gt "$NGAN_SACH_PHUT" ] && { echo "Het ngan sach thoi gian ($da phut) – dung o $co ban"; break; }
+              ACESTEP_BATCH=1 ACESTEP_MODEL="$MODEL_LOCAL" python "$T/acestep_space.py" "$s" kq/tho --space http://127.0.0.1:7860/ --start $((co + 1)) 2>&1 | tee -a kq/nhac.log || true
+              co2=$(ls kq/tho/"$n"_*.mp3 2>/dev/null | wc -l)
+              [ "$co2" -gt "$co" ] || { echo "Lan tao loi – dung"; break; }
+              echo "nguon=ACE-Step $MODEL_LOCAL tren Actions (CPU)" >> kq/nguon.txt
+            done
+          done
+          ls -la kq/tho || true
+
+      - name: Cham tu dong (Whisper small) + chon 2 ban tot nhat
+        if: always() && steps.bai.outputs.d != ''
+        run: |
+          d="${{ steps.bai.outputs.d }}"
+          ls kq/tho/*.mp3 >/dev/null 2>&1 || { echo "Khong co ban nao"; exit 0; }
+          pip install -q faster-whisper || echo "Khong cai duoc faster-whisper – chon theo thu tu tao"
+          for s in "$d"/song_*.json; do
+            [ -f "$s" ] || continue
+            python "$T/cham_ban.py" "$s" kq/tho kq 2 2>&1 | tee -a kq/cham.log || true
           done
           ls -la kq
 
@@ -129,12 +180,13 @@ jobs:
           path: kq/
           retention-days: 30
 
-      - name: Luu file nhac vao repo
+      - name: Luu file nhac vao repo (2 ban tot nhat moi ngon ngu)
         id: luu
         if: always() && steps.bai.outputs.d != ''
         run: |
           d="${{ steps.bai.outputs.d }}"; mkdir -p "$d/audio"; c=0
           for f in kq/*.mp3; do [ -f "$f" ] && cp "$f" "$d/audio/" && c=$((c+1)); done
+          for f in kq/cham_*.json; do [ -f "$f" ] && cp "$f" "$d/audio/"; done
           echo "c=$c" >> "$GITHUB_OUTPUT"
           [ $c -gt 0 ] || exit 0
           git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"
@@ -146,18 +198,32 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run dung-mv-3d.yml -f bai="${{ steps.bai.outputs.d }}"
 
-      - name: Gui Telegram
+      - name: Gui Telegram (ca 2 ban de An nghe)
         if: always() && steps.bai.outputs.d != ''
         env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
         run: |
           [ -n "$TOKEN" ] || exit 0
-          ten=$(basename "${{ steps.bai.outputs.d }}"); n=0; ng=$(sort -u kq/nguon.txt 2>/dev/null | tr '\n' ' ')
+          d="${{ steps.bai.outputs.d }}"; ten=$(basename "$d"); n=0; ng=$(sort -u kq/nguon.txt 2>/dev/null | tr '\n' ' ')
           for f in kq/*.mp3; do
             [ -f "$f" ] || continue; n=$((n+1))
-            curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=🎵 Ga Nu Na Town $ten – $(basename "$f") ($ng). MV đang tự dựng tiếp." \
+            diem=$(python - "$f" <<'PY'
+          import glob, json, os, sys
+          b = os.path.basename(sys.argv[1])
+          for c in glob.glob('kq/cham_*.json'):
+              j = json.load(open(c, encoding='utf-8'))
+              for x in j['ket_qua']:
+                  if x.get('chon') == b:
+                      print(f"bản {b[-5]}/{min(2, j['so_ban'])} trong {j['so_ban']} bản" + (f", sai chữ {x['sai_chu']:.0%}" if x['sai_chu'] is not None else ', chưa chấm'))
+          PY
+          )
+            curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=🎵 Ga Nu Na $ten – $(basename "$f") ($diem; $ng). Nghe cả 2 bản. Đạt → tạo $d/DUYET.md (ghi bản 1 hay 2); bỏ → BO_QUA.md." \
               "https://api.telegram.org/bot$TOKEN/sendAudio" >/dev/null || true
           done
+          if [ -f kq/loi.txt ]; then
+            curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
+              --data-urlencode "text=⚠️ $ten: file lời JSON lỗi, đã bỏ qua: $(cat kq/loi.txt)" >/dev/null || true
+          fi
           if [ $n = 0 ] && [ "${{ github.event_name }}" != "schedule" ]; then
             curl -s --retry 3 -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
-              --data-urlencode "text=⏳ Nhạc $ten chưa ra (cả 3 nguồn lỗi). Hệ tự thử lại mỗi 3 tiếng: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null || true
+              --data-urlencode "text=⏳ Nhạc $ten chưa ra (các nguồn miễn phí lỗi). Dây chuyền tự thử lại sau 3 tiếng: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null || true
           fi

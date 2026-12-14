@@ -15,6 +15,8 @@ for row in open(KHO, encoding='utf-8'):
     c = [x.strip() for x in row.split('|')]
     if len(c) < 7 or 'Ga Nu Na' not in c[2] or 'bản cũ' in c[-2]:
         continue
+    if os.environ.get('CHI_DA_DANG') == '1' and not re.match(r'(đã đăng|đã duyệt)', c[-2]):
+        continue  # chi ghep bai cua kenh DA DANG/DA DUYET (LUAT_KIEM_TIEN.md)
     tag = (re.search(r'/releases/tag/([^)\s]+)', row) or [None, None])[1]
     if tag:
         bai[c[3]] = tag  # ban moi nhat de len ban cu

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # DÂY CHUYỀN SẢN XUẤT LIÊN TỤC – chạy 1 giờ/lần (Actions "Day chuyen san xuat").
 # Không theo giờ cố định: xem trạng thái thật trong repo + các lượt Actions đang chạy, việc nào tới lượt thì đẩy đi.
-# KPI (_he-thong/KPI.md): 1–2 sản phẩm/ngày. Mỗi làn chỉ 1 việc cùng lúc để không giẫm nhau.
+# Làn nhạc (An duyệt 14/12/2026, NGHIEN_CUU_KENH_LON_2026-12.md mục 9): tối đa BAI_MOI_TUAN (mặc định 2) bài mới/7 ngày,
+# và chỉ viết bài mới khi bài gần nhất đã có DUYET.md (An tạo) hoặc BO_QUA.md. Mỗi làn chỉ 1 việc cùng lúc.
+# DRY_RUN=1: chỉ in việc sẽ làm, không kích hoạt workflow nào (chạy khô để kiểm logic).
 set -uo pipefail
 R=An-Nguyen81/annn-xuong
 K=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI
@@ -19,7 +21,10 @@ gio_tu_lan_cuoi() {  # số giờ kể từ lượt gần nhất có $1 trong di
   t=$(echo "$RUNS" | jq -r --arg k "$1" '[.[] | select(.displayTitle|contains($k))][0].createdAt // empty')
   [ -n "$t" ] && echo $(( (NOW - $(date -d "$t" +%s)) / 3600 )) || echo 999
 }
-chay() { log "→ $*"; gh workflow run "$@" -R $R; }
+chay() { log "→ $*"; if [ "${DRY_RUN:-0}" = 1 ]; then log "   (chạy khô – không kích hoạt)"; else gh workflow run "$@" -R $R; fi; }
+ds_bai() {  # thư mục TT-* sắp theo MÃ BÀI (mới nhất trước), không theo đường dẫn cha
+  ls -d $K/*/TT-* 2>/dev/null | awk -F/ '{print $NF"\t"$0}' | sort -r | cut -f2
+}
 
 SP_HOM_NAY=$(grep -c "^| $HOM_NAY |" "$KHO" 2>/dev/null || echo 0)
 log "Sản phẩm hôm nay trong kho: $SP_HOM_NAY"
@@ -31,7 +36,7 @@ elif dang_chay "tao-nhac" || dang_chay "Tao nhac" || dang_chay "am-nhac" || dang
   log "Làn nhạc đang có việc chạy – chờ"
 else
   viec=""
-  for d in $(ls -d $K/*/TT-* 2>/dev/null | sort -r); do
+  for d in $(ds_bai); do
     ls "$d"/song_*.json >/dev/null 2>&1 || continue
     [ -f "$d/BO_QUA.md" ] && continue
     if ! ls "$d"/audio/*.mp3 >/dev/null 2>&1; then
@@ -40,7 +45,7 @@ else
     ma=$(basename "$d")
     if grep "| $ma |" "$KHO" 2>/dev/null | grep -qv "bản cũ"; then continue; fi      # đã có MV trong kho
     if dang_chay "Dung MV"; then viec="cho"
-    elif [ "$(gio_tu_lan_cuoi "Dung MV: $d")" -ge 3 ]; then viec="mv:$d"
+    elif [ "$(gio_tu_lan_cuoi "MV3D: $d")" -ge 3 ]; then viec="mv:$d"
     else viec="cho"; fi
     break
   done
@@ -48,9 +53,22 @@ else
     nhac:*) chay tao-nhac.yml -f bai="${viec#nhac:}";;
     mv:*)   chay dung-mv-3d.yml -f bai="${viec#mv:}";;
     cho)    log "Bài đang dở (chờ nhạc/MV) – chờ";;
-    *)      # không còn bài dở → viết bài mới nếu chưa đủ KPI hôm nay (tối đa 2 bài/ngày)
-            n=$(ls -d $K/*/TT-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d)* 2>/dev/null | wc -l)
-            if [ "$n" -lt "${BAI_MOI_NGAY:-1}" ]; then chay dau-nao.yml -f tac_vu=am-nhac; else log "Đủ bài hôm nay"; fi;;
+    *)      # không còn bài dở → cổng An duyệt + tối đa BAI_MOI_TUAN bài mới / 7 ngày (đếm theo ngày trong mã TT-YYYYMMDD)
+            moi=$(ds_bai | head -1); ma_moi=$(basename "${moi:-khong-co}")
+            tu_ngay=$(TZ=Asia/Ho_Chi_Minh date -d '6 days ago' +%Y%m%d)
+            n_tuan=0
+            for x in $(ds_bai); do
+              ng=$(basename "$x" | sed -nE 's/^TT-([0-9]{8}).*/\1/p')
+              [ -n "$ng" ] && [ "$ng" -ge "$tu_ngay" ] && n_tuan=$((n_tuan+1))
+            done
+            log "Bài mới 7 ngày qua: $n_tuan/${BAI_MOI_TUAN:-2} | bài gần nhất: $ma_moi"
+            if [ -n "$moi" ] && [ ! -f "$moi/DUYET.md" ] && [ ! -f "$moi/BO_QUA.md" ]; then
+              log "chờ An duyệt $ma_moi (tạo $moi/DUYET.md khi đạt, hoặc BO_QUA.md) – không viết bài mới"
+            elif [ "$n_tuan" -ge "${BAI_MOI_TUAN:-2}" ]; then
+              log "Đủ ${BAI_MOI_TUAN:-2} bài mới trong 7 ngày – chờ tuần sau"
+            else
+              chay dau-nao.yml -f tac_vu=am-nhac
+            fi;;
   esac
 fi
 
@@ -79,5 +97,6 @@ fi
 # ===== BÁO CÁO TĂNG TRƯỞNG: 1 lần/ngày khoảng 8h sáng VN =====
 if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" = "08" ] && [ "$(gio_tu_lan_cuoi 'Thong ke kenh')" -ge 20 ]; then chay thong-ke-kenh.yml; fi
 
-# ===== TỔNG HỢP: Chủ nhật ~10h VN, mỗi tuần 1 lần (tự bỏ qua nếu chưa đủ 5 bài) =====
-if [ "$(TZ=Asia/Ho_Chi_Minh date +%u%H)" = "710" ] && [ "$(gio_tu_lan_cuoi 'Tong hop')" -ge 100 ]; then chay tong-hop.yml -f lang=EN; chay tong-hop.yml -f lang=VI; fi
+# ===== TỔNG HỢP: Chủ nhật ~10h VN, mỗi tuần 1 lần. Kênh tiếng Việt → chỉ bản VI.
+# tong-hop.yml tự chặn khi chưa có ≥ 6 bài ĐÃ ĐĂNG của kênh (KHO_SAN_PHAM.md) – xem LUAT_KIEM_TIEN.md
+if [ "$(TZ=Asia/Ho_Chi_Minh date +%u%H)" = "710" ] && [ "$(gio_tu_lan_cuoi 'Tong hop')" -ge 100 ]; then chay tong-hop.yml -f lang=VI; fi

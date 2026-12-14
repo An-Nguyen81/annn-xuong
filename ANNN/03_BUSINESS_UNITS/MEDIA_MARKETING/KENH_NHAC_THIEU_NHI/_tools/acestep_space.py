@@ -1,6 +1,8 @@
 """Sáng tác 1 bài nhạc bằng ACE-Step 1.5 qua Hugging Face Space chính thức (ZeroGPU) – không cần GPU riêng.
 Đầu vào: file JSON {"ten": "...", "style": "mô tả phong cách (tiếng Anh)", "lyrics": "lời có [verse]/[chorus]", "duration": 60}
-Dùng: python acestep_space.py bai.json out_dir [--space ACE-Step/Ace-Step-v1.5]
+Dùng: python acestep_space.py bai.json out_dir [--space ACE-Step/Ace-Step-v1.5] [--start 1]
+Biến môi trường: ACESTEP_BATCH = số bản mỗi lần gọi (mặc định "batch" trong JSON, hoặc 1);
+ACESTEP_MODEL = ép model (ưu tiên hơn "model" trong JSON). --start = số thứ tự file đầu ra đầu tiên (gọi nhiều lần không ghi đè).
 Có HF_TOKEN trong môi trường thì dùng (quota ZeroGPU cao hơn); không có thì chạy ẩn danh.
 Script tự đọc API của Space và điền tham số theo tên (lyrics / caption-prompt-tags / duration), các tham số khác để mặc định.
 """
@@ -12,7 +14,7 @@ def gen_wrapper_kwargs(ep, s):
     kw = {}
     for p in ep['parameters']:
         n, lab = p.get('parameter_name'), (p.get('label') or '').strip().lower()
-        if n == 'selected_model' and (s.get('model') or os.environ.get('ACESTEP_MODEL')): v = s.get('model') or os.environ['ACESTEP_MODEL']
+        if n == 'selected_model' and (s.get('model') or os.environ.get('ACESTEP_MODEL')): v = os.environ.get('ACESTEP_MODEL') or s['model']
         elif n == 'generation_mode': v = 'custom'
         elif lab == 'song description': v = ''
         elif lab == 'prompt': v = s['style']
@@ -20,7 +22,7 @@ def gen_wrapper_kwargs(ep, s):
         elif lab.startswith('bpm'): v = s.get('bpm', 0)
         elif lab == 'vocal language': v = s.get('lang', 'unknown')
         elif lab.startswith('audio duration'): v = s.get('duration', 60)
-        elif lab == 'batch size': v = s.get('batch', 1)
+        elif lab == 'batch size': v = int(os.environ.get('ACESTEP_BATCH') or s.get('batch', 1))
         elif lab == 'audio format': v = 'mp3'
         elif p.get('parameter_has_default'): v = p.get('parameter_default')
         else: v = '' if p.get('component') == 'Textbox' else None
@@ -44,6 +46,7 @@ def pick(api):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('song'); ap.add_argument('out_dir')
     ap.add_argument('--space', default=os.environ.get('ACESTEP_SPACE', 'ACE-Step/Ace-Step-v1.5'))
+    ap.add_argument('--start', type=int, default=1)
     a = ap.parse_args()
     from gradio_client import Client
     s = json.load(open(a.song, encoding='utf-8'))
@@ -76,7 +79,7 @@ def main():
     audio = [f for f in files if f.lower().endswith(('.mp3', '.wav', '.flac', '.ogg', '.m4a'))]
     if not audio: print('Không nhận được file âm thanh. Kết quả:', str(res)[:800]); sys.exit(3)
     for i, f in enumerate(audio):
-        dst = os.path.join(a.out_dir, f"{s['ten']}_{i + 1}{os.path.splitext(f)[1]}"); shutil.copy(f, dst); print('ra:', dst)
+        dst = os.path.join(a.out_dir, f"{s['ten']}_{a.start + i}{os.path.splitext(f)[1]}"); shutil.copy(f, dst); print('ra:', dst)
 
 
 if __name__ == '__main__':
