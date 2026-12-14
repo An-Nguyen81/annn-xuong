@@ -2,13 +2,13 @@
 """GIONG TRE EM v2 – lam giong hat AI (nghe nhu nguoi lon) tre ra, KHONG can giong mau cua ai.
 Thay giong_tre.py (rubberband 2 luot -> meo). Cach lam (xem GIONG_TRE_EM.md):
  1) Demucs htdemucs (MIT) tach giong hat / nhac nen.
- 2) Do F0 giong hat (librosa pyin) + formant F1-F3 (Praat) TRUOC.
+ 2) Do F0 giong hat (librosa pyin) TRUOC; sau khi doi do lai F0 + he so co gian formant thuc te (so bao pho).
  3) Doi giong 1 LUOT, cong cu chat luong cao:
       praat (mac dinh): Praat "Change gender" (PSOLA) – nang formant x FORMANT (mac dinh 1.18, thanh quan ngan nhu tre 5-7 tuoi),
                         nang cao do K cung (tu dong: chi khi F0 trung vi < 250 Hz, toi da 3 cung; 0 = giu giai dieu).
       world: vocoder WORLD (pyworld) – co gian phong bao pho x FORMANT, F0 x 2^(K/12).
     Neu K != 0 thi nhac nen cung nang K cung (rubberband) de dung tong.
- 4) Do lai F0 + formant SAU; tron giong moi + nhac nen, chuan -14 LUFS, ghi <ra>.mp3 (KHONG ghi de ban goc).
+ 4) Do lai; tron giong moi + nhac nen, chuan -14 LUFS, ghi <ra>.mp3 (KHONG ghi de ban goc).
  5) Ghi <ra>.json (so do) de bao cao/QC.
 Dung: python giong_tre_v2.py <vao.mp3> <ra.mp3> [--cach praat|world] [--formant 1.18] [--cung auto|0..4] [--sep thu_muc_demucs]
 Can: pip install demucs librosa praat-parselmouth soundfile pyworld "setuptools<81"; apt rubberband-cli ffmpeg.
@@ -44,23 +44,26 @@ def do_f0(wav):
             'p10': round(float(np.percentile(f, 10)), 1), 'p90': round(float(np.percentile(f, 90)), 1), 'so_khung': int(len(f))}
 
 
-def do_formant(wav):
-    """Formant F1-F3 trung vi (Praat Burg, tran 6500 Hz kieu giong tre/nu) tren cac khung co cao do."""
-    import parselmouth
-    from parselmouth.praat import call
+def _bao_pho(wav):
+    """Phong bao pho trung binh (LTAS, lam tron bang cepstrum) cua cac khung to nhat (co tieng hat)."""
+    import librosa
     y, sr = doc_mono(wav, 16000)
-    s = parselmouth.Sound(y, sampling_frequency=sr)
-    pi = s.to_pitch(time_step=0.02, pitch_floor=100, pitch_ceiling=900)
-    fm = s.to_formant_burg(time_step=0.02, max_number_of_formants=5, maximum_formant=6500)
-    kq = {}
-    for i in (1, 2, 3):
-        vals = []
-        for t in pi.xs():
-            if pi.get_value_at_time(t) and not np.isnan(pi.get_value_at_time(t)):
-                v = fm.get_value_at_time(i, t)
-                if v and not np.isnan(v): vals.append(v)
-        kq[f'F{i}'] = round(float(np.median(vals)), 0) if vals else 0
-    return kq
+    S = np.abs(librosa.stft(y, n_fft=2048, hop_length=512)) ** 2
+    e = S.sum(0); S = S[:, e >= np.percentile(e, 70)]
+    L = np.log(S.mean(1) + 1e-12)
+    c = np.fft.irfft(L); c[40:-40] = 0
+    return np.linspace(0, sr / 2, len(L)), np.fft.rfft(c).real[:len(L)]
+
+
+def do_gian_formant(truoc, sau):
+    """Uoc luong he so co gian formant THUC TE giua 2 file giong: tim a sao cho bao_pho_sau(f) ~ bao_pho_truoc(f/a), 300-4500 Hz.
+    (Do formant F1/F2 tung khung bang Praat KHONG tin duoc voi giong hat F0 ~300 Hz – hai hoa cach qua xa.)"""
+    f, A = _bao_pho(truoc); _, B = _bao_pho(sau)
+    m = (f > 300) & (f < 4500); tot = (-1.0, 1.0)
+    for al in np.arange(0.8, 1.41, 0.005):
+        r = float(np.corrcoef(np.interp(f[m] / al, f, A), B[m])[0, 1])
+        if r > tot[0]: tot = (r, float(al))
+    return {'he_so_formant_do_duoc': round(tot[1], 3), 'tuong_quan': round(tot[0], 3)}
 
 
 def doi_praat(voc, ra, formant, cung, f0_tv):
@@ -116,8 +119,8 @@ def main():
     voc, nen = os.path.join(sep, 'vocals.wav'), os.path.join(sep, 'no_vocals.wav')
 
     # 2) do truoc
-    f_truoc = do_f0(voc); fm_truoc = do_formant(voc)
-    print('TRUOC F0', f_truoc, 'formant', fm_truoc, flush=True)
+    f_truoc = do_f0(voc)
+    print('TRUOC F0', f_truoc, flush=True)
     tv = f_truoc['trung_vi']
     if a.cung == 'auto':
         cung = int(np.clip(round(12 * np.log2(300 / tv)), 0, 3)) if 0 < tv < 250 else 0
@@ -134,14 +137,14 @@ def main():
         sh('rubberband', '-3', '-q', '-F', '-p', cung, nen, n2)
 
     # 4) do sau + tron
-    f_sau = do_f0(v2); fm_sau = do_formant(v2)
-    print('SAU F0', f_sau, 'formant', fm_sau, flush=True)
+    f_sau = do_f0(v2); fm = do_gian_formant(voc, v2)
+    print('SAU F0', f_sau, 'formant', fm, flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.ra)), exist_ok=True)
     sh('ffmpeg', '-v', 'error', '-y', '-i', v2, '-i', n2, '-filter_complex',
        '[0:a]aresample=44100,highpass=f=90,volume=1.1[v];[1:a]aresample=44100[n];[v][n]amix=inputs=2:normalize=0,'
        'loudnorm=I=-14:TP=-1.5:LRA=11[o]', '-map', '[o]', '-ar', '44100', '-b:a', '192k', a.ra)
     kq = {'vao': os.path.basename(a.vao), 'ra': os.path.basename(a.ra), 'cach': a.cach, 'formant_x': a.formant,
-          'nang_cung': cung, 'f0_truoc_hz': f_truoc, 'f0_sau_hz': f_sau, 'formant_truoc_hz': fm_truoc, 'formant_sau_hz': fm_sau,
+          'nang_cung': cung, 'f0_truoc_hz': f_truoc, 'f0_sau_hz': f_sau, 'formant_do_duoc': fm,
           'f0_trong_vung_tre_250_400': bool(250 <= f_sau['trung_vi'] <= 400)}
     json.dump(kq, open(os.path.splitext(a.ra)[0] + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     shutil.copy(v2, os.path.splitext(a.ra)[0] + '_vocal.wav') if os.environ.get('GIU_VOCAL') == '1' else None
