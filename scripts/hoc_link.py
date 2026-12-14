@@ -24,6 +24,7 @@ TOK = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 CHAT = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
 GH = os.environ.get('GH_TOKEN', '').strip()
 MODEL = 'gemini-2.5-flash'
+MODELS = [MODEL, 'gemini-3.5-flash-lite', 'gemini-3.8-flash']  # 2.5-flash hay het quota free
 API = 'https://generativelanguage.googleapis.com'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 
@@ -245,9 +246,10 @@ def gm_goi(parts):
             'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': SCHEMA,
                                  'temperature': 0.4, 'maxOutputTokens': 16384,
                                  'mediaResolution': 'MEDIA_RESOLUTION_LOW'}}
-    for lan in range(3):
+    for lan in range(3 * len(MODELS)):
+        m = MODELS[lan // 3]
         try:
-            j = json.loads(http(f'{API}/v1beta/models/{MODEL}:generateContent', body,
+            j = json.loads(http(f'{API}/v1beta/models/{m}:generateContent', body,
                                 headers={'x-goog-api-key': KEY}, timeout=600))
             c = (j.get('candidates') or [{}])[0]
             txt = ''.join(p.get('text', '') for p in (c.get('content') or {}).get('parts', []))
@@ -255,10 +257,14 @@ def gm_goi(parts):
                 raise RuntimeError('Gemini tra rong: ' + str(c.get('finishReason') or j.get('promptFeedback'))[:200])
             return json.loads(txt)
         except Exception as e:
-            log(f'gemini lan {lan + 1} loi:', e)
-            if lan == 2 or 'HTTP 400' in str(e):
+            log(f'gemini {m} lan {lan % 3 + 1} loi:', e)
+            if 'HTTP 400' in str(e) and 'mediaResolution' not in str(e):
                 raise
-            time.sleep(20 * (lan + 1))
+            if lan == 3 * len(MODELS) - 1:
+                raise
+            if 'HTTP 429' in str(e) or 'HTTP 404' in str(e) or 'HTTP 400' in str(e):
+                continue  # het quota / model khong ho tro -> thu lan sau (cuoi cung sang model ke)
+            time.sleep(20 * (lan % 3 + 1))
 
 
 def phan_tich(x, nd):
