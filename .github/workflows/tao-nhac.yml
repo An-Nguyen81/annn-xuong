@@ -46,6 +46,8 @@ jobs:
       SO_BAN_HF: ${{ vars.SO_BAN_HF || '2' }}           # ZeroGPU free quota nho: xin it ban/lan
       NGAN_SACH_PHUT: ${{ vars.NGAN_SACH_PHUT_NHAC || '230' }}
       MODEL_LOCAL: ${{ vars.ACESTEP_MODEL_LOCAL || 'acestep-v15-turbo' }}
+      GIONG_TRE: ${{ vars.GIONG_TRE || '0' }}           # 1 = them ban <ten>_N_tre.mp3 (giong_tre_v2.py, xem GIONG_TRE_EM.md); ban goc giu nguyen
+      GIONG_TRE_FORMANT: ${{ vars.GIONG_TRE_FORMANT || '1.18' }}
       ACESTEP_SPACE: ${{ github.event.inputs.space || 'ACE-Step/Ace-Step-v1.5' }}
       T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
     steps:
@@ -173,6 +175,19 @@ jobs:
           done
           ls -la kq
 
+      - name: Giong tre em (tuy chon, bien GIONG_TRE=1) – them ban _tre, KHONG ghi de ban goc
+        if: always() && steps.bai.outputs.d != '' && env.GIONG_TRE == '1'
+        continue-on-error: true
+        run: |
+          ls kq/*_[0-9].mp3 >/dev/null 2>&1 || exit 0
+          sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile
+          for f in kq/*_[0-9].mp3; do
+            python "$T/giong_tre_v2.py" "$f" "${f%.mp3}_tre.mp3" --cach praat --formant "$GIONG_TRE_FORMANT" --tam "/tmp/gt_$(basename "$f" .mp3)" 2>&1 | grep -v '^\$ ' | tee -a kq/giong_tre.log || true
+          done
+          for j in kq/*_tre.json; do [ -f "$j" ] && mv "$j" "kq/giong_tre_$(basename "$j")"; done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -186,7 +201,7 @@ jobs:
         run: |
           d="${{ steps.bai.outputs.d }}"; mkdir -p "$d/audio"; c=0
           for f in kq/*.mp3; do [ -f "$f" ] && cp "$f" "$d/audio/" && c=$((c+1)); done
-          for f in kq/cham_*.json; do [ -f "$f" ] && cp "$f" "$d/audio/"; done
+          for f in kq/cham_*.json kq/giong_tre_*.json; do [ -f "$f" ] && cp "$f" "$d/audio/"; done
           echo "c=$c" >> "$GITHUB_OUTPUT"
           [ $c -gt 0 ] || exit 0
           git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"

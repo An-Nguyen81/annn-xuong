@@ -1,0 +1,92 @@
+name: Giong tre em (doi giong hat AI sang giong tre, khong can giong mau)
+# Xem ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/GIONG_TRE_EM.md
+# Lam 1 file nhac da co: demucs tach giong -> Praat "Change gender" (nang formant, nang cao do neu thap) -> tron lai.
+# Ghi <file>_tre.mp3 + <file>_tre.json canh ban goc (KHONG ghi de ban goc). Cac bien the khac chi o artifact de An nghe A/B.
+# Mien phi, chay tren CPU Actions (~10-20 phut). Khong dang bai.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'File mp3 trong repo (vd .../TT-20261214/audio/TT-20261214_VI_1.mp3)'
+        required: true
+      bien_the:
+        description: 'Cac bien the cach:formant[:cung] cach nhau dau cach. Bien the DAU TIEN duoc luu vao repo thanh _tre.mp3'
+        default: 'praat:1.18 world:1.18 praat:1.25'
+      luu:
+        description: '1 = commit _tre.mp3 vao repo, 0 = chi artifact'
+        default: '1'
+      telegram:
+        description: '1 = gui ban _tre cho An nghe qua Telegram'
+        default: '1'
+
+concurrency: { group: giong-tre, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  tre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+      T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+      F: ${{ github.event.inputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Cai cong cu (mien phi, ma nguon mo)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile pyworld faster-whisper
+      - name: Doi giong (cac bien the)
+        run: |
+          [ -f "$F" ] || { echo "::error::Khong co file $F"; exit 1; }
+          mkdir -p ra; b=$(basename "$F" .mp3); sep=""
+          i=0
+          for v in ${{ github.event.inputs.bien_the }}; do
+            i=$((i+1)); c=$(echo $v | cut -d: -f1); fm=$(echo $v | cut -d: -f2); cg=$(echo $v | cut -d: -f3); cg=${cg:-auto}
+            [ $i = 1 ] && o="ra/${b}_tre.mp3" || o="ra/${b}_tre_${c}_${fm}.mp3"
+            python "$T/giong_tre_v2.py" "$F" "$o" --cach $c --formant $fm --cung $cg ${sep:+--sep "$sep"} --tam /tmp/gt 2>&1 | grep -v '^\$ ' | tee -a ra/log.txt
+            sep=/tmp/gt/sep/htdemucs/$b
+          done
+          ls -la ra
+      - name: Do ro chu (Whisper small) ban goc vs ban tre
+        continue-on-error: true
+        run: |
+          b=$(basename "$F" .mp3); d=$(dirname "$(dirname "$F")"); lang=$(echo "$b" | sed -E 's/.*_([A-Z]{2})_[0-9]+$/\1/' | tr A-Z a-z)
+          s="$d/song_${lang}.json"; [ -f "$s" ] || { echo "Khong co $s"; exit 0; }
+          python "$T/do_ro_chu.py" "$s" "$F" /tmp/gt/sep/htdemucs/$b/vocals.wav ra/*.mp3 /tmp/gt/${b}_voc_*.wav > ra/ro_chu.json
+          cat ra/ro_chu.json
+          python - "$b" <<'PY'
+          import json, sys
+          b = sys.argv[1]; r = json.load(open('ra/ro_chu.json'))
+          p = f'ra/{b}_tre.json'; j = json.load(open(p)); j['sai_chu_whisper'] = r; json.dump(j, open(p, 'w'), ensure_ascii=False, indent=1)
+          PY
+      - name: Tom tat so do
+        run: |
+          for j in ra/*.json; do echo "== $j"; cat "$j"; echo; done | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: giong-tre-${{ github.run_id }}
+          path: ra/
+          retention-days: 30
+      - name: Luu ban _tre vao repo (khong ghi de ban goc)
+        if: github.event.inputs.luu == '1'
+        run: |
+          b=$(basename "$F" .mp3); d=$(dirname "$F")
+          cp "ra/${b}_tre.mp3" "ra/${b}_tre.json" "$d/"
+          git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$d/${b}_tre.mp3" "$d/${b}_tre.json"; git commit -q -m "Giong tre: ${b}_tre.mp3 (thu nghiem)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Gui Telegram cho An nghe
+        if: github.event.inputs.telegram == '1'
+        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
+        run: |
+          [ -n "$TOKEN" ] || exit 0
+          b=$(basename "$F" .mp3)
+          f0=$(python -c "import json;j=json.load(open('ra/${b}_tre.json'));print(f\"F0 {j['f0_truoc_hz']['trung_vi']}->{j['f0_sau_hz']['trung_vi']} Hz, formant x{j['formant_x']}\")")
+          curl -s --retry 3 -F "chat_id=$CHAT" -F "audio=@ra/${b}_tre.mp3" -F "caption=🧒 Thử giọng trẻ em: ${b}_tre.mp3 ($f0). So với bản gốc ${b}.mp3. Các biến thể khác ở artifact run ${{ github.run_id }}." \
+            "https://api.telegram.org/bot$TOKEN/sendAudio" >/dev/null || true
