@@ -47,7 +47,7 @@ jobs:
           i=0
           for v in ${{ github.event.inputs.bien_the }}; do
             i=$((i+1)); c=$(echo $v | cut -d: -f1); fm=$(echo $v | cut -d: -f2); cg=$(echo $v | cut -d: -f3); cg=${cg:-auto}
-            [ $i = 1 ] && o="ra/${b}_tre.mp3" || o="ra/${b}_tre_${c}_${fm}.mp3"
+            [ $i = 1 ] && o="ra/${b}_tre.mp3" || o="ra/${b}_tre_${c}_${fm}_${cg}.mp3"
             python "$T/giong_tre_v2.py" "$F" "$o" --cach $c --formant $fm --cung $cg ${sep:+--sep "$sep"} --tam /tmp/gt 2>&1 | grep -v '^\$ ' | tee -a ra/log.txt
             sep=/tmp/gt/sep/htdemucs/$b
           done
