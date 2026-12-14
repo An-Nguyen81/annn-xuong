@@ -46,4 +46,11 @@ Hook 10s: S08 (sát khí) → S15 (kem rơi) → S10 (đập heo) → S19 (úp k
 ## TRẠNG THÁI (cập nhật bởi phiên trực tiếp 14/12)
 - Phiên trực tiếp với An đang làm khung trong Flow (phiên "Vietnamese Coastal Village Story" ở khung Agent). Lượt tự chạy: KHÔNG tạo lại khung đã có; đọc mục này trước.
 - KHUNG: ĐỦ 21/21 (14/12, Flow Nano Banana 3; S19–S21 Nano Banana 2.1 do hết lượt NB3). Tên trong dự án: S01–S04, S05, S06, S07b (thay S07 cổng gỗ), S08–S21. QC mắt: đúng nhân vật/áo/bối cảnh. S05 quay ở trước cổng nhà (không phải giữa đường) – chấp nhận, liền mạch hơn.
-- VIDEO (Veo 3.1 Lite 8s): XONG S01–S05 (14/12, QC đạt). Hết 50 credit; làm mới 14:33 UTC (21:33 VN) mỗi ngày → 5 clip/ngày. Tiếp theo: S06, S07b, S08, S09, S10. Lượt tự chạy: làm tiếp clip CHƯA có, theo thứ tự, không tạo lại khung.
+- VIDEO (Veo 3.1 Lite 8s): XONG S01–S05 (14/12, QC đạt). XONG S06, S07b, S08, S09, S10 (lượt tự chạy 14/12 21:35 VN, QC đạt 9/10 – đúng mặt/tóc/áo, đúng bối cảnh cổng/sân, nắng chiều). File 1280x720 8s: D:\For Claude Desktop\GaNuNa\GNN001_V5\S06.mp4 … S10.mp4 (tải bằng menu Tải xuống 720p của Flow, mỗi lần tải phải tải lại trang Flow để không bị chặn tải nhiều file). Hết 50 credit lúc 21:45 VN; làm mới 14:33 UTC (21:33 VN) mỗi ngày → 5 clip/ngày. Tiếp theo (15/12): S11, S12, S13, S14, S15. Lượt tự chạy: làm tiếp clip CHƯA có, theo thứ tự, không tạo lại khung.
+- LƯU Ý: S01–S05 chưa thấy trong thư mục GNN001_V5 trên máy → phiên dựng cần tải lại 5 clip này từ Flow (mục Video) trước khi ghép.
+
+| Cảnh | Trạng thái |
+|---|---|
+| S01–S05 | Video xong (cần tải về GNN001_V5) |
+| S06, S07b, S08, S09, S10 | Video xong, đã tải, QC 9/10 |
+| S11–S21 | Chờ credit |
