@@ -1,0 +1,42 @@
+{
+ "ten": "TT-20261214_VI",
+ "lang": "vi",
+ "cach": "khong_cham",
+ "so_ban": 8,
+ "ket_qua": [
+  {
+   "file": "TT-20261214_VI_1.mp3",
+   "sai_chu": null,
+   "chon": "TT-20261214_VI_1.mp3"
+  },
+  {
+   "file": "TT-20261214_VI_2.mp3",
+   "sai_chu": null,
+   "chon": "TT-20261214_VI_2.mp3"
+  },
+  {
+   "file": "TT-20261214_VI_3.mp3",
+   "sai_chu": null
+  },
+  {
+   "file": "TT-20261214_VI_4.mp3",
+   "sai_chu": null
+  },
+  {
+   "file": "TT-20261214_VI_5.mp3",
+   "sai_chu": null
+  },
+  {
+   "file": "TT-20261214_VI_6.mp3",
+   "sai_chu": null
+  },
+  {
+   "file": "TT-20261214_VI_7.mp3",
+   "sai_chu": null
+  },
+  {
+   "file": "TT-20261214_VI_8.mp3",
+   "sai_chu": null
+  }
+ ]
+}
