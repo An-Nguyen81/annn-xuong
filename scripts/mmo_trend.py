@@ -14,7 +14,7 @@ M = 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING'
 KEY = os.environ.get('GEMINI_API_KEY', '').strip()
 TOK = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 CHAT = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
-MODELS = [os.environ.get('GEMINI_MODEL_TREND') or 'gemini-2.5-flash', 'gemini-2.5-flash-lite']
+MODELS = [m for m in [os.environ.get('GEMINI_MODEL_TREND'), 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'] if m]
 API = 'https://generativelanguage.googleapis.com/v1beta/models'
 
 
