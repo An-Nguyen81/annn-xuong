@@ -51,7 +51,7 @@ else
   done
   case "$viec" in
     nhac:*) chay tao-nhac.yml -f bai="${viec#nhac:}";;
-    mv:*)   chay dung-mv-3d.yml -f bai="${viec#mv:}";;
+    mv:*)   log "MV kiểu cũ (nhân vật hình khối bằng code) ĐÃ TẮT theo lệnh An 14/12 – ${viec#mv:} chờ dây chuyền MV 3D mới (Flow)";;
     cho)    log "Bài đang dở (chờ nhạc/MV) – chờ";;
     *)      # không còn bài dở → cổng An duyệt + tối đa BAI_MOI_TUAN bài mới / 7 ngày (đếm theo ngày trong mã TT-YYYYMMDD)
             moi=$(ds_bai | head -1); ma_moi=$(basename "${moi:-khong-co}")
