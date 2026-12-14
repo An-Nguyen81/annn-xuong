@@ -42,3 +42,7 @@ Hook 10s: S08 (sát khí) → S15 (kem rơi) → S10 (đập heo) → S19 (úp k
 - Ngày 1: tạo 21 khung đầu (Nano Banana, không tốn credit video) → gửi An bảng lưới duyệt.
 - Ngày 2–5: Veo 5 clip/ngày theo thứ tự S01→S21 → QC từng clip → làm lại clip lỗi.
 - Ngày 6: TTS thoại `gnn001v5_thoai.json` → dựng 16:9 + 2 bản 9:16 → QC mục B, C → Telegram "duyet GNN001".
+
+## TRẠNG THÁI (cập nhật bởi phiên trực tiếp 14/12)
+- Phiên trực tiếp với An đang làm khung trong Flow (phiên "Vietnamese Coastal Village Story" ở khung Agent). Lượt tự chạy: KHÔNG tạo lại khung đã có; đọc mục này trước.
+- Khung đạt (Flow, tên S01–S07 trong dự án): S01, S02, S03, S04, S06. Đang làm: S05, S07b (cổng sắt), S08–S14. Còn: S15–S21.
