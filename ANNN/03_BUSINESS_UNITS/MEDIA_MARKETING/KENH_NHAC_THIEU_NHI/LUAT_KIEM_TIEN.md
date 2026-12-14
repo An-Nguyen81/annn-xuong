@@ -94,3 +94,8 @@ Tiền thật để kỳ vọng đúng: RPM trung vị ngách Kids ≈ 0,33 USD/
 - [suno1] Suno – quyền sở hữu gói free: https://help.suno.com/en/articles/2416769
 - [udio] Udio khoá tải về: https://jackrighteous.com/en-us/blogs/music-creation-process-guide/udio-terms-of-service-ai-music-risks
 - [yue2] YuE2 – CC BY-NC: https://rits.shanghai.nyu.edu/ai/yue2-matches-suno-v5-editable-score/
+
+## Lệnh Telegram cho An
+- `nghe dat TT-xxxx` → bài nhạc đạt (tạo DUYET.md), dây chuyền được viết bài kế tiếp.
+- `nghe bo TT-xxxx` → bỏ bài (BO_QUA.md).
+- `duyet TT-xxxx` → duyệt ĐĂNG video (chỉ dùng khi đã xem MV).

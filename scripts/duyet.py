@@ -17,6 +17,25 @@ INBOX = '_he-thong/tg_inbox.jsonl'     # moi tin cua An (de khong mat tin khong 
 HANG_LINK = '_he-thong/link_queue.jsonl'  # link cho hoc_link.py phan tich
 VN = timezone(timedelta(hours=7))
 LENH_RE = r'^/?(duy[eệ]t|đăng|dang|ok)\s+(.+)$'
+# Duyet NHAC (chua dang): "nghe dat TT-20261215" -> DUYET.md ; "nghe bo TT-20261215" -> BO_QUA.md
+NGHE_RE = r'^/?(nghe|nhạc|nhac)\s+(đạt|dat|ok|bỏ|bo|không|khong)\s+(TT-[\w-]+)'
+
+
+def duyet_nhac(t):
+    k = re.match(NGHE_RE, t, re.I)
+    if not k:
+        return False
+    ma = k.group(3).upper()
+    dat = k.group(2).lower() in ('đạt', 'dat', 'ok')
+    d = tim_thu_muc(ma)
+    if not d:
+        gui(f'⚠️ Không thấy bài {ma}.'); return True
+    ngay = datetime.now(VN).strftime('%Y-%m-%d %H:%M')
+    ten = 'DUYET.md' if dat else 'BO_QUA.md'
+    with open(os.path.join(d, ten), 'w', encoding='utf-8') as fh:
+        fh.write(f'# {ma} – {"An nghe: ĐẠT" if dat else "An: BỎ"} ({ngay}, qua Telegram)\n')
+    gui(f'🎵 {ma}: ' + ('đã ghi ĐẠT – dây chuyền được viết bài kế tiếp. Video vẫn chờ lệnh "duyet" mới đăng.' if dat else 'đã BỎ – dây chuyền chuyển bài khác.'))
+    return True
 
 
 def tg(method, **p):
@@ -114,6 +133,11 @@ def main():
         except Exception as e:
             print('loi ghi inbox/link', e)
         t = (m.get('text') or '').strip()
+        try:
+            if duyet_nhac(t):
+                continue
+        except Exception as e:
+            print('loi duyet nhac', e)
         k = re.match(LENH_RE, t, re.I)
         if k:
             lenh += re.split(r'[\s,]+', k.group(2).strip())
