@@ -45,4 +45,5 @@ Hook 10s: S08 (sát khí) → S15 (kem rơi) → S10 (đập heo) → S19 (úp k
 
 ## TRẠNG THÁI (cập nhật bởi phiên trực tiếp 14/12)
 - Phiên trực tiếp với An đang làm khung trong Flow (phiên "Vietnamese Coastal Village Story" ở khung Agent). Lượt tự chạy: KHÔNG tạo lại khung đã có; đọc mục này trước.
-- Khung đạt (Flow, tên S01–S07 trong dự án): S01, S02, S03, S04, S06. Đang làm: S05, S07b (cổng sắt), S08–S14. Còn: S15–S21.
+- KHUNG: ĐỦ 21/21 (14/12, Flow Nano Banana 3; S19–S21 Nano Banana 2.1 do hết lượt NB3). Tên trong dự án: S01–S04, S05, S06, S07b (thay S07 cổng gỗ), S08–S21. QC mắt: đúng nhân vật/áo/bối cảnh. S05 quay ở trước cổng nhà (không phải giữa đường) – chấp nhận, liền mạch hơn.
+- VIDEO (Veo 3.1 Lite 8s): đang làm S01→S08 (14/12). Lượt tự chạy: làm tiếp clip CHƯA có, theo thứ tự, không tạo lại khung.
