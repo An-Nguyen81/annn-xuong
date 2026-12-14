@@ -1,0 +1,543 @@
+[32m2026-12-14 16:11:00.323[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+[32m2026-12-14 16:11:11.522[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m645[0m - [33m[1m================================================================================[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m646[0m - [33m[1m⚠️ GPU NOT DETECTED - DIAGNOSTIC INFORMATION[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m647[0m - [33m[1m================================================================================[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m707[0m - [33m[1m✓ PyTorch CUDA build detected[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m708[0m - [33m[1m  CUDA version: 12.8[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m709[0m - [33m[1m[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m710[0m - [33m[1m❌ torch.cuda.is_available() returned False[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m711[0m - [33m[1m[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m712[0m - [33m[1mCommon causes for NVIDIA GPUs:[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m713[0m - [33m[1m  1. NVIDIA drivers not installed[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m714[0m - [33m[1m  2. CUDA runtime not installed or version mismatch[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m715[0m - [33m[1m  3. GPU not supported by installed CUDA version[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m716[0m - [33m[1m[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m717[0m - [33m[1mTroubleshooting steps:[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m718[0m - [33m[1m  1. Verify NVIDIA driver installation:[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m719[0m - [33m[1m     nvidia-smi  # Should list your GPU[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m720[0m - [33m[1m  2. Check CUDA version compatibility[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m721[0m - [33m[1m  3. Reinstall PyTorch with CUDA support:[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m722[0m - [33m[1m     pip install torch --index-url https://download.pytorch.org/whl/cu121[0m
+[32m2026-12-14 16:11:11.592[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m740[0m - [33m[1m================================================================================[0m
+[32m2026-12-14 16:11:11.592[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_downloads[0m:[36m_ensure_models_present[0m:[36m32[0m - [1m[initialize_service] Main model not found, starting auto-download...[0m
+[32m2026-12-14 16:11:11.603[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_smart_download[0m:[36m249[0m - [1m[Model Download] Auto-detected: HuggingFace Hub[0m
+[32m2026-12-14 16:11:11.603[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_smart_download[0m:[36m252[0m - [1m[Model Download] Using HuggingFace Hub...[0m
+[32m2026-12-14 16:11:11.603[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_download_from_huggingface_internal[0m:[36m180[0m - [1m[Model Download] Downloading from HuggingFace: ACE-Step/Ace-Step1.5 -> /tmp/ace/checkpoints[0m
+
+============================================================
+Main model not found. Starting automatic download...
+============================================================
+
+Downloading main model from ACE-Step/Ace-Step1.5...
+Destination: /tmp/ace/checkpoints
+This may take a while depending on your internet connection...
+[32m2026-12-14 16:12:06.524[0m | [34m[1mDEBUG   [0m | [36macestep.model_downloader[0m:[36m_sync_model_code_files[0m:[36m131[0m - [34m[1m[Model Sync] Synced modeling_acestep_v15_turbo.py -> /tmp/ace/checkpoints/acestep-v15-turbo/modeling_acestep_v15_turbo.py[0m
+[32m2026-12-14 16:12:06.525[0m | [34m[1mDEBUG   [0m | [36macestep.model_downloader[0m:[36m_sync_model_code_files[0m:[36m131[0m - [34m[1m[Model Sync] Synced configuration_acestep_v15.py -> /tmp/ace/checkpoints/acestep-v15-turbo/configuration_acestep_v15.py[0m
+[32m2026-12-14 16:12:06.525[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36mdownload_main_model[0m:[36m489[0m - [1m[Model Download] Synced code files for acestep-v15-turbo: ['modeling_acestep_v15_turbo.py', 'configuration_acestep_v15.py'][0m
+[32m2026-12-14 16:12:06.525[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_downloads[0m:[36m_ensure_models_present[0m:[36m36[0m - [1m[initialize_service] Successfully downloaded from HuggingFace: ACE-Step/Ace-Step1.5[0m
+[32m2026-12-14 16:12:06.529[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m174[0m - [1m[initialize_service] Attempting to load model with attention implementation: sdpa[0m
+[32m2026-12-14 16:12:36.482[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_apply_dit_quantization[0m:[36m113[0m - [1m[initialize_service] DiT quantized with: int8_weight_only[0m
+[32m2026-12-14 16:12:46.813[0m | [1mINFO    [0m | [36macestep.core.generation.handler.mlx_dit_init[0m:[36m_init_mlx_dit[0m:[36m22[0m - [1m[MLX-DiT] MLX not available on this platform; skipping.[0m
+[32m2026-12-14 16:12:46.814[0m | [1mINFO    [0m | [36macestep.core.generation.handler.mlx_vae_init[0m:[36m_init_mlx_vae[0m:[36m37[0m - [1m[MLX-VAE] MLX not available on this platform; skipping.[0m
+DiT acestep-v15-turbo True [OK] Model initialized successfully on cpu
+Main model: /tmp/ace/checkpoints/acestep-v15-turbo
+VAE: /tmp/ace/checkpoints/vae
+Text encoder: /tmp/ace/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.float32
+Attention: sdpa
+Compiled: False
+Quantization: int8_weight_only
+Offload to CPU: False
+Offload DiT to
+Nap model xong sau 1.9 phut
+[32m2026-12-14 16:12:46.827[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initialized=False, use_lm=False[0m
+[32m2026-12-14 16:12:46.828[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-12-14 16:12:46.829[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-12-14 16:12:46.829[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-12-14 16:12:46.858[0m | [1mINFO    [0m | [36macestep.core.generation.handler.progress[0m:[36m_start_diffusion_progress_estimator[0m:[36m179[0m - [1m[progress] No timing history — using fallback estimate (2.5s/step for batch_size=1).  This will self-calibrate after the first generation.[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm
+
+# Metas
+- bpm: 112
+- timesignature: 4
+- keyscale: D Major
+- duration: 125 seconds
+<|endoftext|>
+[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+vi
+
+# Lyric
+[intro]
+Nu na nu nống!
+Sẵn sàng chưa? Rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Anh Ga ơi, chân đâu?
+Đây nè! Một, hai!
+Chân Na đâu nè?
+Ba, bốn! Đủ rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Con cóc nhảy ra
+Ộp ộp! Ộp ộp!
+Con gà ú ụ
+Ò ó o o!
+Nhà mụ thổi xôi
+Thơm ơi là thơm
+Nhà tôi nấu chè
+Ngon ơi là ngon!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[bridge]
+Rụt chân, rụt chân
+Chân ai còn đây?
+Nào, lần nữa nào!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[outro]
+Tay xoè chân rụt!
+Tay xoè chân rụt!
+Bye bye! Ga Nu Na!<|endoftext|>[0m
+[32m2026-12-14 16:12:46.946[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-12-14 16:12:46.970[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-12-14 16:12:47.936[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-12-14 16:12:47.937[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cpu))[0m
+[32m2026-12-14 16:12:56.865[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cpu)...[0m
+[32m2026-12-14 16:13:04.988[0m | [1mINFO    [0m | [36macestep.models.common.dcw_correction[0m:[36m__init__[0m:[36m98[0m - [1m[DCW] Active — mode=double, scaler=0.0500, high_scaler=0.0200, wavelet='haar'[0m
+[32m2026-12-14 16:13:29.411[0m | [1mINFO    [0m | [36macestep.models.common.dcw_loader[0m:[36mget[0m:[36m84[0m - [1m[DCW] Built DWT1D for wavelet='haar' (low-pass filter taps=2, device=cpu, dtype=torch.float32).[0m
+[32m2026-12-14 16:16:14.076[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-12-14 16:16:14.076[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 3125, 64]), dtype=torch.float32[0m
+[32m2026-12-14 16:16:14.076[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 8.119202613830566, 'diffusion_time_cost': 189.07916402816772, 'diffusion_per_step_time_cost': 23.634895503520966, 'total_time_cost': 197.1983666419983, 'offload_time_cost': 0.0}[0m
+[32m2026-12-14 16:16:14.081[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m127[0m - [1m[generate_music] Decoding latents with VAE...[0m
+[32m2026-12-14 16:16:14.083[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m136[0m - [34m[1m[generate_music] Before VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:16:14.084[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m154[0m - [1m[generate_music] Effective free VRAM before VAE decode: 0.00 GB[0m
+[32m2026-12-14 16:16:14.084[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m159[0m - [33m[1m[generate_music] Only 0.00 GB free VRAM; auto-enabling CPU VAE decode[0m
+[32m2026-12-14 16:16:14.084[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m165[0m - [1m[generate_music] Moving VAE to CPU for decode (ACESTEP_VAE_ON_CPU=1)...[0m
+[32m2026-12-14 16:16:14.087[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m172[0m - [1m[generate_music] Using tiled VAE decode to reduce VRAM usage...[0m
+[32m2026-12-14 16:16:14.087[0m | [1mINFO    [0m | [36macestep.core.generation.handler.vae_decode[0m:[36mtiled_decode[0m:[36m56[0m - [1m[tiled_decode] chunk_size=256, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 3125])[0m
+[32m2026-12-14 16:20:46.672[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m190[0m - [1m[generate_music] Restoring VAE to original device after CPU decode path...[0m
+[32m2026-12-14 16:20:46.676[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m193[0m - [34m[1m[generate_music] After VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:20:50.535[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m38[0m - [1m[generate_music] VAE decode completed. Preparing audio tensors...[0m
+[32m2026-12-14 16:20:50.536[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m50[0m - [1m[generate_music] Done! Generated 1 audio tensors.[0m
+[32m2026-12-14 16:20:50.790[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1002[0m - [1m[Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB[0m
+[32m2026-12-14 16:20:50.831[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1007[0m - [1m[Normalization] Audio 0 AFTER: Peak=0.8913[0m
+[32m2026-12-14 16:20:53.127[0m | [34m[1mDEBUG   [0m | [36macestep.audio_utils[0m:[36m_save_mp3[0m:[36m183[0m - [34m[1m[AudioSaver] Saved audio to /home/runner/work/annn-xuong/annn-xuong/ra/_tam_A/a99865c1-704f-c8f0-0878-a80dd72ecc35.mp3 (mp3, 48000Hz, 192k)[0m
+ra: /home/runner/work/annn-xuong/annn-xuong/ra/TT-20261215_VI_A_1.mp3 (seed 2068944707, 8.1 phut)
+[32m2026-12-14 16:20:53.136[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initialized=False, use_lm=False[0m
+[32m2026-12-14 16:20:53.136[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-12-14 16:20:53.136[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-12-14 16:20:53.136[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm
+
+# Metas
+- bpm: 112
+- timesignature: 4
+- keyscale: D Major
+- duration: 125 seconds
+<|endoftext|>
+[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+vi
+
+# Lyric
+[intro]
+Nu na nu nống!
+Sẵn sàng chưa? Rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Anh Ga ơi, chân đâu?
+Đây nè! Một, hai!
+Chân Na đâu nè?
+Ba, bốn! Đủ rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Con cóc nhảy ra
+Ộp ộp! Ộp ộp!
+Con gà ú ụ
+Ò ó o o!
+Nhà mụ thổi xôi
+Thơm ơi là thơm
+Nhà tôi nấu chè
+Ngon ơi là ngon!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[bridge]
+Rụt chân, rụt chân
+Chân ai còn đây?
+Nào, lần nữa nào!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[outro]
+Tay xoè chân rụt!
+Tay xoè chân rụt!
+Bye bye! Ga Nu Na!<|endoftext|>[0m
+[32m2026-12-14 16:20:53.211[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-12-14 16:20:53.218[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-12-14 16:20:54.090[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-12-14 16:20:54.091[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cpu))[0m
+[32m2026-12-14 16:21:02.522[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cpu)...[0m
+[32m2026-12-14 16:21:11.059[0m | [1mINFO    [0m | [36macestep.models.common.dcw_correction[0m:[36m__init__[0m:[36m98[0m - [1m[DCW] Active — mode=double, scaler=0.0500, high_scaler=0.0200, wavelet='haar'[0m
+[32m2026-12-14 16:24:20.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-12-14 16:24:20.442[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 3125, 64]), dtype=torch.float32[0m
+[32m2026-12-14 16:24:20.442[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 8.534964561462402, 'diffusion_time_cost': 189.37000632286072, 'diffusion_per_step_time_cost': 23.67125079035759, 'total_time_cost': 197.90497088432312, 'offload_time_cost': 0.0}[0m
+[32m2026-12-14 16:24:20.443[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m127[0m - [1m[generate_music] Decoding latents with VAE...[0m
+[32m2026-12-14 16:24:20.444[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m136[0m - [34m[1m[generate_music] Before VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:24:20.445[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m154[0m - [1m[generate_music] Effective free VRAM before VAE decode: 0.00 GB[0m
+[32m2026-12-14 16:24:20.445[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m159[0m - [33m[1m[generate_music] Only 0.00 GB free VRAM; auto-enabling CPU VAE decode[0m
+[32m2026-12-14 16:24:20.445[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m165[0m - [1m[generate_music] Moving VAE to CPU for decode (ACESTEP_VAE_ON_CPU=1)...[0m
+[32m2026-12-14 16:24:20.448[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m172[0m - [1m[generate_music] Using tiled VAE decode to reduce VRAM usage...[0m
+[32m2026-12-14 16:24:20.448[0m | [1mINFO    [0m | [36macestep.core.generation.handler.vae_decode[0m:[36mtiled_decode[0m:[36m56[0m - [1m[tiled_decode] chunk_size=256, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 3125])[0m
+[32m2026-12-14 16:28:53.148[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m190[0m - [1m[generate_music] Restoring VAE to original device after CPU decode path...[0m
+[32m2026-12-14 16:28:53.152[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m193[0m - [34m[1m[generate_music] After VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:28:53.416[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m38[0m - [1m[generate_music] VAE decode completed. Preparing audio tensors...[0m
+[32m2026-12-14 16:28:53.416[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m50[0m - [1m[generate_music] Done! Generated 1 audio tensors.[0m
+[32m2026-12-14 16:28:53.672[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1002[0m - [1m[Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB[0m
+[32m2026-12-14 16:28:53.717[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1007[0m - [1m[Normalization] Audio 0 AFTER: Peak=0.8913[0m
+[32m2026-12-14 16:28:55.748[0m | [34m[1mDEBUG   [0m | [36macestep.audio_utils[0m:[36m_save_mp3[0m:[36m183[0m - [34m[1m[AudioSaver] Saved audio to /home/runner/work/annn-xuong/annn-xuong/ra/_tam_A/88c3ea61-f05d-a29c-dda5-ce1e5dc0ac53.mp3 (mp3, 48000Hz, 192k)[0m
+ra: /home/runner/work/annn-xuong/annn-xuong/ra/TT-20261215_VI_A_2.mp3 (seed 1101276842, 8.0 phut)
+[32m2026-12-14 16:28:55.760[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initialized=False, use_lm=False[0m
+[32m2026-12-14 16:28:55.760[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-12-14 16:28:55.760[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-12-14 16:28:55.760[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm
+
+# Metas
+- bpm: 112
+- timesignature: 4
+- keyscale: D Major
+- duration: 125 seconds
+<|endoftext|>
+[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+vi
+
+# Lyric
+[intro]
+Nu na nu nống!
+Sẵn sàng chưa? Rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Anh Ga ơi, chân đâu?
+Đây nè! Một, hai!
+Chân Na đâu nè?
+Ba, bốn! Đủ rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Con cóc nhảy ra
+Ộp ộp! Ộp ộp!
+Con gà ú ụ
+Ò ó o o!
+Nhà mụ thổi xôi
+Thơm ơi là thơm
+Nhà tôi nấu chè
+Ngon ơi là ngon!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[bridge]
+Rụt chân, rụt chân
+Chân ai còn đây?
+Nào, lần nữa nào!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[outro]
+Tay xoè chân rụt!
+Tay xoè chân rụt!
+Bye bye! Ga Nu Na!<|endoftext|>[0m
+[32m2026-12-14 16:28:55.836[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-12-14 16:28:55.841[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-12-14 16:28:56.709[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-12-14 16:28:56.711[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cpu))[0m
+[32m2026-12-14 16:29:05.059[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cpu)...[0m
+[32m2026-12-14 16:29:13.368[0m | [1mINFO    [0m | [36macestep.models.common.dcw_correction[0m:[36m__init__[0m:[36m98[0m - [1m[DCW] Active — mode=double, scaler=0.0500, high_scaler=0.0200, wavelet='haar'[0m
+[32m2026-12-14 16:32:23.475[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-12-14 16:32:23.475[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 3125, 64]), dtype=torch.float32[0m
+[32m2026-12-14 16:32:23.476[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 8.307587623596191, 'diffusion_time_cost': 190.09528589248657, 'diffusion_per_step_time_cost': 23.76191073656082, 'total_time_cost': 198.40287351608276, 'offload_time_cost': 0.0}[0m
+[32m2026-12-14 16:32:23.477[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m127[0m - [1m[generate_music] Decoding latents with VAE...[0m
+[32m2026-12-14 16:32:23.478[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m136[0m - [34m[1m[generate_music] Before VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:32:23.479[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m154[0m - [1m[generate_music] Effective free VRAM before VAE decode: 0.00 GB[0m
+[32m2026-12-14 16:32:23.479[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m159[0m - [33m[1m[generate_music] Only 0.00 GB free VRAM; auto-enabling CPU VAE decode[0m
+[32m2026-12-14 16:32:23.479[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m165[0m - [1m[generate_music] Moving VAE to CPU for decode (ACESTEP_VAE_ON_CPU=1)...[0m
+[32m2026-12-14 16:32:23.482[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m172[0m - [1m[generate_music] Using tiled VAE decode to reduce VRAM usage...[0m
+[32m2026-12-14 16:32:23.482[0m | [1mINFO    [0m | [36macestep.core.generation.handler.vae_decode[0m:[36mtiled_decode[0m:[36m56[0m - [1m[tiled_decode] chunk_size=256, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 3125])[0m
+[32m2026-12-14 16:36:55.888[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m190[0m - [1m[generate_music] Restoring VAE to original device after CPU decode path...[0m
+[32m2026-12-14 16:36:55.892[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m193[0m - [34m[1m[generate_music] After VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:36:56.146[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m38[0m - [1m[generate_music] VAE decode completed. Preparing audio tensors...[0m
+[32m2026-12-14 16:36:56.146[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m50[0m - [1m[generate_music] Done! Generated 1 audio tensors.[0m
+[32m2026-12-14 16:36:56.392[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1002[0m - [1m[Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB[0m
+[32m2026-12-14 16:36:56.437[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1007[0m - [1m[Normalization] Audio 0 AFTER: Peak=0.8913[0m
+[32m2026-12-14 16:36:58.522[0m | [34m[1mDEBUG   [0m | [36macestep.audio_utils[0m:[36m_save_mp3[0m:[36m183[0m - [34m[1m[AudioSaver] Saved audio to /home/runner/work/annn-xuong/annn-xuong/ra/_tam_A/5634975d-7304-b164-9d0f-e2c388100386.mp3 (mp3, 48000Hz, 192k)[0m
+ra: /home/runner/work/annn-xuong/annn-xuong/ra/TT-20261215_VI_A_3.mp3 (seed 523040523, 8.0 phut)
+[32m2026-12-14 16:36:58.536[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initialized=False, use_lm=False[0m
+[32m2026-12-14 16:36:58.537[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-12-14 16:36:58.537[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-12-14 16:36:58.537[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm
+
+# Metas
+- bpm: 112
+- timesignature: 4
+- keyscale: D Major
+- duration: 125 seconds
+<|endoftext|>
+[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+vi
+
+# Lyric
+[intro]
+Nu na nu nống!
+Sẵn sàng chưa? Rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Anh Ga ơi, chân đâu?
+Đây nè! Một, hai!
+Chân Na đâu nè?
+Ba, bốn! Đủ rồi!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[verse]
+Con cóc nhảy ra
+Ộp ộp! Ộp ộp!
+Con gà ú ụ
+Ò ó o o!
+Nhà mụ thổi xôi
+Thơm ơi là thơm
+Nhà tôi nấu chè
+Ngon ơi là ngon!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[bridge]
+Rụt chân, rụt chân
+Chân ai còn đây?
+Nào, lần nữa nào!
+
+[chorus]
+Nu na nu nống
+Cái cống nằm trong
+Cái ong nằm ngoài
+Củ khoai chấm mật
+Nu na nu nống
+Na với anh Ga
+Duỗi chân ra nào
+Tay xoè chân rụt!
+
+[outro]
+Tay xoè chân rụt!
+Tay xoè chân rụt!
+Bye bye! Ga Nu Na!<|endoftext|>[0m
+[32m2026-12-14 16:36:58.611[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-12-14 16:36:58.618[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-12-14 16:36:59.494[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-12-14 16:36:59.495[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cpu))[0m
+[32m2026-12-14 16:37:07.938[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cpu)...[0m
+[32m2026-12-14 16:37:16.262[0m | [1mINFO    [0m | [36macestep.models.common.dcw_correction[0m:[36m__init__[0m:[36m98[0m - [1m[DCW] Active — mode=double, scaler=0.0500, high_scaler=0.0200, wavelet='haar'[0m
+[32m2026-12-14 16:40:25.879[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-12-14 16:40:25.880[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 3125, 64]), dtype=torch.float32[0m
+[32m2026-12-14 16:40:25.880[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 8.322080135345459, 'diffusion_time_cost': 189.60675930976868, 'diffusion_per_step_time_cost': 23.700844913721085, 'total_time_cost': 197.92883944511414, 'offload_time_cost': 0.0}[0m
+[32m2026-12-14 16:40:25.881[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m127[0m - [1m[generate_music] Decoding latents with VAE...[0m
+[32m2026-12-14 16:40:25.882[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m136[0m - [34m[1m[generate_music] Before VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:40:25.882[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m154[0m - [1m[generate_music] Effective free VRAM before VAE decode: 0.00 GB[0m
+[32m2026-12-14 16:40:25.882[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m159[0m - [33m[1m[generate_music] Only 0.00 GB free VRAM; auto-enabling CPU VAE decode[0m
+[32m2026-12-14 16:40:25.882[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m165[0m - [1m[generate_music] Moving VAE to CPU for decode (ACESTEP_VAE_ON_CPU=1)...[0m
+[32m2026-12-14 16:40:25.885[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m172[0m - [1m[generate_music] Using tiled VAE decode to reduce VRAM usage...[0m
+[32m2026-12-14 16:40:25.885[0m | [1mINFO    [0m | [36macestep.core.generation.handler.vae_decode[0m:[36mtiled_decode[0m:[36m56[0m - [1m[tiled_decode] chunk_size=256, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 3125])[0m
+[32m2026-12-14 16:44:57.586[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m190[0m - [1m[generate_music] Restoring VAE to original device after CPU decode path...[0m
+[32m2026-12-14 16:44:57.590[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m193[0m - [34m[1m[generate_music] After VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-14 16:44:57.855[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m38[0m - [1m[generate_music] VAE decode completed. Preparing audio tensors...[0m
+[32m2026-12-14 16:44:57.855[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m50[0m - [1m[generate_music] Done! Generated 1 audio tensors.[0m
+[32m2026-12-14 16:44:58.121[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1002[0m - [1m[Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB[0m
+[32m2026-12-14 16:44:58.162[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1007[0m - [1m[Normalization] Audio 0 AFTER: Peak=0.8913[0m
+[32m2026-12-14 16:45:00.229[0m | [34m[1mDEBUG   [0m | [36macestep.audio_utils[0m:[36m_save_mp3[0m:[36m183[0m - [34m[1m[AudioSaver] Saved audio to /home/runner/work/annn-xuong/annn-xuong/ra/_tam_A/cccaa93c-d19e-3259-9ed0-b8929c410b23.mp3 (mp3, 48000Hz, 192k)[0m
+ra: /home/runner/work/annn-xuong/annn-xuong/ra/TT-20261215_VI_A_4.mp3 (seed 1397393897, 8.0 phut)

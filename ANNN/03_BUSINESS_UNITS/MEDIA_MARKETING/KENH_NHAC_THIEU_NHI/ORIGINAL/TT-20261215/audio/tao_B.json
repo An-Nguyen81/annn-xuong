@@ -1,0 +1,39 @@
+{
+ "ma": "B",
+ "model": "acestep-v15-turbo",
+ "lm": "none",
+ "caption": "children's choir, kids singing in unison, group of young children, no vibrato, straight tone, bright high voices, crisp clear diction, no adult vocals, no solo singer, Vietnamese children's song, nursery rhyme chant, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+ "bpm": 112,
+ "keyscale": "D Major",
+ "timesignature": "4",
+ "duration": 125,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "TT-20261215_VI_B_1.mp3",
+   "seed": 1632229920,
+   "phut": 11.0
+  },
+  {
+   "i": 2,
+   "file": "TT-20261215_VI_B_2.mp3",
+   "seed": 994387466,
+   "phut": 11.0
+  },
+  {
+   "i": 3,
+   "file": "TT-20261215_VI_B_3.mp3",
+   "seed": 634689308,
+   "phut": 11.0
+  },
+  {
+   "i": 4,
+   "file": "TT-20261215_VI_B_4.mp3",
+   "seed": 143994268,
+   "phut": 11.0
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 45.7
+}

@@ -1,0 +1,26 @@
+{
+ "vao": "TT-20261215_VI_A_be_gai.mp3",
+ "ra": "TT-20261215_VI_C_be_gai_formant.mp3",
+ "cach": "praat",
+ "formant_x": 1.18,
+ "nang_cung": 0,
+ "f0_truoc_hz": {
+  "trung_vi": 389.4,
+  "trung_binh": 388.4,
+  "p10": 293.4,
+  "p90": 444.8,
+  "so_khung": 3221
+ },
+ "f0_sau_hz": {
+  "trung_vi": 382.8,
+  "trung_binh": 383.5,
+  "p10": 293.4,
+  "p90": 449.9,
+  "so_khung": 2696
+ },
+ "formant_do_duoc": {
+  "he_so_formant_do_duoc": 1.0,
+  "tuong_quan": 0.938
+ },
+ "f0_trong_vung_tre_250_400": true
+}

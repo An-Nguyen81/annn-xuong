@@ -1,0 +1,39 @@
+{
+ "ma": "D",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, nursery rhyme, playful, bouncy, ukulele, xylophone, glockenspiel, hand claps, toy drums, bouncy bass, call and response, simple pentatonic melody, short catchy hook, D major, 112 bpm",
+ "bpm": 112,
+ "keyscale": "D Major",
+ "timesignature": "4",
+ "duration": 125,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "TT-20261215_VI_D_1.mp3",
+   "seed": 1863592363,
+   "phut": 27.6
+  },
+  {
+   "i": 2,
+   "file": "TT-20261215_VI_D_2.mp3",
+   "seed": 1563534553,
+   "phut": 29.0
+  },
+  {
+   "i": 3,
+   "file": "TT-20261215_VI_D_3.mp3",
+   "seed": 99306325,
+   "phut": 28.5
+  },
+  {
+   "i": 4,
+   "file": "TT-20261215_VI_D_4.mp3",
+   "seed": 2055137199,
+   "phut": 28.3
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 115.7
+}
