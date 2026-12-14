@@ -13,6 +13,10 @@ GOC = 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING'
 TOK = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 CHAT = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
 MOC = '_he-thong/tg_offset.txt'   # update_id da xu ly (de khong duyet lai)
+INBOX = '_he-thong/tg_inbox.jsonl'     # moi tin cua An (de khong mat tin khong phai lenh)
+HANG_LINK = '_he-thong/link_queue.jsonl'  # link cho hoc_link.py phan tich
+VN = timezone(timedelta(hours=7))
+LENH_RE = r'^/?(duy[eệ]t|đăng|dang|ok)\s+(.+)$'
 
 
 def tg(method, **p):
@@ -29,6 +33,55 @@ def gui(txt):
         print('tg loi', e)
 
 
+def trich_url(m):
+    """Lay URL http(s) trong tin: entities url/text_link (offset UTF-16) + regex du phong."""
+    t = m.get('text') or m.get('caption') or ''
+    ents = (m.get('entities') or []) + (m.get('caption_entities') or [])
+    b = t.encode('utf-16-le')
+    ra = []
+    for e in ents:
+        if e.get('type') == 'text_link' and e.get('url'):
+            ra.append(e['url'])
+        elif e.get('type') == 'url':
+            o, n = e.get('offset', 0), e.get('length', 0)
+            ra.append(b[2 * o:2 * (o + n)].decode('utf-16-le', 'ignore'))
+    ra += re.findall(r'https?://[^\s<>"\'）)]+', t)
+    kq = []
+    for u in ra:
+        u = u.strip().rstrip('.,;!?')
+        if not re.match(r'^https?://', u, re.I):
+            u = 'https://' + u if re.match(r'^[\w.-]+\.[a-z]{2,}', u, re.I) else ''
+        if u and u not in kq:
+            kq.append(u)
+    return kq
+
+
+def ghi_dong(f, obj):
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(obj, ensure_ascii=False) + '\n')
+
+
+def nhan_link(u, m, url_cu):
+    """Ghi inbox + them link moi vao hang. Tra ve so link moi."""
+    t = (m.get('text') or m.get('caption') or '').strip()
+    ngay = datetime.fromtimestamp(m.get('date', 0), VN).isoformat(timespec='seconds')
+    ghi_dong(INBOX, {'update_id': u['update_id'], 'date': ngay, 'text': t})
+    if re.match(LENH_RE, t, re.I):
+        return 0
+    so = 0
+    for j, url in enumerate(trich_url(m)):
+        if url in url_cu:
+            continue
+        url_cu.add(url)
+        text_kem = t.replace(url, '').strip()
+        ghi_dong(HANG_LINK, {'id': f"L{u['update_id']}" + (f'_{j}' if j else ''), 'url': url,
+                             'text_kem': text_kem, 'date': ngay, 'trang_thai': 'cho'})
+        gui('📥 Đã nhận link, đang phân tích: ' + (url if len(url) <= 60 else url[:57] + '...'))
+        so += 1
+    return so
+
+
 def tim_thu_muc(ma):
     for root, dirs, _ in os.walk(GOC):
         if os.path.basename(root) == ma:
@@ -43,17 +96,32 @@ def main():
     r = tg('getUpdates', offset=off + 1, timeout=0, allowed_updates='["message"]')
     lenh = []
     moi = off
+    url_cu = set()
+    if os.path.exists(HANG_LINK):
+        for d in open(HANG_LINK, encoding='utf-8'):
+            try:
+                url_cu.add(json.loads(d)['url'])
+            except Exception:
+                pass
+    link_moi = 0
     for u in r.get('result', []):
         moi = max(moi, u['update_id'])
         m = u.get('message') or {}
         if str(m.get('chat', {}).get('id')) != CHAT:
             continue
+        try:
+            link_moi += nhan_link(u, m, url_cu)
+        except Exception as e:
+            print('loi ghi inbox/link', e)
         t = (m.get('text') or '').strip()
-        k = re.match(r'^/?(duy[eệ]t|đăng|dang|ok)\s+(.+)$', t, re.I)
+        k = re.match(LENH_RE, t, re.I)
         if k:
             lenh += re.split(r'[\s,]+', k.group(2).strip())
     if moi != off:
         open(MOC, 'w').write(str(moi))
+    if link_moi:
+        subprocess.run(['gh', 'workflow', 'run', 'hoc-link.yml', '-R', os.environ.get('GITHUB_REPOSITORY', '')],
+                       check=False)
     if not lenh or not os.path.exists(KHO):
         print('khong co lenh duyet'); return
     rows = open(KHO, encoding='utf-8').read().split('\n')

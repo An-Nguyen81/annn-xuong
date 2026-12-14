@@ -1,0 +1,32 @@
+name: Hoc link (Telegram -> phan tich)
+# Do nhip-tim (scripts/duyet.py) goi khi An gui link qua Telegram. Doc _he-thong/link_queue.jsonl,
+# xu ly toi da 5 link "cho" bang yt-dlp + Gemini 2.5 Flash, ghi markdown vao thu muc kenh, bao Telegram.
+# CHI PHAN TICH / DE XUAT - khong cai tool, khong dang bai.
+on:
+  workflow_dispatch:
+concurrency: { group: hoc-link, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+jobs:
+  hoc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Cai cong cu tam (chi trong may Actions)
+        run: |
+          pip install -q -U "yt-dlp[default,curl-cffi]" requests beautifulsoup4
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          yt-dlp --version
+      - name: Phan tich link
+        run: |
+          git config user.name "Hoc link (Actions)"; git config user.email "actions@users.noreply.github.com"
+          python3 scripts/hoc_link.py
