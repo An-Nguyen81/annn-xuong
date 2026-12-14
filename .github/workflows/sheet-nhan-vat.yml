@@ -1,7 +1,7 @@
 name: GaNuNa bang thiet ke nhan vat (HF free)
 on:
   workflow_dispatch: {}
-  schedule: [ { cron: '50 14 * * *' } ]
+  # schedule TAT 14/12/2026: loi cu phap moi ngay + loi thoi (nhan vat nay lay tu Google Flow, ga_v1/na_toan_than_v1...)
 permissions: { contents: write }
 jobs:
   sheet:

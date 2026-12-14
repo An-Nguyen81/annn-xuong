@@ -25,4 +25,4 @@ jobs:
           PY
           ls -la $out
           git config user.name github-actions; git config user.email actions@github.com
-          git add $out && git commit -qm "TTS loi dan $(basename $f)" && git pull -q --rebase && git push -q
+          git add $out && git commit -qm "TTS loi dan $(basename $f)" && for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
