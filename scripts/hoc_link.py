@@ -402,7 +402,7 @@ def git(*a, check=False):
 
 def day_len(trang_thai):
     """Commit file ket qua, roi cap nhat trang_thai tren ban hang MOI NHAT (tranh de link nhip-tim vua them)."""
-    git('add', '-A', '--', '.', ':!' + HANG)
+    git('add', '-A', '--', '.', f':(exclude){HANG}', check=True)
     if git('diff', '--cached', '--quiet').returncode:
         git('commit', '-qm', 'Hoc link: ket qua phan tich', check=True)
     git('checkout', '--', HANG)
