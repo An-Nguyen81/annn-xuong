@@ -12,11 +12,12 @@ M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI.
 1. $K/LUAT_KIEM_TIEN.md (luật YouTube: Made for Kids, nội dung nguyên bản, bản quyền đồng dao).
 2. $K/NGHIEN_CUU_KENH_LON_2026-12.md – mục 2 (CHECKLIST CÔNG THỨC NHẠC) và mục 7 (DANH SÁCH 10 BÀI).
 3. $K/CONG_THUC_V2.md (B1 nhân vật, B3 luật lời, B5 hình). BỎ phần đã lỗi thời: B4 chuỗi giọng "6 year old…" và B6 "EN là kênh chính" – kênh nay là TIẾNG VIỆT.
-4. $K/NHAN_VAT.md (Ga Na, BoBo, Mây, Rô-bô Bíp, nhà Ga Na: Mẹ Gà, Ba Gà, em Nu – giữ đúng tạo hình).
+4. $K/NHAN_VAT.md v2: ca sĩ chính là bé NA (hát chính) và anh GA (hát bè, hô nhịp) 3D của phim GaNuNa; phụ: chó Mực, gà vịt, ông Tư, Bự. Bảng 10 bài mục 7 còn ghi BoBo/Mây/Bíp/Ga Na/em Nu → THAY bằng Na, Ga và nhân vật phụ trên (vd bài 3: Ga hỏi, Na đáp; bài 10: Ga ru Na ngủ).
+5. $K/QUY_TRINH_MV_3D.md (cách dựng MV – storyboard phải theo).
 
 ## TÊN – THỐNG NHẤT TUYỆT ĐỐI
-- "Ga Na" = NHÂN VẬT (gà con vàng). "Ga Nu Na" = TÊN KÊNH / thị trấn, chỉ dùng trong jingle mở "Ga Nu Na!", câu chào kết, tiêu đề kênh.
-- CẤM viết "Ga Nu Na" như một nhân vật (vd "Ga Nu Na cầm trống", "Ga Nu Na, BoBo, Mây và Bíp"). Trước khi xong, tự kiểm song.md, song_vi.json, storyboard.md.
+- "Na" và "Ga" = NHÂN VẬT (bé gái 3 tuổi, anh trai 8 tuổi). "Ga Nu Na" = TÊN KÊNH / làng, chỉ dùng trong jingle mở "Ga Nu Na!", câu chào kết, tiêu đề kênh.
+- CẤM viết "Ga Nu Na" như một nhân vật, CẤM dùng linh vật cũ (Ga Na gà con, BoBo, Mây, Rô-bô Bíp). Trước khi xong, tự kiểm song.md, song_vi.json, storyboard.md.
 
 ## 1. Chọn bài (KHÔNG tự nghĩ chủ đề mới)
 - Lấy từ DANH SÁCH 10 BÀI (NGHIEN_CUU mục 7), theo THỨ TỰ ĐĂNG GỢI Ý: 1 → 3 → 7 → 2 → 4 → 8 → 5 → 6 → 9 → 10.
@@ -38,7 +39,7 @@ M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI.
   - Bài gốc: "Lời: ANNN (bài gốc, ngày …). Giai điệu + phối: tạo mới bằng ACE-Step 1.5 (giấy phép MIT). Đã đối chiếu, không trùng: <2–3 bài nổi tiếng gần chủ đề>."
   - Bài đồng dao (bài 1, 9): "Lời: đồng dao dân gian <tên>, không tác giả (hiểu biết chung, chưa xác minh từng bài). Giai điệu + phối: MỚI của ANNN, không dùng bản thu/bản phối/giai điệu phổ biến của người khác. Kiểm Content ID ở chế độ RIÊNG TƯ trước khi công khai."
   - CẤM dùng bài/lời/giai điệu còn bản quyền (vd "Một con vịt", "Con cào cào", "Chú ếch con", bài nhạc sĩ còn bảo hộ).
-- prompt-nhac.md (chép style + ghi chú tiếng Việt), storyboard.md (tiêu đề cảnh '## Cảnh N · m:ss–m:ss · Intro/Verse/Chorus/Bridge/Outro'; mỗi cảnh: bối cảnh + đạo cụ RIÊNG của bài, nhân vật, động tác, Màu:; đổi khung theo câu hát 2–4 giây; máy quay ngang tầm mắt trẻ), phan-phoi.md (YouTube tiếng Việt: tiêu đề 'Tên bài (có hook) | Nhạc Thiếu Nhi Ga Nu Na', mô tả, Made for Kids = CÓ, ghi "Có sử dụng AI hỗ trợ dựng hình/nhạc"; Shorts DỌC GỐC 9:16 20–45 giây điệp khúc + động tác; đăng tay qua YouTube Studio).
+- prompt-nhac.md (chép style + ghi chú tiếng Việt), storyboard.md (tiêu đề cảnh '## Cảnh N · m:ss–m:ss · Intro/Verse/Chorus/Bridge/Outro'; mỗi cảnh = 1 clip 3D 6–8 giây (KHÔNG cảnh 2 giây, KHÔNG ảnh tĩnh): bối cảnh làng + đạo cụ RIÊNG của bài, tối đa 2 nhân vật, 1 động tác rõ, Màu:; 18–22 cảnh/bài; máy quay ngang tầm mắt trẻ; theo QUY_TRINH_MV_3D.md), phan-phoi.md (YouTube tiếng Việt: tiêu đề 'Tên bài (có hook) | Nhạc Thiếu Nhi Ga Nu Na', mô tả, Made for Kids = CÓ, ghi "Có sử dụng AI hỗ trợ dựng hình/nhạc"; Shorts DỌC GỐC 9:16 20–45 giây điệp khúc + động tác; đăng tay qua YouTube Studio).
 - QC.md – CHECKLIST CÓ/KHÔNG, KHÔNG CHẤM ĐIỂM /10. Đúng mẫu sau ([x] = có, [ ] = không; mỗi dòng ghi bằng chứng ngắn):
 ```
 # QC – TT-<ngày> <tên bài> (checklist có/không – KHÔNG tự chấm điểm)
@@ -62,7 +63,7 @@ M=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING, K=$M/KENH_NHAC_THIEU_NHI.
 - [ ] Không "theo khuôn hàng loạt": câu chuyện, bối cảnh, đạo cụ, động tác riêng bài này:
 - [ ] Không giáo dục giả: bài học đúng, đơn giản, kiểm được (đếm đúng, màu đúng, các bước đúng):
 - [ ] Không giật gân/câu view sai sự thật trong tiêu đề, thumbnail:
-- [ ] Tên đúng: "Ga Na" = nhân vật, "Ga Nu Na" chỉ là tên kênh/jingle:
+- [ ] Tên đúng: "Na"/"Ga" = nhân vật, "Ga Nu Na" chỉ là tên kênh/jingle, không linh vật cũ:
 ## C. Người thật duyệt
 An nghe: [ ] đạt [ ] không
 Bản chọn (1 hoặc 2): 
