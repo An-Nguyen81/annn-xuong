@@ -1,0 +1,28 @@
+name: Nghien cuu doi thu (du lieu cong khai, yt-dlp)
+# Chi DOC du lieu cong khai YouTube (L0-L2 GateGuard). Khong dang nhap, khong dang bai. Ghi JSON vao MMO_INTELLIGENCE_HUB/01_COMPETITOR/data.
+on:
+  workflow_dispatch:
+    inputs:
+      mix: { default: 'https://www.youtube.com/watch?v=1ifVQ7CWCEs&list=RD1ifVQ7CWCEs&start_radio=1' }
+permissions: { contents: write }
+concurrency: { group: nghien-cuu-doi-thu }
+jobs:
+  nc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q -U "yt-dlp[default,curl-cffi]" librosa soundfile
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - env: { MIX: "${{ inputs.mix }}" }
+        run: python3 scripts/nghien_cuu_doi_thu.py
+      - name: Luu ket qua
+        run: |
+          git config user.name "Nghien cuu (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/MMO_INTELLIGENCE_HUB/01_COMPETITOR/data
+          git commit -qm "Nghien cuu doi thu: du lieu cong khai $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
