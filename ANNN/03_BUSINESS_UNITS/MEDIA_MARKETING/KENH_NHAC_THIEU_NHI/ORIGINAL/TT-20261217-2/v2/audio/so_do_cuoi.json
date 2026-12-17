@@ -1,0 +1,38 @@
+[
+ {
+  "file": "TT-20261217-2_V2_B_beat_manh.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -13.9,
+  "f0_trung_vi": 429.6,
+  "f0_p10": 327.5,
+  "f0_p90": 553.9,
+  "rung_giong": 0.576,
+  "do_sang_hz": 2197.0,
+  "giong_vao_s": 0.8,
+  "formant_x_so_ref": 1.27,
+  "formant_tuong_quan": 0.869,
+  "sai_chu_small": 0.745,
+  "nghe": " Tung tung chanh, tung tung chanh lần ra rồi  Lần rồi, lần ra rồi  Lần con đỏ mặt to tròn  Dâu vàng ông anh lo nền con  Nà đổi đầu lần bước ra  Cá gó trông con tung tung tung tung  Lần lắc đầu, bé lắc đầu  Lạc qua trái, lạc qua phại  Lần nhày mắt, tế nháy mắt  Nhày cho cả nhà vui vui vui vui  Tùng tùng tránh, tùng tùng tránh  Lần ai lần, nhấy đi nào  Một, hai, ba, cùng vô tay  Lần con mua thật hay",
+  "hook_s": null,
+  "sai_chu_medium": 0.71
+ },
+ {
+  "file": "TT-20261214_VI_1.mp3",
+  "bpm_do": 99.4,
+  "do_dai_s": 140.0,
+  "lufs": -15.1,
+  "f0_trung_vi": 293.4,
+  "f0_p10": 193.6,
+  "f0_p90": 471.2,
+  "rung_giong": 0.709,
+  "do_sang_hz": 2057.0,
+  "giong_vao_s": 0.6,
+  "formant_x_so_ref": 1.0,
+  "formant_tuong_quan": 1.0,
+  "sai_chu_small": 0.98,
+  "nghe": " Gà nu nà, sẵn sàng đi nào  Oh, Gà nu nà, sẵn sàng, Gà nu nà  Trái chiếu ra sân, ngồi xuống thật gần  Đuổi chân ra nào, mình trơi đồng rau  Ngu na nu nồng, cái công nền trong  Cái ông nền ngoài, chân ai co vào  Ngu na nu nồng, cái ông nền ngoài  Nhà mua đôi xôi  Ngu na nu nồng, cái công nền trong  Cái ông nằm ngoài  Chân ai có vào  Một chân, hai chân  Ba chân, bốn chân  Chân anh gà, có  Chân bé nà",
+  "hook_s": 0.8,
+  "sai_chu_medium": 0.971
+ }
+]

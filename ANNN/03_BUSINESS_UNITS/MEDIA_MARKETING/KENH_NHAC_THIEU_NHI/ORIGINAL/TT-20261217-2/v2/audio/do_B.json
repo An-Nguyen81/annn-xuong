@@ -1,0 +1,53 @@
+[
+ {
+  "file": "TT-20261217-2_V2_B_1.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -13.9,
+  "f0_trung_vi": 429.6,
+  "f0_p10": 327.5,
+  "f0_p90": 547.6,
+  "rung_giong": 0.588,
+  "do_sang_hz": 2192.0,
+  "giong_vao_s": 0.8,
+  "formant_x_so_ref": 1.27,
+  "formant_tuong_quan": 0.87,
+  "sai_chu_small": 0.693,
+  "nghe": " Tung tung chanh, tung tung chanh lần ra rồi  Lần rồi, lần ra rồi  Lần con đỏ mặt to tròn  Dâu vàng ông anh lo nền con  Nà đổi đầu lần bước ra  Cá gó trông con tung tung tung tung  Lần lắc đầu, bé lắc đầu  Lạc qua trái, lạc qua phại  Lần nhày mắt, tế nháy mắt  Nhày cho cả nhà vui vui vui vui  Tùng tùng tránh, tùng tùng tránh  Lần ai lần, nhấy đi nào  Một, hai, ba, cùng vô tay  Lần con mua thật hay",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217-2_V2_B_2.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -13.6,
+  "f0_trung_vi": 439.7,
+  "f0_p10": 329.4,
+  "f0_p90": 502.1,
+  "rung_giong": 0.61,
+  "do_sang_hz": 2354.0,
+  "giong_vao_s": 0.4,
+  "formant_x_so_ref": 1.4,
+  "formant_tuong_quan": 0.855,
+  "sai_chu_small": 0.777,
+  "nghe": " Tùng tùng tranh, tùng tùng tranh  Lần ra rồi, lần ra rồi, lần ra rồi, lần ra rồi  Lần đỏ mắt tố trôn  Giang ổng anh lần tún  Nào đôi đầu lần bước xa  Cá có trông trông con tung tung tung  Lắt đầu bên lắt đầu lắt quen trải lắt quà phải  Lần nhay mắt, bề nhay mắt nhay cho ca nhà vui vui vui  Thấp, thấp, thấp, thấp, xôi vật lên cao, cao, cao  Ngày như lần, kháu, áo, lên xin lúc, đau lắm mới  Trúc nh",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217-2_V2_B_3.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -14.3,
+  "f0_trung_vi": 439.7,
+  "f0_p10": 329.4,
+  "f0_p90": 553.9,
+  "rung_giong": 0.499,
+  "do_sang_hz": 2274.0,
+  "giong_vao_s": 0.4,
+  "formant_x_so_ref": 0.8,
+  "formant_tuong_quan": 0.86,
+  "sai_chu_small": 0.728,
+  "nghe": " Tùng tùng chinh, tùng tùng chinh, tùng tùng chinh, tùng tùng chinh  Lân ra dùi, lân ra dùi  Lân con rõi, lân ra rõi  Dùng phàng ống, anh lo còn còn  Nè đời đau lẫn vượt và  Ca gó trông con tung tung tung tung  Gà gọt trong con túm, túm, túm, túm  Lật qua trái, lật qua phài  Lần nhấy mắt, đế nhấy mắt  Nhấy cho ca nhà vui vui vui vui vui vui  Tùng tùng chinh, tùng tùng chinh, lần tùng chinh  Lần lầ",
+  "hook_s": null
+ }
+]

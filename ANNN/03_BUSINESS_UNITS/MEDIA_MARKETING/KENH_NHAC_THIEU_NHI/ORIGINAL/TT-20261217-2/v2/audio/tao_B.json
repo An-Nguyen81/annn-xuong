@@ -1,0 +1,33 @@
+{
+ "ma": "B",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear Vietnamese diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, modern kids dance pop, heavy lion dance drums, cymbals, gong hits on beat, punchy kick, bamboo flute hook, xylophone, hand claps, bouncy bass, call and response shouts, energetic, A major, 136 bpm",
+ "bpm": 136,
+ "keyscale": "A Major",
+ "timesignature": "4",
+ "duration": 210,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "TT-20261217-2_V2_B_1.mp3",
+   "seed": 479437914,
+   "phut": 41.8
+  },
+  {
+   "i": 2,
+   "file": "TT-20261217-2_V2_B_2.mp3",
+   "seed": 2000180690,
+   "phut": 45.2
+  },
+  {
+   "i": 3,
+   "file": "TT-20261217-2_V2_B_3.mp3",
+   "seed": 959632688,
+   "phut": 44.8
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 134.0
+}
