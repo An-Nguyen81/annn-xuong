@@ -1,0 +1,17 @@
+{
+ "_ghi_chu": "V2 (An 17/12 18:34): loi day du hoc cau truc 'Ca Boi Tung Tang' (Nhomnhom), giai dieu cuon hon, B = beat manh, R = remix. Chua thay ban da duyet; An nghe roi chon.",
+ "B": {
+  "ten": "beat_manh",
+  "mo_ta": "Ban chinh: pop thieu nhi beat manh, giu dan tranh/sao",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear Vietnamese diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, modern bouncy kids pop, punchy kick and snare, strong groove, trong com drum, dan tranh zither riff, bamboo flute hook, xylophone, hand claps, bouncy synth bass, catchy sing-along chorus, energetic, F major, 132 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "R": {
+  "ten": "remix",
+  "mo_ta": "Remix dance Tet: kick 4/4, drop, synth + trong",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear Vietnamese diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, Tet dance remix, four-on-the-floor kick, EDM build-up and drop, bright synth lead playing the chorus melody, bamboo flute, festive drums, claps, side-chain bass, party energy, sing-along, F major, 132 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ }
+}
