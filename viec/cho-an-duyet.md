@@ -15,5 +15,7 @@ An duyệt: đổi `- [ ]` thành `- [x]`.
 - [x] 2026-12-10 | Kênh Phim | Duyệt & đăng XCG-T04 (phim đã gửi Telegram) | Lạc ở siêu thị | Xóm Cảnh Giác Tập 4
 - [x] 2026-12-10 | Kênh Phim | Duyệt kịch bản XCG-T05 | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
 - [x] 2026-12-11 | Kênh Phim | Duyệt & đăng XCG-T05 (phim đã gửi Telegram) | Cuộc gọi "công an" | Xóm Cảnh Giác Tập 5
-- [ ] 2026-12-11 | Kênh Phim | Duyệt kịch bản XCG-T06 | Con đang ở đâu? | Xóm Cảnh Giác Tập 6
-- [ ] 2026-12-13 | Kênh Phim | Duyệt kịch bản XCG-T08 | Bính sứ ở ngã tư | Xóm Cảnh Giác Tập 8
+- [x] ~~2026-12-11 | Kênh Phim | Duyệt kịch bản XCG-T06 | Con đang ở đâu? | Xóm Cảnh Giác Tập 6~~ — BỎ 17/12: Xóm Cảnh Giác đã dừng (DUNG_KENH.md), không cần An duyệt
+- [x] ~~2026-12-13 | Kênh Phim | Duyệt kịch bản XCG-T08 | Bính sứ ở ngã tư | Xóm Cảnh Giác Tập 8~~ — BỎ 17/12: Xóm Cảnh Giác đã dừng (DUNG_KENH.md), không cần An duyệt
+- [ ] 2026-12-15 | Ga Nu Na (nhạc) | Nghe 4 phương án giọng TT-20261215 Nu Na Nu Nống v2, chọn A/B/C/D vào QC.md mục C | ORIGINAL/TT-20261215/audio/SO_DO_TU_DONG.md (4 file mp3 A–D)
+- [ ] 2026-12-17 | GaNuNa (phim) | Duyệt kịch bản GNN-002 v5 "Con diều anh hùng" (24 clip, ≤2 nhân vật/cảnh, chỉ Flow) | KENH_GANUNA/TAP/GNN-002_V5.md

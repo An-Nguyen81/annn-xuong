@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+      - env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p ra
           python - <<'PY'
@@ -17,8 +17,13 @@ jobs:
           from PIL import Image
           from gradio_client import Client, handle_file
           K = os.environ['K']; job = json.load(open(f"{K}/_tools/hf_viec.json"))
-          SP = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'multimodalart/wan2-2-fast']
+          SP = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster']  # 17/12: bo multimodalart/wan2-2-fast (404, Space da xoa)
+          import subprocess
+          # 17/12: bo qua canh da co trong release ganuna-clip (truoc day lam lai BR04/BR05 21 lan, dot quota + spam Telegram)
+          da_co = set(subprocess.run(['gh', 'release', 'view', 'ganuna-clip', '-R', os.environ['GITHUB_REPOSITORY'], '--json', 'assets', '-q', '.assets[].name'], capture_output=True, text=True).stdout.split())
+          da_co = {n.rsplit('_', 1)[0] for n in da_co}
           for s in job['shots']:
+              if s['id'] in da_co: print('DA CO', s['id']); continue
               im = Image.open(f"{K}/{s['anh']}").convert('RGB'); W, H = 832, 480
               r = max(W / im.width, H / im.height); im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
               l, t = (im.width - W) // 2, (im.height - H) // 2; im.crop((l, t, l + W, t + H)).save('in.png')

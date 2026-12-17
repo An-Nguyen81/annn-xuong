@@ -1,3 +1,5 @@
+> **LỖI THỜI (17/12/2026):** lịch kiểu v4 nhiều công cụ – KHÔNG dùng. Dùng `GNN-002_V5.md` (chỉ Google Flow, luật v5).
+
 # GNN-002 "Con diều anh hùng" — LỊCH QUAY (viết 11/12/2026, chờ An duyệt kịch bản cùng GNN-001 v4)
 
 > 14/12/2026 07:20 UTC (lịch tự chạy): CHƯA quay được clip nào — Claude in Chrome không kết nối (đã tự bật Chrome trên máy An, extension vẫn không nhận). TTS thoại gnn002_thoai.json đã chạy → TAP/audio_gnn002_thoai/.

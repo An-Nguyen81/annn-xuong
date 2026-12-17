@@ -1,0 +1,170 @@
+[
+ {
+  "id": "t00",
+  "seg": "S01",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Hết tiền mua diều rồi..."
+ },
+ {
+  "id": "t01",
+  "seg": "S02",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "A! Tự làm!"
+ },
+ {
+  "id": "t02",
+  "seg": "S03",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Cơm ngon quá à!"
+ },
+ {
+  "id": "t03",
+  "seg": "S04",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Hì hì!"
+ },
+ {
+  "id": "t04",
+  "seg": "S05",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Giống anh ghê!"
+ },
+ {
+  "id": "t05",
+  "seg": "S06",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Anh là anh hùng!"
+ },
+ {
+  "id": "t06",
+  "seg": "S07",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Sao không bay?!"
+ },
+ {
+  "id": "t07",
+  "seg": "S08",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Diều gì như cái bánh đa!"
+ },
+ {
+  "id": "t08",
+  "seg": "S09",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Nói lại coi!"
+ },
+ {
+  "id": "t09",
+  "seg": "S10",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Diều êm quá anh Ga ơiii!"
+ },
+ {
+  "id": "t10",
+  "seg": "S10",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Naaa!"
+ },
+ {
+  "id": "t11",
+  "seg": "S11",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Bay rồi!"
+ },
+ {
+  "id": "t12",
+  "seg": "S13",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Tránh ra!"
+ },
+ {
+  "id": "t13",
+  "seg": "S13",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Đây là trời của tui!"
+ },
+ {
+  "id": "t14",
+  "seg": "S14",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Nón của Na!"
+ },
+ {
+  "id": "t15",
+  "seg": "S17",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Bắt được rồi!"
+ },
+ {
+  "id": "t16",
+  "seg": "S19",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Mất diều rồi..."
+ },
+ {
+  "id": "t17",
+  "seg": "S19",
+  "at": 4.0,
+  "who": "Na",
+  "text": "Còn nón nè!"
+ },
+ {
+  "id": "t18",
+  "seg": "S20",
+  "at": 0.5,
+  "who": "Tư",
+  "text": "Để ông!"
+ },
+ {
+  "id": "t19",
+  "seg": "S21",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Vá rồi đó... diều cũng được."
+ },
+ {
+  "id": "t20",
+  "seg": "S21",
+  "at": 4.0,
+  "who": "Ga",
+  "text": "Cảm ơn nha!"
+ },
+ {
+  "id": "t21",
+  "seg": "S22",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Anh Ga là anh hùng!"
+ },
+ {
+  "id": "t22",
+  "seg": "S23",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Của Na thôi."
+ },
+ {
+  "id": "t23",
+  "seg": "S24",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Hì hì!"
+ }
+]
