@@ -16,9 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q -U "yt-dlp[default,curl-cffi]" librosa soundfile
+          pip install -q -U "yt-dlp[default,curl-cffi]" librosa soundfile google-api-python-client google-auth
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - env: { MIX: "${{ inputs.mix }}" }
+      - env:
+          MIX: "${{ inputs.mix }}"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_PHIM: ${{ secrets.YT_REFRESH_TOKEN_PHIM }}
         run: python3 scripts/nghien_cuu_doi_thu.py
       - name: Luu ket qua
         if: always()
