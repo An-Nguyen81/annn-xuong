@@ -20,6 +20,9 @@ LIB = "/tmp/lemo"
 sh(f"git clone -q --depth 1 https://github.com/lemomo-ai/lemo-opuscar {LIB}")
 sh(f"cd {LIB} && sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music")
 sh(f"{LIB}/.venv/bin/pip install -q vieneu numpy soundfile soxr", ok_fail=True)
+# Chromium cua Playwright can thu vien he thong (17/12: lan dau Kaggle loi exitCode=127 khi mo trinh duyet)
+sh(f"cd {LIB} && npx -y playwright install --with-deps chromium", ok_fail=True)
+sh("apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 >/dev/null", ok_fail=True)
 # 3. Dung
 d = f"/tmp/x/{TAP}"; p = os.path.dirname(d)
 env = f'export PATH="{LIB}/.venv/bin:/usr/local/bin:$PATH" LEMO_OPUSCAR_HOME={LIB} TTS_ENGINE=vieneu PYTHONUTF8=1'

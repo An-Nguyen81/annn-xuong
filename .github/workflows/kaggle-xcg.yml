@@ -41,6 +41,7 @@ jobs:
           mkdir -p ra && kaggle kernels output $u -p ra || true
           ls -la ra ra/out 2>/dev/null || true
           for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -v -i warn | tail -30; done || true
+          [ -f ra/out/build.log ] && { echo "--- build.log (loi) ---"; grep -n -i -E "error|loi|lỗi|exitCode|Traceback|not found|cannot" ra/out/build.log | head -40; echo "--- 25 dong cuoi ---"; tail -25 ra/out/build.log; } || true
           f=$(ls ra/out/*FINAL*.mp4 2>/dev/null | grep -v -i railer | head -1)
           if [ -z "$f" ] || [ $(stat -c%s "$f") -lt 1000000 ]; then echo "::error::Kaggle khong ra phim FINAL that"; exit 1; fi
           echo "PHIM=$f" >> "$GITHUB_ENV"
