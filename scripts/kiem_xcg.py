@@ -13,6 +13,13 @@ try:
 except Exception as e:
     print(f'kiem_xcg: khong doc duoc {d}: {e}'); sys.exit(1)
 thieu = sorted(vo - ids)
+# 17/12: T04 khop VO nhung main.js/voices van la ban sao Tap 1 -> 'reading toFixed'; hinh Tap 1 + thoai tap khac = phim sai
+import os
+tap = os.path.basename(os.path.dirname(os.path.abspath(d)))
+dau = open(f'{d}/main.js', encoding='utf-8').readline()
+if tap != 'XCG-T01' and 'Tập 1' in dau:
+    print(f'kiem_xcg: {d} LECH – main.js van la ban sao Tap 1 ("{dau.strip()[:60]}"), can viet timeline/hinh rieng cho {tap}')
+    sys.exit(1)
 if not vo or thieu:
     print(f'kiem_xcg: {d} LECH – story.js co {len(vo)} cau, lines_vi.json co {len(ids)}; thieu: {" ".join(thieu[:20])}')
     sys.exit(1)
