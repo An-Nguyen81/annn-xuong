@@ -7,7 +7,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | T1 Chúc Tết Ông Bà (15 + 3 Shorts) | ✅ bản D (17/12) | 0/18 | 0/18 | 0/18 | – | – | – |
 | T2 Múa Lân (16 + 3 Shorts) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | 0/19 | 0/19 | 0/19 | – | – | – |
 | Outro chung | – | 0/1 | 0/1 | 0/1 | – | – | – |
-| GNN-001 v5 (S11–S21) | – | 21/21 | 10/21 | 10/21 | – | – | – |
+| GNN-001 v5 (S16–S21 còn lại) | – | 21/21 | 15/21 | 15/21 | – | – | – |
 
 ## Lỗi & cách xử lý
 - 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
@@ -15,3 +15,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - 17/12 17:24: chạy dự phòng – thiếu lệnh (chưa có _he-thong/lenh-xuong.md). Chrome + Flow kết nối OK, Flow báo 0 credit (làm mới 21:33) → không làm khung/Veo, không dùng credit. Telegram: không có tin "dừng"/chê khung. Lượt sau 21:33: khung mẫu trang phục Tết → Cảnh 1–2 T1/T2.
 - 17/12 18:24: chạy dự phòng – thiếu lệnh (vẫn chưa có _he-thong/lenh-xuong.md). Máy An kết nối OK; Telegram không có tin "dừng"/chê khung. Chưa tới giờ làm mới credit Flow (21:33) → không làm khung/Veo, 0 credit dùng. Lượt sau 21:33: khung mẫu trang phục Tết → Cảnh 1–2 T1/T2 (45/45/10).
 - 17/12 19:23: chạy dự phòng – thiếu lệnh (vẫn chưa có _he-thong/lenh-xuong.md). Chrome + Flow kết nối OK, Flow báo "đã dùng hết tín dụng" (làm mới 21:33) → không làm khung/Veo, 0 credit dùng. Telegram: getUpdates lỗi 409 (bot đang có webhook – có thể n8n) → không đọc được tin "dừng"; KHÔNG tự xoá webhook. Giám đốc cần quyết cách xưởng đọc lệnh Telegram (đọc từ n8n/file log thay getUpdates). Lượt sau 21:33: khung mẫu trang phục Tết → Cảnh 1–2 T1/T2 (45/45/10).
+- 17/12 20:05 (Giám đốc MMO): đã viết _he-thong/lenh-xuong.md + MV_FLOW_LICH.md cho T1, T2 (16 Veo/MV, cảnh 14 làm FFmpeg, Shorts từ clip 16:9 nền mờ → 0 Veo dọc). Bảng GNN-001 sửa 10/21 → 15/21 theo TAP/GNN-001_V5_LAM_LAI.md (S11–S15 đã xong). Telegram 409: xưởng đọc tin An qua Telegram Web trong Chrome (chỉ đọc), không xoá webhook.

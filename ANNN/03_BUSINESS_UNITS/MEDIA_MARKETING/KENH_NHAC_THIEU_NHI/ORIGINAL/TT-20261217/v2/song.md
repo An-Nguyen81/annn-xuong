@@ -22,7 +22,7 @@ Sáng mùng một nắng xuân hồng
 Na mặc áo đỏ thật xinh
 Ga đội khăn xếp gật gù
 Hai anh em chạy tung tăng tung tăng
-Cành mai vàng nở trước sân
+Cành đào hồng nở trước sân
 Bánh chưng xanh để trên bàn
 Ông bà ngồi đợi cháu sang
 Mắt cười hiền hậu rộn ràng rộn ràng
@@ -90,3 +90,5 @@ Chúc mừng năm mới!
 Năm mới vui nha!
 Bye bye! Ga Nu Na!
 ```
+
+> Giám đốc MMO 17/12 20:10: sửa "Cành mai vàng" → "Cành đào hồng" (MV bối cảnh làng ven biển miền Bắc, storyboard dùng cành đào hồng). Bản B/R đang tạo lúc 18:37 vẫn hát "mai vàng" → nếu An chọn V2 thì tạo lại 1 lần với lời mới trước khi dựng.
