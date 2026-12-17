@@ -32,7 +32,7 @@ jobs:
           for i in $(seq 1 330); do sleep 60; s=$(kaggle kernels status $KAGGLE_USERNAME/ganuna-phim 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
           mkdir -p ra && kaggle kernels output $KAGGLE_USERNAME/ganuna-phim -p ra || true
           ls -la ra ra/clip 2>/dev/null || true
-          for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -E "MODEL|DA CO|XONG|TONG|Error|error" | tail -40; done || true
+          for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -E "MODEL|DA CO|XONG|TONG|Error|error|File \"|^    [a-z_]+ = |^  [A-Za-z]" | tail -60; done || true
           # 17/12: kernel loi ma khong ra clip -> bao do (truoc day luon xanh du OOM)
           if echo "$s" | grep -qi error && ! ls ra/clip/*.mp4 >/dev/null 2>&1; then echo "::error::Kaggle kernel ERROR, khong co clip"; exit 1; fi
       - name: Dua clip len kho release ganuna-clip
