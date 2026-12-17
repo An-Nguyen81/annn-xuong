@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mix: { default: 'https://www.youtube.com/watch?v=1ifVQ7CWCEs&list=RD1ifVQ7CWCEs&start_radio=1' }
+      them_id: { default: '' }
 permissions: { contents: write }
 concurrency: { group: nghien-cuu-doi-thu }
 jobs:
@@ -20,6 +21,7 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - env:
           MIX: "${{ inputs.mix }}"
+          THEM_ID: "${{ inputs.them_id }}"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

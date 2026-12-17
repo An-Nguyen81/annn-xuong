@@ -68,7 +68,7 @@ yt = api()
 flat_raw = ytdlp("--flat-playlist", "-j", "--playlist-end", str(SO_MIX), MIX)
 json.dump([{k: l.get(k) for k in ("id", "title", "channel", "duration")} for l in flat_raw],
           open(f"{OUT}/kids_mix_flat.json", "w"), ensure_ascii=False, indent=1)
-ids = [i for i in dict.fromkeys(l.get("id") for l in flat_raw) if i]
+ids = [i for i in dict.fromkeys([l.get("id") for l in flat_raw] + os.environ.get("THEM_ID", "").split(",")) if i]  # mix la radio, moi lan 1 khac -> gop them id lan truoc
 mix = chi_tiet(yt, ids) if ids else []
 thu_tu = {i: n for n, i in enumerate(ids)}; mix.sort(key=lambda x: thu_tu.get(x["id"], 999))
 print("MIX", len(ids), "id ->", len(mix), "co so lieu", flush=True)
