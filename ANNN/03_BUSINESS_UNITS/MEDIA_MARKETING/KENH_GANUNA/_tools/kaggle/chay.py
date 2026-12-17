@@ -46,7 +46,11 @@ for s in viec:
     emb[s["id"]] = (pe.detach().cpu(), ne.detach().cpu() if ne is not None else None)
     del pe, ne; torch.cuda.empty_cache()
 accelerate.hooks.remove_hook_from_module(pipe.text_encoder, recurse=True)
-pipe.text_encoder.to("cpu"); gc.collect(); torch.cuda.empty_cache()
+# 17/12 lan 4: kernel chet im lang sau buoc nay (nghi het RAM may 29GB: text encoder 11GB + transformer 10GB tren CPU) -> bo han text encoder
+te = pipe.text_encoder; pipe.register_modules(text_encoder=None); del te; gc.collect(); torch.cuda.empty_cache()
+try:
+    import psutil; print("RAM dung", round(psutil.Process().memory_info().rss / 2**30, 1), "GB / tong", round(psutil.virtual_memory().total / 2**30, 1), "GB", flush=True)
+except Exception: pass
 print("VRAM sau khi bo text encoder", round(torch.cuda.memory_allocated() / 2**30, 2), "GB", flush=True)
 t0 = time.time()
 for s in viec:
