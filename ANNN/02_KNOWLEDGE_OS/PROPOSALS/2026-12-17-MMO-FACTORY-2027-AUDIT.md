@@ -4,7 +4,7 @@
 - Nguyên tắc: ADDITIVE – không xoá/ghi đè gì. Chỉ thêm file mới; file cũ chỉ được nối/đánh dấu.
 
 ## 0. Năm sự thật quan trọng nhất (đọc trước)
-1. **Chưa có video nào đăng.** Kênh "Ga Nu Na - Kids Songs": 0 sub, 0 view (bao-cao/kenh/2026-12-16.json). 8 MV trong KHO_SAN_PHAM là MV kiểu cũ (nhân vật khối bằng code) → đã cấm từ 14/12, không đăng được. Xóm Mình TV có 1 tập XCG-T01 nhưng kênh XCG đã dừng.
+1. **Chưa có video nào đăng.** Kênh "Ga Nu Na - Kids Songs": 0 sub, 0 view (bao-cao/kenh/2026-12-16.json). MV của 5 bài trong KHO_SAN_PHAM (TT-20261207 → TT-20261214) đều là MV kiểu cũ (hình khối bằng code), đã đánh dấu "bỏ" – không đăng được. Xóm Mình TV có 1 tập XCG-T01 nhưng kênh XCG đã dừng.
 2. **Nút thắt là năng lực làm video, không phải ý tưởng/nghiên cứu.** Google Flow miễn phí = 50 credit/ngày = **5 clip Veo 8s/ngày (~30–40 giây hình dùng được/ngày)**, dùng chung cho phim + MV. 1 MV ≈ 18–22 clip ≈ 4–5 ngày; 1 tập phim 3' ≈ 24–30 clip ≈ 5–6 ngày.
 3. **Hai nguồn GPU miễn phí phụ đang không ra hàng dùng được**: Kaggle Wan 2.2 hết VRAM T4 ở mọi lượt (0 clip, đang sửa); HF ZeroGPU ra 2 cảnh nền nhưng không giữ được nhân vật (luật v5 cấm dùng cho cảnh có nhân vật).
 4. **Luật YPP đổi 01/02/2027** (nguồn chính thức blog.youtube): kênh mới cần **8.000 giờ xem/365 ngày hoặc 20 triệu view Shorts/90 ngày**; Shorts muốn chia doanh thu cần ≥10 triệu view/90 ngày. Hai kênh từ 0 không kịp ngưỡng cũ trước 01/02 → lập kế hoạch theo ngưỡng mới (LUAT_KIEM_TIEN.md đã ghi).

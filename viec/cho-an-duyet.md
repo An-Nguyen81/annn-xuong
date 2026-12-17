@@ -19,3 +19,6 @@ An duyệt: đổi `- [ ]` thành `- [x]`.
 - [x] ~~2026-12-13 | Kênh Phim | Duyệt kịch bản XCG-T08 | Bính sứ ở ngã tư | Xóm Cảnh Giác Tập 8~~ — BỎ 17/12: Xóm Cảnh Giác đã dừng (DUNG_KENH.md), không cần An duyệt
 - [ ] 2026-12-15 | Ga Nu Na (nhạc) | Nghe 4 phương án giọng TT-20261215 Nu Na Nu Nống v2, chọn A/B/C/D vào QC.md mục C | ORIGINAL/TT-20261215/audio/SO_DO_TU_DONG.md (4 file mp3 A–D) — gợi ý máy đo (Whisper): D rõ lời nhất (sai chữ 57%/63%, hook vào ngay 0s), A/B ~65–75%, C kém nhất 73–82%; nghe D trước
 - [ ] 2026-12-17 | GaNuNa (phim) | Duyệt kịch bản GNN-002 v5 "Con diều anh hùng" (24 clip, ≤2 nhân vật/cảnh, chỉ Flow) | KENH_GANUNA/TAP/GNN-002_V5.md
+- [ ] 2026-12-17 | Ga Nu Na (nhạc) | TẾT 2027: nghe 2 bài TT-20261217 Chúc Tết Ông Bà + TT-20261217-2 Múa Lân (bản A/D, đang tạo) → chọn bản, tạo DUYET.md; duyệt tạo hình ông bà nội + áo dài Na–Ga | KENH_NHAC_THIEU_NHI/TET_2027.md (hạn đăng bài 1: trước 10/01/2027)
+- [ ] 2026-12-17 | Flow credit | Duyệt chia 5 clip/ngày 18/12–05/01: Tết 70% · GNN-001 30% (GNN-002 + hài pilot sau 05/01) | TET_2027.md mục 4
+- [ ] 2026-12-17 | Hài không lời (mới) | Chọn 1–2/3 concept: Bao & Chili · Ông Tùm & Dê Béo · Pako; tự tạo Fanpage mới (L3) | KENH_HAI_KHONG_LOI/NHAN_VAT_3_CONCEPT.md

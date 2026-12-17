@@ -2,7 +2,7 @@
 Nhánh MỚI, độc lập với Na & Ga (không sửa IP Na & Ga). Khán giả: đại chúng quốc tế, mọi lứa tuổi; KHÔNG phải nội dung thiếu nhi → **không** đăng trên kênh/Fanpage Ga Nu Na, không khai Made for Kids trừ khi An quyết định khác.
 Phân phối ưu tiên: Facebook Fanpage mới + Reels → YouTube Shorts → video dài tổng hợp.
 
-## Tiêu chí chọn (từ dữ liệu 316 video hài – comedy_2026-12-17.md)
+## Tiêu chí chọn (từ 246 video hài liên quan – comedy_2026-12-17.md)
 1. **Đọc được trong 1 giây không cần lời**: hình khối rõ, 1–2 màu chủ đạo, mắt to biểu cảm.
 2. **AI giữ được nhân vật**: nhân vật không phải người (đồ vật/con vật đơn giản) giữ nhất quán qua Veo tốt hơn người – phù hợp năng lực 5 clip/ngày và luật QC ≥ 9/10.
 3. **Cặp tương phản** (Contrast Comedy) để mỗi tập có xung đột sẵn.

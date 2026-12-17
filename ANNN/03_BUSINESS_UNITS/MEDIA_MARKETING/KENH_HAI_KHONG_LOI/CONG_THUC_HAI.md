@@ -1,5 +1,5 @@
 # COMEDY FORMULA LIBRARY + 30 Ý TƯỞNG (v0.1, 17/12/2026)
-Dùng cho nhánh Hài không lời (NHAN_VAT_3_CONCEPT.md). Dữ liệu nền: comedy_2026-12-17.md (316 video, YouTube Data API) + kênh/series trong 01_COMPETITOR/short_film.md. Học NGUYÊN LÝ, không chép nhân vật/cốt truyện/cảnh của ai.
+Dùng cho nhánh Hài không lời (NHAN_VAT_3_CONCEPT.md). Dữ liệu nền: comedy_2026-12-17.md (246 video liên quan, YouTube Data API) + kênh/series trong 01_COMPETITOR/short_film.md. Học NGUYÊN LÝ, không chép nhân vật/cốt truyện/cảnh của ai.
 
 ## A. Luật chung (bắt buộc mỗi phim)
 1. **Giây 0–1 đã có nhân vật + chuyển động + vật thể có vấn đề.** Không logo, không cảnh nền.
