@@ -41,11 +41,8 @@ jobs:
         run: |
           ls ra/clip/*.mp4 >/dev/null 2>&1 || exit 0
           gh release view ganuna-clip -R ${{ github.repository }} >/dev/null 2>&1 || gh release create ganuna-clip -R ${{ github.repository }} -t "GaNuNa clip cloud" -n "Clip Kaggle/HF tu dong" 
-          for f in ra/clip/*.mp4; do n=$(basename $f .mp4); cp $f /tmp/${n}_$(date +%m%d%H%M).mp4; gh release upload ganuna-clip /tmp/${n}_$(date +%m%d%H%M).mp4 -R ${{ github.repository }} --clobber; done
+          for f in ra/clip/*.mp4; do n=$(basename $f .mp4); cp $f /tmp/phu_${n}_$(date +%m%d%H%M).mp4; gh release upload ganuna-clip /tmp/phu_${n}_$(date +%m%d%H%M).mp4 -R ${{ github.repository }} --clobber; done
       - uses: actions/upload-artifact@v4
         with: { name: kaggle-clip, path: ra/, retention-days: 14 }
-      - name: Gui Telegram
-        if: always()
-        env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
-        run: |
-          for f in ra/clip/*.mp4; do [ -f "$f" ] && curl -s -F chat_id=$CHAT -F video=@$f -F caption="GaNuNa canh thu $(basename $f) - Wan 2.2 tren Kaggle" https://api.telegram.org/bot$TG/sendVideo >/dev/null; done; true
+      # 17/12/2026 An duyet: Kaggle Wan 2.2 CHI lam task phu (canh nen/nhap). KHONG gui video len Telegram cho An nua.
+      # Clip van vao release ganuna-clip (ten co tien to phu_) de dung-ganuna chi lay lam shot phu.
