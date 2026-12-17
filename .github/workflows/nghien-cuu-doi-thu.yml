@@ -5,6 +5,8 @@ on:
     inputs:
       mix: { default: 'https://www.youtube.com/watch?v=1ifVQ7CWCEs&list=RD1ifVQ7CWCEs&start_radio=1' }
       them_id: { default: '' }
+      chi_xem: { description: 'bo qua lay so lieu, chi cho Gemini xem video (1=co)', default: '0' }
+      so_video: { default: '12' }
 permissions: { contents: write }
 concurrency: { group: nghien-cuu-doi-thu }
 jobs:
@@ -27,6 +29,10 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_REFRESH_TOKEN_PHIM: ${{ secrets.YT_REFRESH_TOKEN_PHIM }}
         run: python3 scripts/nghien_cuu_doi_thu.py
+        if: inputs.chi_xem != '1'
+      - name: Gemini xem video + thumbnail (free tier, gioi han so_video/nhom)
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', SO_VIDEO: '${{ inputs.so_video }}' }
+        run: python3 scripts/xem_video_doi_thu.py
       - name: Luu ket qua
         if: always()
         run: |
