@@ -1,0 +1,17 @@
+{
+ "_ghi_chu": "Phuong an thu giong Tet 2027. Uu tien D (LM) vi TT-20261215 do D sai chu thap nhat (57%).",
+ "A": {
+  "ten": "be_gai",
+  "mo_ta": "Be gai hat don",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, lion dance drums, small cymbals, dance beat, energetic, bouncy, bamboo flute, xylophone, hand claps, bouncy bass, call and response, simple pentatonic melody, short catchy hook, A major, 124 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "none"
+ },
+ "D": {
+  "ten": "be_gai_lm",
+  "mo_ta": "Caption A + LM 1.7B",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, lion dance drums, small cymbals, dance beat, energetic, bouncy, bamboo flute, xylophone, hand claps, bouncy bass, call and response, simple pentatonic melody, short catchy hook, A major, 124 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ }
+}
