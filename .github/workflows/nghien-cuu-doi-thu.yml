@@ -7,6 +7,7 @@ on:
       them_id: { default: '' }
       chi_xem: { description: 'bo qua lay so lieu, chi cho Gemini xem video (1=co)', default: '0' }
       so_video: { default: '12' }
+      nhom: { description: 'ca_hai | kids | comedy', default: 'ca_hai' }
 permissions: { contents: write }
 concurrency: { group: nghien-cuu-doi-thu }
 jobs:
@@ -31,7 +32,7 @@ jobs:
         run: python3 scripts/nghien_cuu_doi_thu.py
         if: inputs.chi_xem != '1'
       - name: Gemini xem video + thumbnail (free tier, gioi han so_video/nhom)
-        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', SO_VIDEO: '${{ inputs.so_video }}' }
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', SO_VIDEO: '${{ inputs.so_video }}', NHOM: '${{ inputs.nhom }}' }
         run: python3 scripts/xem_video_doi_thu.py
       - name: Luu ket qua
         if: always()

@@ -53,6 +53,9 @@ def goi(parts):
 
 def xem(nhom, vs):
     out = []
+    f0 = f"{D}/xem_{nhom}.json"
+    da = {x["id"] for x in json.load(open(f0))} if os.path.exists(f0) else set()
+    vs = [v for v in vs if v["id"] not in da]  # chi xem video chua phan tich
     for v in vs[:N]:
         parts = [{"file_data": {"file_uri": f"https://www.youtube.com/watch?v={v['id']}"},
                   "video_metadata": {"end_offset": "90s"}}]
@@ -69,7 +72,10 @@ def xem(nhom, vs):
         except Exception as e:
             print("BO", v["id"], str(e)[:200], flush=True)
         time.sleep(8)
-    json.dump(out, open(f"{D}/xem_{nhom}.json", "w"), ensure_ascii=False, indent=1)
+    f = f"{D}/xem_{nhom}.json"
+    cu = json.load(open(f)) if os.path.exists(f) else []
+    moi = {x["id"] for x in out}
+    json.dump([x for x in cu if x["id"] not in moi] + out, open(f, "w"), ensure_ascii=False, indent=1)
     return out
 
 
@@ -85,11 +91,11 @@ vi = sorted([v for v in kids if (v.get("ngon_ngu") or "").startswith("vi")], key
 chon, seen = [], set()
 for v in [x for pair in zip(moi, vi) for x in pair]:
     if v["id"] not in seen: seen.add(v["id"]); chon.append(v)
-xem("kids", chon)
+if os.environ.get("NHOM", "ca_hai") in ("ca_hai", "kids"): xem("kids", chon)
 
 bad = re.compile(r"rhyme|song|hulk|spider|mario|squid|peppa|luffy|onepiece|pubg|bgmi|quokka|burj|trypo|ghulam|bhoot|ishowspeed|inside out|let it go|diwali|bheem|special effects|vfx|tobacco|horror|aloo|unicorn|como|curious|natural habitat|ai animation|desi|indian|kpop", re.I)
 com = [v for v in json.load(open(f"{D}/comedy_mau.json"))["videos"] if v["view"] > 0 and not bad.search(v["title"] + " " + v["channel"])]
 # tron theo do dai: ngan (<=60s) va dai (>60s), uu tien moi 2024+
 ngan = [v for v in com if v["giay"] <= 60]; dai = [v for v in com if v["giay"] > 60]
 chon = [x for pair in zip(ngan, dai) for x in pair]
-xem("comedy", chon)
+if os.environ.get("NHOM", "ca_hai") in ("ca_hai", "comedy"): xem("comedy", chon)
