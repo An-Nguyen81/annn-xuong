@@ -18,7 +18,7 @@ KEYS = ["id", "title", "channel", "channel_id", "channel_follower_count", "view_
 
 def ytdlp(*a):
     r = subprocess.run(["yt-dlp", "--no-warnings", "--ignore-errors", *a], capture_output=True, text=True, timeout=1800)
-    if r.returncode and not r.stdout: print("LOI yt-dlp", " ".join(a)[:120], r.stderr[-400:], flush=True)
+    if not r.stdout.strip(): print("LOI yt-dlp rc", r.returncode, " ".join(a)[:120], r.stderr[-600:], flush=True)
     return [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
 
 
@@ -37,8 +37,10 @@ def chi_tiet(ids):
 
 # ---------- 1. MIX KIDS MUSIC ----------
 flat = []
-for l in ytdlp("--flat-playlist", "-j", "--playlist-end", str(SO_MIX), MIX):
+flat_raw = ytdlp("--flat-playlist", "-j", "--playlist-end", str(SO_MIX), MIX)
+for l in flat_raw:
     flat.append(l.get("id"))
+json.dump([{k: l.get(k) for k in ("id", "title", "channel", "view_count", "duration")} for l in flat_raw], open(f"{OUT}/kids_mix_flat.json", "w"), ensure_ascii=False, indent=1)
 flat = [i for i in dict.fromkeys(flat) if i]
 print("MIX co", len(flat), "video", flush=True)
 mix = chi_tiet(flat)
@@ -74,4 +76,4 @@ com.sort(key=lambda v: v.get("view_count") or 0, reverse=True)
 top = chi_tiet([v["id"] for v in com[: int(os.environ.get("SO_COMEDY", "60"))]])
 json.dump({"tu_khoa": COMEDY_Q, "ung_vien": len(com), "videos": top}, open(f"{OUT}/comedy_mau.json", "w"), ensure_ascii=False, indent=1)
 print("XONG mix", len(mix), "comedy", len(top))
-if not mix and not top: sys.exit(1)
+if not mix and not top and not flat_raw: sys.exit(1)
