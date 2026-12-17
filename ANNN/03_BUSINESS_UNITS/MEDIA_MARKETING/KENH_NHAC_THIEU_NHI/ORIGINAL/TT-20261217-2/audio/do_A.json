@@ -1,0 +1,53 @@
+[
+ {
+  "file": "TT-20261217-2_VI_A_1.mp3",
+  "bpm_do": 123.0,
+  "do_dai_s": 125.0,
+  "lufs": -15.7,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 296.9,
+  "f0_p90": 482.2,
+  "rung_giong": 0.567,
+  "do_sang_hz": 1789.0,
+  "giong_vao_s": 0.1,
+  "formant_x_so_ref": 1.205,
+  "formant_tuong_quan": 0.897,
+  "sai_chu_small": 0.946,
+  "nghe": " Tùng tung tránh, tung tung tránh lần ra rồi  Lần ra rồi  Tùng tung tránh, tung tung tránh lần con nhảy mua  Tùng tung tránh, tung tung trá lề mua cùng lần  Lắt lắt lắt lắt lắt  Tung tung tránh, tung tung tránh  Vì còn nhảy mua  Tung tung tránh, tung tung tránh  Vì mua cùng lẫn  Lần nhảy còn mắt  Nhảy nhảy nhảy nhảy  Vấy thái đuôi vậy vậy  Tùng tung chanh, tung tung chanh, lắng tung chanh, còn nhả",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217-2_VI_A_2.mp3",
+  "bpm_do": 129.2,
+  "do_dai_s": 125.0,
+  "lufs": -14.7,
+  "f0_trung_vi": 221.1,
+  "f0_p10": 219.8,
+  "f0_p90": 367.6,
+  "rung_giong": 0.548,
+  "do_sang_hz": 1457.0,
+  "giong_vao_s": 0.1,
+  "formant_x_so_ref": 0.8,
+  "formant_tuong_quan": 0.905,
+  "sai_chu_small": 0.735,
+  "nghe": " Tùng tung chén, tung tung chén  Lân dài rồi  Tùng tung chén, tung chén  Tùng tung chén, lân con nhậy mùa  Tùng tung chén, tung tung chén  Bế múa cùng lần  Lân lắc cái đầu  lắc lắc lắc bê lắc cái đầu  lắc lắc lắc lắc lắc lắc  tung tung tránh tung tung tránh lần con nhảy mùa  tung nhảy con mặt nháy nháy nháy lần vậy cây đuôi  vậy vậy vậy lần vậy cây đuôi  Vậy vấy đùi vậy vậy vậy vậy  Tùng tung chan",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217-2_VI_A_3.mp3",
+  "bpm_do": 123.0,
+  "do_dai_s": 125.0,
+  "lufs": -15.9,
+  "f0_trung_vi": 333.2,
+  "f0_p10": 219.8,
+  "f0_p90": 442.2,
+  "rung_giong": 0.587,
+  "do_sang_hz": 1827.0,
+  "giong_vao_s": 0.6,
+  "formant_x_so_ref": 1.185,
+  "formant_tuong_quan": 0.918,
+  "sai_chu_small": 0.701,
+  "nghe": " Tùng tung trinh, tung tung trinh, Lanh ra rồi  Tùng tung trinh, tung con nhảy mua  Tùng tung trinh, tung tung trinh, bé mua cùng lần  Lần lắc cái đầu, lắc lắc lắc lắc  Bề lắc cái đầu, lắc lắc lắc lắc  Tung tung chén tung chén lẫn con ngày mua  Tung tung chén tung chén tung chén bế mua cùng lần  Lần ngày con mắt nháy ngay ngay ngay rắn phởi cái đuôi  Tùng tung chanh, tung chanh lẫn  Còn ngày mua ô",
+  "hook_s": null
+ }
+]
