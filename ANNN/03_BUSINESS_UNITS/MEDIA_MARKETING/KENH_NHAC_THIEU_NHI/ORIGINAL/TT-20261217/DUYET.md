@@ -5,3 +5,5 @@
 - Được phép: làm MV 3D theo storyboard.md + QUY_TRINH_MV_3D.md (khung đầu Nano Banana → gửi lưới "duyet khung TT-20261217" → Veo 3.1 Lite), trong phần credit Flow đã phân bổ.
 - Trang phục Tết (Na áo dài đỏ, Ga áo dài xanh): gửi 1 khung mẫu cho An duyệt trước khi làm hàng loạt.
 - Tiêu chuẩn: hình 3D đẹp như phim GaNuNa, QC ≥ 9/10 mỗi clip; Kaggle/HF Wan không dùng cho cảnh có nhân vật.
+
+- 17/12/2026 17:05 – An (qua chat Claude): "tao duyệt hết làm đi" → duyệt trước khung mẫu trang phục và lưới khung; xưởng tự QC ≥ 9/10 rồi làm Veo, vẫn gửi lưới lên Telegram để An xem, An nhắn dừng thì dừng. Tỷ lệ credit mới: T1 45% · T2 45% · GNN-001 10%.

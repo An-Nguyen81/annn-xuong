@@ -1,5 +1,5 @@
 # Tiến độ MV Tết 2027 (cập nhật bởi Xưởng phim mỗi lượt; Giám đốc MMO báo An hằng ngày)
-Phân bổ credit Flow An duyệt 17/12: T1 35% · T2 35% · GNN-001 30% (18/12–05/01). Hạn QC xong: 10/01/2027.
+Phân bổ credit Flow An duyệt 17/12 (sửa 17:05): T1 45% · T2 45% · GNN-001 10% (18/12–05/01). Khung đã được An duyệt trước – xưởng tự QC ≥ 9/10 rồi làm Veo. Hạn QC xong: 10/01/2027.
 Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho MV đó.
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
@@ -10,4 +10,5 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | GNN-001 v5 (S11–S21) | – | 21/21 | 10/21 | 10/21 | – | – | – |
 
 ## Lỗi & cách xử lý
-- 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết cho An duyệt + khung Cảnh 1–2 mỗi MV).
+- 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
+- 17/12 17:05: An "tao duyệt hết làm đi" → tỷ lệ 45/45/10, bỏ chờ duyệt khung (xưởng tự QC, vẫn gửi lưới Telegram để An xem).
