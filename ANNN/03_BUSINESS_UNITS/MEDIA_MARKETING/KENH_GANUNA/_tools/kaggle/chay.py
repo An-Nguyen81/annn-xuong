@@ -31,22 +31,33 @@ try:
     rel = json.load(urllib.request.urlopen("https://api.github.com/repos/An-Nguyen81/annn-xuong/releases/tags/ganuna-clip", timeout=20))
     da_co = {a["name"].rsplit("_", 1)[0] for a in rel.get("assets", [])}
 except Exception as e: print("khong doc duoc release", repr(e)[:120], flush=True)
-t0 = time.time()
+# 17/12 lan 2: OOM van xay ra vi maybe_free_model_hooks KHONG dua text encoder (UMT5 ~11GB) khoi GPU
+# -> ma hoa prompt cho TAT CA canh truoc, giu embedding tren CPU, roi go hook + day han text encoder ve CPU
+import gc, accelerate
+viec = [s for s in cfg["shots"] if s["id"] not in da_co]
 for s in cfg["shots"]:
+    if s["id"] in da_co: print("DA CO", s["id"], flush=True)
+emb = {}
+for s in viec:
+    pe, ne = pipe.encode_prompt(prompt=s["prompt"] + ", 3D Pixar style animated film, smooth expressive character animation, cinematic", negative_prompt=NEG,
+                                do_classifier_free_guidance=g > 1.0, device="cuda", dtype=dt)
+    emb[s["id"]] = (pe.cpu(), ne.cpu() if ne is not None else None)
+accelerate.hooks.remove_hook_from_module(pipe.text_encoder, recurse=True)
+pipe.text_encoder.to("cpu"); gc.collect(); torch.cuda.empty_cache()
+print("VRAM sau khi bo text encoder", round(torch.cuda.memory_allocated() / 2**30, 2), "GB", flush=True)
+t0 = time.time()
+for s in viec:
     if time.time() - t0 > cfg.get("gioi_han_giay", 30000): break
-    if s["id"] in da_co: print("DA CO", s["id"], flush=True); continue
     out = f"/kaggle/working/clip/{s['id']}.mp4"
     im = Image.open(f"{K}/{s['anh']}").convert("RGB")
     W, H = cfg.get("w", 832), cfg.get("h", 480)
     w0, h0 = im.size; r = max(W / w0, H / h0); im = im.resize((int(w0 * r) + 1, int(h0 * r) + 1))
     l, t = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((l, t, l + W, t + H))
     t1 = time.time()
-    # 17/12 sua OOM T4: ma hoa prompt truoc roi dua text encoder (UMT5 ~11GB) ve CPU, tranh VAE+text encoder cung nam tren GPU
-    pe, ne = pipe.encode_prompt(prompt=s["prompt"] + ", 3D Pixar style animated film, smooth expressive character animation, cinematic", negative_prompt=NEG,
-                                do_classifier_free_guidance=g > 1.0, device="cuda", dtype=dt)
-    pipe.maybe_free_model_hooks(); torch.cuda.empty_cache()
-    fr = pipe(image=im, prompt_embeds=pe, negative_prompt_embeds=ne,
+    pe, ne = emb[s["id"]]
+    fr = pipe(image=im, prompt_embeds=pe.to("cuda"), negative_prompt_embeds=ne.to("cuda") if ne is not None else None,
               height=H, width=W, num_frames=cfg.get("frames", 81), num_inference_steps=buoc, guidance_scale=g,
               generator=torch.Generator("cpu").manual_seed(7)).frames[0]
     export_to_video(fr, out, fps=cfg.get("fps", 16)); print("XONG", s["id"], round(time.time() - t1), "s", flush=True)
+    gc.collect(); torch.cuda.empty_cache()
 print("TONG", round(time.time() - t0), "s")
