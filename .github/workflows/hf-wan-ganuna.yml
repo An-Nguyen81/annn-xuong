@@ -21,7 +21,7 @@ jobs:
           import subprocess
           # 17/12: bo qua canh da co trong release ganuna-clip (truoc day lam lai BR04/BR05 21 lan, dot quota + spam Telegram)
           da_co = set(subprocess.run(['gh', 'release', 'view', 'ganuna-clip', '-R', os.environ['GITHUB_REPOSITORY'], '--json', 'assets', '-q', '.assets[].name'], capture_output=True, text=True).stdout.split())
-          da_co = {n.rsplit('_', 1)[0] for n in da_co}
+          da_co = {n.removeprefix('phu_').rsplit('_', 1)[0] for n in da_co}
           for s in job['shots']:
               if s['id'] in da_co: print('DA CO', s['id']); continue
               im = Image.open(f"{K}/{s['anh']}").convert('RGB'); W, H = 832, 480
@@ -54,8 +54,4 @@ jobs:
           for f in ra/*.mp4; do n=$(basename $f .mp4); cp $f /tmp/${n}_$(date +%m%d%H%M).mp4; gh release upload ganuna-clip /tmp/${n}_$(date +%m%d%H%M).mp4 -R ${{ github.repository }} --clobber; done
       - uses: actions/upload-artifact@v4
         with: { name: hf-clip, path: ra/, retention-days: 14 }
-      - if: always()
-        env: { TG: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}" }
-        run: |
-          TG=$(printf %s "$TG" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
-          for f in ra/*.mp4; do [ -f "$f" ] && curl -s -o /dev/null -w "tg %{http_code}\n" -F chat_id=$CHAT -F video=@$f -F supports_streaming=true -F caption="GaNuNa $(basename $f .mp4) - Wan 2.2 (HF ZeroGPU)" https://api.telegram.org/bot$TG/sendVideo; done; true
+      # 17/12/2026 An duyet: Wan 2.2 (cung model voi Kaggle) CHI lam task phu. KHONG gui video len Telegram cho An nua.
