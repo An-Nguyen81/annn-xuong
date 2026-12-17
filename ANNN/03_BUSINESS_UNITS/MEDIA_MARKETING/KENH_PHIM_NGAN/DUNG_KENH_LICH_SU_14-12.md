@@ -4,4 +4,4 @@
 - Lý do: các bản XCG-T02…T08 trong kho đều 0 file video (báo cáo ảo).
 - Bật lại: xoá file này (chỉ khi An yêu cầu).
 
-- 17/12/2026 17:16 – An: "giao xóm cảnh giác cho con gi làm phụ đó" → BẬT LẠI làm làn phụ bằng Gemini (file đổi tên, không xoá). Dừng lại: đổi tên file này về DUNG_KENH.md.
+- 17/12/2026 17:16 – An: "giao xóm cảnh giác cho con gi làm phụ đó" → BẬT LẠI làm kênh phụ; 17:19 An chốt: dựng trên Kaggle CPU (kaggle-xcg.yml), không tốn tài nguyên hệ chính (file đổi tên, không xoá). Dừng lại: đổi tên file này về DUNG_KENH.md.

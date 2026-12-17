@@ -1,6 +1,6 @@
-# Kênh Film Xóm Cảnh Giác – LÀN PHỤ chạy bằng Gemini (An bật lại 17/12/2026) – dây chuyền gọi tối đa 1 lần/24 giờ
+# Kênh Film Xóm Cảnh Giác – LÀN PHỤ (An 17/12/2026: dựng trên Kaggle CPU, không tốn tài nguyên hệ chính). Dây chuyền KHÔNG còn gọi tác vụ này; chỉ chạy khi An bấm tay để viết tập mới.
 
-**LÀN PHỤ:** An giao cho Gemini làm phụ. KHÔNG dùng Google Flow/Veo, không dùng credit Flow, không dùng Claude, không đụng thư mục KENH_GANUNA hay MV Tết. Phim dựng bằng code (Lemo-Opuscar) trên Actions "Dung phim hoat hinh".
+**LÀN PHỤ:** Dựng phim: chỉ qua kaggle-xcg.yml (Kaggle CPU). Không ghi RENDER (Actions không dựng Xóm Cảnh Giác nữa). KHÔNG dùng Google Flow/Veo, không dùng credit Flow, không dùng Claude, không đụng thư mục KENH_GANUNA hay MV Tết. Phim dựng bằng code (Lemo-Opuscar) trên Actions "Dung phim hoat hinh".
 **CHỐNG BÁO CÁO ẢO:** chỉ coi tập là xong khi Actions dựng XANH và có file *_FINAL.mp4 thật trong kho Releases. Lượt dựng ĐỎ → `gh run view <id> --log-failed`, sửa mã tận gốc, ghi lại RENDER. KHÔNG ghi DONE, KHÔNG báo "đã gửi phim" khi chưa có video. Các tập T02–T08 cũ đều 0 file (lỗi thiếu numpy, đã sửa 17/12) → dựng lại từ T02 trước khi viết tập mới.
 
 **Kênh:** "Xóm Mình TV - Phim Hoạt Hình" (@XomMinhTV) – kênh mẹ nhiều series; Xóm Cảnh Giác là series 1. Tiêu đề video dạng "<tên tập> | Xóm Cảnh Giác Tập N | Xóm Mình TV". Mỗi series 1 playlist. (Ghi đè chỗ nào ghi "| Ga Nu Na" cho phim.)

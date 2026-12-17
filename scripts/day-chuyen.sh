@@ -72,16 +72,21 @@ else
   esac
 fi
 
-# ===== LÀN PHỤ XÓM CẢNH GIÁC (An bật lại 17/12/2026: "giao Xóm Cảnh Giác cho Gemini làm phụ") =====
-# Chỉ Gemini (dau-nao.yml, miễn phí) + dựng bằng code trên Actions. KHÔNG dùng credit Google Flow, không chen MV Tết/GaNuNa.
+# ===== LÀN PHỤ XÓM CẢNH GIÁC (An 17/12/2026: kênh phụ, KHÔNG tốn tài nguyên hệ chính → dựng trên Kaggle CPU miễn phí) =====
+# Không gọi Gemini/Claude, không dùng Google Flow, không dùng GPU Kaggle của GaNuNa, không đưa video lên GitHub.
+# Mỗi 24 giờ dựng 1 tập đã có mã (tập nhỏ nhất có hoathinh/build.sh mà chưa có DONE).
 if [ -f "$F/DUNG_KENH.md" ]; then
   log "Xóm Cảnh Giác ĐÃ DỪNG theo lệnh An (KENH_PHIM_NGAN/DUNG_KENH.md) – bỏ qua"
-elif dang_chay "phim" || dang_chay "Dung phim"; then
-  log "Làn phim đang có việc chạy – chờ"
-elif [ "$(gio_tu_lan_cuoi 'Xuong: phim')" -lt "${GIO_GIUA_2_LUOT_PHIM:-24}" ]; then
-  log "Làn phim vừa chạy gần đây – chờ"
+elif dang_chay "Kaggle XCG"; then
+  log "Kaggle XCG đang dựng – chờ"
+elif [ "$(gio_tu_lan_cuoi 'Kaggle XCG')" -lt "${GIO_GIUA_2_LUOT_PHIM:-24}" ]; then
+  log "Kaggle XCG vừa chạy gần đây – chờ"
 else
-  chay dau-nao.yml -f tac_vu=phim
+  tap=""
+  for d in $(ls -d $F/PRODUCTION/XCG-T* 2>/dev/null | sort); do
+    [ -f "$d/hoathinh/build.sh" ] && [ ! -f "$d/DONE" ] && { tap="$d/hoathinh"; break; }
+  done
+  if [ -n "$tap" ]; then chay kaggle-xcg.yml -f tap="$tap"; else log "XCG: không còn tập có mã chờ dựng"; fi
 fi
 
 

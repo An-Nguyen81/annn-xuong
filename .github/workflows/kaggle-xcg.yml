@@ -1,0 +1,72 @@
+name: Xom Canh Giac (lan phu) – dung tren Kaggle CPU
+# An 17/12/2026: Xom Canh Giac la kenh PHU, khong ton dung luong/tai nguyen he chinh -> dung tren Kaggle CPU mien phi.
+# Khong dung GPU Kaggle (de danh GaNuNa), khong dung Google Flow, khong dung Gemini/Claude, KHONG dua video len GitHub.
+# Video nam o Output cua kernel Kaggle rieng tung tap (giu lai) + gui Telegram de An xem.
+run-name: "Kaggle XCG: ${{ inputs.tap }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tap: { description: 'Thu muc hoathinh cua tap, vd ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/XCG-T02/hoathinh', required: true }
+permissions: { contents: write }
+concurrency: { group: kaggle-xcg }
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 600
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      TAP: ${{ inputs.tap }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Day kernel CPU len Kaggle
+        id: k
+        run: |
+          [ -n "$KAGGLE_KEY$KAGGLE_API_TOKEN" ] && [ -n "$KAGGLE_USERNAME" ] || { echo "::error::Chua co secret Kaggle"; exit 1; }
+          [ -f "$TAP/build.sh" ] || { echo "::error::Khong thay $TAP/build.sh"; exit 1; }
+          ma=$(basename "$(dirname "$TAP")"); slug=$(echo "xcg-$ma" | tr 'A-Z' 'a-z')
+          echo "ma=$ma" >> "$GITHUB_OUTPUT"; echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          pip install -q -U kaggle
+          mkdir -p kk && sed "s|__TAP__|$TAP|" ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/_tools/kaggle/chay_xcg.py > kk/chay.py
+          cat > kk/kernel-metadata.json <<J
+          {"id":"$KAGGLE_USERNAME/$slug","title":"$slug","code_file":"chay.py","language":"python","kernel_type":"script",
+           "is_private":true,"enable_gpu":false,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[]}
+          J
+          kaggle kernels push -p kk
+      - name: Cho Kaggle dung xong
+        run: |
+          u=$KAGGLE_USERNAME/${{ steps.k.outputs.slug }}
+          for i in $(seq 1 560); do sleep 60; s=$(kaggle kernels status $u 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
+          mkdir -p ra && kaggle kernels output $u -p ra || true
+          ls -la ra ra/out 2>/dev/null || true
+          for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -v -i warn | tail -30; done || true
+          f=$(ls ra/out/*FINAL*.mp4 2>/dev/null | grep -v -i railer | head -1)
+          if [ -z "$f" ] || [ $(stat -c%s "$f") -lt 1000000 ]; then echo "::error::Kaggle khong ra phim FINAL that"; exit 1; fi
+          echo "PHIM=$f" >> "$GITHUB_ENV"
+      - name: Ghi DONE (chi file chu, khong luu video len GitHub)
+        run: |
+          d=$(dirname "$TAP"); u="https://www.kaggle.com/code/$KAGGLE_USERNAME/${{ steps.k.outputs.slug }}/output"
+          printf 'Dung xong %s tren Kaggle CPU. Video: %s (Output kernel). Chua dang – cho An duyet.\n' "$(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M')" "$u" > "$d/DONE"
+          git config user.name "Kaggle XCG (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$d/DONE" && git commit -q -m "XCG: ${{ steps.k.outputs.ma }} dung xong tren Kaggle"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Bao Telegram
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] || exit 0
+          ma="${{ steps.k.outputs.ma }}"
+          if [ "${{ job.status }}" != "success" ] || [ -z "$PHIM" ]; then
+            # Lan phu: loi thi KHONG lam phien An – Giam doc MMO soat log va sua.
+            echo "Loi – khong bao An (lan phu)"; exit 0
+          fi
+          g="$PHIM"
+          if [ $(stat -c%s "$g") -ge 49000000 ]; then
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$g" | cut -d. -f1); vb=$(( 44000000 * 8 / (${dur:-300} + 1) / 1000 - 96 ))
+            ffmpeg -y -loglevel error -i "$g" -vf "scale=-2:720" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart /tmp/xem.mp4 && g=/tmp/xem.mp4
+          fi
+          curl -s --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$g" -F "supports_streaming=true" -F "caption=🏘️ Xóm Cảnh Giác (kênh phụ) $ma – dựng trên Kaggle. Xem và duyệt." "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true

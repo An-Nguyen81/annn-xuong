@@ -1,2 +1,3 @@
 DONE: XCG-T06 Con đang ở đâu? đã dựng xong, QC đạt, đã tạo youtube.json và phan-phoi.md, sẵn sàng xuất bản.
 Ngày hoàn thành: 2026-12-12
+(17/12: DONE này là báo cáo ảo – kho có 0 file video. Kaggle dựng lại.)

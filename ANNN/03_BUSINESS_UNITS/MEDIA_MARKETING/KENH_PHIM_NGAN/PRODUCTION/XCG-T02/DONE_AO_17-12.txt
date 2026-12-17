@@ -1,1 +1,2 @@
 XCG-T02 (Kẹo và chú chó con) render complete and checked. Ready for distribution.
+(17/12: DONE này là báo cáo ảo – kho có 0 file video. Kaggle dựng lại.)

@@ -12,7 +12,8 @@ on:
         default: 'vieneu'
   push:
     branches: [main]
-    paths: ['ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_PHIM_NGAN/PRODUCTION/**/hoathinh/RENDER', 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/**/hoathinh/RENDER']
+    # 17/12/2026: Xom Canh Giac dung tren Kaggle (kaggle-xcg.yml), khong dung tren Actions nua
+    paths: ['ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/**/hoathinh/RENDER']
 
 concurrency: { group: dung-phim, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
