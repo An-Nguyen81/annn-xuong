@@ -72,12 +72,13 @@ else
   esac
 fi
 
-# ===== LÀN PHIM (Xóm Cảnh Giác): mỗi lượt đẩy tập kế tiếp đi hết chặng có thể =====
+# ===== LÀN PHỤ XÓM CẢNH GIÁC (An bật lại 17/12/2026: "giao Xóm Cảnh Giác cho Gemini làm phụ") =====
+# Chỉ Gemini (dau-nao.yml, miễn phí) + dựng bằng code trên Actions. KHÔNG dùng credit Google Flow, không chen MV Tết/GaNuNa.
 if [ -f "$F/DUNG_KENH.md" ]; then
   log "Xóm Cảnh Giác ĐÃ DỪNG theo lệnh An (KENH_PHIM_NGAN/DUNG_KENH.md) – bỏ qua"
 elif dang_chay "phim" || dang_chay "Dung phim"; then
   log "Làn phim đang có việc chạy – chờ"
-elif [ "$(gio_tu_lan_cuoi 'Xuong: phim')" -lt "${GIO_GIUA_2_LUOT_PHIM:-12}" ]; then
+elif [ "$(gio_tu_lan_cuoi 'Xuong: phim')" -lt "${GIO_GIUA_2_LUOT_PHIM:-24}" ]; then
   log "Làn phim vừa chạy gần đây – chờ"
 else
   chay dau-nao.yml -f tac_vu=phim

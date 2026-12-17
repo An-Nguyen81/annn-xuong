@@ -69,6 +69,9 @@ jobs:
       - name: Dung phim
         working-directory: ${{ steps.tap.outputs.dir }}
         run: |
+          set -o pipefail
+          # Python cua Lemo (.venv co numpy/soundfile/soxr). Truoc 17/12 build chay python he thong -> thieu numpy -> phim 0 file ma van bao xanh.
+          export PATH="$LEMO_OPUSCAR_HOME/.venv/bin:$PATH"; python -c "import numpy, soundfile, soxr" || "$LEMO_OPUSCAR_HOME/.venv/bin/pip" install -q numpy soundfile soxr
           sed -i "s|^LIB=.*|LIB=\"$LEMO_OPUSCAR_HOME\"|" build.sh
           sed -i 's|--workers [0-9]*|--workers 4|' build.sh
           sh build.sh 2>&1 | tee build-ci.log
@@ -86,6 +89,9 @@ jobs:
           cp "$d/build-ci.log" kq/ || true
           ls -la kq
           t=$(ls kq/*railer*.mp4 2>/dev/null | head -1); echo "trailer=$t" >> "$GITHUB_OUTPUT"
+          # Chan bao cao ao: khong co phim FINAL that (> 1MB) thi bao DO, khong cat vao kho
+          f=$(ls kq/*FINAL*.mp4 2>/dev/null | grep -v -i trailer | head -1)
+          if [ -z "$f" ] || [ $(stat -c%s "$f") -lt 1000000 ]; then echo "::error::Khong co file phim FINAL that – khong cat vao kho"; exit 1; fi
 
       - name: QC tu dong (nghe lai thoai vs phu de, thuat ngu vs chu tren hinh)
         id: qc
@@ -108,7 +114,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           ten="${{ steps.tap.outputs.ten }}"; d="${{ steps.tap.outputs.dir }}"
-          case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Ga Nu Na Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim)";; esac
+          case "$d" in *KENH_NHAC_THIEU_NHI*) kenh="Ga Nu Na Town (nhạc)";; *) kenh="Xóm Cảnh Giác (phim, làn phụ)";; esac
           tag="kho-$ten-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
           files=$(ls kq/*.mp4 kq/*.jpg kq/*.srt kq/QC.md 2>/dev/null | tr '\n' ' ')
           gh release create "$tag" $files --title "$kenh – $ten" --notes "Sản phẩm $kenh $ten dựng $(TZ=Asia/Ho_Chi_Minh date '+%F %H:%M'). Trạng thái: CHƯA ĐĂNG – chờ An có kênh và duyệt." || { echo "release loi"; exit 0; }
