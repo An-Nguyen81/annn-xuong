@@ -47,7 +47,7 @@ for s in viec:
     del pe, ne; torch.cuda.empty_cache()
 accelerate.hooks.remove_hook_from_module(pipe.text_encoder, recurse=True)
 # 17/12 lan 4: kernel chet im lang sau buoc nay (nghi het RAM may 29GB: text encoder 11GB + transformer 10GB tren CPU) -> bo han text encoder
-te = pipe.text_encoder; pipe.register_modules(text_encoder=None); del te; gc.collect(); torch.cuda.empty_cache()
+te = pipe.text_encoder; te.to("cpu"); pipe.register_modules(text_encoder=None); te.to("meta") if hasattr(te, "to") else None; del te; gc.collect(); torch.cuda.empty_cache()
 try:
     import psutil; print("RAM dung", round(psutil.Process().memory_info().rss / 2**30, 1), "GB / tong", round(psutil.virtual_memory().total / 2**30, 1), "GB", flush=True)
 except Exception: pass
