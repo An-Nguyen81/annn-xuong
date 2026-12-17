@@ -1,0 +1,53 @@
+[
+ {
+  "file": "TT-20261217_V2_B_1.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -13.4,
+  "f0_trung_vi": 357.1,
+  "f0_p10": 327.5,
+  "f0_p90": 442.2,
+  "rung_giong": 0.546,
+  "do_sang_hz": 2073.0,
+  "giong_vao_s": 0.0,
+  "formant_x_so_ref": 1.355,
+  "formant_tuong_quan": 0.925,
+  "sai_chu_small": 0.405,
+  "nghe": " Tết đến rồi, nết đến rồi  Ná ơi, cá ơi, đi chúc tết nào  Sang ngủng một nắng suồn hông  Ná mặc áo đồ tất sinh  Gà đổi phám xếp cất cu  Hãy anh em chạy tung tăng tung tăng  Cánh mai bằng nợ trước dân  Bánh trưng xanh để trên bàn  Ông bà ngồi đợi châu sáng  Mắt cười hiền hữu rộn ràng rộn ràng  Quánh tay nào, quánh tay nào  Cúi đầu trao, cúi đầu trao  Một hai ba ta cùng nỗi châu chúc ông bà  Chúc đẹ",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217_V2_B_2.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -15.1,
+  "f0_trung_vi": 419.8,
+  "f0_p10": 343.0,
+  "f0_p90": 525.9,
+  "rung_giong": 0.599,
+  "do_sang_hz": 2215.0,
+  "giong_vao_s": 0.8,
+  "formant_x_so_ref": 1.35,
+  "formant_tuong_quan": 0.919,
+  "sai_chu_small": 0.606,
+  "nghe": " Tết đến rồi, Tết đến rồi, Ná ơi, Gà ơi, đi chúc Tết nào  Nắng xuân hồng, Ná mặc áo đỏ thật sinh  Sáng ngủ một nắng xuân hồng, Ná mặc áo đỏ thật sinh  Ra đời concept gất gùng Hai anh em chạy tung tăng tung tăng  Cành mai vàng nợ trước sân Bánh trứng danh để trên ban  Ông bà ngồi đợi cháu sang Mắt cười hiền hậu rõn rang rộn rang  Quênh tay nào, quênh tay nào Cúi đầu trao, cuối đợi trao  Bà nhật nhà",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217_V2_B_3.mp3",
+  "bpm_do": 136.0,
+  "do_dai_s": 210.0,
+  "lufs": -14.8,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 293.4,
+  "f0_p90": 496.4,
+  "rung_giong": 0.563,
+  "do_sang_hz": 2168.0,
+  "giong_vao_s": 0.5,
+  "formant_x_so_ref": 1.37,
+  "formant_tuong_quan": 0.938,
+  "sai_chu_small": 0.543,
+  "nghe": " Tết đến rồi, tết đến rồi  Ná ơi, gà ơi  Đi chúc Tết nào  Wooo  Sang mộng một năng xuân hồng  Ná mắt áo đó thật sinh  Gà đôi khân xếp cất gồ  Hay anh em chạy tung tăng tung tăng  Cành vang nơ trước dân  Bánh trưa xanh để trên bàn  Ông bà ngồi đợi cháu sang  Mắt cười hiền hậu rộn răng rộn ràng  Khuán tay nào khuán tay nào  Cuối đầu chào cuối đầu chào  Một hai ba đã cũng nói  Chào chúc ông bà à à à ",
+  "hook_s": null
+ }
+]

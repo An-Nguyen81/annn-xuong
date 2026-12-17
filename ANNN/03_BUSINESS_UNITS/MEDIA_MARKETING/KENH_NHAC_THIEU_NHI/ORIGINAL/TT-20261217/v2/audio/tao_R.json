@@ -1,0 +1,33 @@
+{
+ "ma": "R",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear Vietnamese diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, Tet dance remix, four-on-the-floor kick, EDM build-up and drop, bright synth lead playing the chorus melody, bamboo flute, festive drums, claps, side-chain bass, party energy, sing-along, F major, 132 bpm",
+ "bpm": 132,
+ "keyscale": "F Major",
+ "timesignature": "4",
+ "duration": 210,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "seed": 963717478,
+   "loi": "Music generation timed out after 600 seconds.  This usually means the GPU ran out of VRAM or the diffusion loop stalled.  Try reducing batch size, duration, or inference steps.",
+   "phut": 32.8
+  },
+  {
+   "i": 2,
+   "file": "TT-20261217_V2_R_2.mp3",
+   "seed": 2055699537,
+   "phut": 44.8
+  },
+  {
+   "i": 3,
+   "seed": 1474048470,
+   "loi": "Music generation timed out after 600 seconds.  This usually means the GPU ran out of VRAM or the diffusion loop stalled.  Try reducing batch size, duration, or inference steps.",
+   "phut": 34.2
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 114.8
+}
