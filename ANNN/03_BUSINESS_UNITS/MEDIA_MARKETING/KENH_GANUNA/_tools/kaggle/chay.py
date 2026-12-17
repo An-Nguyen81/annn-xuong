@@ -30,7 +30,7 @@ os.makedirs("/kaggle/working/clip", exist_ok=True)
 da_co = set()
 try:
     rel = json.load(urllib.request.urlopen("https://api.github.com/repos/An-Nguyen81/annn-xuong/releases/tags/ganuna-clip", timeout=20))
-    da_co = {a["name"].rsplit("_", 1)[0] for a in rel.get("assets", [])}
+    da_co = {a["name"].removeprefix("phu_").rsplit("_", 1)[0] for a in rel.get("assets", [])}  # 17/12: clip Kaggle co tien to phu_
 except Exception as e: print("khong doc duoc release", repr(e)[:120], flush=True)
 # 17/12 lan 2: OOM van xay ra vi maybe_free_model_hooks KHONG dua text encoder (UMT5 ~11GB) khoi GPU
 # -> ma hoa prompt cho TAT CA canh truoc, giu embedding tren CPU, roi go hook + day han text encoder ve CPU
