@@ -11,7 +11,7 @@ Tóm tắt từ nguồn trong file nghiên cứu (link ở cuối). Chỗ nào g
 | Mốc | Điều kiện | Nguồn |
 |---|---|---|
 | **Hiện tại** (tới 31/01/2027) | 1.000 sub **và** 4.000 giờ xem công khai/12 tháng, **hoặc** 1.000 sub **và** 10 triệu view Shorts/90 ngày | [ypp] |
-| **Từ 01/02/2027** (kênh mới xin) | **8.000 giờ xem/365 ngày hoặc 20 triệu view Shorts/90 ngày**. Kênh đã trong YPP không bị ảnh hưởng. Muốn nhận tiền quảng cáo Shorts phải đạt ≥ 10 triệu view Shorts/90 ngày | [ypp27] |
+| **Từ 01/02/2027** (kênh mới xin) | **8.000 giờ xem/365 ngày hoặc 20 triệu view Shorts/90 ngày**; nguồn chưa thống nhất về 1.000 sub (Shacknews: vẫn giữ; Metricool: bỏ) → **lập kế hoạch theo mức chặt: 1.000 sub + 8.000 giờ** (An chốt 17/12/2026: xây cả MV dài lẫn Shorts). Kênh đã trong YPP không bị ảnh hưởng. Muốn nhận tiền quảng cáo Shorts phải đạt ≥ 10 triệu view Shorts/90 ngày | [ypp27] |
 | Bậc thấp (fan funding) | 500 sub + 3 video/90 ngày + 3.000 giờ hoặc 3 triệu view Shorts. **Vô dụng với Made for Kids** (hội viên, Super Chat, Super Thanks bị tắt) | [ypplow], [airmon] |
 | Việt Nam | Có trong danh sách nước được tham gia YPP | [yppvn] |
 | Quảng cáo giữa video | Chỉ với video ≥ 8 phút → đó là lý do cần video tổng hợp | [airmon] |
