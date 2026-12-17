@@ -1,1 +1,18 @@
 ngay,gio_vn,hang_muc,canh,loai,credit,clip,lan_lam,dat_qc,ghi_chu
+2026-12-18,22:30,T1,M1,anh,0,MV_T1/khung/M1.png,1,co,Nano Banana 3 qua tác nhân Flow; ref S11; QC 9/10; Flow còn 50
+2026-12-18,22:32,T1,M2,anh,0,MV_T1/khung/M2.png,1,co,ông bà ghế tre; QC 9/10; Flow còn 50
+2026-12-18,22:34,T2,M1,anh,0,MV_T2/khung/M1.png,2,co,lần 2 = sửa câu đối thành giấy đỏ trơn (lần 1 có chữ); QC 9/10; Flow còn 50
+2026-12-18,22:36,T1,C01,anh,0,MV_T1/khung/C01.png,1,co,QC 9/10; Flow còn 50
+2026-12-18,22:36,T1,C02,anh,0,MV_T1/khung/C02.png,1,co,QC 9/10; Flow còn 50
+2026-12-18,22:36,T1,C03,anh,0,MV_T1/khung/C03.png,1,co,QC 9/10; Flow còn 50
+2026-12-18,22:36,T1,C04,anh,0,MV_T1/khung/C04.png,1,khong,4 nhân vật (ông bà lọt nền) vượt luật 2 nv/cảnh; Flow còn 50
+2026-12-18,22:40,T1,C04,anh,0,MV_T1/khung/C04b.png,2,co,làm lại: chỉ Na+Ga; QC 9/10; Flow còn 50
+2026-12-18,22:40,T2,C01,anh,0,MV_T2/khung/C01.png,1,co,QC 9.5/10; Flow còn 50
+2026-12-18,22:40,T2,C02,anh,0,MV_T2/khung/C02.png,1,co,QC 9/10; Flow còn 50
+2026-12-18,22:40,T2,C03,anh,0,MV_T2/khung/C03.png,1,co,QC 9/10 (Ga cầm trống phía sau); Flow còn 50
+2026-12-18,22:40,T2,C04,anh,0,MV_T2/khung/C04.png,1,co,QC 9/10; Flow còn 50
+2026-12-18,22:48,T1,C01,veo,10,MV_T1/clip/T1_C01.mp4,1,co,Veo 3.1 Lite 720p 8s 16:9; QC 9.5/10; Flow còn 40
+2026-12-18,22:52,T2,C01,veo,10,MV_T2/clip/T2_C01.mp4,1,co,Veo 3.1 Lite 720p 8s; QC 9/10 (đầu lân không bật lên từ chậu quất nhưng mặt/đồ đúng); Flow còn 30
+2026-12-18,22:55,T1,C02,veo,10,MV_T1/clip/T1_C02.mp4,1,co,Veo 3.1 Lite 720p 8s; QC 9/10 (khoanh tay đúng, cúi đầu nhẹ); Flow còn 20
+2026-12-18,22:58,T2,C02,veo,10,MV_T2/clip/T2_C02.mp4,1,co,Veo 3.1 Lite 720p 8s; QC 9/10; CHƯA tải về máy (Chrome chặn tải nhiều file) – clip nằm trong Flow; Flow còn 10
+2026-12-18,23:00,T1,C03,veo,10,MV_T1/clip/T1_C03.mp4,1,cho_qc,vay ngày sau (theo lệnh mục a); Veo 3.1 Lite 720p; đang tạo khi Chrome mất kết nối – chưa QC/chưa tải; Flow còn 0
