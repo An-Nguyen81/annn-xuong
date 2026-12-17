@@ -1,0 +1,21 @@
+{
+ "ma": "R",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright high-pitched childlike voice, light head voice, no vibrato, straight tone, crisp clear Vietnamese diction, no adult vocals, Vietnamese children's song, Vietnamese lunar new year festive, lion dance EDM remix, four-on-the-floor kick, big drum build-up and drop, lion dance drums and cymbals layered with synth lead, bamboo flute, claps, side-chain bass, party energy, A major, 136 bpm",
+ "bpm": 136,
+ "keyscale": "A Major",
+ "timesignature": "4",
+ "duration": 210,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "TT-20261217-2_V2_R_1.mp3",
+   "seed": 1263893006,
+   "phut": 28.4
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 30.7
+}
