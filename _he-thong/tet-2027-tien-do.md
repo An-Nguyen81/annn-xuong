@@ -12,3 +12,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 ## Lỗi & cách xử lý
 - 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
 - 17/12 17:05: An "tao duyệt hết làm đi" → tỷ lệ 45/45/10, bỏ chờ duyệt khung (xưởng tự QC, vẫn gửi lưới Telegram để An xem).
+- 17/12 17:24: chạy dự phòng – thiếu lệnh (chưa có _he-thong/lenh-xuong.md). Chrome + Flow kết nối OK, Flow báo 0 credit (làm mới 21:33) → không làm khung/Veo, không dùng credit. Telegram: không có tin "dừng"/chê khung. Lượt sau 21:33: khung mẫu trang phục Tết → Cảnh 1–2 T1/T2.
