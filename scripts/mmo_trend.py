@@ -146,7 +146,7 @@ if __name__ == '__main__':
         main()
     except HetTimKiem:
         tg(f'⏸ MMO trend {NGAY}: hết lượt tìm kiếm Google miễn phí của Gemini – KHÔNG gửi trend đoán mò. Tự chạy lại lượt sau (06:13 T2/T4/T6) hoặc chạy tay mmo-trend.yml sau 15:00.')
-        print('het luot tim kiem'); sys.exit(0)
+        print('het luot tim kiem'); sys.exit(1)  # 17/12: bao DO de Giam doc MMO thay (truoc day xanh ao)
     except Exception as e:
         tg(f'❌ MMO trend {NGAY} lỗi: {an(e)[:300]}')
         raise
