@@ -43,6 +43,9 @@ Hook 10s: S08 (sát khí) → S15 (kem rơi) → S10 (đập heo) → S19 (úp k
 - Ngày 2–5: Veo 5 clip/ngày theo thứ tự S01→S21 → QC từng clip → làm lại clip lỗi.
 - Ngày 6: TTS thoại `gnn001v5_thoai.json` → dựng 16:9 + 2 bản 9:16 → QC mục B, C → Telegram "duyet GNN001".
 
+## PHÂN BỔ CREDIT FLOW 18/12/2026–05/01/2027 (An duyệt 17/12/2026)
+GNN-001 chỉ được 30% credit Flow/ngày; 70% dành cho 2 MV Tết (xem KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b). Mỗi clip ghi 1 dòng `_he-thong/flow-credit.csv`, cập nhật `_he-thong/tet-2027-tien-do.md`.
+
 ## TRẠNG THÁI (cập nhật bởi phiên trực tiếp 14/12)
 - Phiên trực tiếp với An đang làm khung trong Flow (phiên "Vietnamese Coastal Village Story" ở khung Agent). Lượt tự chạy: KHÔNG tạo lại khung đã có; đọc mục này trước.
 - KHUNG: ĐỦ 21/21 (14/12, Flow Nano Banana 3; S19–S21 Nano Banana 2.1 do hết lượt NB3). Tên trong dự án: S01–S04, S05, S06, S07b (thay S07 cổng gỗ), S08–S21. QC mắt: đúng nhân vật/áo/bối cảnh. S05 quay ở trước cổng nhà (không phải giữa đường) – chấp nhận, liền mạch hơn.
