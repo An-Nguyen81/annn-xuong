@@ -1,0 +1,53 @@
+[
+ {
+  "file": "TT-20261217_VI_D_1.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 130.0,
+  "lufs": -13.8,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 293.4,
+  "f0_p90": 508.0,
+  "rung_giong": 0.663,
+  "do_sang_hz": 2114.0,
+  "giong_vao_s": 1.6,
+  "formant_x_so_ref": 1.34,
+  "formant_tuong_quan": 0.918,
+  "sai_chu_small": 0.797,
+  "nghe": " Chúc tết, chúc tết, xuân vệ giỏi ai?  Chúc tết, chúc tết, khoảng tay cuối đầu  Ông bà mạnh khỏe sống lâu, sống lâu  Nà ơi đi đâu, đi chúc tết ông  Cá ơi đi đâu, chúc tết ba  Chúc tết, chúc tết, khoảng tay cuối đầu  Ông bà mạnh khỏe sống lâu, sống lâu  Bao lì gì đó? Hai tay nhìn nè  Chẳng cảm ơn à, cảm ơn ông bà  Trúc tết, trúc tết, khoảng tay cười đâu  Ông bà mạnh khỏe sống lâu, sống lâu  Tùng, t",
+  "hook_s": 103.2
+ },
+ {
+  "file": "TT-20261217_VI_D_2.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 130.0,
+  "lufs": -15.4,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 293.4,
+  "f0_p90": 493.5,
+  "rung_giong": 0.537,
+  "do_sang_hz": 1898.0,
+  "giong_vao_s": 1.0,
+  "formant_x_so_ref": 1.33,
+  "formant_tuong_quan": 0.928,
+  "sai_chu_small": 0.797,
+  "nghe": " Chúc tết, chúc tết, xuân về rối à  Ông ba mày khuya, xuân về rối à  Chúc tết, chúc tết, khoảng tái cười đầu  Ông ba mày khuya, sống lâu, sống lâu  Nà ơi đi đầu, đi chúc tết ông  Cá ơi đi đầu, đi chúc tết ba  Chúc tết, chúc tết, hoàn tái cuối đầu  Hồng bà mãi khuê sống lâu, sống lâu  Bào y si đô, hai tay nhân em  Chấu cảm ơn à, cảm ơn ông bà  Chúc tết, chúc tết, hoàn tái cuối đầu  Hồng bà mãi khuê",
+  "hook_s": 121.6
+ },
+ {
+  "file": "TT-20261217_VI_D_3.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 130.0,
+  "lufs": -14.2,
+  "f0_trung_vi": 439.7,
+  "f0_p10": 391.7,
+  "f0_p90": 496.4,
+  "rung_giong": 0.608,
+  "do_sang_hz": 1951.0,
+  "giong_vao_s": 8.2,
+  "formant_x_so_ref": 1.3,
+  "formant_tuong_quan": 0.836,
+  "sai_chu_small": 0.511,
+  "nghe": " Chúc Tết, Tết, Chúc Tết, Xuân về rồi  Ah!  Chúc Tết, Chúc Tết, Hoành tay cuối đầu  Ông bà mạnh khuya sống lâu, sống lâu  Nà ơi đi đâu chúc tết ông, ca ơi đi đâu đi chúc tết bà  Chúc tết, chúc tết khoảng tay cuối đầu, ông bà mạnh khuya sống lâu, sống lâu  Báo lì xì đỏ hay nhận nè  Châu cảm ơn à, cảm ơn ông bà  Trúc tết, trúc tết, khoảnh tay cuối đầu  Ông bà mạnh huê sống lâu, sống lâu  Tung tung t",
+  "hook_s": null
+ }
+]

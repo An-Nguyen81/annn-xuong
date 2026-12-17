@@ -1,0 +1,53 @@
+[
+ {
+  "file": "TT-20261217_VI_A_1.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 130.0,
+  "lufs": -13.7,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 278.9,
+  "f0_p90": 474.0,
+  "rung_giong": 0.542,
+  "do_sang_hz": 1874.0,
+  "giong_vao_s": 2.7,
+  "formant_x_so_ref": 1.22,
+  "formant_tuong_quan": 0.897,
+  "sai_chu_small": 0.571,
+  "nghe": " Trúc Tết  Xuân về rồi, eh!  Trúc Tết, Trúc Tết, ồn tay cuối đầu  Ông bà mạnh khỏe rống lâu, rống lâu  Là ơi đi đâu, đi đâu thì Trúc Tết ông  Gà ơi đi đâu, đi đâu đi chúc tới bà  Chúc ơi đi đâu, đi chúc tới đâu  Ông bà mạnh khóe, sông lâu sông lâu  Bao ly si đó, hai tay nhìn nề  Cháu cảm ơn à, cảm ơn ông ba  Chúc tích, chúc tích, khoán tay cuối đau  Ông ba mình khỏe sống lâu, sống lâu  Chúc tết, c",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217_VI_A_2.mp3",
+  "bpm_do": 57.4,
+  "do_dai_s": 130.0,
+  "lufs": -16.6,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 219.8,
+  "f0_p90": 496.4,
+  "rung_giong": 0.665,
+  "do_sang_hz": 1797.0,
+  "giong_vao_s": 0.5,
+  "formant_x_so_ref": 0.975,
+  "formant_tuong_quan": 0.935,
+  "sai_chu_small": 0.617,
+  "nghe": " Chúc tết, chúc tết, xuân về rồi  Ôi, á  Chúc tết, chúc tết, khoánh tay, cuối đầu  Ông bà mạnh khỏe, sống lâu, lâu, sống lâu  Chúc tết, chúc tết, khoánh tay, cuối đầu  Ông ba mạnh khỏe, sống lâu, sống lâu  Nà ơi, đi đâu, đi chúc tết ông  Gà ơi, đi đâu, đi chúc tết ba  Trúc tết, trúc tết, khoánh tay cười đầu  Ông ba mạnh khỏe, sống lâu, sống lâu  Cháu cảm ơn, à, cảm ơn ông ba  Một hai ba nào cùng c",
+  "hook_s": null
+ },
+ {
+  "file": "TT-20261217_VI_A_3.mp3",
+  "bpm_do": 112.3,
+  "do_dai_s": 130.0,
+  "lufs": -15.8,
+  "f0_trung_vi": 422.2,
+  "f0_p10": 293.4,
+  "f0_p90": 490.7,
+  "rung_giong": 0.609,
+  "do_sang_hz": 1890.0,
+  "giong_vao_s": 0.5,
+  "formant_x_so_ref": 1.255,
+  "formant_tuong_quan": 0.85,
+  "sai_chu_small": 0.684,
+  "nghe": " Chúc kết chúc tết, xuân về rồi  Chúc kết chúc kết, khoan tay cuối đầu  Ông bà mạnh khuya sống lâu, sống lâu, sống lâu  Ná hơi đi đâu, đi chúc tết ông  Gà ơi, đi đâu, đi chúc tết ba  Chúc tết, chúc tết, khoan tay cuối đầu  Ông ba mình khỏe, đi chúc tết lâu  Bao ly xì đó, hãy tay nhận đi  Chào cảm ơn à, cảm ơn ông ba  Chúc chúc đất, chúc đất, hoán tay cuối đầu  Ông ba mạnh khuya sông lâu, sông lâu,",
+  "hook_s": null
+ }
+]
