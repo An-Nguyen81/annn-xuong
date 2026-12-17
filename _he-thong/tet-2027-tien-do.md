@@ -4,10 +4,10 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
-| T1 Chúc Tết Ông Bà (15 + 3 Shorts) | chờ | 0/18 | 0/18 | 0/18 | – | – | – |
-| T2 Múa Lân (16 + 3 Shorts) | chờ | 0/19 | 0/19 | 0/19 | – | – | – |
+| T1 Chúc Tết Ông Bà (15 + 3 Shorts) | ✅ bản D (17/12) | 0/18 | 0/18 | 0/18 | – | – | – |
+| T2 Múa Lân (16 + 3 Shorts) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | 0/19 | 0/19 | 0/19 | – | – | – |
 | Outro chung | – | 0/1 | 0/1 | 0/1 | – | – | – |
 | GNN-001 v5 (S11–S21) | – | 21/21 | 10/21 | 10/21 | – | – | – |
 
 ## Lỗi & cách xử lý
-- (trống)
+- 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết cho An duyệt + khung Cảnh 1–2 mỗi MV).
