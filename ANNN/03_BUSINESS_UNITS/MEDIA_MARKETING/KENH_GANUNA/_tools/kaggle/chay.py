@@ -10,6 +10,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers>=
 subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", "https://github.com/An-Nguyen81/annn-xuong", "/kaggle/temp/x"], check=True)
 subprocess.run(["git", "-C", "/kaggle/temp/x", "sparse-checkout", "set", "ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA"], check=True)
 import torch
+torch.set_grad_enabled(False)  # 17/12 lan 3: encode_prompt goi ngoai pipe() KHONG co no_grad -> giu ca do thi autograd tren GPU = OOM that su
 from PIL import Image
 from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
 from diffusers.utils import export_to_video
@@ -39,9 +40,11 @@ for s in cfg["shots"]:
     if s["id"] in da_co: print("DA CO", s["id"], flush=True)
 emb = {}
 for s in viec:
+  with torch.no_grad():
     pe, ne = pipe.encode_prompt(prompt=s["prompt"] + ", 3D Pixar style animated film, smooth expressive character animation, cinematic", negative_prompt=NEG,
                                 do_classifier_free_guidance=g > 1.0, device="cuda", dtype=dt)
-    emb[s["id"]] = (pe.cpu(), ne.cpu() if ne is not None else None)
+    emb[s["id"]] = (pe.detach().cpu(), ne.detach().cpu() if ne is not None else None)
+    del pe, ne; torch.cuda.empty_cache()
 accelerate.hooks.remove_hook_from_module(pipe.text_encoder, recurse=True)
 pipe.text_encoder.to("cpu"); gc.collect(); torch.cuda.empty_cache()
 print("VRAM sau khi bo text encoder", round(torch.cuda.memory_allocated() / 2**30, 2), "GB", flush=True)
