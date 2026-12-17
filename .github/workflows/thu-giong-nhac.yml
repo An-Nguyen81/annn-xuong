@@ -30,7 +30,7 @@ on:
         description: 'che_do=gui: file txt trong repo, moi dong "duong_dan.mp3|chu thich" (toi da 3 dong)'
         default: ''
 
-concurrency: { group: thu-giong-nhac, cancel-in-progress: false }
+concurrency: { group: "thu-giong-nhac-${{ inputs.che_do }}-${{ inputs.bai }}", cancel-in-progress: false }  # 17/12: moi bai 1 nhom -> 2 bai chay song song
 permissions: { contents: write }
 
 env:
