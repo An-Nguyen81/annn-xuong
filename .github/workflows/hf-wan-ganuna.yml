@@ -45,6 +45,8 @@ jobs:
               if not ok and 'quota' in str(locals().get('e', '')).lower(): print('HET QUOTA'); break
           PY
           ls -la ra
+          # 17/12: luot xanh ma 0 clip (het canh / het quota) la LOI -> bao do
+          ls ra/*.mp4 >/dev/null 2>&1 || { echo "::error::HF khong ra clip moi (het canh trong hf_viec.json hoac het quota)"; exit 1; }
       - name: Dua clip len kho release ganuna-clip
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }

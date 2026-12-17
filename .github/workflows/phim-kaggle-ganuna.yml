@@ -35,6 +35,8 @@ jobs:
           for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -E "MODEL|VRAM|RAM dung|DA CO|XONG|TONG|Error|error|File \"|^    [a-z_]+ = |^  [A-Za-z]" | tail -60; echo "--- 20 dong cuoi log ---"; jq -r '.[].data' "$f" | grep -v -i warn | tail -20; done || true
           # 17/12: kernel loi ma khong ra clip -> bao do (truoc day luon xanh du OOM)
           if echo "$s" | grep -qi error && ! ls ra/clip/*.mp4 >/dev/null 2>&1; then echo "::error::Kaggle kernel ERROR, khong co clip"; exit 1; fi
+          # 17/12: xanh ma 0 clip (moi canh "DA CO", TONG 0 s) cung la LOI -> bao do
+          ls ra/clip/*.mp4 >/dev/null 2>&1 || { echo "::error::Kaggle khong ra clip moi (het canh trong chay.py hoac loi)"; exit 1; }
       - name: Dua clip len kho release ganuna-clip
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }

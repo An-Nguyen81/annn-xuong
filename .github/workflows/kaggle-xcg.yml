@@ -25,6 +25,7 @@ jobs:
         run: |
           [ -n "$KAGGLE_KEY$KAGGLE_API_TOKEN" ] && [ -n "$KAGGLE_USERNAME" ] || { echo "::error::Chua co secret Kaggle"; exit 1; }
           [ -f "$TAP/build.sh" ] || { echo "::error::Khong thay $TAP/build.sh"; exit 1; }
+          python3 scripts/kiem_xcg.py "$TAP" || { echo "::error::story.js lech lines_vi.json – khong day len Kaggle"; exit 1; }
           ma=$(basename "$(dirname "$TAP")"); slug=$(echo "xcg-$ma" | tr 'A-Z' 'a-z')
           echo "ma=$ma" >> "$GITHUB_OUTPUT"; echo "slug=$slug" >> "$GITHUB_OUTPUT"
           pip install -q -U kaggle

@@ -84,7 +84,10 @@ elif [ "$(gio_tu_lan_cuoi 'Kaggle XCG')" -lt "${GIO_GIUA_2_LUOT_PHIM:-24}" ]; th
 else
   tap=""
   for d in $(ls -d $F/PRODUCTION/XCG-T* 2>/dev/null | sort); do
-    [ -f "$d/hoathinh/build.sh" ] && [ ! -f "$d/DONE" ] && { tap="$d/hoathinh"; break; }
+    [ -f "$d/hoathinh/build.sh" ] && [ ! -f "$d/DONE" ] || continue
+    # 17/12: bo qua tap co story.js lech lines_vi.json (T02/T03 chet o main.js 'reading who') – khong dot Kaggle
+    python3 scripts/kiem_xcg.py "$d/hoathinh" >/dev/null 2>&1 || { log "XCG: bỏ qua $(basename $d) – story.js lệch lines_vi.json (cần viết lại timeline)"; continue; }
+    tap="$d/hoathinh"; break
   done
   if [ -n "$tap" ]; then chay kaggle-xcg.yml -f tap="$tap"; else log "XCG: không còn tập có mã chờ dựng"; fi
 fi
@@ -93,6 +96,7 @@ fi
 # ===== LÀN GANUNA (cloud GPU miễn phí): Kaggle Wan 2.2 mỗi 6h, HF ZeroGPU mỗi 3h =====
 G=ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA
 if [ -f "$G/DUNG_KENH.md" ]; then log "GaNuNa dừng"
+elif [ -f "$G/_tools/TAM_DUNG_GPU_PHU.md" ]; then log "GaNuNa GPU phụ (Kaggle/HF) tạm dừng: hết cảnh – xem _tools/TAM_DUNG_GPU_PHU.md"
 else
   if dang_chay "Kaggle GPU"; then log "Kaggle đang chạy – chờ"
   elif [ "$(gio_tu_lan_cuoi 'Kaggle GPU')" -ge "${GIO_KAGGLE:-6}" ]; then chay phim-kaggle-ganuna.yml; fi
