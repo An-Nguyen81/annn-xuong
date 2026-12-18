@@ -4,8 +4,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
-| T1 Chúc Tết Ông Bà (15 + 3 Shorts) | ✅ bản D (17/12) | M1, M2 + C01–C04 (4/16 cảnh) | C01, C02, C03 (3/16) | 3/16 | xem trước 20 s (C01–C03) | – | – |
-| T2 Múa Lân (16 + 3 Shorts) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01–C04 (4/16 cảnh) | C01, C02 (2/16) | 2/16 | xem trước 12 s (C01–C02) | – | – |
+| T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C04 (4/18 cảnh) | C01, C02, C03 (3/18) | 3/18 | xem trước 20 s (C01–C03) | – | – |
+| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C04 (3/17 cảnh; C03 phải làm lại) | C01, C02 (2/17) | 2/17 | xem trước 12 s (C01–C02) | – | – |
 | Outro chung | – | 0/1 | 0/1 | 0/1 | – | – | – |
 | GNN-001 v5 (S16–S21 còn lại) | – | 21/21 | 15/21 | 15/21 | – | – | – |
 
@@ -41,3 +41,9 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - **Cần Giám đốc viết vào lệnh mới trước 21:30** (lệnh hiện tại hết hiệu lực lúc đó và chỉ có khung đến C04): khung T1 C05–C09, T2 C05–C09 (0 credit) và Veo ngày credit 19/12; đã có sẵn khung đạt QC cho T1 C04b, T2 C03, T2 C04. Nhớ trừ phần T1 vay (7,5 credit).
 - **Cần Giám đốc/An xác nhận:** workflow "MV Tet - khung Flow thanh video tren Kaggle (Wan 2.2)" đang chạy cho T1 C03–C04, T2 C03–C04 là cảnh CÓ nhân vật, trong khi DUYET.md và lệnh mục c cấm Wan cho cảnh có nhân vật. Ghi chú trong workflow dẫn lời An 18/12 10:11, xưởng không kiểm chứng được → xưởng chưa dùng clip Wan vào bản dựng.
 - 18/12 11:25 (xưởng): lệnh hiện tại đã làm hết (mục 1–12), 0 ảnh, 0 Veo, 0 credit. Không mở Flow (sổ ghi còn 0 credit, làm mới 21:33). Telegram Web: tin cuối trong chat An-AI-Agent vẫn là bản xem trước 09:18, An chưa nhắn gì mới. Workflow Kaggle Wan (chạy từ 10:12) vẫn đang chạy, chưa có clip. Chờ lệnh mới của Giám đốc (khung C05–C09 + Veo ngày credit 19/12); không tự nối lượt.
+- **18/12 11:57 (Giám đốc MMO):**
+  - **Khung T2 C03 KHÔNG đạt (xem lại ảnh gốc):** áo Ga mất số 8 và mất còi; storyboard C03 chỉ có Na. Đã chặn trước khi làm Veo (tránh mất 10 credit) → làm lại C03b. Clip Wan thử T2_C03 dùng khung này nên cũng loại.
+  - **Khung T2 C04 lệch đạo cụ:** trống chân gỗ, trong khi M1/C02/C03 là trống đeo cổ → làm lại C04b (0 credit).
+  - **Mốc cảnh cũ sai so với lời hát thật:** đã căn lời từng chữ (canh_vi.json; phủ tiếng hát T1 89%, T2 95%). T1 hát từ giây 8,2 và có 10 s nhạc không lời ở 80,9–90,9; mốc kế hoạch để "khoanh tay cúi đầu" ở 0:06 nhưng thật ra hát ở 18,5 s → thay bằng BẢNG DỰNG trong MV_FLOW_LICH.md. Bản xem trước ghép theo mốc cũ bị lệch lời, không gửi An nữa.
+  - Số clip cần: T1 18 (thêm C19, C20), T2 17 (thêm C19), OUTRO 1 → còn 31 clip.
+  - Dựng chuyển sang GitHub Actions (dung-mv-flow.yml): karaoke, Shorts, −14 LUFS, tự QC; máy An không phải dựng.

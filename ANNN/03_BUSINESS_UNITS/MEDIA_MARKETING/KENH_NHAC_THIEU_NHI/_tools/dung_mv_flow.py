@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DUNG MV TU CLIP GOOGLE FLOW (T1/T2...) – chay tren GitHub Actions, khong ton credit, khong nang may An. (18/12/2026)
 Khac dung-mv-3d.yml (nhan vat hinh khoi Blender – DA CAM): file nay chi ghep clip Veo da dat QC.
-- Moc canh: bang trong MV_FLOW_LICH.md, hut ve dau cau hat gan nhat (canh_vi.json) neu lech <= 1,5 s.
+- Moc canh: BANG DUNG (D01, D02...) trong MV_FLOW_LICH.md, dat theo loi hat that (canh_vi.json); 1 clip co the dung 2 doan khac nhau.
 - Nhac: dung ban An chon trong DUYET.md (khong co -> dung, khong dung thu).
 - Karaoke tieng Viet to tung chu; loudnorm -14 LUFS; 1920x1080 24fps.
 - Shorts 9:16: clip 16:9 dat giua nen mo cua chinh clip.
@@ -29,15 +29,15 @@ def do_dai(f):
     return float(chay('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout)
 
 
-def doc_canh(bai):
-    """Bang 'Canh -> cong cu': | C01 | 0:00–0:06 | noi dung | cong cu | ..."""
+def doc_bang(bai):
+    """BANG DUNG trong MV_FLOW_LICH.md: | D01 | t0 | t1 | clip | tu_giay | ... (moc lay tu canh_vi.json – loi hat that)"""
     ra = []
     for d in open(f'{bai}/MV_FLOW_LICH.md', encoding='utf-8'):
-        m = re.match(r'\|\s*(C\d\d)\s*\|\s*(\d+:\d\d)\s*[–-]\s*(\d+:\d\d)\s*\|', d)
+        m = re.match(r'\|\s*(D\d\d)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*(C\d\d|OUTRO)\s*\|\s*([\d.]+)\s*\|', d)
         if m:
-            ra.append([m[1], giay(m[2]), giay(m[3])])
-    if not ra:
-        sys.exit('LOI: khong doc duoc bang canh trong MV_FLOW_LICH.md')
+            ra.append([m[1], round(float(m[2]) * FPS) / FPS, round(float(m[3]) * FPS) / FPS, m[4], float(m[5])])
+    if not ra or ra[0][1] != 0 or any(a[2] != b[1] for a, b in zip(ra, ra[1:])) or any(x[2] <= x[1] for x in ra):
+        sys.exit('LOI: BANG DUNG trong MV_FLOW_LICH.md thieu hoac moc khong lien tuc')
     return ra
 
 
@@ -49,22 +49,6 @@ def nhac_duyet(bai):
     if not m or not os.path.exists(f'{bai}/{m[1]}'):
         sys.exit('LOI: DUYET.md khong ghi ban nhac hop le')
     return f'{bai}/{m[1]}'
-
-
-def hut_ve_cau(canh, dong, tong):
-    """Doi moc doi canh ve dau cau hat gan nhat; giu moi canh 3–8 s de khong can keo dai clip Veo 8 s."""
-    if dong:
-        t0s = [l['t0'] for l in dong]
-        moc = [0.0]
-        for c in canh[1:]:
-            g = min(t0s, key=lambda t: abs(t - c[1]))
-            t = g if abs(g - c[1]) <= 1.5 else c[1]
-            moc.append(t if 3 <= t - moc[-1] <= 8 else c[1])
-        for i, c in enumerate(canh):
-            c[1] = round(moc[i] * FPS) / FPS
-    for i, c in enumerate(canh):
-        c[2] = canh[i + 1][1] if i + 1 < len(canh) else tong
-    return canh
 
 
 def ass(dong, het, ra, w, h, co):
@@ -89,18 +73,20 @@ def ass(dong, het, ra, w, h, co):
     open(ra, 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
 
-def doan(src, dai, ra, toi_da=1.35):
+def doan(src, dai, ra, tu=0.0, toi_da=1.35):
     """1 clip -> doan dung dai giay. Clip ngan hon thi lam cham toi da 1,35x; khong du thi bao loi (khong dong bang hinh)."""
     if src.lower().endswith(('.jpg', '.png')):  # canh khong nhan vat, lia may toi da 4 s
         n = round(dai * FPS)
         vf = f"scale=3840:-2,zoompan=z='1+0.10*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}"
         chay('ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', vf, '-frames:v', str(n), '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', ra)
         return
-    d = do_dai(src); k = max(1.0, dai / (d - .05))
+    if tu + 1 > do_dai(src):
+        sys.exit(f'LOI: {os.path.basename(src)} ngan hon diem bat dau {tu}s')
+    d = do_dai(src) - tu; k = max(1.0, dai / (d - .05))
     if k > toi_da:
         sys.exit(f'LOI: {os.path.basename(src)} dai {d:.1f}s khong phu duoc canh {dai:.1f}s')
     vf = f'setpts={k:.5f}*PTS,scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}'
-    chay('ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', vf, '-frames:v', str(round(dai * FPS)), '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', ra)
+    chay('ffmpeg', '-y', '-v', 'error', '-ss', f'{tu}', '-i', src, '-vf', vf, '-frames:v', str(round(dai * FPS)), '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', ra)
 
 
 def noi(ds, ra):
@@ -125,31 +111,33 @@ def main():
     nhac = nhac_duyet(bai); tong = do_dai(nhac)
     cj = f'{bai}/canh_vi.json'
     dong = json.load(open(cj, encoding='utf-8'))['lines'] if os.path.exists(cj) else []
-    canh = hut_ve_cau(doc_canh(bai), dong, tong)
+    canh = doc_bang(bai)
+    if canh[-1][2] > tong + .05:
+        sys.exit('LOI: BANG DUNG dai hon ban nhac')
 
     def tim(c):
-        ten = [f'{ma}_{c}.mp4', f'{ma}_{c}.jpg', f'{ma}_{c}.png'] + ([f'OUTRO_{c}.mp4', 'OUTRO.mp4'] if c == canh[-1][0] else [])
+        ten = ['OUTRO.mp4'] if c == 'OUTRO' else [f'{ma}_{c}.mp4', f'{ma}_{c}.jpg', f'{ma}_{c}.png']
         return next((f'{cd}/{x}' for x in ten if os.path.exists(f'{cd}/{x}')), None)
-    co = {c[0]: tim(c[0]) for c in canh}
-    for i, c in enumerate(canh[:-1]):  # canh anh tinh (khong nhan vat) toi da 4 s – phan du nhuong canh sau
-        if co[c[0]] and co[c[0]].endswith(('.jpg', '.png')) and c[2] - c[1] > 4:
-            c[2] = canh[i + 1][1] = c[1] + 4
+    co = {c[3]: tim(c[3]) for c in canh}
     thieu = [c for c, f in co.items() if not f]
+    for c in canh:
+        if co[c[3]] and not co[c[3]].endswith('.mp4') and c[2] - c[1] > 4.05:
+            sys.exit(f'LOI: {c[0]} dung anh tinh qua 4 s')
     print('NHAC', nhac, f'{tong:.1f}s | co {len(co) - len(thieu)}/{len(co)} canh | thieu:', ' '.join(thieu) or 'khong')
     if che_do == 'day_du' and thieu:
         sys.exit('LOI: chua du clip, khong dung ban day du')
     dung = []
     for c in canh:  # xem truoc: tu C01 toi canh lien tiep cuoi cung da co
-        if not co[c[0]]:
+        if not co[c[3]]:
             break
         dung.append(c)
     if not dung:
         sys.exit('LOI: chua co clip C01')
     ds = []
-    for c, a, b in dung:
-        f = f'{tam}/{c}.mp4'; doan(co[c], b - a, f, 1.6 if c == canh[-1][0] else 1.35); ds.append(f); print(f'  {c} {a:6.2f}-{b:6.2f} {os.path.basename(co[c])}')
+    for c, a, b, k, tu in dung:
+        f = f'{tam}/{c}.mp4'; doan(co[k], b - a, f, tu); ds.append(f); print(f'  {c} {a:6.2f}-{b:6.2f} {os.path.basename(co[k])} tu {tu}s')
     het = dung[-1][2]; noi(ds, f'{tam}/hinh.mp4')
-    ten = f'{ma}_MV_VI' if che_do == 'day_du' else f'{ma}_xem_truoc_{len(dung)}canh'
+    ten = f'{ma}_MV_VI' if che_do == 'day_du' else f'{ma}_xem_truoc'
     vf = []
     if dong:
         ass(dong, het, f'{tam}/k.ass', W, H, 84); vf = ['-vf', f'ass={tam}/k.ass']
@@ -184,7 +172,7 @@ def main():
         chay('ffmpeg', '-y', '-v', 'error', '-ss', f'{dau}', '-t', f'{d}', '-i', f'{tam}/hinh.mp4', '-i', nhac, '-filter_complex', fc + '[o]', '-map', '[o]', '-map', '1:a',
              '-af', tieng(dau, d), '-t', f'{d:.3f}', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', s)
         qc.append(kiem(s, d))
-    json.dump({'ma': ma, 'che_do': che_do, 'co': [c[0] for c in dung], 'thieu': thieu, 'qc': qc}, open(f'{ra}/{ma}_QC_DUNG.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'ma': ma, 'che_do': che_do, 'co': [c[0] for c in dung], 'tong_doan': len(canh), 'clip_thieu': thieu, 'qc': qc}, open(f'{ra}/{ma}_QC_DUNG.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for q in qc:
         print('QC', 'DAT' if q['dat'] else 'KHONG DAT', json.dumps(q, ensure_ascii=False))
     sys.exit(0 if all(q['dat'] for q in qc) else 2)

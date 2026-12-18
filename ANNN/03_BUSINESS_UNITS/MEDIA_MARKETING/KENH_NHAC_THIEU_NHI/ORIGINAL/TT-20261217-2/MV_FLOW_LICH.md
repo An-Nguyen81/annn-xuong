@@ -33,9 +33,40 @@ Veo thêm cuối prompt: `bouncy dance motion on the beat, mouth moving as if si
 | C18 | 1:57–2:05 | Na nháy mắt "Bye bye! Ga Nu Na!" + logo | **OUTRO chung** | clip OUTRO dùng chung |
 Tổng Veo T2: **16 clip**.
 
-## Không tốn credit (dung-mv-3d.yml)
+## BẢNG DỰNG (máy đọc – mốc theo lời hát THẬT của bản A, canh_vi.json 18/12; thay cột "Thời gian" ở bảng trên)
+Đo được: hát hết ở 113,3 s → MV kết ở 120,0 s; 80,3–82,7 s nhạc im hẳn (nghỉ trước "Cao!") → hình Na bật nhảy phải nằm đúng đoạn này.
+| Đoạn | t0 | t1 | Clip | Từ giây | Câu hát |
+|---|---|---|---|---|---|
+| D01 | 0.0 | 6.7 | C01 | 0 | Tùng tùng cheng ×2 · Lân ra rồi! |
+| D02 | 6.7 | 12.2 | C02 | 0 | Tùng tùng cheng · Lân con nhảy múa |
+| D03 | 12.2 | 20.7 | C03 | 0 | Tùng tùng cheng · Bé múa cùng lân! |
+| D04 | 20.7 | 24.9 | C05 | 0 | Lân lắc cái đầu · Lắc lắc |
+| D05 | 24.9 | 30.4 | C06 | 0 | Bé lắc cái đầu · Lắc lắc |
+| D06 | 30.4 | 38.1 | C04 | 0 | Tùng tùng cheng · Lân con nhảy múa |
+| D07 | 38.1 | 45.7 | C07 | 0 | Tùng tùng cheng · Bé múa cùng lân! |
+| D08 | 45.7 | 50.2 | C08 | 0 | Lân nháy con mắt · Nháy nháy |
+| D09 | 50.2 | 56.3 | C09 | 0 | Lân vẫy cái đuôi · Vẫy vẫy |
+| D10 | 56.3 | 63.8 | C10 | 0 | Tùng tùng cheng · Lân con nhảy múa |
+| D11 | 63.8 | 69.8 | C11 | 0 | Tùng tùng cheng · Bé múa cùng lân! |
+| D12 | 69.8 | 73.3 | C14 | 0 | (nhạc) đèn lồng – ảnh, tối đa 4 s |
+| D13 | 73.3 | 76.4 | C12 | 0 | Lân ngồi xuống thấp · Thấp, thấp, thấp |
+| D14 | 76.4 | 84.4 | C13 | 0 | Rồi nhảy lên cao! Cao! |
+| D15 | 84.4 | 89.4 | C15 | 0 | Cao! Cao! – Ga đội thử lân |
+| D16 | 89.4 | 97.2 | C16 | 0 | Tùng tùng cheng · Lân con nhảy múa |
+| D17 | 97.2 | 103.9 | C19 | 0 | Tùng tùng cheng · Bé múa cùng lân! |
+| D18 | 103.9 | 111.4 | C17 | 0 | Tùng tùng cheng! · Chúc mừng năm mới! |
+| D19 | 111.4 | 120.0 | OUTRO | 0 | Bye bye! Ga Nu Na! |
+
+### 1 cảnh thêm
+| Cảnh | Nội dung | Công cụ | Prompt cảnh |
+|---|---|---|---|
+| C19 | Na nhảy giơ hai tay, Ga giơ cao hai dùi trống xoay một vòng | **Veo** | Na dances with both arms up while Ga raises both drumsticks and spins around once, laughing |
+Na ngồi thấp ở C12 phải xảy ra trong 3 giây đầu; C13 bật nhảy ở giây 4–6. Tổng Veo T2: **17 clip** + OUTRO.
+**Trống:** từ C04 trở đi dùng TRỐNG NHỎ ĐEO CỔ như C02/M1 (khung C04 cũ dùng trống chân gỗ → lệch đạo cụ).
+
+## Không tốn credit (dung-mv-flow.yml – KHÔNG dùng dung-mv-3d.yml, file đó vẽ nhân vật hình khối đã cấm)
 - Karaoke tiếng Việt BẮT BUỘC (lời bản A chưa rõ), dựng theo phách, đèn lồng, logo, loudnorm: FFmpeg. 720p → 1080p: Real-ESRGAN.
-- **Shorts 9:16 từ C01 + C06 + C13 (16:9) đặt giữa nền mờ** – 0 Veo thêm. Chủ đề "Bé lắc đầu như lân".
+- **Shorts 9:16: 1 mạch liên tục ≤ 45 s từ điệp khúc 1 (D02–D08, có đoạn lắc đầu), đặt giữa nền mờ** – 0 Veo thêm. Chủ đề "Bé lắc đầu như lân".
 - Thumbnail: khung C01/C03 (Na đội lân há miệng) + "TÙNG TÙNG CHENG!".
 
 ## Thứ tự làm

@@ -1,5 +1,7 @@
 # CÔNG THỨC GA NU NA v2 – học từ 10 kênh thiếu nhi lớn nhất YouTube (08/12/2026)
 
+> ⚠️ **LỖI THỜI MỘT PHẦN (Giám đốc MMO 18/12/2026).** KHÔNG dùng: linh vật Ga Na/BoBo/Mây/Bíp (B1), tiếng Anh là kênh chính, tiêu đề tiếng Anh (B6), khuôn gán cho linh vật cũ (B2). Thay bằng: ca sĩ bé Na & Ga 3D (NHAN_VAT.md), tiếng Việt là chính, LUAT_KIEM_TIEN.md, TET_2027.md. Phần còn dùng được: cấu trúc lặp, hỏi–đáp, câu ngắn, nâng tông (A, B3).
+
 Mục đích: mọi bài nhạc, MV, Shorts, tổng hợp của kênh "Ga Nu Na - Kids Songs" đều theo đúng công thức này. Các tác vụ (am-nhac, dung-mv, phan-phoi) BẮT BUỘC đọc file này trước.
 
 ## A. HỌC ĐƯỢC GÌ TỪ TỪNG KÊNH (rút gọn, có nguồn)

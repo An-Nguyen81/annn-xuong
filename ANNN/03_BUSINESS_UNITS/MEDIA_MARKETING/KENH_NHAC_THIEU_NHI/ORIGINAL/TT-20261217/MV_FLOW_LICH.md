@@ -36,10 +36,43 @@ Lưới M1+M2 gửi Telegram "khung mau T1" (để An xem, KHÔNG chờ). Ảnh 
 | C18 | 1:58–2:10 | Na nháy mắt "Bye bye! Ga Nu Na!" + logo | **OUTRO chung** | dùng clip OUTRO (1 Veo cho mọi MV); logo/chữ = FFmpeg |
 Tổng Veo T1: **16 clip** (C01–C13, C15–C17). OUTRO tính riêng (5 credit T1 + 5 credit T2).
 
-## Không tốn credit (GitHub Actions: dung-mv-3d.yml)
+## BẢNG DỰNG (máy đọc – mốc theo lời hát THẬT của bản D, canh_vi.json 18/12; thay cột "Thời gian" ở bảng trên)
+Đo được: 0–8,2 s và 80,9–90,9 s là nhạc không lời; hát hết ở 111,5 s, sau đó ~18 s nhạc trống → MV kết ở 116,0 s (không kéo hình vô nghĩa). "Từ giây" = bắt đầu lấy từ giây nào của clip 8 s.
+| Đoạn | t0 | t1 | Clip | Từ giây | Câu hát |
+|---|---|---|---|---|---|
+| D01 | 0.0 | 8.2 | C01 | 0 | (nhạc dạo) Na chạy ra sân |
+| D02 | 8.2 | 16.5 | C19 | 0 | Chúc Tết! ×2 · Xuân về rồi! A! |
+| D03 | 16.5 | 20.6 | C02 | 0 | Chúc Tết ×2 · Khoanh tay, cúi đầu |
+| D04 | 20.6 | 26.7 | C03 | 0 | Ông bà mạnh khoẻ · Sống lâu ×2 |
+| D05 | 26.7 | 30.9 | C04 | 0 | Na ơi, đi đâu? · Đi chúc Tết ông! |
+| D06 | 30.9 | 34.9 | C05 | 0 | Ga ơi, đi đâu? · Đi chúc Tết bà! |
+| D07 | 34.9 | 39.1 | C06 | 0 | Chúc Tết ×2 · Khoanh tay, cúi đầu |
+| D08 | 39.1 | 45.2 | C07 | 0 | Ông bà mạnh khoẻ · Sống lâu ×2 |
+| D09 | 45.2 | 49.3 | C08 | 0 | Bao lì xì đỏ · Hai tay nhận nè |
+| D10 | 49.3 | 53.4 | C09 | 0 | Cháu cảm ơn ạ · Cảm ơn ông bà! |
+| D11 | 53.4 | 57.5 | C10 | 0 | Chúc Tết ×2 · Khoanh tay, cúi đầu |
+| D12 | 57.5 | 63.7 | C11 | 0 | Ông bà mạnh khoẻ · Sống lâu ×2 |
+| D13 | 63.7 | 68.3 | C12 | 0 | Tùng tùng ×2 · Trống Xuân vui ghê |
+| D14 | 68.3 | 76.0 | C13 | 0 | Một, hai, ba nào · Cùng chúc thật to! |
+| D15 | 76.0 | 80.9 | C10 | 3.1 | Chúc Tết! Chúc Tết! |
+| D16 | 80.9 | 84.9 | C14 | 0 | (nhạc) cành đào – ảnh, tối đa 4 s |
+| D17 | 84.9 | 90.9 | C20 | 0 | (nhạc) Na + Ga nhảy vòng tròn |
+| D18 | 90.9 | 94.5 | C15 | 0 | Khoanh tay, cúi đầu |
+| D19 | 94.5 | 100.6 | C16 | 0 | Ông bà mạnh khoẻ · Sống lâu ×2 |
+| D20 | 100.6 | 105.8 | C17 | 0 | Chúc Tết ×2 · Năm mới vui nha! |
+| D21 | 105.8 | 116.0 | OUTRO | 0 | Bye bye! Ga Nu Na! |
+
+### 2 cảnh thêm (vì lời thật khác mốc kế hoạch)
+| Cảnh | Nội dung | Công cụ | Prompt cảnh |
+|---|---|---|---|
+| C19 | Na + Ga nắm tay nhún nhảy giữa sân, cuối clip giơ hai tay hô "A!" | **Veo** | Na and Ga hold hands and bounce happily in the yard, then both throw their arms up cheering |
+| C20 | Na + Ga nắm tay đi vòng tròn nhảy múa, hoa đào rơi | **Veo** | Na and Ga hold hands dancing slowly in a small circle, pink petals falling |
+Động tác chính phải xảy ra trong **4 giây đầu** clip ở C02, C04, C05, C06, C08, C09, C10, C15 (đoạn dựng chỉ ~4 s). Tổng Veo T1: **18 clip** + OUTRO.
+
+## Không tốn credit (GitHub Actions: dung-mv-flow.yml – KHÔNG dùng dung-mv-3d.yml, file đó vẽ nhân vật hình khối đã cấm)
 - Ghép theo phách bản nhạc D, chữ karaoke tiếng Việt to, hoa đào rơi, logo, chuyển cảnh, loudnorm −14 LUFS: FFmpeg.
 - Nâng 720p → 1080p: Real-ESRGAN.
-- **Shorts 9:16: KHÔNG làm Veo dọc** – lấy C02 + C08 + C15 (16:9) đặt giữa nền mờ 9:16 bằng FFmpeg (An 17/12: không tốn thêm credit). Tiết kiệm 3 clip so với storyboard.
+- **Shorts 9:16: KHÔNG làm Veo dọc** – lấy 1 mạch liên tục ≤ 45 s từ điệp khúc 1 (D02–D09, không cắt rời để nhạc liền), clip 16:9 đặt giữa nền mờ 9:16 bằng FFmpeg (An 17/12: không tốn thêm credit). Tiết kiệm 3 clip so với storyboard.
 - Thumbnail: khung C08/C09 (Na cầm bao lì xì hai tay) + chữ "CHÚC TẾT!" ≤ 3 chữ.
 
 ## Thứ tự làm (mỗi ngày theo hạn mức trong _he-thong/lenh-xuong.md)
