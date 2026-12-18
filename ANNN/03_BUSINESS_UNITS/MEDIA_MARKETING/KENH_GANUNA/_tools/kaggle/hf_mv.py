@@ -5,7 +5,7 @@ from PIL import Image
 from gradio_client import Client, handle_file
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, chon, sh
 SP = "zerogpu-aoti/wan2-2-fp8da-aoti-faster"
-DUOI = ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, static camera, festive Vietnamese Tet"
+DUOI = ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, static camera, all characters stay inside the frame for the whole shot, festive Vietnamese Tet"
 if sh("gh", "release", "view", "mv-wan", ok=True)[0]:
     sh("gh", "release", "create", "mv-wan", "--prerelease", "-t", "Clip MV Tet lam bang Wan 2.2 (0 credit Flow)", "-n", "Khung Flow -> Wan 2.2 (Kaggle / HF ZeroGPU)")
 _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}

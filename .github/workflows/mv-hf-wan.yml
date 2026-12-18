@@ -1,7 +1,9 @@
 name: MV Tet - khung thanh video tren HF ZeroGPU (Wan 2.2 A14B, mien phi)
 # 18/12/2026: Kaggle T4 xep hang > 9 gio -> them duong 0 credit thu 2. 3 canh/lan, het quota thi dung. Ket qua: release mv-wan (chung voi Kaggle).
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      gui_them: { description: 'ten clip cu trong mv-wan can gui kem, vd T1_C03_wan', default: '' }
   schedule:
     - cron: '41 2,14 * * *'
 permissions: { contents: write }
@@ -15,3 +17,17 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
       - run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/hf_mv.py
+      - name: Gui clip moi qua Telegram (script, khong goi Claude)
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          THEM: ${{ inputs.gui_them }}
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] || exit 0
+          mkdir -p ra; for n in $THEM; do gh release download mv-wan -p "$n.mp4" -D ra --clobber || true; done
+          for f in ra/*.mp4; do
+            [ -f "$f" ] || continue
+            curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=MV Tet - ban thu Wan 2.2, 0 credit: $(basename $f .mp4). Chua dua vao ban dung, cho An cho phep." "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "gui %{http_code}
+" || true
+          done

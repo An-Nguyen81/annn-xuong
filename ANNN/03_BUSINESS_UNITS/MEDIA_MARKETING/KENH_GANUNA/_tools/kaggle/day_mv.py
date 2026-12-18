@@ -13,11 +13,12 @@ def chon(canh, khung_moi, clip_veo, da_wan):
     """-> [{id,url,prompt}] : khung moi (nhanh clip-mv/khung) uu tien hon khung cu."""
     ra = []
     for ma, pr in canh["canh"].items():
-        if f"{ma}_wan" in da_wan or (ma in clip_veo and ma not in canh["so_sanh"]): continue
+        i = f"{ma}_wan{canh.get('lan', {}).get(ma, '')}"
+        if i in da_wan or (ma in clip_veo and ma not in canh["so_sanh"]): continue
         if ma in khung_moi: url = f"https://raw.githubusercontent.com/{R}/clip-mv/khung/{khung_moi[ma]}"
         elif ma in canh["khung_cu"]: url = f"https://github.com/{R}/releases/download/mv-khung/{canh['khung_cu'][ma]}"
         else: continue
-        ra.append({"id": f"{ma}_wan", "url": url, "prompt": pr})
+        ra.append({"id": i, "url": url, "prompt": pr})
     return ra[:canh["toi_da_moi_lan"]]
 def quyet(tt, viec, st, gio_cho, bam):
     """-> 'cho' | 'day' | 'het' | 'bo' (cung 1 bo canh hong 2 lan thi bo, khong day lap)."""
@@ -67,7 +68,7 @@ def main():
     ra("moi", " ".join(moi)); ra("tin", tin)
 if __name__ == "__main__":
     if "--tu-kiem" in sys.argv:
-        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan"})
+        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))})
         assert [x["id"] for x in v] == ["T1_C03_wan", "T2_C05_wan"], v
         assert quyet({}, v, "DANG", 9, "a") == "cho" and quyet({}, v, "DANG", 25, "a") == "day" and quyet({"bam": "a", "lan": 2}, v, "XONG", 1, "a") == "bo" and quyet({}, [], "XONG", 1, "a") == "het"
         print("OK")

@@ -1,11 +1,19 @@
 {
- "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo).",
+ "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu.",
+ "lan": {
+  "T1_C04": 2
+ },
  "toi_da_moi_lan": 8,
- "so_sanh": ["T1_C03"],
- "khung_cu": {"T1_C03": "T1_C03.jpg", "T1_C04": "T1_C04b.jpg"},
+ "so_sanh": [
+  "T1_C03"
+ ],
+ "khung_cu": {
+  "T1_C03": "T1_C03.jpg",
+  "T1_C04": "T1_C04b.jpg"
+ },
  "canh": {
   "T1_C03": "close-up of the grandpa sitting on a bamboo chair on the porch, he smiles warmly and nods slowly, gentle breathing, peach blossoms sway in the background",
-  "T1_C04": "the boy in blue ao dai turns to the girl in red ao dai asking something, the girl points happily to the side and skips in place, joyful",
+  "T1_C04": "the boy in blue ao dai opens his mouth asking the girl something, the little girl in red ao dai points to the side with a big smile and bounces on the spot, both stay standing in place, nobody walks away",
   "T1_C05": "the boy in blue ao dai points toward the porch and puffs out his chest proudly, smiling",
   "T1_C06": "the little girl in red ao dai keeps her arms folded across her chest and bows politely, the grandpa gently pats her head and smiles",
   "T1_C07": "the boy in blue ao dai keeps his arms folded across his chest and bows politely, the grandma laughs warmly",
