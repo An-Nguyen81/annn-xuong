@@ -25,6 +25,26 @@ def giay(iso):
     return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
 
 yt = api()
+# CHE DO CHI TIET (18/12/2026): CHI_TIET="id1,id2" hoac "top8" -> mo ta day du (thuong co loi bai hat), tag, like, kenh -> 02_VIRAL/chi_tiet/<id>.json.
+# 1 don vi quota/50 video (san day du = 1.400), khong gui Telegram. De Giam doc MMO viet bai hoc tu du lieu that.
+ct = os.environ.get('CHI_TIET', '').strip()
+if ct:
+    if re.fullmatch(r'top\d+', ct):
+        moi = sorted(f for f in os.listdir(OUT) if re.fullmatch(r'\d{4}-\d\d-\d\d\.json', f))[-1]
+        L = [x['id'] for x in json.load(open(f'{OUT}/{moi}', encoding='utf-8'))][:min(50, int(ct[3:]))]
+    else: L = [x.strip() for x in ct.split(',') if x.strip()][:50]
+    os.makedirs(f'{OUT}/chi_tiet', exist_ok=True)
+    vs = yt.videos().list(part='snippet,statistics,contentDetails,status', id=','.join(L)).execute().get('items', [])
+    kenh = {c['id']: c for c in yt.channels().list(part='snippet,statistics', id=','.join({v['snippet']['channelId'] for v in vs})).execute().get('items', [])} if vs else {}
+    for v in vs:
+        s, st, k = v['snippet'], v['statistics'], kenh.get(v['snippet']['channelId'], {})
+        json.dump(dict(id=v['id'], lay_ngay=NGAY, tieu_de=s['title'], mo_ta=s.get('description', ''), tags=s.get('tags', []), dang=s['publishedAt'], giay=giay(v['contentDetails']['duration']),
+                       view=int(st.get('viewCount', 0)), like=int(st.get('likeCount', 0)), madeForKids=v.get('status', {}).get('madeForKids'), kenh=s['channelTitle'],
+                       kenh_sub=int(k.get('statistics', {}).get('subscriberCount', 0) or 0), kenh_so_video=int(k.get('statistics', {}).get('videoCount', 0) or 0),
+                       kenh_tong_view=int(k.get('statistics', {}).get('viewCount', 0) or 0), kenh_tao=k.get('snippet', {}).get('publishedAt', '')),
+                  open(f"{OUT}/chi_tiet/{v['id']}.json", 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('CHI TIET', v['id'], s['title'][:60], '| mo ta', len(s.get('description', '')), 'ky tu')
+    raise SystemExit(0 if vs else 'LOI: khong lay duoc video nao')
 sau = (dt.datetime.utcnow() - dt.timedelta(days=SO_NGAY)).strftime('%Y-%m-%dT00:00:00Z')
 ids = {}
 for mang, ds in TU_KHOA.items():

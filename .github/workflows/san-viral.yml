@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       so_ngay: { description: 'Video dang trong bao nhieu ngay gan day', default: '90' }
+      chi_tiet: { description: 'id1,id2 hoac top10: chi lay mo ta/tag/kenh (1 don vi quota, khong Telegram)', default: '' }
 permissions: { contents: write }
 concurrency: { group: san-viral }
 jobs:
@@ -19,6 +20,7 @@ jobs:
       - run: pip install -q google-api-python-client google-auth
       - env:
           SO_NGAY: ${{ inputs.so_ngay || '90' }}
+          CHI_TIET: ${{ inputs.chi_tiet }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

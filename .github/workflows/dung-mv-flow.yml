@@ -1,0 +1,67 @@
+name: Dung MV tu clip Flow (karaoke, Shorts, QC – 0 credit)
+run-name: "MV Flow: ${{ inputs.ma }} ${{ inputs.che_do }}"
+# 18/12/2026 – thay phan dung cua dung-mv-3d.yml (file do ve nhan vat hinh khoi Blender – DA CAM).
+# canh_loi  : can loi tung chu cho ban nhac trong DUYET.md -> canh_vi.json + phu-de-vi.srt (chay 1 lan/bai, lai khi doi nhac)
+# xem_truoc : ghep C01 -> canh lien tiep cuoi cung da co clip; day_du: du 18 canh, bat buoc karaoke + QC dat
+# Clip lay tu Release "mv-clip" (PC) va "flow-may-ao" (may ao): ten file T1_C01.mp4, T2_C03.mp4, T1_C14.jpg, OUTRO.mp4
+on:
+  workflow_dispatch:
+    inputs:
+      bai: { description: 'TT-20261217 | TT-20261217-2', required: true }
+      ma: { description: 'T1 | T2', required: true }
+      che_do: { description: 'canh_loi | xem_truoc | day_du', default: 'xem_truoc' }
+      gui_tg: { description: '1 = gui Telegram khi QC dat', default: '0' }
+concurrency: { group: "mv-flow-${{ inputs.ma }}", cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  GH_TOKEN: ${{ github.token }}
+  MA: ${{ inputs.ma }}
+  CHE_DO: ${{ inputs.che_do }}
+  BAI: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/${{ inputs.bai }}
+  T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+jobs:
+  mv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: Can loi theo ban nhac An duyet
+        if: inputs.che_do == 'canh_loi'
+        run: |
+          [ -f "$BAI/DUYET.md" ] || { echo "::error::chua co DUYET.md"; exit 1; }
+          a=$(grep -oP 'Bản nhạc chọn:\s*\K(v2/)?audio/\S+?\.mp3' "$BAI/DUYET.md" | head -1); [ -f "$BAI/$a" ] || { echo "::error::khong thay nhac $a"; exit 1; }
+          sj="$BAI/song_vi.json"; case "$a" in v2/*) sj="$BAI/v2/song_vi.json";; esac
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs stable-ts librosa unidecode soundfile
+          python $T/canh_loi_v2.py "$BAI/$a" "$sj" "$BAI" vi | tee /tmp/canh.log
+          grep '^KQ' /tmp/canh.log >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "Can loi (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add "$BAI/canh_vi.json" "$BAI/env_vi.json" "$BAI/phu-de-vi.srt"; git commit -qm "Can loi karaoke $MA" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+      - name: Dung + QC
+        if: inputs.che_do != 'canh_loi'
+        run: |
+          mkdir -p clip ra
+          for t in flow-may-ao mv-clip; do gh release download "$t" -R "$GITHUB_REPOSITORY" -p "${MA}_C*" -p "OUTRO*" -D clip --clobber 2>&1 || echo "release $t: khong co clip $MA"; done
+          ls -la clip
+          python3 $T/dung_mv_flow.py "$BAI" "$MA" clip ra "$CHE_DO"
+      - name: Kho + Telegram
+        if: inputs.che_do != 'canh_loi'
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GUI: ${{ inputs.gui_tg }}
+        run: |
+          gh release view mv-dung -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create mv-dung -R "$GITHUB_REPOSITORY" --prerelease -t "Ban dung MV Tet (tu clip Flow)" -n "Ban xem truoc / day du. Chua dang."
+          gh release upload mv-dung ra/*.mp4 ra/*.json -R "$GITHUB_REPOSITORY" --clobber
+          [ "$GUI" = 1 ] || exit 0
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          n=$(jq '.co|length' ra/${MA}_QC_DUNG.json)
+          for f in ra/*.mp4; do
+            g=$f; [ $(stat -c%s $f) -lt 49000000 ] || { g=ra/nho.mp4; ffmpeg -y -v error -i $f -vf scale=-2:720 -c:v libx264 -crf 25 -maxrate 2400k -bufsize 4800k -c:a copy $g; }
+            curl -sS --retry 3 -F "chat_id=$CHAT" -F "video=@$g" -F supports_streaming=true -F "caption=MV $MA – $CHE_DO $n/18 cảnh ($(basename $f))" "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "tg %{http_code}\n"
+          done

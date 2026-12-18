@@ -1,8 +1,10 @@
 name: MMO trend (Gemini + Google Search)
 # Thay tac vu mmo-trend cua dau-nao.yml (Gemini CLI treo 150 phut, 3/3 lan that bai). Script goi thang API, toi da 25 phut, luon bao Telegram.
 on:
-  schedule:
-    - cron: '13 23 * * 0,2,4'   # T2,T4,T6 06:13 gio VN
+  # TAT CRON 18/12/2026 (Giam doc MMO): 2/2 luot theo lich khong ra bao cao (16/12 xanh rong, 18/12 Gemini 429 het quota),
+  # da thay bang san-viral.yml (YouTube Data API, so lieu that, T2 + T5). Van chay tay duoc.
+  # schedule:
+  #   - cron: '13 23 * * 0,2,4'   # T2,T4,T6 06:13 gio VN
   workflow_dispatch:
 concurrency: { group: mmo-trend, cancel-in-progress: false }
 permissions: { contents: write }
