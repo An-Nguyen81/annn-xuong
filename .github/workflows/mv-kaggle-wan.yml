@@ -1,0 +1,38 @@
+name: MV Tet - khung Flow thanh video tren Kaggle (Wan 2.2, khong ton credit Flow)
+# An 18/12/2026 10:11: "Tim moi cach de hoan thanh Video ma khong can den credit". Dau vao: anh khung (release mv-khung) + viec_mv.json.
+on:
+  workflow_dispatch:
+    inputs:
+      gpu: { default: 'NvidiaTeslaT4' }
+permissions: { contents: write }
+concurrency: { group: kaggle-ganuna }
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle
+    steps:
+      - uses: actions/checkout@v4
+      - name: Day kernel len Kaggle
+        run: |
+          pip install -q -U kaggle
+          mkdir -p kk && cp $K/chay_mv.py kk/chay.py
+          cat > kk/kernel-metadata.json <<J
+          {"id":"$KAGGLE_USERNAME/ganuna-mv-wan","title":"ganuna-mv-wan","code_file":"chay.py","language":"python","kernel_type":"script",
+           "is_private":true,"enable_gpu":true,"enable_internet":true,"machine_shape":"${{ inputs.gpu }}","dataset_sources":[],"competition_sources":[],"kernel_sources":[]}
+          J
+          kaggle kernels push -p kk
+      - name: Cho xong + lay clip
+        run: |
+          u=$KAGGLE_USERNAME/ganuna-mv-wan
+          for i in $(seq 1 330); do sleep 60; s=$(kaggle kernels status $u 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
+          mkdir -p ra && kaggle kernels output $u -p ra || true
+          for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -E "MODEL|XONG|TONG|Error|error|OOM" | tail -30; done || true
+          n=$(ls ra/clip/*.mp4 2>/dev/null | wc -l); echo "SO CLIP $n"; [ "$n" -gt 0 ] || { echo "::error::Kaggle 0 clip"; exit 1; }
+          gh release view mv-wan >/dev/null 2>&1 || gh release create mv-wan --prerelease -t "Clip MV Tet lam bang Wan 2.2 (Kaggle, 0 credit Flow)" -n "Khung Flow -> Wan 2.2 TI2V-5B tren Kaggle T4"
+          gh release upload mv-wan ra/clip/*.mp4 --clobber
