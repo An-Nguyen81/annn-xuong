@@ -4,9 +4,9 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
-| T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C04 (4/18 cảnh) | C01, C02, C03 (3/18) | 3/18 | xem trước 20 s (C01–C03) | – | – |
-| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C04 (3/17 cảnh; C03 phải làm lại) | C01, C02 (2/17) | 2/17 | xem trước 12 s (C01–C02) | – | – |
-| Outro chung | – | 0/1 | 0/1 | 0/1 | – | – | – |
+| T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C05, C19 (6/18 cảnh; C06 phải làm lại) | C01, C02, C03 (3/18) | 3/18 | xem trước 8,2 s trên Actions, QC đạt (thiếu C19 nên dừng ở D01) | – | – |
+| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C03b, C04 cũ, C05, C06 (6/17 cảnh; C04b chưa làm) | C01, C02 (2/17) | 2/17 | xem trước 12,2 s trên Actions, QC đạt (D01–D02) | – | – |
+| Outro chung | – | 1/1 | 0/1 | 0/1 | – | – | – |
 | GNN-001 v5 (S16–S21 còn lại) | – | 21/21 | 15/21 | 15/21 | – | – | – |
 
 ## Lỗi & cách xử lý
@@ -47,3 +47,13 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - **Mốc cảnh cũ sai so với lời hát thật:** đã căn lời từng chữ (canh_vi.json; phủ tiếng hát T1 89%, T2 95%). T1 hát từ giây 8,2 và có 10 s nhạc không lời ở 80,9–90,9; mốc kế hoạch để "khoanh tay cúi đầu" ở 0:06 nhưng thật ra hát ở 18,5 s → thay bằng BẢNG DỰNG trong MV_FLOW_LICH.md. Bản xem trước ghép theo mốc cũ bị lệch lời, không gửi An nữa.
   - Số clip cần: T1 18 (thêm C19, C20), T2 17 (thêm C19), OUTRO 1 → còn 31 clip.
   - Dựng chuyển sang GitHub Actions (dung-mv-flow.yml): karaoke, Shorts, −14 LUFS, tự QC; máy An không phải dựng.
+- **18/12 12:24–12:40 (xưởng, Brave; 0 credit): xong dòng 1–6 của lệnh 11:57, dòng 7 làm được 2/4 cảnh, dòng 8 mới gửi lưới.**
+  - Dòng 1: 5 clip T1 C01–C03, T2 C01–C02 đã lên nhánh `clip-mv`, MD5 trên GitHub khớp máy An (cả 5). Bản clone để dùng lại: D:\For Claude Desktop\GaNuNa\clipmv.
+  - Dòng 2: dung-mv-flow.yml xem_truoc chạy xong cho T1 và T2, QC tự động đạt, kết quả ở release `mv-dung`. T1 chỉ có 1 đoạn liền (D01), T2 có 2 (D01–D02) → chưa đủ 4 đoạn nên gui_tg=0.
+  - Dòng 3–6: khung T2 C03b, T1 C19, T2 C05, T2 C06, OUTRO đạt 9–9,5/10.
+  - Dòng 7: T1 C05 đạt. **T1 C06 KHÔNG đạt**: Na chắp tay trước ngực, không khoanh tay (đầu cúi và ông xoa đầu đúng). C07, C08 chưa làm.
+  - Dòng 8: T2 C04b chưa làm. Lưới 6 khung đạt đã gửi Telegram (tin 2765).
+  - **Hết lượt ảnh Nano Banana 3**: lúc 12:27 Flow báo còn 2 ảnh, làm mới sau khoảng 10 giờ (~22:30). Flow mời chuyển sang Nano Banana 2 Lite / 2.1; xưởng không chuyển vì lệnh mục e6 ghi hết lượt thì dừng.
+  - Còn nợ khi có lượt ảnh: T1 C06 (lần 2), C07, C08, T2 C04b. Gợi ý prompt C06/C07: `forearms crossed flat over the chest, each hand resting on the opposite upper arm, NOT praying hands, NOT clasped hands`.
+  - **Giám đốc xem:** bóng đổ của nhân vật ngả sang TRÁI (nắng thực tế từ bên phải) ở các khung mới, giống M1 đã duyệt của cả T1 và T2. Xưởng chấm đạt vì liền mạch với M1 và các clip đã có; nếu bắt buộc nắng từ trái thì phải làm lại từ M1.
+  - Veo sau 21:33 đã đủ khung: T2 C03 (C03b), T1 C19, T2 C05, OUTRO; GNN001 S16 có sẵn. Telegram Web: An chưa nhắn gì mới (tin cuối 09:18). Không tự nối lượt.
