@@ -36,3 +36,17 @@ jobs:
           n=$(ls ra/clip/*.mp4 2>/dev/null | wc -l); echo "SO CLIP $n"; [ "$n" -gt 0 ] || { echo "::error::Kaggle 0 clip"; exit 1; }
           gh release view mv-wan >/dev/null 2>&1 || gh release create mv-wan --prerelease -t "Clip MV Tet lam bang Wan 2.2 (Kaggle, 0 credit Flow)" -n "Khung Flow -> Wan 2.2 TI2V-5B tren Kaggle T4"
           gh release upload mv-wan ra/clip/*.mp4 --clobber
+      - name: Bao Telegram (script, khong goi Claude)
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] || exit 0
+          if ls ra/clip/*.mp4 >/dev/null 2>&1; then
+            for f in ra/clip/*.mp4; do
+              curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=Canh MV Tet lam bang Wan 2.2 tren Kaggle - 0 credit Flow: $(basename $f .mp4). An so voi canh Veo." "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
+            done
+          else
+            curl -s -d "chat_id=$CHAT" --data-urlencode "text=Kaggle Wan MV: lan chay ${{ github.run_id }} khong ra clip (${{ job.status }}). Giam doc MMO se soat log." "https://api.telegram.org/bot$TOKEN/sendMessage" >/dev/null || true
+          fi
