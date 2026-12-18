@@ -1,49 +1,48 @@
-cap_nhat: 2026-12-18 11:57 VN | hieu_luc_den: 2026-12-18 21:41 VN
+cap_nhat: 2026-12-18 20:20 VN | hieu_luc_den: 2026-12-19 13:41 VN
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
-Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b (không chép, không đổi). Flow hiện còn 0 credit, làm mới 21:33.
-**Chiều nay chỉ làm việc 0 credit (dòng 1–8).** Veo (dòng 9–12) làm sau 21:33; lượt Giám đốc 19:41 sẽ viết lại lệnh trước giờ đó. Nếu 21:33 chưa có lệnh mới thì làm theo dòng 9–12.
+Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, làm mới 21:33 (ngày credit 19/12). Lượt ảnh Nano Banana làm mới khoảng 22:30.
+**Mới:** khung đạt QC đẩy lên GitHub sẽ tự thành clip Wan 2.2 miễn phí (~1 phút/clip). Vì vậy dòng 1 làm TRƯỚC TIÊN.
 
-## a. Hạn mức credit (cộng dồn từ 18/12 − tổng cột credit flow-credit.csv)
-| Hạng mục | Phân bổ hết ngày credit 18/12 | Đã dùng | Còn đến 21:33 | Còn từ 21:33 (ngày credit 19/12, cộng dồn 100) |
+## a. Hạn mức credit (phân bổ cộng dồn từ 18/12 trừ cột credit flow-credit.csv)
+| Hạng mục | Cộng dồn 2 ngày (100) | Đã dùng | Còn từ 21:33 | Dùng theo lệnh này |
 |---|---|---|---|---|
-| T1 | 22,5 | 30 | 0 (vay 7,5) | 15 |
-| T2 | 22,5 | 20 | 2,5 | 25 |
-| GNN001 | 5 | 0 | 5 (chưa đủ 1 clip) | 10 |
-| OUTRO | lấy từ T1 + T2 | 0 | 0 | 10 = 5 của T1 + 5 của T2 (đã nằm trong 2 dòng trên) |
-Ngày credit 19/12: T1 1 clip (10) + T2 2 clip (20) + OUTRO 1 (10 = T1 5 + T2 5) + GNN001 1 (10) = đủ 50, đúng phần, không vay.
+| T1 | 45 | 30 | 15 | 10 (C19) + 5 (nửa OUTRO) |
+| T2 | 45 | 20 | 25 | 20 (C03, C05) + 5 (nửa OUTRO) |
+| GNN001 | 10 | 0 | 10 | 10 (S16) |
+| OUTRO | 5 của T1 + 5 của T2 | 0 | đã nằm trong T1, T2 | 10 |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
-1. T1+T2 | đẩy 5 clip đã đạt QC lên kho dựng: T1_C01, T1_C02, T1_C03, T2_C01, T2_C02 (.mp4) | dung | cách đẩy: mục e1 | 0 credit
-2. T1+T2 | chạy dung-mv-flow.yml che_do=xem_truoc cho T1, T2 | dung | mục e2 | sau dòng 1; KHÔNG tự ghép trên máy An nữa
-3. T2 | C03b khung: CHỈ Na đội lân nhún nhảy giữa sân, không có Ga | anh | MV_FLOW_LICH T2, tham chiếu M1 | làm lại, xem mục d
-4. T1 | C19 khung (Na + Ga nắm tay nhún nhảy) | anh | MV_FLOW_LICH T1 "2 cảnh thêm", tham chiếu M1 | QC ≥ 9/10
-5. T2 | C05, C06 khung | anh | MV_FLOW_LICH T2, tham chiếu M1 | QC ≥ 9/10
-6. OUTRO | khung Na (váy trắng hoa tím) cận mặt, nháy mắt, vẫy tay | anh | MV_FLOW_LICH T2 mục OUTRO | QC ≥ 9/10
-7. T1 | C05, C06, C07, C08 khung | anh | MV_FLOW_LICH T1, tham chiếu M1 + M2 | QC ≥ 9/10, đúng 2 nhân vật/cảnh
-8. T2 | C04b khung (trống đeo cổ), rồi gửi Telegram 1 lưới "khung T1/T2 ngày 18/12 (2)" | anh | mục d | hết lượt ảnh Nano Banana thì để sang mai
-9. T2 | C03 | veo | khung C03b | sau 21:33, khung ≥ 9/10
-10. T1 | C19 | veo | khung C19 | sau 21:33; cần trước C04 vì đoạn D02 đang trống
-11. T2 | C05, và OUTRO | veo | khung C05, khung OUTRO | sau 21:33
-12. GNN001 | S16 | veo | khung S16 có sẵn + TAP/GNN-001_V5_LAM_LAI.md | sau 21:33
+1. T1+T2 | đẩy khung đã đạt lên nhánh `clip-mv`, thư mục `khung/`: T1_C05, T1_C19, T2_C03 (từ C03b), T2_C05, T2_C06, OUTRO (.jpg) | tai | MV_T*/khung | 0 credit, không cần trình duyệt, cách làm ở e1
+2. T2 | C03 | veo | khung C03b | sau 21:33
+3. T1 | C19 | veo | khung C19 | sau 21:33
+4. OUTRO | OUTRO | veo | khung OUTRO | sau 21:33
+5. T2 | C05 | veo | khung C05 | sau 21:33
+6. GNN001 | S16 | veo | khung S16 + TAP/GNN-001_V5_LAM_LAI.md | sau 21:33
+7. T1+T2 | tải 4 clip dòng 2–5, QC, đẩy lên `clip-mv`, chạy dung-mv-flow.yml che_do=xem_truoc cho T1 và T2 | dung | e2 | đủ ≥ 4 đoạn liền thì gui_tg=1
+8. T1 | C06 (lần 2), C07, C08 khung | anh | mục d + MV_FLOW_LICH T1, tham chiếu M1 + M2 | sau 22:30, QC ≥ 9/10
+9. T2 | C04 (C04b), C07, C08 khung | anh | mục d + MV_FLOW_LICH T2, tham chiếu M1 | QC ≥ 9/10
+10. T1 | C09, C10, C11 khung | anh | MV_FLOW_LICH T1 | QC ≥ 9/10
+11. T2 | C09, C10, C11 khung | anh | MV_FLOW_LICH T2 | QC ≥ 9/10
+12. T1+T2 | T1 C14 (cành đào), T2 C14 (đèn lồng) ảnh 16:9 | anh | đẩy `T1_C14.jpg`, `T2_C14.jpg` ở thư mục GỐC nhánh `clip-mv` | hết lượt ảnh thì để sang mai
+Khung nào đạt ở dòng 8–11 thì đẩy ngay vào `clip-mv/khung/` như dòng 1.
 
 ## c. CẤM làm
-- MV/bài chưa có DUYET.md; nhạc V2 và T3.
-- T1 C14 (cành đào), T2 C14 (đèn lồng): chỉ cần 1 ảnh, không Veo. Chữ, logo, karaoke, Shorts dọc, nâng 1080p: do GitHub Actions làm.
-- **dung-mv-3d.yml**: file đó vẽ nhân vật hình khối, không được chạy.
-- Clip Wan/Kaggle cho cảnh có nhân vật: DUYET.md đang cấm. Chờ An trả lời (viec/cho-an-duyet.md); chưa có trả lời thì không đưa vào bản dựng.
+- MV/bài chưa có DUYET.md; nhạc V2 và T3. Đổi nhạc chỉ khi An sửa DUYET.md.
+- Đưa clip Wan (release `mv-wan`) vào bản dựng: DUYET.md còn cấm, chờ An trả lời. Làm clip thử thì được.
+- **dung-mv-3d.yml** (vẽ nhân vật hình khối). Veo cho T1 C14, T2 C14, Shorts dọc.
+- Veo cho T1 C04: đã có clip Wan 8,5/10, để dành credit tới khi An trả lời.
 - GNN-002, phim hài, cảnh thử nghiệm Veo. Không xoá webhook Telegram, không mua credit, không đăng video.
-- Chưa có hạng mục nào An nhắn "dừng" (theo sổ xưởng 11:25).
+- Chưa có hạng mục nào An nhắn "dừng" (theo sổ xưởng 13:24).
 
 ## d. Làm lại (tối đa 2 lần/cảnh, ghi lan_lam=2)
-- **T2 C03**: áo Ga mất số 8, mất còi; cảnh này storyboard chỉ có Na. Prompt: KHOÁ T2 (bỏ phần mô tả Ga) + `only Na in the frame, full body, paper lion head on, both arms up, mid-bounce, brick yard, no other person`.
-- **T2 C04** (khung, chưa tốn credit): trống chân gỗ lệch với C02. Thêm: `Ga wears the SAME small red hand drum hanging from a red cord around his neck, NO drum stand; bold black number 8 clearly visible on his yellow tank top`. Làm lại vẫn lỗi thì dùng khung C04 cũ.
+- **T1 C06:** Na phải khoanh tay. Thêm: `forearms crossed flat over the chest, each hand resting on the opposite upper arm, head bowed, NOT praying hands, NOT clasped hands`. Dùng cả cho C07, C10, C15.
+- **T2 C04:** trống chân gỗ lệch với C02. Thêm: `Ga wears the SAME small red hand drum hanging from a red cord around his neck, NO drum stand; bold black number 8 clearly visible on his yellow tank top`.
 
 ## e. Ghi chú cho xưởng
-1. **Đẩy clip:** tên đúng mẫu `T1_C01.mp4`, `T2_C03.mp4`, `OUTRO.mp4`, ảnh tĩnh `T1_C14.jpg`. Phiên cloud không được tạo release (lỗi 403) → dùng nhánh git `clip-mv`: `git clone --depth 1 --branch clip-mv https://github.com/An-Nguyen81/annn-xuong clipmv`, chép clip vào thư mục gốc, commit, push nhánh `clip-mv`. Không đẩy clip vào nhánh main. Clip T2 C02 kiểm MD5 sau khi đẩy.
-2. **Dựng:** `gh api -X POST repos/An-Nguyen81/annn-xuong/actions/workflows/dung-mv-flow.yml/dispatches -f ref=main -f 'inputs[bai]=TT-20261217' -f 'inputs[ma]=T1' -f 'inputs[che_do]=xem_truoc' -f 'inputs[gui_tg]=0'` (T2: bai=TT-20261217-2, ma=T2). Kết quả ở release `mv-dung`. gui_tg=1 tối đa 1 lần/ngày/MV, và chỉ khi MV có ≥ 4 đoạn liền.
-3. **QC khung, soát từng mục trước khi cho 9/10:** số 8 + còi trên áo Ga (T2) · khăn + áo dài đúng màu (T1) · trống đeo cổ · số người đúng storyboard · 5 ngón tay · không chữ · nắng từ TRÁI. Thiếu 1 mục → không đạt.
-4. **Động tác chính trong 4 giây đầu** ở T1 C04, C05, C06, C08, C09, C10, C15 và T2 C05, C12 (đoạn dựng chỉ 3–4 s). Thêm vào prompt Veo: `the main gesture happens immediately in the first 3 seconds`.
-5. Khoanh tay chào (T1 C06, C07, C10, C15): khung C02 trông giống khoanh tay đứng chơi. Thêm: `arms folded politely across the chest AND head and upper body bowing forward about 30 degrees, respectful Vietnamese greeting`.
-6. Ảnh Nano Banana khoảng 20/ngày: làm đúng thứ tự trên, hết lượt thì dừng.
-7. Mỗi ảnh/clip 1 dòng flow-credit.csv (ngày credit: trước 21:33 ghi 2026-12-18, sau 21:33 ghi 2026-12-19). Nhớ đổi mô hình sang Veo 3.1 - Lite 720p. Tải từng clip, chờ 10 s mới tải clip kế tiếp.
-8. GNN001 khi dựng: S01 chỉ dùng ~2 s đầu (giữa clip mờ chuyển cảnh). File lạc `Boy_beating_drum…mp4` = T2 C02, để nguyên.
+1. **Đẩy khung/clip:** bản clone D:\For Claude Desktop\GaNuNa\clipmv → `git pull`, chép khung vào `khung\` với tên đúng mã cảnh, KHÔNG có chữ b (C03b → `T2_C03.jpg`), chép clip vào thư mục gốc (`T1_C19.mp4`), commit, push nhánh `clip-mv`. Không đẩy vào main. Xong thì chạy luôn: `gh api -X POST repos/An-Nguyen81/annn-xuong/actions/workflows/mv-hf-wan.yml/dispatches -f ref=main` (3 cảnh/lượt, kết quả tự gửi Telegram; không ngồi chờ).
+2. **Dựng:** `gh api -X POST repos/An-Nguyen81/annn-xuong/actions/workflows/dung-mv-flow.yml/dispatches -f ref=main -f 'inputs[bai]=TT-20261217' -f 'inputs[ma]=T1' -f 'inputs[che_do]=xem_truoc' -f 'inputs[gui_tg]=0'` (T2: bai=TT-20261217-2, ma=T2). gui_tg=1 tối đa 1 lần/ngày/MV.
+3. **QC khung, thiếu 1 mục là không đạt:** số 8 + còi trên áo Ga (T2) · khăn + áo dài đúng màu (T1) · trống đeo cổ · số người đúng storyboard · 5 ngón tay · không chữ.
+4. **Hướng nắng: theo M1 (bóng ngả sang trái).** Giám đốc đã xem 5 clip: liền mạch, chấp nhận, KHÔNG làm lại. Đã sửa dòng KHOÁ trong 2 file MV_FLOW_LICH.
+5. Động tác chính trong 4 giây đầu: thêm vào prompt Veo `the main gesture happens immediately in the first 3 seconds, all characters stay inside the frame`.
+6. Mỗi ảnh/clip 1 dòng flow-credit.csv (sau 21:33 ghi ngày 2026-12-19). Nhớ đổi mô hình sang Veo 3.1 - Lite 720p. Tải từng clip, chờ 10 s mới tải clip kế tiếp.
+7. Hết lượt Nano Banana 3 thì dừng, không đổi sang mô hình ảnh khác.
