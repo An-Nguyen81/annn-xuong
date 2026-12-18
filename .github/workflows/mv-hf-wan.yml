@@ -28,6 +28,5 @@ jobs:
           mkdir -p ra; for n in $THEM; do gh release download mv-wan -p "$n.mp4" -D ra --clobber || true; done
           for f in ra/*.mp4; do
             [ -f "$f" ] || continue
-            curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=MV Tet - ban thu Wan 2.2, 0 credit: $(basename $f .mp4). Chua dua vao ban dung, cho An cho phep." "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "gui %{http_code}
-" || true
+            curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=MV Tet - ban thu Wan 2.2, 0 credit: $(basename $f .mp4). Chua dua vao ban dung, cho An cho phep." "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "gui %{http_code} " || true
           done
