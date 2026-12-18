@@ -1,4 +1,4 @@
-cap_nhat: 2026-12-18 20:20 VN | hieu_luc_den: 2026-12-19 13:41 VN
+cap_nhat: 2026-12-18 19:55 VN | hieu_luc_den: 2026-12-19 13:41 VN
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, làm mới 21:33 (ngày credit 19/12). Lượt ảnh Nano Banana làm mới khoảng 22:30.
 **Mới:** khung đạt QC đẩy lên GitHub sẽ tự thành clip Wan 2.2 miễn phí (~1 phút/clip). Vì vậy dòng 1 làm TRƯỚC TIÊN.
