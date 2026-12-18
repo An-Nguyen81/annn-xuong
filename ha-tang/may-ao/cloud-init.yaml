@@ -1,0 +1,74 @@
+#cloud-config
+# MÁY ẢO XƯỞNG PHIM 24/7 – Oracle Cloud Always Free (Ampere A1, Ubuntu 24.04 ARM)
+# An 18/12/2026: PC ngủ thì máy ảo tự làm tiếp Google Flow. Dán nguyên file này vào ô "Cloud-init script" khi tạo máy.
+# Truy cập màn hình: chỉ qua đường hầm SSH (noVNC nghe 127.0.0.1:6080) – không mở cổng ra Internet.
+package_update: true
+packages: [xfce4, xfce4-goodies, dbus-x11, tigervnc-standalone-server, tigervnc-common, novnc, websockify,
+           ffmpeg, git, curl, jq, inotify-tools, python3-pip, fonts-noto-core, fonts-noto-color-emoji, unzip]
+write_files:
+  - path: /opt/annn/day-clip.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      # Theo dõi ~/Downloads: file mới (mp4/png/jpg/.tmp của Flow) -> đẩy lên GitHub Release "flow-may-ao" của repo annn-xuong.
+      # Token: /etc/annn/gh_token (fine-grained, chỉ repo An-Nguyen81/annn-xuong, quyền Contents: Read & write).
+      R=An-Nguyen81/annn-xuong; TAG=flow-may-ao; D=/home/ubuntu/Downloads; mkdir -p $D
+      api(){ curl -s -H "Authorization: Bearer $(cat /etc/annn/gh_token)" -H "Accept: application/vnd.github+json" "$@"; }
+      rid(){ id=$(api https://api.github.com/repos/$R/releases/tags/$TAG | jq -r .id); [ "$id" = null ] && id=$(api -X POST https://api.github.com/repos/$R/releases -d "{\"tag_name\":\"$TAG\",\"name\":\"Clip Flow tu may ao\",\"prerelease\":true}" | jq -r .id); echo $id; }
+      inotifywait -m -e close_write -e moved_to --format '%f' "$D" | while read f; do
+        case "$f" in *.crdownload|*.part) continue;; esac
+        p="$D/$f"; [ -s "$p" ] || continue; sleep 2
+        t=$(file -b --mime-type "$p"); ext="${f##*.}"; [ "$ext" = tmp ] && [ "$t" = video/mp4 ] && { mv "$p" "${p%.tmp}.mp4"; continue; }
+        case "$t" in video/mp4|image/png|image/jpeg) ;; *) continue;; esac
+        [ -s /etc/annn/gh_token ] || { echo "chua co token"; continue; }
+        n="$(date +%Y%m%d-%H%M%S)_$f"; id=$(rid)
+        api -X POST -H "Content-Type: $t" --data-binary @"$p" "https://uploads.github.com/repos/$R/releases/$id/assets?name=$n" | jq -r '.browser_download_url // .message' >> /var/log/annn-day-clip.log
+      done
+  - path: /etc/systemd/system/annn-day-clip.service
+    content: |
+      [Unit]
+      Description=Day clip Flow len GitHub Release
+      After=network-online.target
+      [Service]
+      User=ubuntu
+      ExecStart=/opt/annn/day-clip.sh
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/annn-vnc.service
+    content: |
+      [Unit]
+      Description=Man hinh ao XFCE (VNC :1, chi localhost)
+      After=network.target
+      [Service]
+      Type=forking
+      User=ubuntu
+      ExecStartPre=-/usr/bin/vncserver -kill :1
+      ExecStart=/usr/bin/vncserver :1 -geometry 1600x900 -localhost yes -xstartup /usr/bin/startxfce4
+      ExecStop=/usr/bin/vncserver -kill :1
+      Restart=on-failure
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/annn-novnc.service
+    content: |
+      [Unit]
+      Description=noVNC (127.0.0.1:6080, vao qua duong ham SSH)
+      After=annn-vnc.service
+      [Service]
+      User=ubuntu
+      ExecStart=/usr/bin/websockify --web /usr/share/novnc 127.0.0.1:6080 127.0.0.1:5901
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - snap install chromium
+  - mkdir -p /etc/annn && touch /etc/annn/gh_token && chown ubuntu /etc/annn/gh_token && chmod 600 /etc/annn/gh_token
+  - touch /var/log/annn-day-clip.log && chown ubuntu /var/log/annn-day-clip.log
+  - mkdir -p /home/ubuntu/.vnc /home/ubuntu/Downloads
+  - P=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 8); echo "$P" | vncpasswd -f > /home/ubuntu/.vnc/passwd; chmod 600 /home/ubuntu/.vnc/passwd; echo "$P" > /home/ubuntu/MAT_KHAU_VNC.txt
+  - chown -R ubuntu:ubuntu /home/ubuntu
+  - printf '[Desktop Entry]\nType=Application\nName=Chromium Flow\nExec=chromium --restore-last-session https://flow.google.com/project/f0ef8945-436e-4e07-be7d-dbeaa5d7c729\n' > /etc/xdg/autostart/chromium-flow.desktop
+  - systemctl daemon-reload
+  - systemctl enable --now annn-vnc annn-novnc annn-day-clip
+  # Chặn Oracle thu hồi máy rảnh (Always Free thu hồi nếu CPU < 20% liên tục 7 ngày): việc nhẹ định kỳ
+  - (crontab -l 2>/dev/null; echo '*/30 * * * * timeout 240 sh -c "yes > /dev/null & yes > /dev/null; wait"') | crontab -

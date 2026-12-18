@@ -1,0 +1,1 @@
+# Nhịp tim xưởng phim – mỗi lượt PC/máy ảo ghi 1 dòng mới nhất (dòng cuối là mới nhất). Máy ảo chỉ thay ca khi PC im > 75 phút.
