@@ -4,7 +4,7 @@
  "frames": 81,
  "fps": 16,
  "gioi_han_giay": 25000,
- "_ghi_chu": "An 18/12 10:11: hoan thanh video khong ton credit Flow -> khung Nano Banana co san -> Wan 2.2 TI2V-5B tren Kaggle T4. Thu 4 canh, so chat luong voi Veo.",
+ "_ghi_chu": "Chi con cau hinh (w/h/frames/fps) + 2 canh cho kernel ban 1 dang xep hang tu 18/12 10:13. Ban sau: day_mv.py nhung danh sach canh vao kernel (nguon canh_mv.json).",
  "shots": [
   {
    "id": "T1_C03_wan",
@@ -13,18 +13,8 @@
   },
   {
    "id": "T1_C04_wan",
-   "url": "https://github.com/An-Nguyen81/annn-xuong/releases/download/mv-khung/T1_C04.jpg",
+   "url": "https://github.com/An-Nguyen81/annn-xuong/releases/download/mv-khung/T1_C04b.jpg",
    "prompt": "the boy Ga in blue ao dai turns to the girl Na in red ao dai and asks something, Na points happily toward the porch and skips in place, joyful"
-  },
-  {
-   "id": "T2_C03_wan",
-   "url": "https://github.com/An-Nguyen81/annn-xuong/releases/download/mv-khung/T2_C03.jpg",
-   "prompt": "the little girl Na wearing the red paper lion dance head bounces up and down happily in the middle of the yard, the lion head's eyes blink, festive"
-  },
-  {
-   "id": "T2_C04_wan",
-   "url": "https://github.com/An-Nguyen81/annn-xuong/releases/download/mv-khung/T2_C04.jpg",
-   "prompt": "wide shot, the girl Na dances with the lion head in front, the boy Ga beats a small red drum behind her with a funny serious face"
   }
  ]
 }

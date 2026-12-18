@@ -16,6 +16,8 @@ from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
 from diffusers.utils import export_to_video
 K = "/kaggle/temp/x/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA"
 cfg = json.load(open(f"{K}/_tools/kaggle/viec_mv.json", encoding="utf-8"))  # MV Tet: khung Flow -> Wan, khong ton credit Flow
+VIEC = None  # day_mv.py thay dong nay bang danh sach canh san sang
+if VIEC: cfg["shots"] = VIEC
 dt = torch.float16  # T4/P100 khong co bf16
 pipe, buoc, g = None, 30, 5.0
 for mid, b, gg in [("FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers", 4, 1.0), ("Wan-AI/Wan2.2-TI2V-5B-Diffusers", 30, 5.0)]:

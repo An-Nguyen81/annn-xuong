@@ -1,52 +1,40 @@
 name: MV Tet - khung Flow thanh video tren Kaggle (Wan 2.2, khong ton credit Flow)
-# An 18/12/2026 10:11: "Tim moi cach de hoan thanh Video ma khong can den credit". Dau vao: anh khung (release mv-khung) + viec_mv.json.
+# An 18/12/2026 10:11: "Tim moi cach de hoan thanh Video ma khong can den credit".
+# 18/12 19:50: doi tu ngoi cho 5h30 sang kieu ghe tham 3 gio/lan (~1 phut): lay clip xong -> release mv-wan -> day canh ke tiep. Logic: _tools/kaggle/day_mv.py
 on:
   workflow_dispatch:
     inputs:
       gpu: { default: 'NvidiaTeslaT4' }
+  schedule:
+    - cron: '23 1-23/3 * * *'
 permissions: { contents: write }
 concurrency: { group: kaggle-ganuna }
 jobs:
   kaggle:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 20
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GH_TOKEN: ${{ github.token }}
-      K: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle
+      GPU: ${{ inputs.gpu }}
     steps:
       - uses: actions/checkout@v4
-      - name: Day kernel len Kaggle
+      - id: w
         run: |
           pip install -q -U kaggle
-          mkdir -p kk && cp $K/chay_mv.py kk/chay.py
-          cat > kk/kernel-metadata.json <<J
-          {"id":"$KAGGLE_USERNAME/ganuna-mv-wan","title":"ganuna-mv-wan","code_file":"chay.py","language":"python","kernel_type":"script",
-           "is_private":true,"enable_gpu":true,"enable_internet":true,"machine_shape":"${{ inputs.gpu }}","dataset_sources":[],"competition_sources":[],"kernel_sources":[]}
-          J
-          kaggle kernels push -p kk
-      - name: Cho xong + lay clip
-        run: |
-          u=$KAGGLE_USERNAME/ganuna-mv-wan
-          for i in $(seq 1 330); do sleep 60; s=$(kaggle kernels status $u 2>&1); echo "$i $s"; echo "$s" | grep -qiE "complete|error|cancel" && break; done
-          mkdir -p ra && kaggle kernels output $u -p ra || true
-          for f in ra/*.log; do [ -f "$f" ] && jq -r '.[].data' "$f" | grep -E "MODEL|XONG|TONG|Error|error|OOM" | tail -30; done || true
-          n=$(ls ra/clip/*.mp4 2>/dev/null | wc -l); echo "SO CLIP $n"; [ "$n" -gt 0 ] || { echo "::error::Kaggle 0 clip"; exit 1; }
-          gh release view mv-wan >/dev/null 2>&1 || gh release create mv-wan --prerelease -t "Clip MV Tet lam bang Wan 2.2 (Kaggle, 0 credit Flow)" -n "Khung Flow -> Wan 2.2 TI2V-5B tren Kaggle T4"
-          gh release upload mv-wan ra/clip/*.mp4 --clobber
-      - name: Bao Telegram (script, khong goi Claude)
-        if: always()
+          python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/day_mv.py
+      - name: Bao Telegram khi co clip moi hoac da tu dung (script, khong goi Claude)
+        if: steps.w.outputs.moi != '' || steps.w.outputs.tin != ''
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MOI: ${{ steps.w.outputs.moi }}
+          TIN: ${{ steps.w.outputs.tin }}
         run: |
           TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] || exit 0
-          if ls ra/clip/*.mp4 >/dev/null 2>&1; then
-            for f in ra/clip/*.mp4; do
-              curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=Canh MV Tet lam bang Wan 2.2 tren Kaggle - 0 credit Flow: $(basename $f .mp4). An so voi canh Veo." "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
-            done
-          else
-            curl -s -d "chat_id=$CHAT" --data-urlencode "text=Kaggle Wan MV: lan chay ${{ github.run_id }} khong ra clip (${{ job.status }}). Giam doc MMO se soat log." "https://api.telegram.org/bot$TOKEN/sendMessage" >/dev/null || true
-          fi
+          for f in $(echo $MOI | tr ' ' '\n' | head -3); do
+            curl -s --max-time 300 -F "chat_id=$CHAT" -F "video=@$f" -F "caption=Canh MV Tet thu bang Wan 2.2 (Kaggle, 0 credit): $(basename $f .mp4). Chua dua vao ban dung." "https://api.telegram.org/bot$TOKEN/sendVideo" >/dev/null || true
+          done
+          [ -z "$TIN" ] || curl -s -d "chat_id=$CHAT" --data-urlencode "text=$TIN" "https://api.telegram.org/bot$TOKEN/sendMessage" >/dev/null || true
