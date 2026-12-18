@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""MV Tet -> Wan 2.2 A14B tren HF ZeroGPU (mien phi, token HF co san). Chon canh giong day_mv.py; het quota thi dung, hom sau chay tiep."""
+import io, json, os, shutil, subprocess, sys, time, urllib.request
+from PIL import Image
+from gradio_client import Client, handle_file
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, chon, sh
+SP = "zerogpu-aoti/wan2-2-fp8da-aoti-faster"
+DUOI = ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, static camera, festive Vietnamese Tet"
+if sh("gh", "release", "view", "mv-wan", ok=True)[0]:
+    sh("gh", "release", "create", "mv-wan", "--prerelease", "-t", "Clip MV Tet lam bang Wan 2.2 (0 credit Flow)", "-n", "Khung Flow -> Wan 2.2 (Kaggle / HF ZeroGPU)")
+_, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}
+sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
+khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
+veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x}
+viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)[:3]
+print("canh san sang:", [v["id"] for v in viec]); os.makedirs("ra", exist_ok=True); loi = ""
+c = None
+for s in viec:
+    try:
+        im = Image.open(io.BytesIO(urllib.request.urlopen(s["url"], timeout=60).read())).convert("RGB"); W, H = 832, 480
+        r = max(W / im.width, H / im.height); im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+        a, t = (im.width - W) // 2, (im.height - H) // 2; im.crop((a, t, a + W, t + H)).save("in.png")
+        c = c or Client(SP, token=os.environ["HF_TOKEN"]); ep = c.view_api(return_format="dict")["named_endpoints"]
+        name = "/generate_video" if "/generate_video" in ep else list(ep)[0]; kw = {}
+        for p in [x["parameter_name"] for x in ep[name]["parameters"]]:
+            if "image" in p and "end" not in p and "last" not in p: kw[p] = handle_file("in.png")
+            elif p in ("prompt", "input_prompt"): kw[p] = s["prompt"] + DUOI
+            elif "duration" in p: kw[p] = 5
+        t0 = time.time(); res = c.predict(**kw, api_name=name); v = res[0] if isinstance(res, (list, tuple)) else res
+        v = v.get("video", v) if isinstance(v, dict) else v; f = f"ra/{s['id']}.mp4"; shutil.copy(v, f); print("XONG", s["id"], round(time.time() - t0), "s", flush=True)
+        sh("gh", "release", "upload", "mv-wan", f, "--clobber")
+    except Exception as e:
+        loi = repr(e)[:400]; print("LOI", s["id"], loi, flush=True)
+        if "quota" in loi.lower(): print("HET QUOTA - luot sau lam tiep"); break
+if viec and not os.listdir("ra") and "quota" not in loi.lower(): sys.exit("::error::HF khong ra clip (khong phai do het quota)")

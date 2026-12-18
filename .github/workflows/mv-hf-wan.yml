@@ -1,0 +1,17 @@
+name: MV Tet - khung thanh video tren HF ZeroGPU (Wan 2.2 A14B, mien phi)
+# 18/12/2026: Kaggle T4 xep hang > 9 gio -> them duong 0 credit thu 2. 3 canh/lan, het quota thi dung. Ket qua: release mv-wan (chung voi Kaggle).
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '41 2,14 * * *'
+permissions: { contents: write }
+concurrency: { group: mv-hf-wan }
+jobs:
+  hf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow
+      - run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/hf_mv.py
