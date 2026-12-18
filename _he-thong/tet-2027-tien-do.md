@@ -4,8 +4,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
-| T1 Chúc Tết Ông Bà (15 + 3 Shorts) | ✅ bản D (17/12) | M1, M2 + C01–C04 (4/16 cảnh) | C01, C02 xong + C03 chờ QC (3/16) | 2/16 | – | – | – |
-| T2 Múa Lân (16 + 3 Shorts) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01–C04 (4/16 cảnh) | C01, C02 (2/16) | 2/16 | – | – | – |
+| T1 Chúc Tết Ông Bà (15 + 3 Shorts) | ✅ bản D (17/12) | M1, M2 + C01–C04 (4/16 cảnh) | C01, C02, C03 (3/16) | 3/16 | xem trước 20 s (C01–C03) | – | – |
+| T2 Múa Lân (16 + 3 Shorts) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01–C04 (4/16 cảnh) | C01, C02 (2/16) | 2/16 | xem trước 12 s (C01–C02) | – | – |
 | Outro chung | – | 0/1 | 0/1 | 0/1 | – | – | – |
 | GNN-001 v5 (S16–S21 còn lại) | – | 21/21 | 15/21 | 15/21 | – | – | – |
 
@@ -31,3 +31,12 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - 18/12 09:10: 2 file lạc trong GNN001_V5, chưa xoá: Boy_and_girl_walking_toward_35930433.mp4 (trùng hệt S11) và Boy_beating_drum_girl_giggling_80c3937a.mp4 (Na/Ga mặc đồ phim, Na đội đầu lân, nền có đèn lồng + quất; không khớp cảnh nào của GNN-001, không có trong flow-credit.csv) → Giám đốc xem có dùng cho T2 không.
 - Máy An lúc 09:03: RAM trống ~600 MB/8 GB, CPU 100% → trang Flow tải rất chậm, chụp màn hình lỗi liên tục.
 - 18/12 09:24 (xưởng): vẫn kẹt như 09:10 – chỉ có "Browser 1" (03583c4a…) kết nối, máy An không có chrome.exe, chỉ có brave.exe (bật 08:51) → là Brave, KHÔNG mở. 0 ảnh, 0 Veo, 0 credit. Việc còn lại trong lệnh đều cần Flow (QC + tải T1 C03, tải T2 C02, tải GNN001 S02–S05); chưa hạng mục nào đủ clip để dựng. Chưa đọc được Telegram Web. Đã báo An lúc 09:25 (lượt sau trong ngày 18/12 không báo lại nếu vẫn lỗi này). Không tự nối lượt; chờ lịch mỗi giờ.
+- **18/12 10:24–10:35 (xưởng, Brave – An đã cho phép 09:20): hết kẹt trình duyệt, làm xong toàn bộ việc còn lại của lệnh. 0 credit** (Flow báo hết credit, làm mới 21:33).
+  - T1 C03: tải 720p, QC 9/10 (đúng ông nội, áo dài nâu, hiên nhà; ông cười, đưa tay mời thay vì chỉ gật đầu).
+  - T2 C02: file lạ `GNN001_V5/Boy_beating_drum_girl_giggling_80c3937a.mp4` chính là T2 C02 (khớp khung C02) → copy vào MV_T2/clip/T2_C02.mp4. File gốc để nguyên.
+  - GNN001 S02–S05: đã tải đủ (1280x720, 8 s), xem khung giữa clip thấy đúng cảnh và nhân vật → máy có đủ S01–S15. Còn S16–S21 (6 Veo).
+  - Bản xem trước ghép lại theo mốc giờ lịch + nhạc DUYET.md: XEM_TRUOC/T1_xem_truoc.mp4 (20 s), T2_xem_truoc.mp4 (12 s). CHƯA gửi Telegram vì hôm nay đã gửi bản cũ lúc 09:18 (tối đa 1 lần/ngày) → gửi bản mới nhất từ 19/12.
+  - Telegram Web đọc được: An không nhắn "dừng" hay chê khung sau lưới khung 17/12 22:44.
+  - Cách tải ổn định: lọc "Video" trong Flow, bấm nút tải, chờ 10 s rồi mới bấm clip kế tiếp → 5/5 file về đủ, không phải tải lại trang.
+- **Cần Giám đốc viết vào lệnh mới trước 21:30** (lệnh hiện tại hết hiệu lực lúc đó và chỉ có khung đến C04): khung T1 C05–C09, T2 C05–C09 (0 credit) và Veo ngày credit 19/12; đã có sẵn khung đạt QC cho T1 C04b, T2 C03, T2 C04. Nhớ trừ phần T1 vay (7,5 credit).
+- **Cần Giám đốc/An xác nhận:** workflow "MV Tet - khung Flow thanh video tren Kaggle (Wan 2.2)" đang chạy cho T1 C03–C04, T2 C03–C04 là cảnh CÓ nhân vật, trong khi DUYET.md và lệnh mục c cấm Wan cho cảnh có nhân vật. Ghi chú trong workflow dẫn lời An 18/12 10:11, xưởng không kiểm chứng được → xưởng chưa dùng clip Wan vào bản dựng.
