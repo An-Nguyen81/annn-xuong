@@ -5,8 +5,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
 | T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C05, C19 (6/18 cảnh; C06 phải làm lại) | C01, C02, C03 (3/18) | 3/18 | xem trước 8,2 s trên Actions, QC đạt (thiếu C19 nên dừng ở D01) | – | – |
-| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C03b, C04 cũ, C05, C06 (6/17 cảnh; C04b chưa làm) | C01, C02 (2/17) | 2/17 | xem trước 12,2 s trên Actions, QC đạt (D01–D02) | – | – |
-| Outro chung | – | 1/1 | 0/1 | 0/1 | – | – | – |
+| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C03b, C04 cũ, C05, C06 (6/17 cảnh; C04b chưa làm) | C01, C02, C03 (3/17) | 3/17 | xem trước 12,2 s trên Actions, QC đạt (D01–D02) | – | – |
+| Outro chung | – | 1/1 | 1/1 | 1/1 | – | – | – |
 | GNN-001 v5 (S16–S21 còn lại) | – | 21/21 | 15/21 | 15/21 | – | – | – |
 
 ## Lỗi & cách xử lý
@@ -89,3 +89,10 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - T1 xem trước D01–D06 (34,9 s) dựng xong, QC đạt, đã gửi Telegram. Cảnh kế cần: C06 (chưa có khung đạt).
   - GNN-001: 15 clip S01–S15 ở nhánh `clip-phim` (gnn001/). Bản nháp 81,5 s dựng bằng KENH_GANUNA/_tools/dung_gnn001v5.py (16:9 + 9:16, phụ đề, thoại edge-tts; chưa có nhạc nền). Có thêm clip S16–S21 thì chạy lại script là ra bản đầy đủ. Đã cắt bỏ: S01 sau 2,7 s (chuyển mờ), S14 sau 1,35 s (kem lơ lửng).
   - Khung S16–S21 chưa lên GitHub (script tìm trong GNN001_V5\khung không thấy) → cần tải từ Flow.
+- **19/12 09:30–09:50 (phiên trực tiếp với An, Brave):**
+  - Khung GNN-001 S16–S21: tải từ Flow (ảnh vẽ 14/12, 0 credit), xem lại đúng cảnh, lưu GNN001_V5/khung/ và đẩy lên `clip-phim` (gnn001/khung/, commit ebb097c). S19 là khung ĐẦU cảnh: Na đang đưa kem, Ga cúi xuống; động tác úp kem lên mặt phải nằm trong prompt Veo.
+  - Veo T2 C03 (từ C03b): QC 9/10, đúng mặt/đồ, nhảy liền mạch, chỉ có Na. Đẩy `clip-mv/T2_C03.mp4` = XONG.
+  - Veo OUTRO: QC 9/10, nháy mắt ~2 s đầu, vẫy tay đến ~6,5 s rồi hạ tay. Đẩy `clip-mv/OUTRO.mp4` = XONG (commit 8d09ce5).
+  - Credit: dùng 20 (T2 10 + OUTRO 10 = 5 T1 + 5 T2). Flow trước 50, sau 30 (đọc trên trang), làm mới 21:33.
+  - Lưu ý dựng: 2 clip dài 8,0 s, trong khi BẢNG DỰNG T2 để D03 8,5 s và D19 8,6 s → thiếu 0,5–0,6 s mỗi đoạn.
+  - Chưa làm trong lượt này: dựng xem trước T1/T2 (dòng 7), Veo S16, Telegram.
