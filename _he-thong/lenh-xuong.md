@@ -4,9 +4,9 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, 
 
 ## 0. ƯU TIÊN TUYỆT ĐỐI – An chốt 19/12 10:23: "Dồn T1" (phiên trực tiếp ghi; Giám đốc giữ mục này khi viết lệnh mới)
 - **100% credit Flow từ lượt làm mới 21:33 ngày 19/12 dành cho T1 tới khi T1 đủ clip.** T2, GNN-001: 0 credit trong thời gian đó. T1 đủ clip → quay về 45/45/10. Mục này thay bảng a và mọi dòng trái với nó.
-- **T1 còn thiếu 5 clip: C07, C11, C13, C16, C20** (Giám đốc cập nhật 2026-12-19 11:52; C15 vừa xong bằng Wan 8,5). Khung đủ ở `clip-mv/khung/`.
-- **Wan (0 credit), chạy từ 19:50 khi HF mở lại quota:** C07, C11, C16 (máy tự chạy 19:53, không cần bấm). Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
-- **Veo sau 21:33 tối 19/12 (tối đa 5 clip = 50 credit):** C13 → C20 → C16, rồi C07, C11 nếu Wan không đạt.
+- **T1 còn thiếu 4 clip: C07, C13, C16, C20** (cập nhật 2026-12-19 12:15; C11 vừa xong bằng PixVerse, 9/10, đã ở `clip-mv`). Khung đủ ở `clip-mv/khung/`.
+- **Wan (0 credit), chạy từ 19:50 khi HF mở lại quota:** C07, C16 (máy tự chạy 19:53, không cần bấm). Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
+- **Veo sau 21:33 tối 19/12 (tối đa 5 clip = 50 credit):** C13 → C20, rồi C16, C07 nếu Wan không đạt.
   - C16 lấy khung M2: ông bà bắt đầu vỗ tay ngay giây đầu. C20 lấy khung C19: hai bé nắm tay đi vòng tròn, cánh đào rơi.
 - Trước mỗi lượt Veo: xem `clip-mv` và `mv-wan`, có clip đạt rồi thì bỏ qua.
 - Đủ clip → dung-mv-flow.yml cho T1 bản trọn bài, QC, gửi An. Không đăng kênh khi An chưa duyệt. BẢNG DỰNG D15 đã sửa C10 từ giây 0. Máy TỰ dựng bản trọn bài khi `clip-mv` đủ clip (dòng 5 mục b).
