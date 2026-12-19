@@ -75,3 +75,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Theo sổ, 50 credit của ngày 19/12 chưa dùng và sẽ làm mới lúc 21:33 tối nay (chưa mở Flow để kiểm số dư).
   - Telegram Web không đọc được lượt này → chưa biết An có nhắn "dừng" hay không.
   - Đã báo An về lỗi máy không gắn (19/12); lượt sau cùng lỗi thì KHÔNG báo lại. Không tự nối lượt.
+- **19/12 08:47 (phiên trực tiếp với An):** An đã đẩy 6 khung đạt lên `clip-mv/khung/` (T1 C05, C19; T2 C03 từ C03b, C05, C06; OUTRO; .png) → dòng 1 của lệnh 18/12 19:55 XONG. mv-hf-wan chạy: ra T1_C05_wan (61 s), sau đó hết hạn mức HF ZeroGPU trong ngày (mở lại ~19:47; cron 21:41 tự làm tiếp T1 C19, T2 C03). Kaggle vẫn xếp hàng, quá 24 giờ sẽ tự đẩy lại với khung mới. Clip Wan chưa đưa vào bản dựng (chờ An trả lời). Dòng 2–12 vẫn chờ lượt xưởng chạy được trên PC. An xác nhận dùng Brave đang mở sẵn, tab Flow của xưởng còn đó.
