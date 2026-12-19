@@ -72,6 +72,22 @@ else
   esac
 fi
 
+# ===== MV TẾT TỪ CLIP (19/12): nhánh clip-mv đủ mọi clip trong BẢNG DỰNG → tự dựng bản trọn bài 1 lần, QC máy đạt mới gửi Telegram. Không đăng. =====
+CLIP_CO=$(gh api "repos/$R/contents?ref=clip-mv" --jq '.[].name' 2>/dev/null || true)
+DA_DUNG=$(gh api "repos/$R/releases/tags/mv-dung" --jq '.assets[].name' 2>/dev/null) || DA_DUNG=loi
+for x in T1:TT-20261217 T2:TT-20261217-2; do
+  ma=${x%%:*}; bai=${x#*:}; thieu=""; n=0
+  for c in $(sed -nE 's/^\| *D[0-9]{2} *\|[^|]*\|[^|]*\| *(C[0-9]{2}|OUTRO) *\|.*/\1/p' "$K/ORIGINAL/$bai/MV_FLOW_LICH.md" | sort -u); do
+    n=$((n+1)); t=${ma}_$c; [ "$c" = OUTRO ] && t=OUTRO
+    echo "$CLIP_CO" | grep -qE "^$t\.(mp4|jpg|png)$" || thieu="$thieu $c"
+  done
+  if [ "$n" = 0 ] || [ -z "$CLIP_CO" ] || [ "$DA_DUNG" = loi ]; then log "MV $ma: không đọc được bảng dựng/clip – bỏ qua"
+  elif [ -n "$thieu" ]; then log "MV $ma: còn thiếu$thieu"
+  elif echo "$DA_DUNG" | grep -qx "${ma}_MV_VI.mp4"; then log "MV $ma: đã có bản trọn bài (release mv-dung)"
+  elif dang_chay "MV Flow: $ma" || [ "$(gio_tu_lan_cuoi "MV Flow: $ma day_du")" -lt 6 ]; then log "MV $ma: đủ clip, đang/vừa dựng – chờ"
+  else chay dung-mv-flow.yml -f bai="$bai" -f ma="$ma" -f che_do=day_du -f gui_tg=1; fi
+done
+
 # ===== LÀN PHỤ XÓM CẢNH GIÁC (An 17/12/2026: kênh phụ, KHÔNG tốn tài nguyên hệ chính → dựng trên Kaggle CPU miễn phí) =====
 # Không gọi Gemini/Claude, không dùng Google Flow, không dùng GPU Kaggle của GaNuNa, không đưa video lên GitHub.
 # Mỗi 24 giờ dựng 1 tập đã có mã (tập nhỏ nhất có hoathinh/build.sh mà chưa có DONE).

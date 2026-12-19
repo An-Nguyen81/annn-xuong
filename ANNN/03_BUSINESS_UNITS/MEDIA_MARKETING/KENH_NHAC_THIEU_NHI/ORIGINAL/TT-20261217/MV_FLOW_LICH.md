@@ -54,7 +54,7 @@ Tổng Veo T1: **16 clip** (C01–C13, C15–C17). OUTRO tính riêng (5 credit 
 | D12 | 57.5 | 63.7 | C11 | 0 | Ông bà mạnh khoẻ · Sống lâu ×2 |
 | D13 | 63.7 | 68.3 | C12 | 0 | Tùng tùng ×2 · Trống Xuân vui ghê |
 | D14 | 68.3 | 76.0 | C13 | 0 | Một, hai, ba nào · Cùng chúc thật to! |
-| D15 | 76.0 | 80.9 | C10 | 3.1 | Chúc Tết! Chúc Tết! |
+| D15 | 76.0 | 80.9 | C10 | 0 | Chúc Tết! Chúc Tết! |
 | D16 | 80.9 | 84.9 | C14 | 0 | (nhạc) cành đào – ảnh, tối đa 4 s |
 | D17 | 84.9 | 90.9 | C20 | 0 | (nhạc) Na + Ga nhảy vòng tròn |
 | D18 | 90.9 | 94.5 | C15 | 0 | Khoanh tay, cúi đầu |

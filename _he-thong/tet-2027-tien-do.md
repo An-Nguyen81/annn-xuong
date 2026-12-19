@@ -119,3 +119,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Cách đưa ảnh vào Dreamina: trang nhận kéo thả vào ô "Khung hình đầu"; gõ dài thì trình duyệt treo, chèn chữ một lần nhanh hơn. Brave hỏi nơi lưu khi tải → chép file .tmp ngay khi đủ dung lượng, trước khi hộp lưu đóng.
   - T1 còn thiếu 6 clip: C07, C11, C13, C15, C16, C20.
 - **19/12 11:16 (An quyết định):** giữ logo DreaminaAI trên 5 clip T1 (C06, C08, C09, C12, C17), dùng luôn cho bản trọn bài.
+- **19/12 11:52 (Giám đốc MMO):** T1 13/18 clip đạt (thêm C15 Wan 3,5 s, 8,5/10), còn C07, C11, C13, C16, C20. Đã dựng thử trọn bài 116 s với 5 clip thế chỗ: QC máy đạt (độ dài, âm lượng, không khung đen, không đứng hình). Từ nay `clip-mv` đủ tệp thì day-chuyen tự dựng bản trọn bài và gửi Telegram. Thêm lượt Wan 19:53. Đã sửa BẢNG DỰNG T1 D15 theo đề nghị của xưởng.
