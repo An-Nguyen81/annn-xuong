@@ -124,3 +124,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Thêm 2 clip T1: C15 (Wan 3,5 s, 8,5/10), C11 (PixVerse V6, 9/10, có chữ PixVerse.ai). T1 còn thiếu C07, C13, C16, C20.
   - Đã thử và loại: Meta AI (C13 hai lần, C16 một lần: tự thêm chữ Hán/lồng đèn, đổi mặt) · Vidu, Hailuo 0 điểm · Grok kẹt trang xác minh · Qwen chưa đăng nhập · Gemini miễn phí không có tạo video. PixVerse còn 2 điểm.
   - **Đã gửi An trong chat bản 1 trọn bài 116 s + Short 41 s** (QC máy đạt). 4 đoạn mượn cảnh: D08 = C02 từ 1,9 s · D14 = C01 · D17 = C19 từ 3,3 s · D19 = C03. Có clip thật thì thay.
+- **19/12 13:30 (phiên chat với An):** dựng T1 bản 2 trọn bài 116 s + Short 41 s, thêm C11 (PixVerse) thay chỗ mượn. Còn mượn 4 đoạn: D08=C02 từ 1,9 s · D14=C01 · D17=C19 từ 3,3 s · D19=C03 (thiếu C07, C13, C20, C16). QC máy đạt. File: release mv-dung T1_MV_VI_ban2.mp4, T1_SHORT_VI_ban2.mp4. Đã gửi An trong chat. Xưởng PC bật lại (trước đó bị treo vì máy An mất kết nối).
