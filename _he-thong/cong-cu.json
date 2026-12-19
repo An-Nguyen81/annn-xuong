@@ -1,0 +1,30 @@
+{
+  "cap_nhat": "2026-12-19",
+  "ghi_chu": "So dang ky cong cu san xuat MMO. scripts/chon_cong_cu.py doc file nay. Repo cong khai: khong ghi key, email, so du tai khoan.",
+  "nguong_qc": 9.0,
+  "hang_muc_khoa": {
+    "ly_do": "Dang san xuat theo lenh-xuong.md va TET_2027.md. Flashloop chi duoc vao khi An tich [x] dong FL-xxxx ghi dung hang muc + canh.",
+    "ma": ["T1", "T2", "OUTRO", "GNN001"]
+  },
+  "cong_cu": [
+    {"id": "flow-veo", "ten": "Google Flow - Veo 3.1 Lite", "loai": ["video"], "nhom": "co-san", "chi_phi": {"don_vi": "flow", "moi_lan": 10}, "toi_da_giay": 8, "do_phan_giai": ["720p"], "nhan_vat": true, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "Xuong phim qua trinh duyet, han muc trong lenh-xuong.md"},
+    {"id": "wan-hf", "ten": "Wan 2.2 (HF ZeroGPU / Kaggle)", "loai": ["video"], "nhom": "co-san", "nguong_qc": 8.0, "chi_phi": {"don_vi": "mien-phi", "moi_lan": 0}, "toi_da_giay": 5, "do_phan_giai": ["720p"], "nhan_vat": true, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "mv-hf-wan.yml / mv-kaggle-wan.yml"},
+    {"id": "flow-nano-banana", "ten": "Nano Banana (Flow / Gemini app)", "loai": ["anh"], "nhom": "co-san", "chi_phi": {"don_vi": "mien-phi", "moi_lan": 0}, "do_phan_giai": ["1k"], "nhan_vat": true, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "Xuong phim qua trinh duyet, co luot/ngay"},
+    {"id": "ace-step", "ten": "ACE-Step", "loai": ["nhac"], "nhom": "co-san", "chi_phi": {"don_vi": "mien-phi", "moi_lan": 0}, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "tao-nhac.yml / thu-giong-nhac.yml"},
+    {"id": "ffmpeg", "ten": "FFmpeg", "loai": ["dung"], "nhom": "co-san", "chi_phi": {"don_vi": "mien-phi", "moi_lan": 0}, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "dung-mv-flow.yml va cac script _tools"},
+    {"id": "real-esrgan", "ten": "Real-ESRGAN", "loai": ["nang-net"], "nhom": "co-san", "chi_phi": {"don_vi": "mien-phi", "moi_lan": 0}, "quyen_thuong_mai": "theo-luat-hien-hanh", "goi": "theo TET_2027.md muc 4b"},
+
+    {"id": "flashloop-veo-3", "ten": "Flashloop - Veo 3", "loai": ["video"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "theo_giay": {"4": 1000, "6": 1500, "8": 2000}}, "toi_da_giay": 8, "do_phan_giai": [], "nhan_vat": true, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_create_video", "model": "veo-3"}},
+    {"id": "flashloop-seedance-mini", "ten": "Flashloop - Seedance 2.0 Mini", "loai": ["video"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_giay": {"480p": 800, "720p": 1750}}, "toi_thieu_giay": 4, "toi_da_giay": 15, "do_phan_giai": ["480p", "720p"], "nhan_vat": true, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_create_video", "model": "seedance-2.0-mini"}},
+    {"id": "flashloop-seedream-5.5", "ten": "Flashloop - Seedream 5.5", "loai": ["anh"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": 250, "moi_tham_chieu": 100}, "do_phan_giai": ["1k"], "nhan_vat": true, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_create_image", "model": "seedream-5.5"}},
+    {"id": "flashloop-nano-banana-2", "ten": "Flashloop - Nano Banana 2", "loai": ["anh"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": 400}, "do_phan_giai": ["1k"], "nhan_vat": true, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_create_image", "model": "nano-banana-2"}},
+    {"id": "flashloop-muse-image-2", "ten": "Flashloop - Muse Image 2 (re nhat, khong nhan vat luu san)", "loai": ["anh"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": 200}, "do_phan_giai": ["1k", "2k"], "nhan_vat": false, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_create_image", "model": "muse-image-2"}},
+    {"id": "flashloop-music-v6", "ten": "Flashloop - Music v6 (2 ban/lan)", "loai": ["nhac"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": 1050}, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_generate_music", "model": "flashloop-music-v6"}},
+    {"id": "flashloop-assemble", "ten": "Flashloop - ghep video", "loai": ["dung"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": 0}, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_assemble_video", "model": null}},
+    {"id": "flashloop-topaz", "ten": "Flashloop - Topaz upscale", "loai": ["nang-net"], "nhom": "flashloop", "chi_phi": {"don_vi": "flashloop", "moi_lan": null}, "quyen_thuong_mai": "chua-xac-minh", "mcp": {"tool": "flashloop_upscale", "model": "topaz-video-upscale"}}
+  ],
+  "nhan_vat": {
+    "Na": {"khoa": "KENH_GANUNA/NHAN_VAT/DANH_BA_NHAN_VAT.md#C1", "anh": ["KENH_GANUNA/NHAN_VAT/na_nu_goc.png", "KENH_GANUNA/NHAN_VAT/sheet/na_v1.png"], "flashloop_reference_id": null},
+    "Ga": {"khoa": "KENH_GANUNA/NHAN_VAT/DANH_BA_NHAN_VAT.md#C2", "anh": ["KENH_GANUNA/ASSETS/goc/ga_v1.png", "KENH_GANUNA/NHAN_VAT/sheet/ga_v1.png"], "flashloop_reference_id": null}
+  }
+}

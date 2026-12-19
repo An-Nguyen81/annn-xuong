@@ -12,5 +12,7 @@ Repo công khai để GitHub Actions chạy không giới hạn phút. Chỉ ch�
 | `tao-nhac.yml` | Nhạc ACE-Step miễn phí: Hugging Face Space → tự chạy ACE-Step 1.5 trên Actions |
 | `dung-phim.yml` | Dựng phim/MV bằng Lemo-Opuscar → gửi Telegram → lưu Releases + `KHO_SAN_PHAM.md` |
 
+Công cụ sản xuất (Flow, Wan, FFmpeg, ACE-Step, Flashloop): sổ đăng ký `_he-thong/cong-cu.json`, chọn bằng `scripts/chon_cong_cu.py`, luật `_he-thong/CONG_CU_FLASHLOOP.md`.
+
 Kho sản phẩm (chưa đăng): `ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md` + mục Releases.
 Đăng bài lên kênh luôn chờ An duyệt. Không lưu bí mật/dữ liệu riêng trong repo này.
