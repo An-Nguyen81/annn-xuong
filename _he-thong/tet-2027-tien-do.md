@@ -76,3 +76,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Telegram Web không đọc được lượt này → chưa biết An có nhắn "dừng" hay không.
   - Đã báo An về lỗi máy không gắn (19/12); lượt sau cùng lỗi thì KHÔNG báo lại. Không tự nối lượt.
 - **19/12 08:47 (phiên trực tiếp với An):** An đã đẩy 6 khung đạt lên `clip-mv/khung/` (T1 C05, C19; T2 C03 từ C03b, C05, C06; OUTRO; .png) → dòng 1 của lệnh 18/12 19:55 XONG. mv-hf-wan chạy: ra T1_C05_wan (61 s), sau đó hết hạn mức HF ZeroGPU trong ngày (mở lại ~19:47; cron 21:41 tự làm tiếp T1 C19, T2 C03). Kaggle vẫn xếp hàng, quá 24 giờ sẽ tự đẩy lại với khung mới. Clip Wan chưa đưa vào bản dựng (chờ An trả lời). Dòng 2–12 vẫn chờ lượt xưởng chạy được trên PC. An xác nhận dùng Brave đang mở sẵn, tab Flow của xưởng còn đó.
+- **19/12 08:55 – LUẬT MỚI AN RA (Giám đốc đưa vào lệnh 11:41; xưởng áp dụng ngay):** "Sử dụng tất cả các công cụ, cảnh nào xong thì done làm cảnh khác không tiêu tốn để làm 1 cảnh mà nhiều lần."
+  - Cảnh có 1 clip đạt (Veo ≥ 9, Wan ≥ 8) trên nhánh `clip-mv` = XONG, không tool nào làm lại. Trước mỗi Veo phải xem `clip-mv`: có file cảnh đó rồi thì bỏ qua, sang cảnh kế. Clip hỏng nặng mới làm lại, tối đa 1 lần, và xếp xuống cuối hàng.
+  - Wan (clip 5 s) chỉ làm đoạn ngắn; đoạn dài để Veo: danh sách `chi_veo` trong _tools/kaggle/canh_mv.json. Vì vậy T2 C05, C06 chuyển sang Wan → 10 credit Veo của T2 C05 (dòng 5 lệnh cũ) nên dùng cho cảnh `chi_veo` kế tiếp của T2 khi có khung.
+  - HF lấy 3 cảnh đầu hàng, Kaggle lấy phần sau, không làm trùng nhau. Bỏ so sánh Wan với Veo.
+  - T1 C04 (Wan 8,5), T1 C05 (Wan 8,5) đã chép vào `clip-mv` = XONG.

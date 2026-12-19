@@ -12,7 +12,11 @@ _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"
 sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
 khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
 veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x}
-viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)[:3]
+viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)
+sh("gh", "release", "download", "mv-wan", "-p", "trang_thai.json", "--clobber", ok=True)  # canh Kaggle dang giu (< 24 gio): bo qua
+tt = json.load(open("trang_thai.json")) if os.path.exists("trang_thai.json") else {}
+giu = set(tt.get("dang", [])) if not tt.get("lay") and time.time() - tt.get("day_luc", 0) < 86400 else set()
+viec = [v for v in viec if v["id"] not in giu][:3]
 print("canh san sang:", [v["id"] for v in viec]); os.makedirs("ra", exist_ok=True); loi = ""
 c = None
 for s in viec:

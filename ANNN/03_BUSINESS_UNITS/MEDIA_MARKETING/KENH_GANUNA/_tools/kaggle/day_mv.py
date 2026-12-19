@@ -14,7 +14,7 @@ def chon(canh, khung_moi, clip_veo, da_wan):
     ra = []
     for ma, pr in canh["canh"].items():
         i = f"{ma}_wan{canh.get('lan', {}).get(ma, '')}"
-        if i in da_wan or (ma in clip_veo and ma not in canh["so_sanh"]): continue
+        if i in da_wan or (ma in clip_veo and ma not in canh["so_sanh"]) or ma in canh.get("chi_veo", []): continue
         if ma in khung_moi: url = f"https://raw.githubusercontent.com/{R}/clip-mv/khung/{khung_moi[ma]}"
         elif ma in canh["khung_cu"]: url = f"https://github.com/{R}/releases/download/mv-khung/{canh['khung_cu'][ma]}"
         else: continue
@@ -44,13 +44,17 @@ def main():
             except Exception: L = open(f, errors="ignore").read()
             print("\n".join(l for l in L.splitlines() if re.search(r"MODEL|VRAM|DA CO|XONG|TONG|Error|OOM", l))[-3500:])
         moi = sorted(glob.glob("ra/clip/*.mp4"))
-        if moi: sh("gh", "release", "upload", "mv-wan", *moi, "--clobber"); tt["bam"], tt["lan"] = "", 0
+        if moi:
+            _, j0 = sh("gh", "release", "view", "mv-wan", "--json", "assets"); co0 = {a["name"] for a in json.loads(j0)["assets"]}
+            moi = [f for f in moi if os.path.basename(f) not in co0]  # HF da lam canh nay roi: giu ban dau, khong de len
+            if moi: sh("gh", "release", "upload", "mv-wan", *moi)
+            tt["bam"], tt["lan"] = "", 0
         tt["lay"] = True; print("SO CLIP", len(moi))
     _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}
     sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
     khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
     veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x}
-    viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)
+    viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)[3:]  # 3 canh dau de HF lam (mv-hf-wan) -> 2 tool khong lam trung
     bam = hashlib.md5(json.dumps(viec).encode()).hexdigest()[:10]; q = quyet(tt, viec, st, gio, bam)
     print("canh san sang:", [v["id"] for v in viec], "->", q)
     if q == "day":
@@ -61,15 +65,15 @@ def main():
                    "machine_shape": GPU, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open("kk/kernel-metadata.json", "w"))
         _, o = sh("kaggle", "kernels", "push", "-p", "kk"); print(o)
         if "successfully pushed" not in o: sys.exit("::error::Kaggle tu choi (het han muc GPU tuan?)")
-        tt = {"day_luc": int(time.time()), "lan": tt["lan"] + 1 if tt.get("bam") == bam else 1, "bam": bam, "lay": False}
+        tt = {"day_luc": int(time.time()), "lan": tt["lan"] + 1 if tt.get("bam") == bam else 1, "bam": bam, "lay": False, "dang": [v["id"] for v in viec]}
     elif q == "bo" and not tt.get("bao"):
         tt["bao"] = True; tin = "Kaggle Wan MV: 2 lan lien tiep khong ra clip, da tu dung. Giam doc MMO se xem log."
     json.dump(tt, open("trang_thai.json", "w")); sh("gh", "release", "upload", "mv-wan", "trang_thai.json", "--clobber")
     ra("moi", " ".join(moi)); ra("tin", tin)
 if __name__ == "__main__":
     if "--tu-kiem" in sys.argv:
-        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))})
-        assert [x["id"] for x in v] == ["T1_C03_wan", "T2_C05_wan"], v
+        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg", "T2_C03": "T2_C03.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))})
+        assert [x["id"] for x in v] == ["T2_C05_wan"], v
         assert quyet({}, v, "DANG", 9, "a") == "cho" and quyet({}, v, "DANG", 25, "a") == "day" and quyet({"bam": "a", "lan": 2}, v, "XONG", 1, "a") == "bo" and quyet({}, [], "XONG", 1, "a") == "het"
         print("OK")
     else: main()
