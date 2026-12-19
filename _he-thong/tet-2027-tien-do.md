@@ -112,3 +112,9 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Phiên này và xưởng PC bấm trùng T1 C10; clip của xưởng đã có trên `clip-mv`, lượt trùng không ra clip và Flow báo hoàn. Từ giờ phiên trực tiếp không bấm Veo khi xưởng đang chạy.
   - T1 còn thiếu 11 clip: C06, C07, C08, C09, C11, C12, C13, C15, C16, C17, C20.
 - **19/12 10:23 (An quyết định):** "Dồn T1" → 100% credit Flow từ 21:33 tối nay cho T1 tới khi đủ clip; T2, GNN-001 tạm dừng credit. Thứ tự chi tiết: lenh-xuong.md mục 0. Dự kiến T1 trọn bài sớm nhất đêm 20/12 (ước tính, tuỳ số clip đạt QC).
+- **19/12 10:37–11:10 (phiên trực tiếp với An – An: "làm trực tiếp"):** dùng Dreamina (tài khoản An đăng nhập sẵn trong Brave, 300 điểm miễn phí, nay còn 0) theo phép An 08:57.
+  - 5 clip T1 đạt QC 9/10, đã lên `clip-mv`: C06, C08, C09, C12, C17. C17 dùng khung C09 nên không cần vẽ khung mới.
+  - **Cả 5 clip còn logo "DreaminaAI" góc phải dưới.** Bỏ logo phải đăng ký gói trả phí và nhận điều khoản của Dreamina → chờ An quyết. Không tự xoá logo.
+  - Kling: còn 6 điểm, video có logo → không dùng. HF ZeroGPU: còn 76 giây, không đủ 1 clip, mở lại ~19:47.
+  - Cách đưa ảnh vào Dreamina: trang nhận kéo thả vào ô "Khung hình đầu"; gõ dài thì trình duyệt treo, chèn chữ một lần nhanh hơn. Brave hỏi nơi lưu khi tải → chép file .tmp ngay khi đủ dung lượng, trước khi hộp lưu đóng.
+  - T1 còn thiếu 6 clip: C07, C11, C13, C15, C16, C20.
