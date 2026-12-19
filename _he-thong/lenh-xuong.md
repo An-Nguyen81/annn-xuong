@@ -12,6 +12,7 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, 
 - Trước mỗi lượt Veo: xem `clip-mv` và `mv-wan`, có clip đạt rồi thì bỏ qua.
 - Đủ clip → dung-mv-flow.yml cho T1 bản trọn bài, QC, gửi An. Không đăng kênh khi An chưa duyệt. Trước khi dựng: BẢNG DỰNG T1 dòng D15 đổi "Từ giây" của C10 từ 3.1 thành 0 (xưởng phát hiện từ giây 5 hai bé buông tay).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
+- **An chốt 19/12 11:16: "giữ logo"** → dùng 5 clip Dreamina (C06, C08, C09, C12, C17) trong bản dựng T1, KHÔNG làm lại, không tự xoá logo.
 - **Tối 19/12: phiên trực tiếp với An tự bấm 5 Veo T1 trên lúc 21:34.** Xưởng PC (21:43) và máy ảo: KHÔNG bấm Veo trước 22:15; sau 22:15 nếu Flow vẫn còn credit và `clip-mv` chưa có các cảnh đó thì làm tiếp phần còn thiếu theo mục này.
 
 ## a. Hạn mức credit (phân bổ cộng dồn từ 18/12 trừ cột credit flow-credit.csv)
