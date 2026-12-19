@@ -24,7 +24,7 @@ def tim(s): return clip(s) or next((x for x in [f'{C}/khung/{s}.png'] if os.path
 def hoi(f, *a): return subprocess.check_output(['ffprobe', '-v', 'error', *a, '-of', 'csv=p=0', f], text=True).strip()
 thoai = {x['id']: x for x in json.load(open(f'{T}/gnn001v5_thoai.json', encoding='utf-8'))}
 ds = [(s, a, b, v) for s, a, b, v in HOOK + PHIM if tim(s)]; thieu = [s for s, *_ in PHIM if not clip(s)]
-t, cau, files = 0.0, [], []
+t, cau, files, moc, so_hook = 0.0, [], [], {}, sum(1 for x in HOOK if tim(x[0]))
 for i, (s, a, b, v) in enumerate(ds):
     f = f'{RA}/tam/{i:02d}.mkv'; n = round((b - a) * 24); d = n / 24; files.append(f)
     src = tim(s); anh = src.endswith('.png')
@@ -37,6 +37,8 @@ for i, (s, a, b, v) in enumerate(ds):
     ch('ffmpeg', '-y', '-v', 'error', *vao, *([] if tieng else ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']), '-map', '0:v', '-map', '0:a' if tieng else '1:a', '-vf', vf + ',setsar=1', '-frames:v', str(n), '-t', f'{d:.4f}',
        '-af', f'aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{d},afade=t=in:d=0.04,afade=t=out:st={d-.08}:d=0.08', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', f)
     for k, g in v.items(): cau.append((t + g, thoai[k]))
+    if i < so_hook: moc['HOOK'] = (0, t + d)
+    else: moc[s] = (t, t + d)
     t += d
 open(f'{RA}/tam/ds.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in files))
 ch('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{RA}/tam/ds.txt', '-c', 'copy', f'{RA}/tam/hinh.mkv')
@@ -52,7 +54,12 @@ for g, x in cau:
     i = round(g * SR); y = y[:len(nen) - i]; nen[i:i + len(y)] += y
 tv, tho = f'{RA}/tam/thoai.wav', f'{RA}/tam/tieng.wav'
 with wave.open(tv, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(nen, -1, 1) * 32767).astype('<i2').tobytes())
-ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tv, '-filter_complex', f'[0:a]volume=0.4[n];[1:a]asplit[v][k];[n][k]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[nn];[nn][v]amix=inputs=2:normalize=0,apad=whole_dur={t:.3f}[m]', '-map', '[m]', '-ar', '48000', tho)
+nh = f'{RA}/tam/nhac.wav'
+if all(k in moc for k in ['HOOK'] + [f'S{i:02d}' for i in range(1, 22)]):
+    from nhac_gnn001 import render; render(moc, t, nh)
+else: ch('ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{t:.3f}', nh); print('CHUA DU CANH -> khong nhac')
+# nhac -23 LUFS, tu ha khi co thoai; tieng goc clip 0.4
+ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tv, '-i', nh, '-filter_complex', f'[0:a]volume=0.4[n];[2:a]atrim=0:{t:.3f},loudnorm=I=-23:TP=-4:LRA=14,aresample=48000[m0];[1:a]asplit=3[v][k][k2];[n][k]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[nn];[m0][k2]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=450[mm];[nn][v][mm]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur={t:.3f},atrim=0:{t:.3f}[m]', '-map', '[m]', '-ar', '48000', tho)
 for f in (tv, tho):
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
     if abs(d - t) > .3: sys.exit(f'LOI: {f} dai {d:.1f}s, can {t:.1f}s')
