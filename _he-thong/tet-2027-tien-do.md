@@ -4,8 +4,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 
 | MV | Nhạc An duyệt | Khung duyệt | Clip Veo xong | Đạt QC | Dựng | QC MV | Gửi An |
 |---|---|---|---|---|---|---|---|
-| T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C05, C19 (6/18 cảnh; C06 phải làm lại) | C01, C02, C03 (3/18) | 3/18 | xem trước 8,2 s trên Actions, QC đạt (thiếu C19 nên dừng ở D01) | – | – |
-| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01, C02, C03b, C04 cũ, C05, C06 (6/17 cảnh; C04b chưa làm) | C01, C02, C03 (3/17) | 3/17 | xem trước 12,2 s trên Actions, QC đạt (D01–D02) | – | – |
+| T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C11, C14 (ảnh), C19; C12, C13, C15 phiên khác vừa vẽ, chờ phiên đó ghi sổ | C01, C02, C03, C04 (Wan), C05 (Wan), C10, C19 (Canva) (7/18) | 7/18 | xem trước D01–D06 34,9 s, QC đạt, đã gửi 19/12 09:06; cần C06 để nối tiếp | – | – |
+| T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01–C11, C14 (ảnh) | C01, C02, C03, C04 (4/17) | 4/17 | xem trước D01–D03 20,7 s trên Actions, QC đạt, chưa gửi (chưa đủ 4 đoạn; cần C05) | – | – |
 | Outro chung | – | 1/1 | 1/1 | 1/1 | – | – | – |
 | GNN-001 v5 (S17–S21 còn lại) | – | 21/21 | 16/21 | 16/21 | – | – | – |
 
@@ -96,3 +96,13 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Credit: dùng 20 (T2 10 + OUTRO 10 = 5 T1 + 5 T2). Flow trước 50, sau 30 (đọc trên trang), làm mới 21:33.
   - Lưu ý dựng: 2 clip dài 8,0 s, trong khi BẢNG DỰNG T2 để D03 8,5 s và D19 8,6 s → thiếu 0,5–0,6 s mỗi đoạn.
   - Chưa làm trong lượt này: dựng xem trước T1/T2 (dòng 7), Veo S16, Telegram.
+- **19/12 09:45–10:20 (xưởng, Brave; dùng 30 credit, Flow còn 0, làm mới 21:33):**
+  - Veo: GNN-001 S16 (lên `clip-phim`, GNN-001 đạt 16/21), T2 C04, T1 C10 (lên `clip-mv`). Cộng với phiên trực tiếp sáng nay là đủ 50 credit: T1 15, T2 25, GNN001 10, đúng hạn mức.
+  - Hai cảnh khác lệnh 18/12 19:55, theo luật An 08:55 "cảnh xong thì làm cảnh kế": C05 (giao Wan) → T2 C04; C19 (Canva xong) → T1 C10. Chọn theo danh sách `chi_veo`.
+  - **Giám đốc sửa BẢNG DỰNG T1, dòng D15:** đổi "Từ giây" của C10 từ 3.1 thành 0. Clip chỉ đúng ở 0–5 s (khoanh tay cúi chào); từ ~5 s hai bé buông tay, ~6 s Na chắp tay. D15 dài 4,9 s nên lấy từ giây 0 là vừa. D11 không phải sửa.
+  - Khung: xong dòng 8–12 của lệnh, 14 khung đạt đã ở `clip-mv`. Lỗi: T2 C04b, C07, C09 có chữ Hán trên câu đối → sửa bằng lệnh "chỉ xoá chữ", đạt. Từ nay ghi thẳng vào prompt T2: `couplets and banner are PLAIN red paper with no writing at all`.
+  - Lưới 14 khung đã gửi Telegram (tin 2772). Telegram Web: An không nhắn "dừng" hay chê khung.
+  - **Có phiên khác dùng chung Flow cùng lúc** (~10:12–10:14): vẽ T1 C12, C13, C15, hết lượt Nano Banana 3 (Flow báo làm mới sau khoảng 24 giờ); C16, C17, C20 chưa vẽ. Xưởng không đụng, không ghi sổ thay. Cần chỉ để 1 phiên làm Flow mỗi lúc để tránh trùng credit.
+  - Sự cố nhỏ: 09:53 xưởng gõ câu lệnh khi menu tài khoản còn mở, chữ chạy thành phím tắt của Flow (đổi bố cục, tắt chế độ tác nhân). Đã kiểm: thùng rác trống, không tải nhầm, không mất credit. Cách tránh: kiểm con trỏ nằm trong ô nhập rồi mới gõ.
+  - Wan: chưa chạy mv-hf-wan vì hạn mức HF mở lại ~19:47; cron 21:41 tự lấy khung mới. T2 cần C05, T1 cần C06 trước để bản xem trước dài thêm.
+  - Không tự nối lượt: hết credit, hết lượt ảnh.
