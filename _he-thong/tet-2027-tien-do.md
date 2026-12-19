@@ -111,3 +111,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Hết lượt ảnh Nano Banana 3 lúc 10:11 (Flow báo làm mới sau khoảng 24 giờ) → C17 vẽ ngày 20/12.
   - Phiên này và xưởng PC bấm trùng T1 C10; clip của xưởng đã có trên `clip-mv`, lượt trùng không ra clip và Flow báo hoàn. Từ giờ phiên trực tiếp không bấm Veo khi xưởng đang chạy.
   - T1 còn thiếu 11 clip: C06, C07, C08, C09, C11, C12, C13, C15, C16, C17, C20.
+- **19/12 10:23 (An quyết định):** "Dồn T1" → 100% credit Flow từ 21:33 tối nay cho T1 tới khi đủ clip; T2, GNN-001 tạm dừng credit. Thứ tự chi tiết: lenh-xuong.md mục 0. Dự kiến T1 trọn bài sớm nhất đêm 20/12 (ước tính, tuỳ số clip đạt QC).
