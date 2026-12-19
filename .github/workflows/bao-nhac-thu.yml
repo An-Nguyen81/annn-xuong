@@ -1,0 +1,17 @@
+name: Bao ket qua nhac cho An nghe
+# 19/12/2026: lan "Tao nhac thu giong" (che_do=tao) xong -> tu gui toi da 3 ban ro chu nhat qua Telegram, kem so do. Khong goi Claude. Khong sua DUYET.md.
+on:
+  workflow_run:
+    workflows: ["Tao nhac thu giong (R&D so sanh phuong an)"]
+    types: [completed]
+permissions: { contents: read }
+jobs:
+  bao:
+    if: contains(github.event.workflow_run.display_title, 'tao [')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 60 }
+      - env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}', RID: '${{ github.event.workflow_run.id }}' }
+        run: python3 scripts/bao_nhac_thu.py

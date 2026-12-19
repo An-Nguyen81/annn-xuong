@@ -77,3 +77,17 @@ Tổng Veo T1: **16 clip** (C01–C13, C15–C17). OUTRO tính riêng (5 credit 
 
 ## Thứ tự làm (mỗi ngày theo hạn mức trong _he-thong/lenh-xuong.md)
 M1, M2 → khung C01–C04 → Veo C01, C02 → khung C05–C09 → Veo C03–C09 → khung C10–C17 → Veo C10–C13, C15–C17. Khung luôn đi trước Veo ≥ 2 cảnh.
+
+
+## CHUẨN BỊ V3 (Giám đốc 19/12/2026 19:50 – bài 3 phút 20, 45 câu; CHỈ áp dụng khi An chọn nhạc V3)
+Cảnh cũ C01–C20 + OUTRO phủ được khoảng 2 phút. Bài V3 có 7 điệp khúc giống lời nhau nên cần thêm 6 cảnh để không lặp hình. Làm KHUNG trước (0 credit, lượt ảnh). Veo/Wan chỉ làm sau khi đủ 10 cảnh đang thiếu.
+| Cảnh | Nội dung khung đầu | Câu hát V3 | Chuyển động |
+|---|---|---|---|
+| C21 | Ông bà ngồi ghế tre, Na đứng cạnh bà, Ga đứng cạnh ông, cả nhà cười (hỏng 2 lần thì bỏ, dùng C16 + C19) | Cả nhà cùng cười | cười, nhúc nhích nhẹ, ai đứng yên chỗ nấy |
+| C22 | Ông ngồi ghế tre giơ một tay kể chuyện, Na ngồi ghế đẩu ngước nghe | Ông kể chuyện Tết ngày xưa | ông đưa tay chậm, Na gật đầu |
+| C23 | Na đứng hát trước bà, một tay đặt lên ngực | Na hát một bài tặng bà | Na hát, bà vỗ tay theo |
+| C24 | Ga dang hai tay trước ông | Ga múa một vòng tặng ông | Ga xoay một vòng chậm |
+| C25 | Na đứng cạnh trống đỏ nhỏ, hai tay giơ sang bên | Tùng tùng tùng! Na nhảy múa | đung đưa tại chỗ |
+| C26 | Na + Ga cận ngang ngực, hai tay khum quanh miệng | Cùng hô to / Chúc mừng năm mới! | hô to rồi tung hai tay |
+
+**Câu hát → cảnh** (khi viết BẢNG DỰNG): Tết đến rồi = C01, C19 · Na ơi = C04 · Em đi chúc ông = C04 (từ 3,5 s) · Ga ơi/chúc bà = C05 · Khoanh tay/Cúi đầu = C10, C02, C15 xoay vòng · Chúc Tết ông bà = C06, C07, C02, C10, C15 xoay vòng · Sống lâu trăm tuổi = C03, C16, C11 · Cả nhà cùng cười = C21, C19, C20 · Bà cho lì xì/Hai tay nhận = C08 · Cảm ơn bà/Yêu ông bà = C09 · Bà vỗ tay = C16 · Ga gõ trống = C12 · Một Hai Ba = C13 · nhạc dạo = C14, C20 · Bye bye = C17, OUTRO. Không để 1 cảnh xuất hiện 2 lần trong vòng 20 giây; lần dùng lại lấy từ giây khác của clip.

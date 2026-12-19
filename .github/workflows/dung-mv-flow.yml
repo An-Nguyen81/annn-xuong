@@ -33,8 +33,8 @@ jobs:
         if: inputs.che_do == 'canh_loi'
         run: |
           [ -f "$BAI/DUYET.md" ] || { echo "::error::chua co DUYET.md"; exit 1; }
-          a=$(grep -oP 'Bản nhạc chọn:\s*\K(v2/)?audio/\S+?\.mp3' "$BAI/DUYET.md" | head -1); [ -f "$BAI/$a" ] || { echo "::error::khong thay nhac $a"; exit 1; }
-          sj="$BAI/song_vi.json"; case "$a" in v2/*) sj="$BAI/v2/song_vi.json";; esac
+          a=$(grep -oP 'Bản nhạc chọn:\s*\K(v[0-9]/)?audio/\S+?\.mp3' "$BAI/DUYET.md" | head -1); [ -f "$BAI/$a" ] || { echo "::error::khong thay nhac $a"; exit 1; }
+          sj="$BAI/song_vi.json"; case "$a" in v[0-9]/*) sj="$BAI/${a%%/*}/song_vi.json";; esac
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q demucs stable-ts librosa unidecode soundfile
           python $T/canh_loi_v2.py "$BAI/$a" "$sj" "$BAI" vi | tee /tmp/canh.log

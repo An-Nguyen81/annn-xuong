@@ -45,7 +45,7 @@ def nhac_duyet(bai):
     p = f'{bai}/DUYET.md'
     if not os.path.exists(p):
         sys.exit('DUNG: bai chua co DUYET.md')
-    m = re.search(r'Bản nhạc chọn:\s*((?:v2/)?audio/\S+?\.mp3)', open(p, encoding='utf-8').read())
+    m = re.search(r'Bản nhạc chọn:\s*((?:v\d/)?audio/\S+?\.mp3)', open(p, encoding='utf-8').read())
     if not m or not os.path.exists(f'{bai}/{m[1]}'):
         sys.exit('LOI: DUYET.md khong ghi ban nhac hop le')
     return f'{bai}/{m[1]}'
@@ -114,7 +114,10 @@ def main():
     tam = f'{ra}/tam'; os.makedirs(tam, exist_ok=True)
     nhac = nhac_duyet(bai); tong = do_dai(nhac)
     cj = f'{bai}/canh_vi.json'
-    dong = json.load(open(cj, encoding='utf-8'))['lines'] if os.path.exists(cj) else []
+    cl = json.load(open(cj, encoding='utf-8')) if os.path.exists(cj) else {}
+    dong = cl.get('lines', [])
+    if cl.get('dur') and abs(cl['dur'] - tong) > 1:  # 19/12: doi nhac ma chua can loi lai -> phu de/canh sai het
+        sys.exit(f"LOI: canh_vi.json can theo ban nhac dai {cl['dur']}s, nhac duyet dai {tong:.1f}s -> chay che_do canh_loi va viet lai BANG DUNG")
     canh = doc_bang(bai)
     if canh[-1][2] > tong + .05:
         sys.exit('LOI: BANG DUNG dai hon ban nhac')

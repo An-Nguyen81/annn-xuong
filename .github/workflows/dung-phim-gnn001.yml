@@ -1,0 +1,52 @@
+name: Dung phim GNN-001 tu clip (0 credit)
+run-name: "Phim GNN-001: ${{ inputs.gui_tg == '1' && 'gui Telegram' || 'thu' }}"
+# 19/12/2026 (An 17:18: "phai ra full tap Film dau lien"): nhanh clip-phim du S01-S21 -> day-chuyen.sh tu goi, dung, QC may dat moi gui Telegram. KHONG dang.
+# Chua du clip: ra ban GNN001_NHAP (canh thieu tam bang khung tinh), chi luu release, khong gui.
+on:
+  workflow_dispatch:
+    inputs:
+      gui_tg: { description: '1 = gui Telegram khi du 21 clip va QC dat', default: '0' }
+concurrency: { group: dung-phim-gnn001 }
+permissions: { contents: write }
+env:
+  GH_TOKEN: ${{ github.token }}
+  M: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fluidsynth fluid-soundfont-gm >/dev/null && pip install -q mido numpy
+      - name: Lay clip, dung
+        run: |
+          mkdir -p clip ra
+          git fetch -q --depth 1 origin clip-phim && git archive FETCH_HEAD gnn001 | tar -x -C clip
+          ls clip/gnn001
+          python3 $M/KENH_GANUNA/_tools/dung_gnn001v5.py clip/gnn001 ra $M/KENH_NHAC_THIEU_NHI/_tools
+      - name: QC may (khung den, dung hinh, do dai, am luong)
+        run: |
+          python3 - <<'PY'
+          import glob, json, re, subprocess, sys
+          ra = []
+          for f in sorted(glob.glob('ra/GNN001*.mp4')):
+              e = subprocess.run(['ffmpeg','-hide_banner','-i',f,'-vf','blackdetect=d=0.5:pix_th=0.08,freezedetect=n=0.001:d=1.5','-af','silencedetect=n=-50dB:d=2,ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
+              t = e[e.rfind('Summary:'):]; d = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
+              q = {'file': f[3:], 'dai_s': round(d,1), 'lufs': float(re.search(r'I:\s+(-?[\d.]+) LUFS',t)[1]), 'dinh_db': float(re.search(r'Peak:\s+(-?[\d.]+) dBFS',t)[1]),
+                   'khung_den': e.count('black_start'), 'dung_hinh': e.count('freeze_start'), 'cam_2s': e.count('silence_start')}
+              q['dat'] = d > 100 and -17.5 <= q['lufs'] <= -13 and q['dinh_db'] <= -.8 and not (q['khung_den'] or q['dung_hinh'] or q['cam_2s']); ra.append(q); print('QC', q)
+          json.dump(ra, open('ra/GNN001_QC.json','w'), indent=1)
+          PY
+      - name: Kho + Telegram
+        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}', GUI: '${{ inputs.gui_tg }}' }
+        run: |
+          gh release view phim-dung -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create phim-dung -R "$GITHUB_REPOSITORY" --prerelease -t "Ban dung phim GaNa" -n "Ban nhap / day du. Chua dang."
+          gh release upload phim-dung ra/*.mp4 ra/GNN001_QC.json -R "$GITHUB_REPOSITORY" --clobber
+          [ "$GUI" = 1 ] && [ -f ra/GNN001_16x9.mp4 ] || exit 0
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]")
+          jq -e 'all(.[]; .dat)' ra/GNN001_QC.json >/dev/null || { echo "::error::QC may KHONG DAT - khong gui"; exit 2; }
+          for f in ra/GNN001_16x9.mp4 ra/GNN001_9x16.mp4; do
+            g=$f; [ $(stat -c%s $f) -lt 49000000 ] || { g=ra/nho.mp4; ffmpeg -y -v error -i $f -c:v libx264 -preset veryfast -crf 26 -maxrate 2400k -bufsize 4800k -c:a copy $g; }
+            curl -sS --retry 3 -F "chat_id=$CHAT" -F "video=@$g" -F supports_streaming=true --form-string "caption=Phim GaNa tập 1 – đủ 21 cảnh, máy tự dựng ($(basename $f)). QC máy đạt, chờ An xem và duyệt. Chưa đăng." "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "tg %{http_code}\n"
+          done
