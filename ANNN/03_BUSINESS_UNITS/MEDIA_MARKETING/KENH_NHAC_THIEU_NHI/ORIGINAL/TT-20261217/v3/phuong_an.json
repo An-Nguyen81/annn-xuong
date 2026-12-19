@@ -1,0 +1,31 @@
+{
+ "_ghi_chu": "V3 (An 19/12 17:10: loi ro, khong nuot chu, giai dieu be me; bai phai hon 3 phut).",
+ "K": {
+  "ten": "ro_chu",
+  "mo_ta": "Phoi thua, ro chu nhat",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, Lunar New Year, sparse accompaniment, ukulele, xylophone, soft hand claps, light bass, simple pentatonic melody, one syllable per beat, catchy repeated hook, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "L": {
+  "ten": "pop_nhun",
+  "mo_ta": "Pop thieu nhi nhun nhay",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, Lunar New Year, bouncy kids pop, light kick and claps, marimba, bamboo flute answers between lines, simple melody, earworm chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "M": {
+  "ten": "trong_hoi",
+  "mo_ta": "Trong hoi Tet + sao truc",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, Lunar New Year, small festive drum, dan tranh plucks, bamboo flute, hand claps, playful call and response, simple pentatonic melody, catchy chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "N": {
+  "ten": "hop_ca_nhi",
+  "mo_ta": "Be hat, nhom be hat diep khuc",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, Lunar New Year, children group joins in the chorus, ukulele, glockenspiel, hand claps, toy piano, joyful sing-along, simple stepwise melody, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ }
+}
