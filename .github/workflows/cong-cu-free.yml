@@ -3,13 +3,17 @@ name: Cong cu AI mien phi - do va chay thu
 on:
   workflow_dispatch:
     inputs:
-      lenh: { description: 'hf/kaggle = do; thu = chay thu model (ton luot GPU HF)', type: choice, options: [hf, kaggle, thu], default: hf }
+      lenh: { description: 'hf/kaggle = do; thu = chay thu model (ton luot GPU HF)', type: choice, options: [hf, kaggle, thu, agnes], default: hf }
       model: { description: 'khi lenh=thu: ltx kandinsky klein qwen', default: 'klein' }
+      anh: { description: 'khi lenh=agnes: URL khung hinh cong khai', default: '' }
+      giay: { description: '4 5 6 8 10 12', default: '5' }
+      ten: { description: 'ten clip, vd TEST_01', default: 'TEST_01' }
+      prompt: { description: 'chuyen dong trong canh', default: '' }
 permissions: { contents: read }
 jobs:
   do:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -20,11 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q -U gradio_client kaggle pillow
-      - if: inputs.lenh != 'thu'
+      - if: inputs.lenh == 'hf' || inputs.lenh == 'kaggle'
         run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/do_free.py "$LENH"
       - if: inputs.lenh == 'thu'
         run: |
           set -f; python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/thu_free.py $MODEL
-      - if: inputs.lenh == 'thu'
+      - if: inputs.lenh == 'agnes'
+        env: { AGNES_API_KEY: '${{ secrets.AGNES_API_KEY }}', ANH: '${{ inputs.anh }}', GIAY: '${{ inputs.giay }}', TEN: '${{ inputs.ten }}', PROMPT: '${{ inputs.prompt }}' }
+        run: |
+          [ -n "$AGNES_API_KEY" ] || { echo "::error::Chua co AGNES_API_KEY trong GitHub Secrets"; exit 1; }
+          python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/agnes_free.py "$ANH" "$GIAY" "$TEN" "$PROMPT"
+      - if: inputs.lenh == 'thu' || inputs.lenh == 'agnes'
         uses: actions/upload-artifact@v4
         with: { name: thu-free, path: ra/ }
