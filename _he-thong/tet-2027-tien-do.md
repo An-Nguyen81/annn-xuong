@@ -106,3 +106,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Sự cố nhỏ: 09:53 xưởng gõ câu lệnh khi menu tài khoản còn mở, chữ chạy thành phím tắt của Flow (đổi bố cục, tắt chế độ tác nhân). Đã kiểm: thùng rác trống, không tải nhầm, không mất credit. Cách tránh: kiểm con trỏ nằm trong ô nhập rồi mới gõ.
   - Wan: chưa chạy mv-hf-wan vì hạn mức HF mở lại ~19:47; cron 21:41 tự lấy khung mới. T2 cần C05, T1 cần C06 trước để bản xem trước dài thêm.
   - Không tự nối lượt: hết credit, hết lượt ảnh.
+- **19/12 10:05–10:30 (phiên trực tiếp với An) – An: "Tao cần MV hoàn chỉnh":**
+  - Thêm khung T1 lên `clip-mv/khung/` (commit 882e995): C12, C13 (vẽ mới, QC 9/10), C15 (dùng lại khung C10 vì bản vẽ bị chắp tay), C16 (dùng khung M2 ông bà ngồi ghế), C20 (dùng khung C19 hai anh em nắm tay). T1 chỉ còn thiếu khung C17.
+  - Hết lượt ảnh Nano Banana 3 lúc 10:11 (Flow báo làm mới sau khoảng 24 giờ) → C17 vẽ ngày 20/12.
+  - Phiên này và xưởng PC bấm trùng T1 C10; clip của xưởng đã có trên `clip-mv`, lượt trùng không ra clip và Flow báo hoàn. Từ giờ phiên trực tiếp không bấm Veo khi xưởng đang chạy.
+  - T1 còn thiếu 11 clip: C06, C07, C08, C09, C11, C12, C13, C15, C16, C17, C20.
