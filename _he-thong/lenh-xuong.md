@@ -1,7 +1,18 @@
-cap_nhat: 2026-12-18 19:55 VN | hieu_luc_den: 2026-12-19 13:41 VN
+cap_nhat: 2026-12-19 10:25 VN | hieu_luc_den: 2026-12-20 23:59 VN
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, làm mới 21:33 (ngày credit 19/12). Lượt ảnh Nano Banana làm mới khoảng 22:30.
 **Mới:** khung đạt QC đẩy lên GitHub sẽ tự thành clip Wan 2.2 miễn phí (~1 phút/clip). Vì vậy dòng 1 làm TRƯỚC TIÊN.
+
+## 0. ƯU TIÊN TUYỆT ĐỐI – An chốt 19/12 10:23: "Dồn T1" (phiên trực tiếp ghi; Giám đốc giữ mục này khi viết lệnh mới)
+- **100% credit Flow từ lượt làm mới 21:33 ngày 19/12 dành cho T1 tới khi T1 đủ clip.** T2, GNN-001: 0 credit trong thời gian đó. T1 đủ clip → quay về 45/45/10. Mục này thay bảng a và mọi dòng trái với nó.
+- T1 còn thiếu 11 clip: C06, C07, C08, C09, C11, C12, C13, C15, C16, C17, C20. Khung đã có đủ ở `clip-mv/khung/`, trừ C17.
+- **Veo sau 21:33 tối 19/12 (5 clip = 50 credit), theo thứ tự:** C13 → C20 → C16 → C11 → C12. Không làm C06–C09, C15 bằng Veo tối nay (để Wan, tránh trùng).
+  - C16 lấy khung M2: ông bà bắt đầu vỗ tay ngay giây đầu. C20 lấy khung C19: hai bé nắm tay đi vòng tròn, cánh đào rơi.
+- **Wan (0 credit, cron 21:41):** C06, C07, C08, rồi C09, C15. Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
+- **20/12:** vẽ khung C17 khi Flow làm mới lượt ảnh (~10:11). Sau 21:33: Veo C17 và mọi cảnh T1 chưa có clip đạt.
+- Trước mỗi lượt Veo: xem `clip-mv` và `mv-wan`, có clip đạt rồi thì bỏ qua.
+- Đủ clip → dung-mv-flow.yml cho T1 bản trọn bài, QC, gửi An. Không đăng kênh khi An chưa duyệt. Trước khi dựng: BẢNG DỰNG T1 dòng D15 đổi "Từ giây" của C10 từ 3.1 thành 0 (xưởng phát hiện từ giây 5 hai bé buông tay).
+- Mỗi lúc chỉ 1 phiên bấm Flow.
 
 ## a. Hạn mức credit (phân bổ cộng dồn từ 18/12 trừ cột credit flow-credit.csv)
 | Hạng mục | Cộng dồn 2 ngày (100) | Đã dùng | Còn từ 21:33 | Dùng theo lệnh này |
@@ -11,7 +22,7 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, 
 | GNN001 | 10 | 0 | 10 | 10 (S16) |
 | OUTRO | 5 của T1 + 5 của T2 | 0 | đã nằm trong T1, T2 | 10 |
 
-## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
+## b. [CŨ – đã làm xong trưa 19/12, KHÔNG làm lại] Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
 1. T1+T2 | đẩy khung đã đạt lên nhánh `clip-mv`, thư mục `khung/`: T1_C05, T1_C19, T2_C03 (từ C03b), T2_C05, T2_C06, OUTRO (.jpg) | tai | MV_T*/khung | 0 credit, không cần trình duyệt, cách làm ở e1
 2. T2 | C03 | veo | khung C03b | sau 21:33
 3. T1 | C19 | veo | khung C19 | sau 21:33
