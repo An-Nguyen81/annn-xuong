@@ -9,7 +9,7 @@ V = "The boy and the little girl laugh and wave happily at the camera, gentle mo
 A = "The same boy and the same little girl, identical faces, hair and clothes, standing together in a sunny Vietnamese village yard beside a red drum, 3D Pixar style, no text"
 def gal(p): return [{"image": handle_file(p), "caption": None}]
 VIEC = {
- "ltx": ("Lightricks/LTX-2.5", "/run", lambda: dict(prompt=V, image_path=handle_file("in.png"), height=480, width=832, duration_s=5, seed=42, decoder="conv", auto_len=False, randomize_seed=False, do_enhance=False)),
+ "ltx": ("Lightricks/LTX-2.5", "/run", lambda: dict(prompt=V, image_path=handle_file("in.png"), height=512, width=896, duration_s=5, seed=42, decoder="conv", auto_len=False, randomize_seed=False, do_enhance=False)),
  "kandinsky": ("kandinskylab/Kandinsky-6.0-Pro-distill-5s", "/generate", lambda: dict(prompt=V, use_beautifier=False, seed=42, image=handle_file("in.png"))),
  "klein": ("black-forest-labs/FLUX.2-klein-4B", "/generate", lambda: dict(prompt=A, input_images=gal("in.png"), mode_choice="Distilled (4 steps)", seed=42, randomize_seed=False, width=1024, height=576, num_inference_steps=4, guidance_scale=1.0, prompt_upsampling=False)),
  "qwen": ("linoyts/Qwen-Image-Edit-2511-Fast", "/infer", lambda: dict(images=gal("in.png"), prompt=A, seed=42, randomize_seed=False, height=576, width=1024)),
@@ -26,7 +26,10 @@ def tep(v):
 for m in sys.argv[1:]:
     sp, api, kw = VIEC[m]; t0 = time.time(); d = {"model": m, "space": sp}
     try:
-        f = tep(Client(sp, token=os.environ["HF_TOKEN"].strip(), verbose=False).predict(**kw(), api_name=api)); o = f"ra/{m}{os.path.splitext(f)[1]}"; shutil.copy(f, o); d.update(ok=True, tep=o)
+        c = Client(sp, token=os.environ["HF_TOKEN"].strip(), verbose=False); ep = c.view_api(return_format="dict", print_info=False)["named_endpoints"]; k = kw()
+        if api not in ep: api = next((x for x in ("/generate", "/infer", "/run") if x in ep), None) or next(x for x in ep if any(p["parameter_name"] == "prompt" for p in ep[x]["parameters"]))
+        co = {p["parameter_name"] for p in ep[api]["parameters"]}; print(m, api, sorted(co), flush=True)
+        f = tep(c.predict(**{x: y for x, y in k.items() if x in co}, api_name=api)); o = f"ra/{m}{os.path.splitext(f)[1]}"; shutil.copy(f, o); d.update(ok=True, tep=o)
     except Exception as e:
         s = str(e); q = re.search(r"\((\d+)s requested vs\. (\d+)s left\)", s); d.update(ok=False, loi=s[:260], can=q and int(q[1]), con=q and int(q[2]))
     d["giay"] = round(time.time() - t0); kq.append(d); print(json.dumps(d, ensure_ascii=False), flush=True)
