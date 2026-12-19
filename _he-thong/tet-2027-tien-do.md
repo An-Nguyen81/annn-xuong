@@ -81,3 +81,6 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Wan (clip 5 s) chỉ làm đoạn ngắn; đoạn dài để Veo: danh sách `chi_veo` trong _tools/kaggle/canh_mv.json. Vì vậy T2 C05, C06 chuyển sang Wan → 10 credit Veo của T2 C05 (dòng 5 lệnh cũ) nên dùng cho cảnh `chi_veo` kế tiếp của T2 khi có khung.
   - HF lấy 3 cảnh đầu hàng, Kaggle lấy phần sau, không làm trùng nhau. Bỏ so sánh Wan với Veo.
   - T1 C04 (Wan 8,5), T1 C05 (Wan 8,5) đã chép vào `clip-mv` = XONG.
+- **19/12 08:57 (phiên trực tiếp) – An: "Dùng thêm con khác tương tự Veo mà làm, miễn sao đồng nhất nhân vật & yêu cầu là được".** Được dùng công cụ ngoài Flow/Wan, điều kiện: giữ đúng nhân vật, đạt QC, không mua credit.
+  - Cloudinary image-to-video (gói Free, 8 s 720p): T1 C19 BỊ CHẶN bởi bộ lọc an toàn trẻ em của họ, 0 clip. Không thử lại với cảnh có Na/Ga, không sửa prompt để lách. Chỉ xét cho cảnh không có nhân vật.
+  - Canva (engine h3max, 768p, 9 s, không tiếng): T1 C19 đã ra clip, https://www.canva.com/V/VAHeIbsPlAo. CHƯA QC: mạng phiên cloud không tải được từ Canva; chờ An xem. Dùng khung làm ảnh tham chiếu, không chắc là khung đầu. Chưa làm thêm cảnh nào bằng Canva cho tới khi cảnh này đạt. Xưởng: tạm CHƯA làm Veo T1 C19, làm T2 C03 và OUTRO trước.
