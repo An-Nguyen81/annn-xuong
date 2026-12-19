@@ -43,7 +43,7 @@ for s in cfg["shots"]:
 emb = {}
 for s in viec:
   with torch.no_grad():
-    pe, ne = pipe.encode_prompt(prompt=s["prompt"] + ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, cinematic, festive Vietnamese Tet", negative_prompt=NEG,
+    pe, ne = pipe.encode_prompt(prompt=s["prompt"] + ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, cinematic, " + ("Vietnamese fishing village" if s["id"].startswith("GNN") else "festive Vietnamese Tet"), negative_prompt=NEG,
                                 do_classifier_free_guidance=g > 1.0, device="cuda", dtype=dt)
     emb[s["id"]] = (pe.detach().cpu(), ne.detach().cpu() if ne is not None else None)
     del pe, ne; torch.cuda.empty_cache()

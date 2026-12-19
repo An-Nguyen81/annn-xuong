@@ -3,7 +3,7 @@
 import io, json, os, shutil, subprocess, sys, time, urllib.request
 from PIL import Image
 from gradio_client import Client, handle_file
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, chon, sh
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, chon, phim, sh
 SP = "zerogpu-aoti/wan2-2-fp8da-aoti-faster"
 DUOI = ", 3D Pixar style animated film, keep the exact same characters, faces, hair and clothes as the first frame, smooth expressive character animation, static camera, all characters stay inside the frame for the whole shot, festive Vietnamese Tet"
 if sh("gh", "release", "view", "mv-wan", ok=True)[0]:
@@ -11,7 +11,7 @@ if sh("gh", "release", "view", "mv-wan", ok=True)[0]:
 _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}
 sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
 khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
-veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x}
+veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x} | phim()
 viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)
 sh("gh", "release", "download", "mv-wan", "-p", "trang_thai.json", "--clobber", ok=True)  # canh Kaggle dang giu (< 24 gio): bo qua
 tt = json.load(open("trang_thai.json")) if os.path.exists("trang_thai.json") else {}
@@ -28,7 +28,7 @@ for s in viec:
         name = "/generate_video" if "/generate_video" in ep else list(ep)[0]; kw = {}
         for p in [x["parameter_name"] for x in ep[name]["parameters"]]:
             if "image" in p and "end" not in p and "last" not in p: kw[p] = handle_file("in.png")
-            elif p in ("prompt", "input_prompt"): kw[p] = s["prompt"] + DUOI
+            elif p in ("prompt", "input_prompt"): kw[p] = s["prompt"] + (DUOI.replace("festive Vietnamese Tet", "Vietnamese fishing village") if s["id"].startswith("GNN") else DUOI)
             elif "duration" in p: kw[p] = 5
         t0 = time.time(); res = c.predict(**kw, api_name=name); v = res[0] if isinstance(res, (list, tuple)) else res
         v = v.get("video", v) if isinstance(v, dict) else v; f = f"ra/{s['id']}.mp4"; shutil.copy(v, f); print("XONG", s["id"], round(time.time() - t0), "s", flush=True)

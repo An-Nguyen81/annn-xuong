@@ -9,6 +9,10 @@ def sh(*a, ok=False):
     r = subprocess.run(a, capture_output=True, text=True); o = r.stdout + r.stderr
     if r.returncode and not ok: print(o); sys.exit(f"::error::loi lenh {a[0]} {a[1]}")
     return r.returncode, o
+def phim():
+    """canh phim GNN-001 da co clip tren nhanh clip-phim -> {GNN_S16, ...}"""
+    if sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-phim", ok=True)[0]: return set()
+    return {"GNN_" + os.path.basename(x)[:3] for x in sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")[1].split() if re.fullmatch(r"gnn001/S\d\d\w?\.mp4", x)}
 def chon(canh, khung_moi, clip_veo, da_wan):
     """-> [{id,url,prompt}] : khung moi (nhanh clip-mv/khung) uu tien hon khung cu."""
     ra = []
@@ -16,6 +20,7 @@ def chon(canh, khung_moi, clip_veo, da_wan):
         i = f"{ma}_wan{canh.get('lan', {}).get(ma, '')}"
         if i in da_wan or (ma in clip_veo and ma not in canh["so_sanh"]) or ma in canh.get("chi_veo", []): continue
         if ma in khung_moi: url = f"https://raw.githubusercontent.com/{R}/clip-mv/khung/{khung_moi[ma]}"
+        elif ma in canh.get("khung_url", {}): url = canh["khung_url"][ma]
         elif ma in canh["khung_cu"]: url = f"https://github.com/{R}/releases/download/mv-khung/{canh['khung_cu'][ma]}"
         else: continue
         ra.append({"id": i, "url": url, "prompt": pr})
@@ -53,7 +58,7 @@ def main():
     _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}
     sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
     khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
-    veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x}
+    veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x} | phim()
     viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)[3:]  # 3 canh dau de HF lam (mv-hf-wan) -> 2 tool khong lam trung
     bam = hashlib.md5(json.dumps(viec).encode()).hexdigest()[:10]; q = quyet(tt, viec, st, gio, bam)
     print("canh san sang:", [v["id"] for v in viec], "->", q)
@@ -72,8 +77,8 @@ def main():
     ra("moi", " ".join(moi)); ra("tin", tin)
 if __name__ == "__main__":
     if "--tu-kiem" in sys.argv:
-        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg", "T2_C03": "T2_C03.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))})
-        assert [x["id"] for x in v] == ["T2_C05_wan"], v
+        c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg", "T2_C03": "T2_C03.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))} | {f"GNN_S{i}_wan" for i in range(18, 22)})
+        assert [x["id"] for x in v] == ["GNN_S17_wan", "T2_C05_wan"], v
         assert quyet({}, v, "DANG", 9, "a") == "cho" and quyet({}, v, "DANG", 25, "a") == "day" and quyet({"bam": "a", "lan": 2}, v, "XONG", 1, "a") == "bo" and quyet({}, [], "XONG", 1, "a") == "het"
         print("OK")
     else: main()

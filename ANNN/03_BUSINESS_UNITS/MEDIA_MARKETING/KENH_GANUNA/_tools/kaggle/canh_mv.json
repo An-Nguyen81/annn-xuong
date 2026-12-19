@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu. 19/12 - An: canh nao xong thi thoi, khong lam 1 canh nhieu lan -> so_sanh rong; chi_veo = doan dung dai hon muc clip Wan 5 s phu duoc (lam cham toi da 1,35x) -> de Veo lam.",
+ "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu. 19/12 - An: canh nao xong thi thoi, khong lam 1 canh nhieu lan -> so_sanh rong; chi_veo = doan dung dai hon muc clip Wan 5 s phu duoc (lam cham toi da 1,35x) -> de Veo lam. GNN_S17-S21 = phim GNN-001 (khung o nhanh clip-phim), xep sau T1, truoc T2. Canh da co clip tren clip-phim/gnn001 thi bo qua.",
  "lan": {
   "T1_C04": 2
  },
@@ -26,6 +26,11 @@
   "T1_C17": "the little girl in red ao dai waves one hand to the camera cheerfully, singing",
   "T1_C19": "the boy and the girl hold hands and bounce happily in the yard, then throw their arms up cheering",
   "T1_C20": "the boy and the girl hold hands dancing slowly in a small circle, pink petals falling",
+  "GNN_S17": "the old ice cream seller in the conical hat sits on his bicycle and smiles, takes one ice cream out of the blue box behind him and hands it to the chubby boy in the yellow tank top, the boy beams with joy",
+  "GNN_S18": "the chubby boy in the yellow tank top holds out the ice cream cone, the skinny boy in the red tank top sitting on the sand scratches his head shyly, takes the cone and smiles",
+  "GNN_S19": "the little girl lifts the ice cream and playfully pushes it onto the chubby boy's nose and cheeks, pink ice cream stays smeared on his face, she giggles, he freezes with a funny surprised face",
+  "GNN_S20": "the chubby boy carries the little girl piggyback and walks slowly toward the camera along the grassy dyke, both smiling, a small kite flies far away in the sunset sky",
+  "GNN_S21": "close-up, the little girl winks at the camera and gives a mischievous smile",
   "T2_C03": "the little girl wearing the paper lion head bounces up and down with both arms up in the middle of the yard, joyful",
   "T2_C04": "wide shot, the little girl with the paper lion head dances in front, the boy beats the small red hand drum hanging on his chest behind her",
   "T2_C05": "close-up, the little girl shakes the paper lion head left and right playfully, gold fringe swinging",
@@ -55,5 +60,12 @@
   "T2_C16",
   "T2_C17",
   "OUTRO"
- ]
+ ],
+ "khung_url": {
+  "GNN_S17": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S17.png",
+  "GNN_S18": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S18.png",
+  "GNN_S19": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S19.png",
+  "GNN_S20": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S20.png",
+  "GNN_S21": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S21.png"
+ }
 }

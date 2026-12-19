@@ -12,21 +12,30 @@ PHIM = [('S01', 0, 2.7, {}),  # sau 2,8 s clip chuyen mo sang canh khac
  ('S06', 0, 5, {'t07': .4}), ('S07', 1, 6, {'t08': 1.3}), ('S08', 0, 4.6, {'t09': 1.6}), ('S09', 0, 4.5, {'t10': .9}), ('S10', 0, 6.4, {'t11': .5}),
  ('S11', 0, 5, {'t12': .8}), ('S12', 0, 7.2, {'t13': 1.2, 't14': 4.6}), ('S13', 0, 6, {'t15': 3.2}),
  ('S14', 0, 1.35, {'t16': .1}),  # sau 1,4 s que kem dung lo lung giua troi -> cat sang can canh kem roi
- ('S15', 1.4, 6.6, {}), ('S16', 0, 5, {'t17': 1}), ('S17', 0, 7, {'t18': .5, 't19': 4}), ('S18', 0, 7, {'t20': .5, 't21': 4}),
- ('S19', 0, 8, {'t22': .5, 't23': 3.8, 't24': 5.8}), ('S20', 0, 7, {'t25': .5, 't26': 4}), ('S21', 0, 4, {})]
+ ('S15', 1.4, 6.6, {}), ('S16', 0, 4.6, {'t17': .6}), ('S17', 0, 6.2, {'t18': .4, 't19': 3.4}), ('S18', 0, 6.2, {'t20': .4, 't21': 3.4}),
+ ('S19', 0, 6.6, {'t22': .3, 't23': 3.0, 't24': 4.8}), ('S20', 0, 6.2, {'t25': .5, 't26': 2.9}), ('S21', 0, 3.5, {})]
 MAU = {'Na': 'C77DFF', 'Ga': 'FFD60A', 'Bự': 'FF6B6B', 'Tư': '7FD8FF'}
 def ch(*a):
     r = subprocess.run(a, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr[-1500:])
     return r.stderr
-def tim(s): return next((f'{C}/{s}{h}.mp4' for h in ('', 'b') if os.path.exists(f'{C}/{s}{h}.mp4')), None)
+def clip(s): return next((f'{C}/{s}{h}.mp4' for h in ('', 'b') if os.path.exists(f'{C}/{s}{h}.mp4')), None)
+def tim(s): return clip(s) or next((x for x in [f'{C}/khung/{s}.png'] if os.path.exists(x)), None)  # ban nhap: chua co clip thi the tam bang khung
+def hoi(f, *a): return subprocess.check_output(['ffprobe', '-v', 'error', *a, '-of', 'csv=p=0', f], text=True).strip()
 thoai = {x['id']: x for x in json.load(open(f'{T}/gnn001v5_thoai.json', encoding='utf-8'))}
-ds = [(s, a, b, v) for s, a, b, v in HOOK + PHIM if tim(s)]; thieu = [s for s, *_ in PHIM if not tim(s)]
+ds = [(s, a, b, v) for s, a, b, v in HOOK + PHIM if tim(s)]; thieu = [s for s, *_ in PHIM if not clip(s)]
 t, cau, files = 0.0, [], []
 for i, (s, a, b, v) in enumerate(ds):
     f = f'{RA}/tam/{i:02d}.mkv'; n = round((b - a) * 24); d = n / 24; files.append(f)
-    ch('ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', tim(s), '-vf', 'fps=24,scale=1280:720,setsar=1', '-frames:v', str(n), '-af', f'aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{d},afade=t=in:d=0.04,afade=t=out:st={d-.08}:d=0.08',
-       '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', f)
+    src = tim(s); anh = src.endswith('.png')
+    if anh: vao = ['-i', src]; vf = f"scale=2560:-2,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1280x720:fps=24,drawtext=text='KHUNG TAM':x=24:y=20:fontsize=26:fontcolor=white@0.8:box=1:boxcolor=black@0.4"
+    else:
+        co = float(hoi(src, '-show_entries', 'format=duration')) - a - .05; k = max(1, d / co)
+        if k > 1.35: sys.exit(f'{s}: clip {co:.1f}s khong phu duoc {d:.1f}s')
+        vao = ['-ss', str(a), '-i', src]; vf = f'setpts={k:.4f}*PTS,fps=24,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720'
+    tieng = not anh and hoi(src, '-select_streams', 'a', '-show_entries', 'stream=index')
+    ch('ffmpeg', '-y', '-v', 'error', *vao, *([] if tieng else ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']), '-map', '0:v', '-map', '0:a' if tieng else '1:a', '-vf', vf + ',setsar=1', '-frames:v', str(n), '-t', f'{d:.4f}',
+       '-af', f'aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{d},afade=t=in:d=0.04,afade=t=out:st={d-.08}:d=0.08', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', f)
     for k, g in v.items(): cau.append((t + g, thoai[k]))
     t += d
 open(f'{RA}/tam/ds.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in files))
