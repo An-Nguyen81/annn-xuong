@@ -80,7 +80,7 @@ M1, M2 → khung C01–C04 → Veo C01, C02 → khung C05–C09 → Veo C03–C0
 
 
 ## CHUẨN BỊ V3 (Giám đốc 19/12/2026 19:50 – bài 3 phút 20, 45 câu; CHỈ áp dụng khi An chọn nhạc V3)
-Cảnh cũ C01–C20 + OUTRO phủ được khoảng 2 phút. Bài V3 có 7 điệp khúc giống lời nhau nên cần thêm 6 cảnh để không lặp hình. Làm KHUNG trước (0 credit, lượt ảnh). Veo/Wan chỉ làm sau khi đủ 10 cảnh đang thiếu.
+Cảnh cũ C01–C20 + OUTRO phủ được khoảng 2 phút. Bài V3 có 7 điệp khúc giống lời nhau nên cần thêm 6 cảnh để không lặp hình. Làm KHUNG trước (0 credit, lượt ảnh). Veo/Wan chỉ làm sau khi đủ 7 cảnh đang thiếu (C07, C11, C12, C13, C16, C17, C20).
 | Cảnh | Nội dung khung đầu | Câu hát V3 | Chuyển động |
 |---|---|---|---|
 | C21 | Ông bà ngồi ghế tre, Na đứng cạnh bà, Ga đứng cạnh ông, cả nhà cười (hỏng 2 lần thì bỏ, dùng C16 + C19) | Cả nhà cùng cười | cười, nhúc nhích nhẹ, ai đứng yên chỗ nấy |

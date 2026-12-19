@@ -70,7 +70,7 @@ def ass(f, w, h, co, le):
         c = MAU[x['who']]; o += f"Dialogue: 0,{ts(a)},{ts(b)},T,,0,0,0,,{{\\c&H{c[4:]}{c[2:4]}{c[:2]}&}}{x['who']}:{{\\c&HFFFFFF&}} {x['text']}\n"
     open(f, 'w', encoding='utf-8').write(o)
 ten = 'GNN001_NHAP' if thieu else 'GNN001'; fd = f':fontsdir={FD}' if FD else ''
-ln = f'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000'
+ln = f'loudnorm=I=-16:TP=-3:LRA=11,aresample=48000'
 ass(f'{RA}/tam/n.ass', 1280, 720, 46, 34); ass(f'{RA}/tam/d.ass', 1080, 1920, 64, 470)
 X = ['-c:v', 'libx264', '-crf', '23', '-maxrate', '3800k', '-bufsize', '7600k', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest']
 ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tho, '-i', LG, '-filter_complex', f'[2:v]scale=150:-1[lg];[0:v]ass={RA}/tam/n.ass{fd}[t];[t][lg]overlay=28:22[o]', '-map', '[o]', '-map', '1:a', '-af', ln, *X, f'{RA}/{ten}_16x9.mp4')
