@@ -84,3 +84,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - **19/12 08:57 (phiên trực tiếp) – An: "Dùng thêm con khác tương tự Veo mà làm, miễn sao đồng nhất nhân vật & yêu cầu là được".** Được dùng công cụ ngoài Flow/Wan, điều kiện: giữ đúng nhân vật, đạt QC, không mua credit.
   - Cloudinary image-to-video (gói Free, 8 s 720p): T1 C19 BỊ CHẶN bởi bộ lọc an toàn trẻ em của họ, 0 clip. Không thử lại với cảnh có Na/Ga, không sửa prompt để lách. Chỉ xét cho cảnh không có nhân vật.
   - Canva (engine h3max, 768p, 9 s, không tiếng): T1 C19 đã ra clip, https://www.canva.com/V/VAHeIbsPlAo. CHƯA QC: mạng phiên cloud không tải được từ Canva; chờ An xem. Dùng khung làm ảnh tham chiếu, không chắc là khung đầu. Chưa làm thêm cảnh nào bằng Canva cho tới khi cảnh này đạt. Xưởng: tạm CHƯA làm Veo T1 C19, làm T2 C03 và OUTRO trước.
+- **19/12 09:20 (phiên trực tiếp với An):**
+  - T1 C19 (Canva h3max, 9,4 s, 1344x768): QC 9,5/10, An đã đẩy lên `clip-mv` = XONG, không làm Veo C19 nữa. Canva HẾT hạn mức AI tháng, mở lại 01/01 (UTC) → T2 C03 và OUTRO chưa làm, trả về cho Veo.
+  - T1 xem trước D01–D06 (34,9 s) dựng xong, QC đạt, đã gửi Telegram. Cảnh kế cần: C06 (chưa có khung đạt).
+  - GNN-001: 15 clip S01–S15 ở nhánh `clip-phim` (gnn001/). Bản nháp 81,5 s dựng bằng KENH_GANUNA/_tools/dung_gnn001v5.py (16:9 + 9:16, phụ đề, thoại edge-tts; chưa có nhạc nền). Có thêm clip S16–S21 thì chạy lại script là ra bản đầy đủ. Đã cắt bỏ: S01 sau 2,7 s (chuyển mờ), S14 sau 1,35 s (kem lơ lửng).
+  - Khung S16–S21 chưa lên GitHub (script tìm trong GNN001_V5\khung không thấy) → cần tải từ Flow.
