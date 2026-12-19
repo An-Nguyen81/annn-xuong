@@ -5,11 +5,10 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, 
 
 ## 0. ƯU TIÊN TUYỆT ĐỐI – An chốt 19/12 10:23: "Dồn T1" (phiên trực tiếp ghi; Giám đốc giữ mục này khi viết lệnh mới)
 - **100% credit Flow từ lượt làm mới 21:33 ngày 19/12 dành cho T1 tới khi T1 đủ clip.** T2, GNN-001: 0 credit trong thời gian đó. T1 đủ clip → quay về 45/45/10. Mục này thay bảng a và mọi dòng trái với nó.
-- T1 còn thiếu 11 clip: C06, C07, C08, C09, C11, C12, C13, C15, C16, C17, C20. Khung đã có đủ ở `clip-mv/khung/`, trừ C17.
-- **Veo sau 21:33 tối 19/12 (5 clip = 50 credit), theo thứ tự:** C13 → C20 → C16 → C11 → C12. Không làm C06–C09, C15 bằng Veo tối nay (để Wan, tránh trùng).
+- **T1 còn thiếu 6 clip: C07, C11, C13, C15, C16, C20** (cập nhật 19/12 11:10; C06, C08, C09, C12, C17 đã xong bằng Dreamina, có trên `clip-mv`). Khung 6 cảnh này đã đủ ở `clip-mv/khung/`.
+- **Wan (0 credit), chạy từ 19:50 khi HF mở lại quota:** C07, C11, C15. Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
+- **Veo sau 21:33 tối 19/12 (tối đa 5 clip = 50 credit):** C13 → C20 → C16, rồi C07, C11 nếu Wan không đạt.
   - C16 lấy khung M2: ông bà bắt đầu vỗ tay ngay giây đầu. C20 lấy khung C19: hai bé nắm tay đi vòng tròn, cánh đào rơi.
-- **Wan (0 credit, cron 21:41):** C06, C07, C08, rồi C09, C15. Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
-- **20/12:** vẽ khung C17 khi Flow làm mới lượt ảnh (~10:11). Sau 21:33: Veo C17 và mọi cảnh T1 chưa có clip đạt.
 - Trước mỗi lượt Veo: xem `clip-mv` và `mv-wan`, có clip đạt rồi thì bỏ qua.
 - Đủ clip → dung-mv-flow.yml cho T1 bản trọn bài, QC, gửi An. Không đăng kênh khi An chưa duyệt. Trước khi dựng: BẢNG DỰNG T1 dòng D15 đổi "Từ giây" của C10 từ 3.1 thành 0 (xưởng phát hiện từ giây 5 hai bé buông tay).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
