@@ -120,3 +120,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - T1 còn thiếu 6 clip: C07, C11, C13, C15, C16, C20.
 - **19/12 11:16 (An quyết định):** giữ logo DreaminaAI trên 5 clip T1 (C06, C08, C09, C12, C17), dùng luôn cho bản trọn bài.
 - **19/12 11:52 (Giám đốc MMO):** T1 13/18 clip đạt (thêm C15 Wan 3,5 s, 8,5/10), còn C07, C11, C13, C16, C20. Đã dựng thử trọn bài 116 s với 5 clip thế chỗ: QC máy đạt (độ dài, âm lượng, không khung đen, không đứng hình). Từ nay `clip-mv` đủ tệp thì day-chuyen tự dựng bản trọn bài và gửi Telegram. Thêm lượt Wan 19:53. Đã sửa BẢNG DỰNG T1 D15 theo đề nghị của xưởng.
+- **19/12 11:35–12:15 (phiên trực tiếp với An – An: "còn con nào thì làm luôn không đợi giờ"):**
+  - Thêm 2 clip T1: C15 (Wan 3,5 s, 8,5/10), C11 (PixVerse V6, 9/10, có chữ PixVerse.ai). T1 còn thiếu C07, C13, C16, C20.
+  - Đã thử và loại: Meta AI (C13 hai lần, C16 một lần: tự thêm chữ Hán/lồng đèn, đổi mặt) · Vidu, Hailuo 0 điểm · Grok kẹt trang xác minh · Qwen chưa đăng nhập · Gemini miễn phí không có tạo video. PixVerse còn 2 điểm.
+  - **Đã gửi An trong chat bản 1 trọn bài 116 s + Short 41 s** (QC máy đạt). 4 đoạn mượn cảnh: D08 = C02 từ 1,9 s · D14 = C01 · D17 = C19 từ 3,3 s · D19 = C03. Có clip thật thì thay.
