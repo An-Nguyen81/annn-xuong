@@ -68,3 +68,10 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Máy ảo: chưa tồn tại, An đang ở bước đăng ký Oracle.
   - An yêu cầu: "xong MV nhạc còn ra Film hài Ga Na cho Fanpage" → Giám đốc xếp sau 2 MV Tết: GNN-001 (còn S16–S21). Tỷ lệ credit 45/45/10 giữ nguyên. Đăng Fanpage chờ An duyệt.
   - Làm trước 0 credit: TAP/gnn001v5_thoai.json (27 câu theo cột Thoại) + chạy tts-ganuna.yml → TAP/audio_gnn001v5_thoai/. Mốc "at" là tạm, căn lại theo clip khi dựng.
+- **19/12 08:37 (xưởng): lượt chạy trên cloud, KHÔNG nối được máy An và không có trình duyệt → 0 ảnh, 0 Veo, 0 credit, chưa làm được dòng nào của lệnh 18/12 19:55.**
+  - Dòng 1 (đẩy khung lên `clip-mv/khung/`) vẫn chưa làm: nhánh `clip-mv` chỉ có 5 clip cũ. Khung T1 C05, C19, T2 C03b, C05, C06, OUTRO chỉ nằm trên ổ D máy An; release `mv-khung` không có. Dòng 2–12 cần Flow hoặc clip mới từ Flow.
+  - Nguyên nhân: như mục 08:40 phía trên (no_signed_approval). Lượt này xác nhận đúng: không có công cụ máy An, không có trình duyệt; tác vụ chưa gắn mã máy. Các lượt theo lịch sau có thể gặp lại lỗi này tới khi An duyệt trong ứng dụng Claude trên PC.
+  - Không ghi nhịp "pc|" vì lượt này không chạy trên PC; nhịp PC cuối vẫn là 18/12 13:24.
+  - Theo sổ, 50 credit của ngày 19/12 chưa dùng và sẽ làm mới lúc 21:33 tối nay (chưa mở Flow để kiểm số dư).
+  - Telegram Web không đọc được lượt này → chưa biết An có nhắn "dừng" hay không.
+  - Đã báo An về lỗi máy không gắn (19/12); lượt sau cùng lỗi thì KHÔNG báo lại. Không tự nối lượt.
