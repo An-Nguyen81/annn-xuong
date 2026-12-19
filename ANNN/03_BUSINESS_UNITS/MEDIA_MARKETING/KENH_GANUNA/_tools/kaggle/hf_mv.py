@@ -16,7 +16,7 @@ viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, 
 sh("gh", "release", "download", "mv-wan", "-p", "trang_thai.json", "--clobber", ok=True)  # canh Kaggle dang giu (< 24 gio): bo qua
 tt = json.load(open("trang_thai.json")) if os.path.exists("trang_thai.json") else {}
 giu = set(tt.get("dang", [])) if not tt.get("lay") and time.time() - tt.get("day_luc", 0) < 86400 else set()
-viec = [v for v in viec if v["id"] not in giu][:3]
+viec = [v for v in viec if v["id"].startswith("T1_C15")][:1]  # nhanh tam 19/12: chi C15, 3.5 s vua quota con lai
 print("canh san sang:", [v["id"] for v in viec]); os.makedirs("ra", exist_ok=True); loi = ""
 c = None
 for s in viec:
@@ -29,7 +29,7 @@ for s in viec:
         for p in [x["parameter_name"] for x in ep[name]["parameters"]]:
             if "image" in p and "end" not in p and "last" not in p: kw[p] = handle_file("in.png")
             elif p in ("prompt", "input_prompt"): kw[p] = s["prompt"] + DUOI
-            elif "duration" in p: kw[p] = 5
+            elif "duration" in p: kw[p] = 3.5
         t0 = time.time(); res = c.predict(**kw, api_name=name); v = res[0] if isinstance(res, (list, tuple)) else res
         v = v.get("video", v) if isinstance(v, dict) else v; f = f"ra/{s['id']}.mp4"; shutil.copy(v, f); print("XONG", s["id"], round(time.time() - t0), "s", flush=True)
         sh("gh", "release", "upload", "mv-wan", f, "--clobber")
