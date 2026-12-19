@@ -1,9 +1,10 @@
-name: Cong cu AI mien phi - do (khong ton luot GPU HF)
+name: Cong cu AI mien phi - do va chay thu
 # An duyet 19/12/2026 16:45. Chi chay bang tay.
 on:
   workflow_dispatch:
     inputs:
-      lenh: { description: 'hf | kaggle', type: choice, options: [hf, kaggle], default: hf }
+      lenh: { description: 'hf/kaggle = do; thu = chay thu model (ton luot GPU HF)', type: choice, options: [hf, kaggle, thu], default: hf }
+      model: { description: 'khi lenh=thu: ltx kandinsky klein qwen', default: 'klein' }
 permissions: { contents: read }
 jobs:
   do:
@@ -15,7 +16,15 @@ jobs:
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       LENH: ${{ inputs.lenh }}
+      MODEL: ${{ inputs.model }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q -U gradio_client kaggle
-      - run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/do_free.py "$LENH"
+      - run: pip install -q -U gradio_client kaggle pillow
+      - if: inputs.lenh != 'thu'
+        run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/do_free.py "$LENH"
+      - if: inputs.lenh == 'thu'
+        run: |
+          set -f; python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/thu_free.py $MODEL
+      - if: inputs.lenh == 'thu'
+        uses: actions/upload-artifact@v4
+        with: { name: thu-free, path: ra/ }
