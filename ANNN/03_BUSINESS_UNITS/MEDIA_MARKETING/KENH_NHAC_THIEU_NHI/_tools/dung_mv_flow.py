@@ -11,7 +11,7 @@ Dung: python dung_mv_flow.py <thu_muc_bai> <ma T1|T2> <thu_muc_clip> <thu_muc_ra
 import json, os, re, subprocess, sys
 
 FPS, W, H = 24, 1920, 1080
-FONT = os.environ.get('FONT_KARAOKE', 'DejaVu Sans')
+FONT = os.environ.get('FONT_KARAOKE', 'Baloo 2'); FD = os.path.dirname(os.path.abspath(__file__))
 
 
 def chay(*a):
@@ -73,7 +73,7 @@ def ass(dong, het, ra, w, h, co):
     open(ra, 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
 
-def doan(src, dai, ra, tu=0.0, toi_da=1.35):
+def doan(src, dai, ra, tu=0.0, toi_da=1.35, so=0):
     """1 clip -> doan dung dai giay. Clip ngan hon thi lam cham toi da 1,35x; khong du thi bao loi (khong dong bang hinh)."""
     if src.lower().endswith(('.jpg', '.png')):  # canh khong nhan vat, lia may toi da 4 s
         n = round(dai * FPS)
@@ -85,7 +85,11 @@ def doan(src, dai, ra, tu=0.0, toi_da=1.35):
     d = do_dai(src) - tu; k = max(1.0, dai / (d - .05))
     if k > toi_da:
         sys.exit(f'LOI: {os.path.basename(src)} dai {d:.1f}s khong phu duoc canh {dai:.1f}s')
-    vf = f'setpts={k:.5f}*PTS,scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}'
+    n = round(dai * FPS); vf = f'setpts={k:.5f}*PTS,fps={FPS},scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H}'
+    # may quay: doan chan day vao, doan le keo ra (toi da 7%); doan >= 5,8 s: nua sau doi co canh (gan hon 16%) cho co nhip cat
+    z = f'(1+0.07*n/{n})' if so % 2 == 0 else f'(1.07-0.07*n/{n})'
+    if dai >= 5.8: z = f'if(lt(n,{n // 2}),{z},1.16+0.05*(n-{n // 2})/{n})'
+    vf += f",scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*0.40"
     chay('ffmpeg', '-y', '-v', 'error', '-ss', f'{tu}', '-i', src, '-vf', vf, '-frames:v', str(round(dai * FPS)), '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', ra)
 
 
@@ -135,17 +139,19 @@ def main():
         sys.exit('LOI: chua co clip C01')
     ds = []
     for c, a, b, k, tu in dung:
-        f = f'{tam}/{c}.mp4'; doan(co[k], b - a, f, tu); ds.append(f); print(f'  {c} {a:6.2f}-{b:6.2f} {os.path.basename(co[k])} tu {tu}s')
+        f = f'{tam}/{c}.mp4'; doan(co[k], b - a, f, tu, so=len(ds)); ds.append(f); print(f'  {c} {a:6.2f}-{b:6.2f} {os.path.basename(co[k])} tu {tu}s')
     het = dung[-1][2]; noi(ds, f'{tam}/hinh.mp4')
     ten = f'{ma}_MV_VI' if che_do == 'day_du' else f'{ma}_xem_truoc'
-    vf = []
     if dong:
-        ass(dong, het, f'{tam}/k.ass', W, H, 84); vf = ['-vf', f'ass={tam}/k.ass']
+        ass(dong, het, f'{tam}/k.ass', W, H, 122)
     else:
         print('CANH BAO: chua co canh_vi.json -> khong co karaoke')
         if che_do == 'day_du':
             sys.exit('LOI: ban day du bat buoc co karaoke')
     mo = min(1.5, het / 10); f = f'{ra}/{ten}.mp4'
+    from trau_chuot import canh_hoa, chu
+    hoa = canh_hoa(f'{tam}/hoa.mov'); chu(f'{tam}/chu.ass', ma, het, dung[-1][3] == 'OUTRO' and max([dung[-1][1]] + [l['t1'] + .6 for l in dong if l['t0'] < het]), W, H)
+    lop = f"[1:v]scale={W}:{H}[h];[0:v][h]overlay=shortest=1" + (f",ass={tam}/k.ass:fontsdir={FD}" if dong else '') + f",ass={tam}/chu.ass:fontsdir={FD}[t];[3:v]scale=230:-1[lg];[t][lg]overlay=44:34[o]"  # logo GaNa goc trai tren (nhan dien kenh, KHONG dat de che logo phan mem)
 
     def tieng(t0, d):  # 2 buoc: do LUFS that cua doan -> chinh gain + chan dinh (loudnorm 1 buoc lech 1–2 LU o doan ngan)
         c = f'atrim={t0}:{t0 + d},asetpts=PTS-STARTPTS,afade=t=out:st={d - mo}:d={mo},aresample=48000'
@@ -155,7 +161,7 @@ def main():
             e = chay('ffmpeg', '-hide_banner', '-i', nhac, '-af', af + ',ebur128', '-f', 'null', '-').stderr
             g += -14 - float(re.search(r'I:\s+(-?[\d.]+) LUFS', e[e.rfind('Summary:'):])[1])
         return f'{c},volume={g:.2f}dB,alimiter=limit=0.80:attack=3:release=60:level=disabled'
-    chay('ffmpeg', '-y', '-v', 'error', '-i', f'{tam}/hinh.mp4', '-i', nhac, '-map', '0:v', '-map', '1:a', *vf, '-af', tieng(0, het),
+    chay('ffmpeg', '-y', '-v', 'error', '-i', f'{tam}/hinh.mp4', '-stream_loop', '-1', '-i', hoa, '-i', nhac, '-i', os.path.join(FD, '..', '..', 'KENH_GANUNA', 'ASSETS', 'logo_gana_v1.png'), '-filter_complex', lop, '-map', '[o]', '-map', '2:a', '-af', tieng(0, het),
          '-t', f'{het:.3f}', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f)
     qc = [kiem(f, het)]
     # Shorts: 1 mach nhac lien tuc (khong cat roi) tu dau diep khuc dau tien trong phan da dung, 15–45 s
@@ -166,9 +172,9 @@ def main():
         fc = '[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,scale=1080:1920,eq=brightness=-0.06[n];[b]scale=1080:-2[v];[n][v]overlay=0:(H-h)/2'
         if dong:
             doi = [dict(l, t0=l['t0'] - dau, t1=l['t1'] - dau, words=[dict(w, t0=w['t0'] - dau, t1=w['t1'] - dau) for w in l['words']]) for l in dong if l['t0'] >= dau - .2]
-            ass(doi, d, f'{tam}/s.ass', 1080, 1920, 76)
+            ass(doi, d, f'{tam}/s.ass', 1080, 1920, 108)
             p = open(f'{tam}/s.ass', encoding='utf-8').read().replace(f',60,60,{int(1920 * .06)},1', ',60,60,480,1'); open(f'{tam}/s.ass', 'w', encoding='utf-8').write(p)
-            fc += f',ass={tam}/s.ass'
+            fc += f',ass={tam}/s.ass:fontsdir={FD}'
         chay('ffmpeg', '-y', '-v', 'error', '-ss', f'{dau}', '-t', f'{d}', '-i', f'{tam}/hinh.mp4', '-i', nhac, '-filter_complex', fc + '[o]', '-map', '[o]', '-map', '1:a',
              '-af', tieng(dau, d), '-t', f'{d:.3f}', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', s)
         qc.append(kiem(s, d))

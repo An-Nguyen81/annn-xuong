@@ -3,7 +3,7 @@
 python dung_gnn001v5.py <thu_muc_clip S01.mp4..> <thu_muc_ra> [font_dir]"""
 import json, os, re, subprocess, sys, wave
 import numpy as np
-T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TAP'); AU = f'{T}/audio_gnn001v5_thoai'
+T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TAP'); AU = f'{T}/audio_gnn001v5_thoai'; LG = f'{T}/../ASSETS/logo_gana_v1.png'
 C, RA = sys.argv[1:3]; FD = sys.argv[3] if len(sys.argv) > 3 else None; os.makedirs(RA + '/tam', exist_ok=True)
 # (canh, tu giay, den giay, {id thoai: giay trong canh}) – da xem khung tung clip 19/12
 HOOK = [('S08', 2.5, 4.5, {}), ('S15', 2.1, 4.4, {}), ('S10', 2.5, 4.7, {})]
@@ -73,6 +73,6 @@ ten = 'GNN001_NHAP' if thieu else 'GNN001'; fd = f':fontsdir={FD}' if FD else ''
 ln = f'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000'
 ass(f'{RA}/tam/n.ass', 1280, 720, 46, 34); ass(f'{RA}/tam/d.ass', 1080, 1920, 64, 470)
 X = ['-c:v', 'libx264', '-crf', '23', '-maxrate', '3800k', '-bufsize', '7600k', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest']
-ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tho, '-map', '0:v', '-map', '1:a', '-vf', f'ass={RA}/tam/n.ass{fd}', '-af', ln, *X, f'{RA}/{ten}_16x9.mp4')
-ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tho, '-filter_complex', f'[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,scale=1080:1920,eq=brightness=-0.06[n];[b]scale=1080:-2[v];[n][v]overlay=0:(H-h)/2,ass={RA}/tam/d.ass{fd}[o]', '-map', '[o]', '-map', '1:a', '-af', ln, *X, f'{RA}/{ten}_9x16.mp4')
+ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tho, '-i', LG, '-filter_complex', f'[2:v]scale=150:-1[lg];[0:v]ass={RA}/tam/n.ass{fd}[t];[t][lg]overlay=28:22[o]', '-map', '[o]', '-map', '1:a', '-af', ln, *X, f'{RA}/{ten}_16x9.mp4')
+ch('ffmpeg', '-y', '-v', 'error', '-i', f'{RA}/tam/hinh.mkv', '-i', tho, '-i', LG, '-filter_complex', f'[2:v]scale=300:-1[lg];[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,scale=1080:1920,eq=brightness=-0.06[n];[b]scale=1080:-2[v];[n][v]overlay=0:(H-h)/2,ass={RA}/tam/d.ass{fd}[t];[t][lg]overlay=(W-w)/2:250[o]', '-map', '[o]', '-map', '1:a', '-af', ln, *X, f'{RA}/{ten}_9x16.mp4')
 print(f'XONG {t:.1f}s, {len(cau)} cau, thieu: {thieu}')

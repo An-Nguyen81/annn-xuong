@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu. 19/12 - An: canh nao xong thi thoi, khong lam 1 canh nhieu lan -> so_sanh rong; chi_veo = doan dung dai hon muc clip Wan 5 s phu duoc (lam cham toi da 1,35x) -> de Veo lam. GNN_S17-S21 = phim GNN-001 (khung o nhanh clip-phim), xep sau T1, truoc T2. Canh da co clip tren clip-phim/gnn001 thi bo qua.",
+ "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu. 19/12 - An: canh nao xong thi thoi, khong lam 1 canh nhieu lan -> so_sanh rong; chi_veo = doan dung dai hon muc clip Wan 5 s phu duoc (lam cham toi da 1,35x) -> de Veo lam. GNN_S17-S21 = phim GNN-001 (khung o nhanh clip-phim), xep sau T1, truoc T2. Canh da co clip tren clip-phim/gnn001 thi bo qua. clip_logo (An 19/12 17:00 'phai bo logo'): ma git cua clip con logo Dreamina/PixVerse tren clip-mv -> coi nhu CHUA co clip; thay file moi len la tu het tinh trang nay.",
  "lan": {
   "T1_C04": 2
  },
@@ -10,20 +10,20 @@
   "T1_C04": "T1_C04b.jpg"
  },
  "canh": {
+  "T1_C06": "the little girl in red ao dai keeps her arms folded across her chest and bows politely, the grandpa gently pats her head and smiles",
+  "T1_C08": "close-up, the grandma in the purple ao dai hands a small plain red envelope, the little girl receives it politely with both hands, happy",
+  "T1_C09": "the little girl bows thank-you and hugs the red envelope to her chest, smiling",
+  "T1_C12": "the boy in blue ao dai sits in the yard beating a small red drum rhythmically, happy",
+  "T1_C17": "the little girl in red ao dai waves one hand to the camera cheerfully, singing",
   "T1_C03": "close-up of the grandpa sitting on a bamboo chair on the porch, he smiles warmly and nods slowly, gentle breathing, peach blossoms sway in the background",
   "T1_C04": "the boy in blue ao dai opens his mouth asking the girl something, the little girl in red ao dai points to the side with a big smile and bounces on the spot, both stay standing in place, nobody walks away",
   "T1_C05": "the boy in blue ao dai points toward the porch and puffs out his chest proudly, smiling",
-  "T1_C06": "the little girl in red ao dai keeps her arms folded across her chest and bows politely, the grandpa gently pats her head and smiles",
   "T1_C07": "the boy in blue ao dai keeps his arms folded across his chest and bows politely, the grandma laughs warmly",
-  "T1_C08": "close-up, the grandma hands a small red envelope, the little girl receives it with both hands, happy",
-  "T1_C09": "the little girl bows thank-you and hugs the red envelope to her chest, smiling",
   "T1_C10": "the boy and the girl face the camera, arms folded across their chests, and bow politely together, then smile",
   "T1_C11": "close-up, the boy in blue ao dai gives a big thumbs up and grins",
-  "T1_C12": "the boy in blue ao dai sits in the yard beating a small red drum rhythmically, happy",
   "T1_C13": "the little girl in red ao dai bounces beside the drum, counting on her fingers, singing",
   "T1_C15": "wide shot, the boy and the girl bow one time with folded arms, then smile big",
   "T1_C16": "grandpa and grandma sit on bamboo chairs on the porch clapping their hands happily",
-  "T1_C17": "the little girl in red ao dai waves one hand to the camera cheerfully, singing",
   "T1_C19": "the boy and the girl hold hands and bounce happily in the yard, then throw their arms up cheering",
   "T1_C20": "the boy and the girl hold hands dancing slowly in a small circle, pink petals falling",
   "GNN_S17": "the old ice cream seller in the conical hat sits on his bicycle and smiles, takes one ice cream out of the blue box behind him and hands it to the chubby boy in the yellow tank top, the boy beams with joy",
@@ -66,6 +66,15 @@
   "GNN_S18": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S18.png",
   "GNN_S19": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S19.png",
   "GNN_S20": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S20.png",
-  "GNN_S21": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S21.png"
+  "GNN_S21": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-phim/gnn001/khung/S21.png",
+  "T1_C17": "https://raw.githubusercontent.com/An-Nguyen81/annn-xuong/clip-mv/khung/T1_C09.png"
+ },
+ "clip_logo": {
+  "T1_C06": "fe6cef909bb6ce6d2ab6aed85615bda1b8388f28",
+  "T1_C08": "33f5d7d06af36d59e5c528e3c01ba59cfc34132b",
+  "T1_C09": "7b585a6a0d9670641ce81fbdaa816e2d87191a54",
+  "T1_C11": "fad717028f57628d57035a3a9c99dbca6e6c864a",
+  "T1_C12": "bf1afe20995d71ca494041222bd29205001f21fb",
+  "T1_C17": "5071a1fdaac902715b992b41dfa3ddbfd0b358d3"
  }
 }

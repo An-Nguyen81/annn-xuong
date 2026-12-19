@@ -81,5 +81,5 @@ Chúc Tết, chúc Tết ông bà
 Cả nhà, cả nhà cùng cười!
 
 [outro]
-Bye bye! Ga Nu Na!
+Bye bye! Ga Na!
 ```

@@ -9,6 +9,10 @@ def sh(*a, ok=False):
     r = subprocess.run(a, capture_output=True, text=True); o = r.stdout + r.stderr
     if r.returncode and not ok: print(o); sys.exit(f"::error::loi lenh {a[0]} {a[1]}")
     return r.returncode, o
+def da_xong():
+    """clip dat o goc nhanh clip-mv (vua fetch -> FETCH_HEAD), tru clip con logo phan mem"""
+    logo = set(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")).get("clip_logo", {}).values())
+    return {x.split()[3][:-4] for x in sh("git", "ls-tree", "FETCH_HEAD")[1].splitlines() if x.endswith(".mp4") and x.split()[2] not in logo}
 def phim():
     """canh phim GNN-001 da co clip tren nhanh clip-phim -> {GNN_S16, ...}"""
     if sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-phim", ok=True)[0]: return set()
@@ -58,7 +62,7 @@ def main():
     _, j = sh("gh", "release", "view", "mv-wan", "--json", "assets"); da = {a["name"].rsplit(".", 1)[0] for a in json.loads(j)["assets"]}
     sh("git", "fetch", "-q", "--depth", "1", "origin", "clip-mv"); _, l = sh("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD")
     khung = {os.path.basename(x).rsplit(".", 1)[0]: os.path.basename(x) for x in l.split() if x.startswith("khung/") and x.lower().endswith((".jpg", ".png"))}
-    veo = {x[:-4] for x in l.split() if x.endswith(".mp4") and "/" not in x} | phim()
+    veo = da_xong() | phim()
     viec = chon(json.load(open(f"{D}/canh_mv.json", encoding="utf-8")), khung, veo, da)[3:]  # 3 canh dau de HF lam (mv-hf-wan) -> 2 tool khong lam trung
     bam = hashlib.md5(json.dumps(viec).encode()).hexdigest()[:10]; q = quyet(tt, viec, st, gio, bam)
     print("canh san sang:", [v["id"] for v in viec], "->", q)
@@ -78,7 +82,7 @@ def main():
 if __name__ == "__main__":
     if "--tu-kiem" in sys.argv:
         c = json.load(open(f"{D}/canh_mv.json", encoding="utf-8")); v = chon(c, {"T2_C05": "T2_C05.jpg", "T2_C03": "T2_C03.jpg"}, {"T1_C03", "T1_C01"}, {"T1_C04_wan" + str(c["lan"].get("T1_C04", ""))} | {f"GNN_S{i}_wan" for i in range(18, 22)})
-        assert [x["id"] for x in v] == ["GNN_S17_wan", "T2_C05_wan"], v
+        assert [x["id"] for x in v] == ["T1_C17_wan", "GNN_S17_wan", "T2_C05_wan"], v
         assert quyet({}, v, "DANG", 9, "a") == "cho" and quyet({}, v, "DANG", 25, "a") == "day" and quyet({"bam": "a", "lan": 2}, v, "XONG", 1, "a") == "bo" and quyet({}, [], "XONG", 1, "a") == "het"
         print("OK")
     else: main()

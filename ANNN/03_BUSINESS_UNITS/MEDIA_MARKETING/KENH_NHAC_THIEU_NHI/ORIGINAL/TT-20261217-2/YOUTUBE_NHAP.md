@@ -15,7 +15,7 @@ Lân lắc cái đầu – Lắc lắc, lắc lắc / Bé lắc cái đầu – 
 Lân nháy con mắt – Nháy nháy / Lân vẫy cái đuôi – Vẫy vẫy!
 Lân ngồi xuống thấp – Thấp, thấp, thấp / Rồi nhảy lên cao! Cao! Cao! Cao!
 
-Lời và nhạc gốc: Ga Nu Na. Có sử dụng AI hỗ trợ dựng hình và nhạc.
-#NhacThieuNhi #MuaLan #GaNuNa
-**Thẻ:** nhạc thiếu nhi, múa lân, múa lân cho bé, nhạc tết thiếu nhi, nhạc thiếu nhi vận động, nhạc thiếu nhi 3d, Na và Ga, Ga Nu Na, nhac thieu nhi, mua lan, tung tung cheng
+Lời và nhạc gốc: GaNa. Có sử dụng AI hỗ trợ dựng hình và nhạc.
+#NhacThieuNhi #MuaLan #GaNa
+**Thẻ:** nhạc thiếu nhi, múa lân, múa lân cho bé, nhạc tết thiếu nhi, nhạc thiếu nhi vận động, nhạc thiếu nhi 3d, Na và Ga, GaNa, nhac thieu nhi, mua lan, tung tung cheng
 **Thumbnail:** Na đội lân cười há miệng (khung C01) + "TÙNG CHENG!"

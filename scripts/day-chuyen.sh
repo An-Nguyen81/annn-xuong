@@ -73,7 +73,8 @@ else
 fi
 
 # ===== MV TẾT TỪ CLIP (19/12): nhánh clip-mv đủ mọi clip trong BẢNG DỰNG → tự dựng bản trọn bài 1 lần, QC máy đạt mới gửi Telegram. Không đăng. =====
-CLIP_CO=$(gh api "repos/$R/contents?ref=clip-mv" --jq '.[].name' 2>/dev/null || true)
+CLIP_LOGO=$(jq -r '.clip_logo // {} | to_entries[].value' ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/canh_mv.json 2>/dev/null || true)  # An 19/12: clip con logo phan mem = chua co clip
+CLIP_CO=$(gh api "repos/$R/contents?ref=clip-mv" --jq '.[]|.sha+" "+.name' 2>/dev/null | grep -vF "${CLIP_LOGO:-khong-co-logo}" | cut -d' ' -f2- || true)
 DA_DUNG=$(gh api "repos/$R/releases/tags/mv-dung" --jq '.assets[].name' 2>/dev/null) || DA_DUNG=loi
 for x in T1:TT-20261217 T2:TT-20261217-2; do
   ma=${x%%:*}; bai=${x#*:}; thieu=""; n=0

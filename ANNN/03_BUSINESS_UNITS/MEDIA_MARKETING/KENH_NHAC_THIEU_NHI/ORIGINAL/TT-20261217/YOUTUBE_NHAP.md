@@ -15,7 +15,7 @@ Na ơi, đi đâu? – Đi chúc Tết ông! / Ga ơi, đi đâu? – Đi chúc 
 Bao lì xì đỏ / Hai tay nhận nè / Cháu cảm ơn ạ / Cảm ơn ông bà!
 Tùng tùng, tùng tùng / Trống Xuân vui ghê / Một, hai, ba nào / Cùng chúc thật to!
 
-Lời và nhạc gốc: Ga Nu Na. Có sử dụng AI hỗ trợ dựng hình và nhạc.
-#NhacThieuNhi #NhacTetThieuNhi #GaNuNa
-**Thẻ:** nhạc thiếu nhi, nhạc tết thiếu nhi, bé chúc tết, chúc tết ông bà, nhạc thiếu nhi 3d, nhạc thiếu nhi vui nhộn, Na và Ga, Ga Nu Na, nhac thieu nhi, nhac tet thieu nhi, be chuc tet ong ba
+Lời và nhạc gốc: GaNa. Có sử dụng AI hỗ trợ dựng hình và nhạc.
+#NhacThieuNhi #NhacTetThieuNhi #GaNa
+**Thẻ:** nhạc thiếu nhi, nhạc tết thiếu nhi, bé chúc tết, chúc tết ông bà, nhạc thiếu nhi 3d, nhạc thiếu nhi vui nhộn, Na và Ga, GaNa, nhac thieu nhi, nhac tet thieu nhi, be chuc tet ong ba
 **Thumbnail:** Na áo dài đỏ cầm bao lì xì hai tay (khung C08/C09) + "CHÚC TẾT!"

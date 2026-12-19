@@ -3,7 +3,9 @@ cap_nhat: 2026-12-19 11:52 VN | hieu_luc_den: 2026-12-19 21:41 VN (riêng mục 
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, làm mới 21:33. Lượt ảnh Nano Banana 3: Flow báo mở lại khoảng 10:11 ngày 20/12.
 
 ## 0. ƯU TIÊN TUYỆT ĐỐI – An chốt 19/12 10:23: "Dồn T1" (phiên trực tiếp ghi; Giám đốc giữ mục này khi viết lệnh mới)
-- **100% credit Flow từ lượt làm mới 21:33 ngày 19/12 dành cho T1 tới khi T1 đủ clip.** T2, GNN-001: 0 credit trong thời gian đó. T1 đủ clip → quay về 45/45/10. Mục này thay bảng a và mọi dòng trái với nó.
+- **(An 19/12 17:18, ĐỌC TRƯỚC, thay các dòng dưới nếu trái) "Xong nhạc là phải ra full tập Film đầu liền vì Fanpage Film được bật kiếm tiền sẵn rồi"** → nhạc T1 đang làm lại bản V3, MV chưa dựng cuối được, nên **50 credit tối 19/12 (21:33) làm 5 cảnh phim GNN-001: S17 → S18 → S19 → S20 → S21** (khung `clip-phim` gnn001/khung/, động tác theo GNN_S17–S21 trong canh_mv.json, QC ≥ 9/10, đẩy `clip-phim` gnn001/S17.mp4…). Đủ 21 clip → dựng bằng _tools/dung_gnn001v5.py, gửi An. An nói khác lúc 21:30 thì theo An. Từ 21:33 ngày 20/12: dồn T1 trở lại.
+- **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
+- **100% credit Flow từ lượt làm mới 21:33 ngày 20/12 dành cho T1 tới khi T1 đủ clip.** T2, GNN-001: 0 credit trong thời gian đó. T1 đủ clip → quay về 45/45/10. Mục này thay bảng a và mọi dòng trái với nó.
 - **T1 còn thiếu 4 clip: C07, C13, C16, C20** (cập nhật 2026-12-19 12:15; C11 vừa xong bằng PixVerse, 9/10, đã ở `clip-mv`). Khung đủ ở `clip-mv/khung/`.
 - **Wan (0 credit), chạy từ 19:50 khi HF mở lại quota:** C07, C16 (máy tự chạy 19:53, không cần bấm). Clip ≥ 8/10 thì chép vào `clip-mv` (luật An 19/12 08:55).
 - **Veo sau 21:33 tối 19/12 (tối đa 5 clip = 50 credit):** C13 → C20, rồi C16, C07 nếu Wan không đạt.
@@ -11,8 +13,9 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b. Flow còn 0 credit, 
 - Trước mỗi lượt Veo: xem `clip-mv` và `mv-wan`, có clip đạt rồi thì bỏ qua.
 - Đủ clip → dung-mv-flow.yml cho T1 bản trọn bài, QC, gửi An. Không đăng kênh khi An chưa duyệt. BẢNG DỰNG D15 đã sửa C10 từ giây 0. Máy TỰ dựng bản trọn bài khi `clip-mv` đủ clip (dòng 5 mục b).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
-- **An chốt 19/12 11:16: "giữ logo"** → dùng 5 clip Dreamina (C06, C08, C09, C12, C17) trong bản dựng T1, KHÔNG làm lại, không tự xoá logo.
-- **Tối 19/12: phiên trực tiếp với An tự bấm 5 Veo T1 trên lúc 21:34.** Xưởng PC (21:43) và máy ảo: KHÔNG bấm Veo trước 22:15; sau 22:15 nếu Flow vẫn còn credit và `clip-mv` chưa có các cảnh đó thì làm tiếp phần còn thiếu theo mục này.
+- **An chốt 19/12 17:00 (THAY "giữ logo" lúc 11:16): phải bỏ logo phần mềm** → C06, C08, C09, C11, C12, C17 LÀM LẠI 1 lần bằng Wan hoặc Veo, chép đè đúng tên lên `clip-mv`. Không tẩy, không che logo. Danh sách máy đọc: `clip_logo` trong canh_mv.json. Wan làm C06, C08, C09, C12, C17 trước; Veo làm C13, C20, C16, C07, C11.
+- **Nhạc T1 đang làm lại** (TT-20261217/v3, 3 phút 20, rõ lời). An nghe chọn rồi mới dựng bản cuối.
+- **Tối 19/12: phiên trực tiếp với An tự bấm 5 Veo (phim S17–S21) lúc 21:34.** Xưởng PC (21:43) và máy ảo: KHÔNG bấm Veo trước 22:15; sau 22:15 nếu Flow vẫn còn credit và `clip-mv` chưa có các cảnh đó thì làm tiếp phần còn thiếu theo mục này.
 
 ## a. Hạn mức credit (phân bổ cộng dồn 18–19/12 theo 45/45/10, trừ cột credit flow-credit.csv)
 | Hạng mục | Cộng dồn (100) | Đã dùng | Còn |
