@@ -118,3 +118,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Kling: còn 6 điểm, video có logo → không dùng. HF ZeroGPU: còn 76 giây, không đủ 1 clip, mở lại ~19:47.
   - Cách đưa ảnh vào Dreamina: trang nhận kéo thả vào ô "Khung hình đầu"; gõ dài thì trình duyệt treo, chèn chữ một lần nhanh hơn. Brave hỏi nơi lưu khi tải → chép file .tmp ngay khi đủ dung lượng, trước khi hộp lưu đóng.
   - T1 còn thiếu 6 clip: C07, C11, C13, C15, C16, C20.
+- **19/12 11:16 (An quyết định):** giữ logo DreaminaAI trên 5 clip T1 (C06, C08, C09, C12, C17), dùng luôn cho bản trọn bài.
