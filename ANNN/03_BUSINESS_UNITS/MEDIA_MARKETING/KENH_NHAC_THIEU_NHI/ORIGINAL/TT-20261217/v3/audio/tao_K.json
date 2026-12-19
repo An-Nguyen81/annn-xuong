@@ -1,0 +1,39 @@
+{
+ "ma": "K",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, Lunar New Year, sparse accompaniment, ukulele, xylophone, soft hand claps, light bass, simple pentatonic melody, one syllable per beat, catchy repeated hook, G major, 116 bpm",
+ "bpm": 116,
+ "keyscale": "G Major",
+ "timesignature": "4",
+ "duration": 200,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "TT-20261217_V3_K_1.mp3",
+   "seed": 1377408566,
+   "phut": 33.4
+  },
+  {
+   "i": 2,
+   "file": "TT-20261217_V3_K_2.mp3",
+   "seed": 1114192844,
+   "phut": 34.4
+  },
+  {
+   "i": 3,
+   "file": "TT-20261217_V3_K_3.mp3",
+   "seed": 1344454170,
+   "phut": 34.3
+  },
+  {
+   "i": 4,
+   "file": "TT-20261217_V3_K_4.mp3",
+   "seed": 1326272029,
+   "phut": 34.6
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 138.6
+}
