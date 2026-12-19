@@ -1,0 +1,191 @@
+[
+ {
+  "id": "t00",
+  "seg": "S02",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Heo ơi mập lên, cuối tháng anh mua diều!"
+ },
+ {
+  "id": "t01",
+  "seg": "S03",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Nóng quá..."
+ },
+ {
+  "id": "t02",
+  "seg": "S03",
+  "at": 3,
+  "who": "Tư",
+  "text": "Kem đây!"
+ },
+ {
+  "id": "t03",
+  "seg": "S03",
+  "at": 5.2,
+  "who": "Na",
+  "text": "Kem!!!"
+ },
+ {
+  "id": "t04",
+  "seg": "S04",
+  "at": 0.8,
+  "who": "Tư",
+  "text": "Kem mát lạnh đây!"
+ },
+ {
+  "id": "t05",
+  "seg": "S05",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Cây cuối của con!"
+ },
+ {
+  "id": "t06",
+  "seg": "S05",
+  "at": 4,
+  "who": "Tư",
+  "text": "Hết sạch rồi."
+ },
+ {
+  "id": "t07",
+  "seg": "S06",
+  "at": 0.5,
+  "who": "Bự",
+  "text": "Muốn ăn hả? Nhón chân lên coi!"
+ },
+ {
+  "id": "t08",
+  "seg": "S07",
+  "at": 1,
+  "who": "Na",
+  "text": "Huhu... anh Ga ơiii!"
+ },
+ {
+  "id": "t09",
+  "seg": "S08",
+  "at": 1.5,
+  "who": "Ga",
+  "text": "Đứa nào làm em tao khóc?!"
+ },
+ {
+  "id": "t10",
+  "seg": "S09",
+  "at": 1,
+  "who": "Bự",
+  "text": "Lùn vậy mà đòi doạ ai?"
+ },
+ {
+  "id": "t11",
+  "seg": "S10",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Vì em... tạm biệt diều!"
+ },
+ {
+  "id": "t12",
+  "seg": "S11",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Đi! Anh mua kem cho em!"
+ },
+ {
+  "id": "t13",
+  "seg": "S12",
+  "at": 0.5,
+  "who": "Tư",
+  "text": "Hết rồi con ơi."
+ },
+ {
+  "id": "t14",
+  "seg": "S12",
+  "at": 3.5,
+  "who": "Ga",
+  "text": "Khôngggg!"
+ },
+ {
+  "id": "t15",
+  "seg": "S13",
+  "at": 3,
+  "who": "Na",
+  "text": "Hì hì..."
+ },
+ {
+  "id": "t16",
+  "seg": "S14",
+  "at": 1,
+  "who": "Bự",
+  "text": "Áaa! Con cua!"
+ },
+ {
+  "id": "t17",
+  "seg": "S16",
+  "at": 1,
+  "who": "Bự",
+  "text": "Kem của tui... huhu"
+ },
+ {
+  "id": "t18",
+  "seg": "S17",
+  "at": 0.5,
+  "who": "Tư",
+  "text": "Ông về lấy thêm nè!"
+ },
+ {
+  "id": "t19",
+  "seg": "S17",
+  "at": 4,
+  "who": "Ga",
+  "text": "Ba cây ạ!"
+ },
+ {
+  "id": "t20",
+  "seg": "S18",
+  "at": 0.5,
+  "who": "Ga",
+  "text": "Nè, đừng khóc nữa."
+ },
+ {
+  "id": "t21",
+  "seg": "S18",
+  "at": 4,
+  "who": "Bự",
+  "text": "Cảm... cảm ơn."
+ },
+ {
+  "id": "t22",
+  "seg": "S19",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Anh Ga há miệng ra!"
+ },
+ {
+  "id": "t23",
+  "seg": "S19",
+  "at": 3.8,
+  "who": "Ga",
+  "text": "Na!!!"
+ },
+ {
+  "id": "t24",
+  "seg": "S19",
+  "at": 5.8,
+  "who": "Na",
+  "text": "Hì hì!"
+ },
+ {
+  "id": "t25",
+  "seg": "S20",
+  "at": 0.5,
+  "who": "Na",
+  "text": "Anh Ga là số một!"
+ },
+ {
+  "id": "t26",
+  "seg": "S20",
+  "at": 4,
+  "who": "Ga",
+  "text": "Ừ, của Na thôi."
+ }
+]

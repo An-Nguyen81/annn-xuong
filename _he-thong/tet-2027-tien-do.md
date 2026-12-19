@@ -63,3 +63,8 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
   - Thêm đường 0 credit thứ hai: mv-hf-wan.yml (HF ZeroGPU, Wan 2.2 bản nhanh). Chạy thật 3 clip, 55–57 s/clip, 832x480, 5 s. Xem bằng khung trích (chưa xem chuyển động liên tục): T1_C03_wan 8,5/10 (ông gật đầu đúng storyboard; cánh hoa rơi hơi giống bướm) · T1_C04_wan loại (Na chạy ra khỏi khung) · T1_C04_wan2 8,5/10 (Ga hỏi, Na chỉ tay rồi nhún nhảy; nhoè nhẹ khi nhảy). Kém Veo ở độ nét (480p so với 720p) và thời lượng (5 s so với 8 s).
   - Xem lại 5 clip Veo trên clip-mv + 2 bản xem trước: đúng nhân vật, trang phục liền mạch, karaoke đúng chỗ. Chấp nhận hướng nắng theo M1.
   - Xưởng PC không có nhịp tim từ 13:24 tới 19:55 (chưa rõ lý do).
+- **19/12 08:40 (phiên trực tiếp với An, lượt máy ảo):**
+  - Xưởng phim PC bị hệ thống tắt 21:44 tối 18/12 (device_absent). An duyệt bật lại, đã bật 08:36. Lượt chạy 08:36 KHÔNG có quyền dùng PC (no_signed_approval) → chỉ chạy cloud, cần An bấm chạy/duyệt trong ứng dụng Claude trên PC.
+  - Máy ảo: chưa tồn tại, An đang ở bước đăng ký Oracle.
+  - An yêu cầu: "xong MV nhạc còn ra Film hài Ga Na cho Fanpage" → Giám đốc xếp sau 2 MV Tết: GNN-001 (còn S16–S21). Tỷ lệ credit 45/45/10 giữ nguyên. Đăng Fanpage chờ An duyệt.
+  - Làm trước 0 credit: TAP/gnn001v5_thoai.json (27 câu theo cột Thoại) + chạy tts-ganuna.yml → TAP/audio_gnn001v5_thoai/. Mốc "at" là tạm, căn lại theo clip khi dựng.
