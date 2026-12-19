@@ -1,0 +1,21 @@
+name: Cong cu AI mien phi - do (khong ton luot GPU HF)
+# An duyet 19/12/2026 16:45. Chi chay bang tay.
+on:
+  workflow_dispatch:
+    inputs:
+      lenh: { description: 'hf | kaggle', type: choice, options: [hf, kaggle], default: hf }
+permissions: { contents: read }
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      LENH: ${{ inputs.lenh }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U gradio_client kaggle
+      - run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/do_free.py "$LENH"
