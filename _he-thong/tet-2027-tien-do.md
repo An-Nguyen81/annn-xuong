@@ -7,7 +7,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | T1 Chúc Tết Ông Bà (18 Veo, Shorts cắt từ MV) | ✅ bản D (17/12) | M1, M2 + C01–C11, C14 (ảnh), C19; C12, C13, C15 phiên khác vừa vẽ, chờ phiên đó ghi sổ | C01, C02, C03, C04 (Wan), C05 (Wan), C10, C19 (Canva) (7/18) | 7/18 | xem trước D01–D06 34,9 s, QC đạt, đã gửi 19/12 09:06; cần C06 để nối tiếp | – | – |
 | T2 Múa Lân (17 Veo, Shorts cắt từ MV) | ✅ bản A (17/12, lời chưa rõ → karaoke bắt buộc) | M1 + C01–C11, C14 (ảnh) | C01, C02, C03, C04 (4/17) | 4/17 | xem trước D01–D03 20,7 s trên Actions, QC đạt, chưa gửi (chưa đủ 4 đoạn; cần C05) | – | – |
 | Outro chung | – | 1/1 | 1/1 | 1/1 | – | – | – |
-| GNN-001 v5 (S17–S21 còn lại) | – | 21/21 | 16/21 | 16/21 | – | – | – |
+| GNN-001 v5 | – | 21/21 | 21/21 | 21/21 | 19/12 22:15, 114,8 s | ✅ QC máy | 19/12 22:20 (chat) |
 
 ## Lỗi & cách xử lý
 - 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
@@ -132,3 +132,4 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - **19/12 16:35:** phim GNN-001 ĐÃ CÓ nhạc nền gốc: _tools/nhac_gnn001.py (soạn bằng mã theo 21 cảnh, FluidSynth + FluidR3_GM giấy phép MIT, 0 đồng), tự khớp khi đổi độ dài cảnh. Cần `apt install fluidsynth fluid-soundfont-gm`, `pip install mido`. Bản nháp 3 đã gửi An; An chưa duyệt nhạc.
 - **19/12 17:25 (phiên máy ảo, trực tiếp với An):** thương hiệu đổi thành **GaNa**. T1: bỏ logo → 6 cảnh làm lại (clip_logo), còn cần 10 clip. Dựng: thêm máy quay, hoa đào rơi, tựa, logo GaNa, lời mời đăng ký, chữ to (trau_chuot.py). Nhạc bản D sai 46% số tiếng, phụ đề lệch TB 0,29 s → tạo V3 3 phút 20 (4 phương án K/L/M/N), An yêu cầu bài > 3 phút. Credit tối 19/12 dành cho phim S17–S21 theo lời An 17:18; xem lenh-xuong.md mục 0. T2 bản A còn kém rõ hơn (77%) → làm V3 cho T2 sau.
 - **19/12 19:55 (Giám đốc MMO):** T1 C06, C08, C09 đã thay bằng clip Wan (0 credit, 8–8,5/10) → T1 11/18 clip sạch logo phần mềm, còn C07, C11, C12, C13, C16, C17, C20. Phim: đủ S17–S21 trên `clip-phim` là máy tự dựng và gửi Telegram, xưởng không cần dựng tay. T1 khoá tự dựng tới khi An chọn nhạc V3. Thêm khung C21–C26 cho bài 3 phút 20. Clip Veo có chữ "Veo" + sao ✦: chờ An quyết, chưa làm lại.
+- **19/12 22:20 (phiên trực tiếp với An):** S17–S21 xong (50 credit, Flow còn 0), đã lên `clip-phim` (395e645), đủ 21/21. Dựng tay trong máy ảo bằng dung_gnn001v5.py để An xem ngay: 114,8 s, −16,3 LUFS, đỉnh −2,6 dB, không khung đen/đứng hình; đã gửi An trong chat, CHƯA đăng. Một số cảnh còn dấu ✦/"Veo" mờ góc phải dưới – chờ An quyết. Máy tự dựng vẫn chạy bình thường.
