@@ -5,7 +5,10 @@ Khong dua thang vao clip-mv: Giam doc cham >= 9/10 roi moi chep. Het quota GPU (
 import json, os, re, shutil, sys, urllib.request
 from gradio_client import Client, handle_file
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, sh
-SP, REL = "linoyts/Qwen-Image-Edit-2511-Fast", "mv-khung-hf"
+REL = "mv-khung-hf"
+# 24/12 19:41: Space dau bao "RuntimeError" ca 2 khung -> thu lan luot, Space loi thi doi Space ke (dict tham so loc theo ten Space bao)
+SPS = [("linoyts/Qwen-Image-Edit-2511-Fast", "/infer", "images"), ("Qwen/Qwen-Image-Edit-2511", "/infer", "images"),
+       ("black-forest-labs/FLUX.2-klein-4B", "/generate", "input_images")]
 cfg = json.load(open(f"{D}/khung_hf.json", encoding="utf-8"))
 if sh("gh", "release", "view", REL, ok=True)[0]:
     sh("gh", "release", "create", REL, "--prerelease", "-t", "Khung MV lam bang Qwen-Image-Edit (HF, 0 credit) - cho Giam doc QC", "-n", "Dat >= 9/10 moi chep sang clip-mv/khung")
@@ -20,7 +23,7 @@ def tep(v):
     for x in (v.values() if isinstance(v, dict) else v if isinstance(v, (list, tuple)) else []):
         f = tep(x)
         if f: return f
-os.makedirs("rk", exist_ok=True); c = None; moi = []
+os.makedirs("rk", exist_ok=True); kh = {}; moi = []
 for s in viec:
     try:
         anh = []
@@ -28,16 +31,27 @@ for s in viec:
             p = f"rk/goc_{co[g]}"
             if not os.path.exists(p): urllib.request.urlretrieve(f"https://raw.githubusercontent.com/{R}/clip-mv/khung/{co[g]}", p)
             anh.append({"image": handle_file(p), "caption": None})
-        c = c or Client(SP, token=os.environ["HF_TOKEN"].strip(), verbose=False)
-        ep = c.view_api(return_format="dict", print_info=False)["named_endpoints"]; api = "/infer" if "/infer" in ep else list(ep)[0]
-        ten = {p["parameter_name"] for p in ep[api]["parameters"]}
-        kw = dict(images=anh, prompt=s["prompt"] + cfg["duoi"], seed=42, randomize_seed=False, height=576, width=1024)
-        f = tep(c.predict(**{k: v for k, v in kw.items() if k in ten}, api_name=api))
-        if not f: raise RuntimeError("Space khong tra file anh")
+        f, ghi = None, []
+        for sp, api0, kanh in SPS:
+            ten = set()
+            try:
+                if sp not in kh: kh[sp] = Client(sp, token=os.environ["HF_TOKEN"].strip(), verbose=False)
+                c = kh[sp]; ep = c.view_api(return_format="dict", print_info=False)["named_endpoints"]
+                api = api0 if api0 in ep else next(x for x in ep if any(q["parameter_name"] == "prompt" for q in ep[x]["parameters"]))
+                ten = {q["parameter_name"] for q in ep[api]["parameters"]}
+                kw = {kanh: anh, "prompt": s["prompt"] + cfg["duoi"], "seed": 42, "randomize_seed": False, "height": 576, "width": 1024,
+                      "mode_choice": "Distilled (4 steps)", "num_inference_steps": 4 if "klein" in sp else 8, "guidance_scale": 1.0, "prompt_upsampling": False}
+                f = tep(c.predict(**{k: v for k, v in kw.items() if k in ten}, api_name=api))
+                if f: print("  dung Space", sp, flush=True); break
+                ghi.append(f"{sp}: khong tra file")
+            except Exception as e2:
+                m2 = f"{type(e2).__name__}: {e2}"; ghi.append(f"{sp}: {m2[:200]}"); print("  ", sp, "tham so", sorted(ten), "->", m2[:300], flush=True)
+                if re.search(r"requested vs\. \d+s left|quota|exceeded", m2, re.I): raise
+        if not f: raise RuntimeError(" | ".join(ghi))
         o = f"rk/{s['id']}{os.path.splitext(f)[1] or '.png'}"; shutil.copy(f, o)
         sh("gh", "release", "upload", REL, o, "--clobber"); moi.append(s["id"]); print("xong", s["id"], flush=True)
     except Exception as e:
-        m = str(e); print("loi", s["id"], m[:300], flush=True)
+        m = f"{type(e).__name__}: {e}"; print("loi", s["id"], m[:300], flush=True)
         if re.search(r"requested vs\. \d+s left|quota|exceeded", m, re.I): break
 print("moi:", moi)
 with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as g: g.write(f"khung_moi={' '.join(moi)}\n")
