@@ -1,4 +1,4 @@
-cap_nhat: 2026-12-24 11:58 VN | hieu_luc_den: 2026-12-24 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-24 19:50 VN | hieu_luc_den: 2026-12-25 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33. **Xưởng PC 20–24/12 không chạy được vì Claude in Chrome chưa kết nối** (sổ 24/12 11:45) → An mở Chrome có tiện ích Claude là chạy lại.
 
@@ -12,13 +12,13 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đ�
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 24/12 = 350; trừ cột credit flow-credit.csv; OUTRO chia đôi T1/T2)
-| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Đêm 24/12 (50) |
+## a. Hạn mức credit (cộng dồn 18/12 → 25/12 = 400; trừ cột credit flow-credit.csv; OUTRO chia đôi T1/T2)
+| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Đêm 24/12 + ngày 25/12 (50/ngày) |
 |---|---|---|---|---|
-| T1 | 157,5 | 45 | 112,5 | 10 (C13 – xong là T1 đủ clip bản D → hết "Dồn T1") |
-| T2 | 157,5 | 45 | 112,5 | 40 (C07, C10, rồi C13/C16 nếu khung đạt) |
-| GNN001 | 35 | 60 | −25 (An cho dồn phim 19/12) | 0 – tập 1 đã đủ 21/21 |
-Credit Flow không cộng dồn thật: 20–23/12 bỏ trống ≈ 200 credit vì xưởng không chạy.
+| T1 | 180 | 45 | 135 | 10 (C13 – xong là T1 đủ clip bản D → hết "Dồn T1") |
+| T2 | 180 | 45 | 135 | 40 (C07, C10, rồi C13/C16 nếu khung đạt) |
+| GNN001 | 40 | 60 | −20 (An cho dồn phim 19/12) | 0 – tập 1 đã đủ 21/21 |
+Credit Flow không cộng dồn thật: 20–24/12 bỏ trống ≈ 250 credit vì xưởng không chạy.
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
 1. HE THONG | kết nối | tai | Claude in Chrome | đầu ca kiểm `list_connected_browsers`; rỗng → ghi sổ 1 dòng, dừng ca, không thử lại liên tục
@@ -27,17 +27,17 @@ Credit Flow không cộng dồn thật: 20–23/12 bỏ trống ≈ 200 credit v
 4. T2 | C07, C10 | veo | khung cùng tên trên `clip-mv/khung` | sau dòng 3
 5. T2 | C13, C16 | veo | khung dòng 2 (đạt ≥ 9) | sau dòng 4, còn credit
 6. T1 | C22, C23, C24, C25, C26 khung (C21 khó: bỏ, dùng C16 + C19) | anh | MV_FLOW_LICH T1 "CHUẨN BỊ V3", khung gốc T1_C16 (ông bà) + T1_C20 (Na Ga) | sau dòng 2, còn lượt ảnh; KHÔNG Veo các cảnh này
-7. T2 | C09 | máy tự làm Wan lần 2 | mv-hf-wan.yml | 0 credit, không bấm tay
-8. MÁY | khung 0 credit | anh | hf_khung.py (Qwen-Image-Edit, HF) → release `mv-khung-hf` | Giám đốc chấm, xưởng KHÔNG chép từ đây
+7. T2 | C09 | XONG 24/12 (Wan lần 2, QC 8, `clip-mv/T2_C09.mp4`) | – | không làm
+8. MÁY | khung 0 credit | anh | hf_khung.py (Qwen → Space dự phòng, HF) → release `mv-khung-hf` | lượt 16:18 lỗi Space, đã thêm Space dự phòng; Giám đốc chấm, xưởng KHÔNG chép từ đây
 
 ## c. CẤM làm
 - MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3.
-- Veo cho T1 C21–C26 trước khi An chọn V3. Veo cho T1 C14, T2 C14, Shorts dọc. Veo lại cảnh đã có clip trên `clip-mv` (T1 17/18, T2 C01–C06, C08, C11).
+- Veo cho T1 C21–C26 trước khi An chọn V3. Veo cho T1 C14, T2 C14, Shorts dọc. Veo lại cảnh đã có clip trên `clip-mv` (T1 17/18, T2 C01–C06, C08, C09, C11).
 - **dung-mv-3d.yml** (nhân vật hình khối). GNN-002, phim hài, cảnh thử nghiệm Veo.
 - Đăng video, mua credit, đăng ký gói, xoá/che logo hay dấu ✦/"Veo", lách bộ lọc an toàn trẻ em. Dùng bản miễn phí có logo (Dreamina, PixVerse…) cho cảnh thành phẩm.
 
 ## d. Làm lại
-- T2 C09: máy tự làm lại bằng Wan (lần 2). Không còn cảnh nào cần xưởng làm lại.
+- Không còn cảnh nào cần làm lại (T2 C09 Wan lần 2 đạt 8/10).
 
 ## e. Ghi chú cho xưởng
 1. Prompt Veo (dán KHOÁ nhân vật của bài trước):
