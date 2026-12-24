@@ -1,7 +1,7 @@
 # CHECKPOINT GIÁM ĐỐC MMO (tiết kiệm quota Claude – An 18/12/2026 14:14)
 Đọc file này ĐẦU lượt; chỉ mở file đổi từ "commit_cuoi" (git diff --name-only <commit_cuoi>..HEAD). Cuối lượt ghi đè.
 
-commit_cuoi: HEAD_SAU_PUSH
+commit_cuoi: 27f8c41
 cap_nhat: 2026-12-24 19:50 VN
 
 ## Trạng thái
