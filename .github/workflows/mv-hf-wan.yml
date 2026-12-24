@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
       - run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/hf_mv.py
+      - name: Khung moi 0 credit (Qwen-Image-Edit, dung phan GPU HF con lai; 24/12 Giam doc)
+        if: always()
+        continue-on-error: true
+        run: python3 ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_GANUNA/_tools/kaggle/hf_khung.py
       - name: Gui clip moi qua Telegram (script, khong goi Claude)
         if: always()
         env:

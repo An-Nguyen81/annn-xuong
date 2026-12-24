@@ -1,7 +1,8 @@
 {
  "_ghi_chu": "18/12/2026 - Prompt Wan cho moi canh MV Tet. day_mv.py tu chon canh: co khung dat QC (nhanh clip-mv/khung/<MA>_<CANH>.jpg, hoac khung_cu trong release mv-khung), chua co clip Wan, chua co clip Veo. so_sanh = van lam du da co Veo (de cham Wan voi Veo). lan = lam lai canh loi voi prompt moi (T1_C04: 2 -> id T1_C04_wan2), khong xoa ban cu. 19/12 - An: canh nao xong thi thoi, khong lam 1 canh nhieu lan -> so_sanh rong; chi_veo = doan dung dai hon muc clip Wan 5 s phu duoc (lam cham toi da 1,35x) -> de Veo lam. GNN_S17-S21 = phim GNN-001 (khung o nhanh clip-phim), xep sau T1, truoc T2. Canh da co clip tren clip-phim/gnn001 thi bo qua. clip_logo (An 19/12 17:00 'phai bo logo'): ma git cua clip con logo Dreamina/PixVerse tren clip-mv -> coi nhu CHUA co clip; thay file moi len la tu het tinh trang nay.",
  "lan": {
-  "T1_C04": 2
+  "T1_C04": 2,
+  "T2_C09": 2
  },
  "toi_da_moi_lan": 8,
  "so_sanh": [],
@@ -43,7 +44,7 @@
   "T2_C06": "the little girl holds the lion head low and shakes her own head left and right at the camera, laughing",
   "T2_C07": "the boy in the yellow tank top sways side to side while beating the small red drum",
   "T2_C08": "close-up, the little girl under the paper lion head winks at the camera and giggles",
-  "T2_C09": "the little girl seen from behind wiggles both hands behind her like a tail, looks back over her shoulder and giggles",
+  "T2_C09": "medium shot, the little girl stands in the center with her back to the camera, wiggles both hands behind her back like a little tail, then turns her head over her shoulder toward the camera and giggles, she stays large in the center of the frame",
   "T2_C10": "the little girl with the paper lion head dances in a small circle around the yard",
   "T2_C11": "close-up, the boy in the yellow tank top beats the small red drum, laughing with squinted eyes",
   "T2_C12": "the little girl with the paper lion head slowly crouches down low, playful",

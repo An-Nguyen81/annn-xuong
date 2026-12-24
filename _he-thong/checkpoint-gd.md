@@ -1,21 +1,20 @@
 # CHECKPOINT GIÁM ĐỐC MMO (tiết kiệm quota Claude – An 18/12/2026 14:14)
 Đọc file này ĐẦU lượt; chỉ mở file đổi từ "commit_cuoi" (git diff --name-only <commit_cuoi>..HEAD). Cuối lượt ghi đè.
 
-commit_cuoi: 32fc63a
-cap_nhat: 2026-12-19 19:55 VN
+commit_cuoi: @@SHA@@
+cap_nhat: 2026-12-24 11:58 VN
 
 ## Trạng thái
-- Quyết định An đang hiệu lực nằm ở mục 0 của lenh-xuong.md (phim S17–S21 đêm 19/12 → dồn T1 từ đêm 20/12 → đủ clip thì về 45/45/10; bỏ logo phần mềm; GaNa không "Nu").
-- T1: 11/18 clip sạch trên `clip-mv`; thiếu C07, C11, C12, C13, C16, C17, C20 (khung đủ). C13 bắt buộc Veo. Khung mới C21–C26 vẽ từ ~10:11 20/12 (MV_FLOW_LICH mục CHUẨN BỊ V3; prompt Wan đã có trong canh_mv.json).
-- Nhạc T1 V3: run 50475821946 (K, L, N) đang chạy, M chạy lại sau. Xong → bao-nhac-thu.yml tự gửi Telegram (lần chạy thật đầu tiên, kiểm lại). Cổng sai chữ medium ≤ 20%.
-- T1 bị KHOÁ tự dựng bởi TT-20261217/CHO_NHAC.md. An chọn → sửa DUYET.md theo lời An, chạy canh_loi, viết BẢNG DỰNG mới, bỏ tệp khoá.
-- T2: clip C01–C04, C14, OUTRO; khung còn thiếu C12, C13, C15, C16, C17, C19. Nhạc T2 sai chữ 77% → cần V3 sau T1.
-- GNN-001: S01–S16 trên `clip-phim`; đủ 21 → day-chuyen gọi dung-phim-gnn001.yml, kết quả ở release phim-dung + Telegram. Bản nháp đã chạy thử đạt.
-- Credit đã dùng tới 19/12 19:55: T1 45, T2 45, GNN 10.
-- Wan HF: mv-hf-wan.yml, ~3 cảnh/ngày, cron 09:41, 19:53, 21:41 VN. Kaggle T4 vẫn xếp hàng, chưa ra clip nào.
-- Mọi clip Veo đã soi có chữ "Veo" + phần lớn có sao ✦: chờ An, chưa có lệnh thì không làm lại.
-- Viral: không có báo cáo mới từ 17/12. XCG: T02–T08 không dựng được. Bất động sản: NGOÀI PHẠM VI.
+- Không có lượt Giám đốc 20–23/12. Xưởng PC không chạy 20–24/12: Claude in Chrome chưa kết nối (đã báo An 24/12).
+- T1 (bản D): 17/18 clip sạch trên `clip-mv` (9b11a66), chỉ thiếu C13 (Veo). Khoá tự dựng bởi CHO_NHAC.md tới khi An chọn nhạc V3 (K/L/N ở v3/audio, đã gửi Telegram?). C21–C26: chưa có khung; Veo cấm tới khi chọn V3.
+- T2: clip C01–C06, C08, C11 (+C14 ảnh, OUTRO). Thiếu C07, C10 (Veo, khung có), C09 (Wan lần 2 tự chạy), C12, C15, C19 (Wan khi có khung), C13, C16, C17 (Veo, cần khung). Clip T2 có dấu ✦ (chờ An). Nhạc T2 sai chữ 77% → cần V3 sau T1.
+- GNN-001: 21/21, máy đã dựng release phim-dung (19/12 22:50), chưa đăng.
+- Credit sổ tới 24/12: T1 45, T2 45, GNN 60 (OUTRO chia đôi). 20–23/12 dùng 0.
+- Mới: hf_khung.py chạy sau Wan trong mv-hf-wan.yml (09:41, 19:53, 21:41 VN) → release `mv-khung-hf` (T2 C12, C15, C19, C13, C16, C17, rồi T1 C25, C26, C23, C22, C24). LẦN ĐẦU, chưa chắc Space chạy.
+- Viral: đã học báo cáo 21/12 (2 video). XCG: không dựng được. BĐS: NGOÀI PHẠM VI.
 
-## Việc còn mở
-- Lượt 20/12 11:41: xem clip S17–S21 + bản phim trọn tập; kết quả nhạc V3; chấm Wan C12, C17, C07, C16 trên `mv-wan` (đạt ≥ 8 → chép clip-mv); khung C21–C26.
-- Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 chọn giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
+## Việc lượt 24/12 19:41
+- Xem log mv-hf-wan 19:53 nếu đã chạy (lượt 09:41 VN hôm nay chạy trước khi có hf_khung). Khung trên `mv-khung-hf` → chấm ≥ 9 → chép `clip-mv/khung/` (Wan tự làm C12, C15, C19). Lỗi Space → sửa tên tham số/đổi Space (thu_free.py có mẫu).
+- Xưởng có ghi sổ mới không (kết nối Chrome). Chấm T2_C09_wan2 nếu có.
+- Báo cáo Tết bao-cao/tet-2027/2026-12-24.md (lượt 19:41).
+- Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
