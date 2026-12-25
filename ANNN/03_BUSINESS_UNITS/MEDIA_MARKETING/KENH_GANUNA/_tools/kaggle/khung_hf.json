@@ -1,89 +1,14 @@
 {
- "_ghi_chu": "24/12/2026 Giam doc MMO: khung 0 credit bang Qwen-Image-Edit-2511 tren HF ZeroGPU (Apache 2.0, ~60 s GPU/khung) khi xuong tren may An khong chay. hf_khung.py lay khung goc da QC tren nhanh clip-mv/khung, sua thanh canh moi, day len release mv-khung-hf. KHONG tu dua vao clip-mv: Giam doc cham >= 9/10 roi moi chep sang clip-mv/khung (luc do mv-hf-wan tu lam clip). Thu tu = thu tu uu tien. Canh da co khung tren clip-mv/khung hoac da co trong mv-khung-hf thi bo qua. 25/12: C15 v1 bo (be Na bien mat/kieu toc trai, dau lan thanh mat meo) -> lan 2. C19 dat 9/10 da chep sang clip-mv/khung.",
+ "_ghi_chu": "24/12/2026 Giam doc MMO: khung 0 credit bang Qwen-Image-Edit-2511 tren HF ZeroGPU (Apache 2.0, ~60 s GPU/khung) khi xuong tren may An khong chay. hf_khung.py lay khung goc da QC tren nhanh clip-mv/khung, sua thanh canh moi, day len release mv-khung-hf. KHONG tu dua vao clip-mv: Giam doc cham >= 9/10 roi moi chep sang clip-mv/khung (luc do mv-hf-wan tu lam clip). Thu tu = thu tu uu tien. Canh da co khung tren clip-mv/khung hoac da co trong mv-khung-hf thi bo qua. 25/12: C15 v1 bo (be Na bien mat/kieu toc trai, dau lan thanh mat meo) -> lan 2. C19 dat 9/10 da chep sang clip-mv/khung. 25/12 19:41: bo T1_C22-C26, T2_C12/C13/C15/C16/C19 (xuong da ve bang Nano Banana trong Flow, dat 9) -> quota ZeroGPU chi danh cho T2_C17 (prompt moi: cui nguoi, coi lech vai, so 8 lo ro).",
  "toi_da_moi_lan": 2,
  "duoi": " Keep the exact same characters with identical faces, hairstyles, outfits and body proportions as the reference images, same village yard background and lighting, 3D Pixar style animated film still, 16:9, characters fully inside the frame, five fingers on each hand, no text, no letters, no logo.",
  "canh": [
-  {
-   "id": "T2_C12",
-   "goc": [
-    "T2_C05"
-   ],
-   "prompt": "The child in the white polka-dot dress wearing the red-and-gold paper lion head lowers into a playful lion-dance stance like a lion cub ready to pounce, arms forward, cheeky smile, warm late-afternoon light, full body visible."
-  },
-  {
-   "id": "T2_C15",
-   "goc": [
-    "T2_C04"
-   ],
-   "prompt": "Swap props: the chubby boy in the yellow tank top with number 8 now wears the SAME red-and-gold paper lion head from the reference, tilted crookedly over his eyes, arms out feeling around; the little girl keeps her exact same face, two small pigtails and white polka-dot dress from the reference, and now holds the small red drum and both drumsticks, laughing, full bodies visible.",
-   "lan": 2
-  },
-  {
-   "id": "T2_C19",
-   "goc": [
-    "T2_C04"
-   ],
-   "prompt": "The little girl in the white polka-dot dress with the red paper lion head on her head dances with both arms raised high, the chubby boy in the yellow tank top with number 8 raises both drumsticks high above his head, both laughing, full bodies visible."
-  },
-  {
-   "id": "T2_C13",
-   "goc": [
-    "T2_C04"
-   ],
-   "prompt": "The little girl in the white polka-dot dress with the red paper lion head on her head jumps up high with both feet off the ground, the chubby boy in the yellow tank top with number 8 raises his drumsticks with a big open-mouth cheer, full bodies visible."
-  },
-  {
-   "id": "T2_C16",
-   "goc": [
-    "T2_C04"
-   ],
-   "prompt": "The little girl in the white polka-dot dress with the red paper lion head and the chubby boy in the yellow tank top with number 8 dance side by side, one leg lifted, arms swinging, both laughing out loud, full bodies visible."
-  },
   {
    "id": "T2_C17",
    "goc": [
     "T2_C04"
    ],
-   "prompt": "The little girl in the white polka-dot dress and the chubby boy in the yellow tank top with number 8 stand side by side facing the camera, palms pressed together at the chest, bowing slightly with warm smiles, full bodies visible."
-  },
-  {
-   "id": "T1_C25",
-   "goc": [
-    "T1_C12",
-    "T1_C20"
-   ],
-   "prompt": "The little girl in the red ao dai with the red headband stands beside the small red drum in the yard, both arms stretched out to the sides, swaying happily, full body visible, the boy is not in this shot."
-  },
-  {
-   "id": "T1_C26",
-   "goc": [
-    "T1_C20"
-   ],
-   "prompt": "Medium shot from chest up, the boy in the blue ao dai and khan dong hat and the little girl in the red ao dai stand side by side facing the camera with both hands cupped around their mouths as if shouting happily, pink peach petals in the air."
-  },
-  {
-   "id": "T1_C23",
-   "goc": [
-    "T1_C16",
-    "T1_C20"
-   ],
-   "prompt": "The little girl in the red ao dai stands in front of the grandma who sits on a bamboo chair, the girl sings with one hand on her chest, the grandma smiles and claps gently; only these two people in the shot, full bodies visible."
-  },
-  {
-   "id": "T1_C22",
-   "goc": [
-    "T1_C16",
-    "T1_C20"
-   ],
-   "prompt": "The grandpa in the brown ao dai sits on a bamboo chair raising one hand as he tells a story, the little girl in the red ao dai sits on a small wooden stool in front of him looking up with wide eyes; only these two people in the shot, full bodies visible."
-  },
-  {
-   "id": "T1_C24",
-   "goc": [
-    "T1_C16",
-    "T1_C20"
-   ],
-   "prompt": "The boy in the blue ao dai and khan dong hat stands in front of the grandpa who sits on a bamboo chair, the boy opens both arms wide to the sides with a big smile, the grandpa smiles and nods; only these two people in the shot, full bodies visible."
+   "prompt": "The little girl in the white polka-dot dress and the chubby boy in the yellow tank top stand side by side facing the camera, both lean their upper bodies forward in a clear polite bow, palms pressed together under the chin. The boy's silver whistle hangs on a red cord pushed to the side over his left shoulder, so the big black number 8 on his chest is fully visible and not covered by his hands. Warm smiles, full bodies visible."
   }
  ]
 }

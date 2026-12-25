@@ -93,3 +93,6 @@ ngay,gio_vn,hang_muc,canh,loai,credit,clip,lan_lam,dat_qc,ghi_chu
 2026-12-25,15:00,T1,C23,anh,0,FLOW:T1-C23,1,co,QC 9/10 Na hát tay đặt ngực trước bà; còn trong Flow chưa tải
 2026-12-25,15:00,T1,C25,anh,0,FLOW:T1-C25,1,co,QC 9/10 Na cạnh trống đỏ giơ hai tay; còn trong Flow chưa tải
 2026-12-25,15:00,T1,C26,anh,0,FLOW:T1-C26,1,co,QC 9/10 Na + Ga cận ngang ngực khum tay quanh miệng; còn trong Flow chưa tải
+2026-12-25,19:50,T2,C19,wan,0,clip-mv/T2_C19.mp4,1,co,Wan 2.2 HF 5s (ra 25/12 11:45); QC 8.5/10 Na đội lân vẫy tay Ga giơ dùi; còn dấu ✦ từ khung
+2026-12-25,19:50,T2,C15,wan,0,clip-mv/T2_C15.mp4,1,co,Wan 2.2 HF 5s (ra 25/12 16:31); QC 8.5/10 Ga đội lân che mắt nhún nhảy Na ôm trống
+2026-12-25,19:50,T2,C12,wan,0,mv-wan/T2_C12_wan.mp4,1,khong,QC 7/10: thêm bé áo xanh ở cửa, đầu lân phình che Na → Veo đêm 25/12
