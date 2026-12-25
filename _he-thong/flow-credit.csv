@@ -76,3 +76,20 @@ ngay,gio_vn,hang_muc,canh,loai,credit,clip,lan_lam,dat_qc,ghi_chu
 2026-12-24,11:55,T2,C11,wan,0,clip-mv/T2_C11.mp4,1,co,Wan 2.2 5s (ra 23/12); QC 8.5/10; Ga gõ trống cười híp mắt; còn dấu ✦ (chờ An)
 2026-12-24,11:55,T2,C09,wan,0,mv-wan/T2_C09_wan.mp4,1,khong,QC 7.5/10: Na nhỏ giữa sân, quay lưng chưa rõ động tác đuôi → máy làm lại lần 2 (prompt mới)
 2026-12-24,19:45,T2,C09,wan,0,clip-mv/T2_C09.mp4,1,co,Wan 2.2 HF lan 2 5s (ra 24/12); QC 8/10; Na quay lung lac tay roi quay lai cuoi; nhan vat hoi nho; con dau ✦ tu khung (cho An)
+2026-12-25,14:05,T1,C13,veo,10,clip-mv/T1_C13.mp4,1,co,Veo 3.1 Lite 8s 720p; QC 9/10 Na đếm 1-2-3 nhún nhảy cạnh trống; còn dấu ✦ (chờ An); Flow còn 40
+2026-12-25,14:12,T2,C07,veo,10,clip-mv/T2_C07.mp4,1,co,Veo 3.1 Lite 8s; QC 9/10 Ga áo vàng số 8 lắc lư gõ trống; Flow còn 30
+2026-12-25,14:18,T2,C10,veo,10,clip-mv/T2_C10.mp4,1,co,Veo 3.1 Lite 8s; QC 9/10 Na đội lân nhảy vòng tròn trong khung; Flow còn 20
+2026-12-25,14:25,T2,C13,anh,0,clip-mv/khung/T2_C13.png,1,co,Nano Banana 3 trong Flow (ref T2-C04b); QC 9/10 Na bật nhảy hai chân rời đất Ga giơ dùi
+2026-12-25,14:25,T2,C16,anh,0,clip-mv/khung/T2_C16.png,1,co,Nano Banana 3; QC 9/10 hai bé nhảy cạnh nhau cười lớn
+2026-12-25,14:30,T2,C13,veo,10,clip-mv/T2_C13.mp4,1,co,Veo 3.1 Lite 8s; QC 9/10 Na bật nhảy (giây 0 và ~4) Ga giơ tay hò reo; Flow còn 10
+2026-12-25,14:34,T2,C16,veo,10,clip-mv/T2_C16.mp4,1,co,Veo 3.1 Lite 8s; QC 9/10 hai bé nhảy cười; Flow còn 0 (báo hết tín dụng)
+2026-12-25,14:42,T2,C12,anh,0,clip-mv/khung/T2_C12.png,1,co,Nano Banana 3; QC 9/10 Na đội lân ngồi xổm thấp Ga gõ trống phía sau
+2026-12-25,14:42,T2,C15,anh,0,clip-mv/khung/T2_C15.png,1,co,Nano Banana 3; QC 9/10 Ga đội lân lệch che mắt Na (đúng mặt + 2 bím) gõ trống
+2026-12-25,14:42,T2,C17,anh,0,-,1,khong,QC 8/10: chắp tay đúng nhưng đứng thẳng không cúi; Ga mất còi
+2026-12-25,14:50,T2,C17,anh,0,-,2,khong,QC 8.5/10: có còi nhưng tay che số 8 trên áo Ga
+2026-12-25,14:55,T2,C17,anh,0,MAY:MV_T2/khung/T2_C17c.png,3,khong,LÀM LẠI – QC 8.5/10: thấy số 8 nhưng mất còi; cúi rất nhẹ; hết 2 lần làm lại → chờ Giám đốc
+2026-12-25,15:00,T1,C24,anh,0,clip-mv/khung/T1_C24.png,1,co,Nano Banana 3 (ref T1-M2 + T1-C19); QC 9/10 Ga dang tay trước ông; KHÔNG Veo (chờ V3)
+2026-12-25,15:00,T1,C22,anh,0,FLOW:T1-C22,1,co,QC 9/10 ông giơ tay kể chuyện Na ngồi ghế đẩu nghe; còn trong Flow – Chrome chặn tải nhiều file nên chưa về máy
+2026-12-25,15:00,T1,C23,anh,0,FLOW:T1-C23,1,co,QC 9/10 Na hát tay đặt ngực trước bà; còn trong Flow chưa tải
+2026-12-25,15:00,T1,C25,anh,0,FLOW:T1-C25,1,co,QC 9/10 Na cạnh trống đỏ giơ hai tay; còn trong Flow chưa tải
+2026-12-25,15:00,T1,C26,anh,0,FLOW:T1-C26,1,co,QC 9/10 Na + Ga cận ngang ngực khum tay quanh miệng; còn trong Flow chưa tải
