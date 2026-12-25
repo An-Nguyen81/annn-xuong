@@ -1,22 +1,22 @@
 # CHECKPOINT GIÁM ĐỐC MMO (tiết kiệm quota Claude – An 18/12/2026 14:14)
 Đọc file này ĐẦU lượt; chỉ mở file đổi từ "commit_cuoi" (git diff --name-only <commit_cuoi>..HEAD). Cuối lượt ghi đè.
 
-commit_cuoi: 779baab
-cap_nhat: 2026-12-25 11:55 VN
+commit_cuoi: 3941858
+cap_nhat: 2026-12-25 19:58 VN
 
 ## Trạng thái
-- Xưởng PC không chạy 20–25/12 (Claude in Chrome chưa nối; máy ảo không có trình duyệt). Đã báo An 24/12 (2 lần) → lượt này không báo lại.
-- T1 (bản D): 17/18 clip, thiếu C13 (Veo). Khoá dựng (CHO_NHAC.md) tới khi An chọn nhạc V3. C21–C26 chưa khung.
-- T2: clip C01–C06, C08, C09, C11 + C14 ảnh, OUTRO. Khung C19 ĐẠT 9/10 (FLUX.2 klein) đã chép clip-mv/khung 25/12 → mv-hf-wan tự làm clip (đã gọi chạy 11:5x). Thiếu: C07, C10 (Veo, khung có), C12, C15 (khung đang làm lại trên HF), C13, C16, C17 (cần khung, Veo).
-- hf_khung: FLUX.2 klein chạy được, giờ đứng đầu; Qwen-Fast luôn RuntimeError, Qwen gốc đòi 360s GPU. C15 v1 bỏ → "lan":2 ra tên T2_C15_v2. C12 prompt mới (bản cũ bị content filter).
-- Kaggle Wan: kernel QUEUED 86 giờ (từ ~21/12). Không có việc mới cho Kaggle (3 cảnh đầu giao HF). Nếu còn QUEUED khi có việc → push mới sẽ thay.
-- Nhịp tim 24/7 đứt 24/12 19:14Z (bước gh workflow run lỗi), đã dispatch lại 25/12 ~04:50Z. Cron '41 */6' không tự mở lại → nếu lại đứt, xem lỗi bước "gh workflow run".
-- GNN-001: 21/21, đã dựng, chưa đăng. Credit sổ tới 25/12: T1 45, T2 45, GNN 60; 20–25/12 dùng 0.
-- Viral: không có báo cáo mới từ 24/12. XCG: không dựng. BĐS: NGOÀI PHẠM VI.
+- Xưởng PC chạy lại 25/12 13:52 (Chrome "Browser 1"): 5 Veo 9/10 (T1 C13, T2 C07/C10/C13/C16), khung T2 C12/C13/C15/C16, T1 C22–C26 đạt 9.
+- T1: 18/18 clip bản D. Khoá dựng (CHO_NHAC.md) tới khi An chọn V3. Phần V3: khung C22–C26 đạt (C24 ở clip-mv/khung; C22/23/25/26 còn trong Flow). Lệnh đêm 25/12: Veo C22, C23, C25; C24 đi Wan (lần 25/12 Cancelled, tự chạy lại); C26 27/12.
+- T2: clip C01–C11, C13, C15, C16, C19 + C14 ảnh + OUTRO. Thiếu C12 (Veo đêm 25/12; Wan 7/10 loại) và C17 (khung lần 4; < 9 → đẩy khung 8,5 cho Wan, không Veo).
+- Clip-mv 72d01ee: T2_C15, T2_C19 (Wan 8,5).
+- hf_khung: khung_hf.json chỉ còn T2_C17 (prompt mới). ZeroGPU hết quota 25/12 ~16:30, mở lại ~26/12 16:30.
+- Credit sổ tới 25/12: T1 55, T2 85, GNN 60, (OUTRO 10 chia đôi). Phân bổ 400.
+- Nhịp tim 24/7 đang chạy (run 25/12 06:56Z in_progress). Kaggle Wan: không có việc.
+- Đã báo An 24/12 (xưởng đứng); 25/12 báo cáo Tết đã gửi điện thoại.
+- Viral: không có báo cáo mới. XCG: không dựng. BĐS: NGOÀI PHẠM VI.
 
-## Việc lượt kế (25/12 19:41)
-- Log mv-hf-wan (lượt dispatch 11:5x + 19:53): clip T2_C19 → chấm ≥ 8 → clip-mv; khung T2_C12, T2_C15_v2 → chấm ≥ 9 → chép clip-mv/khung/T2_C12.png, T2_C15.png.
-- Nhịp tim còn chạy không (runs nhip-tim.yml).
-- Sổ xưởng: Chrome đã nối chưa.
-- Báo cáo Tết 25/12 (bao-cao/tet-2027/2026-12-25.md) + thông báo.
+## Việc lượt kế (26/12 11:41)
+- Sổ xưởng đêm 25/12: T2 C12/C17 Veo, T1 C22/C23/C25 Veo, khung T1 tải về chưa → chấm (Veo ≥ 9).
+- mv-hf-wan: T1_C24_wan, (T2_C17 nếu khung 8,5) → chấm ≥ 8 → clip-mv. mv-khung-hf T2_C17 (sau 16:30) → chấm ≥ 9.
+- T2 đủ clip → lệnh ghép xem trước (máy day-chuyen), vẫn chờ nhạc V3.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
