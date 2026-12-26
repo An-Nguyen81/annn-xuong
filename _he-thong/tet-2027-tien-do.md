@@ -10,6 +10,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | GNN-001 v5 | – | 21/21 | 21/21 | 21/21 | 19/12 22:15, 114,8 s | ✅ QC máy | 19/12 22:20 (chat) |
 
 ## Lỗi & cách xử lý
+- 26/12 20:38 VN (PC, Browser 1): mở dự án Flow trong 1 tab → trang treo > 60 s (script không chạy, chụp màn hình lỗi liên tục) – nghi máy An thiếu RAM như sáng 26/12. Đã đóng tab, 0 credit, dừng ca theo lệnh b.1. 50 credit 26/12 bỏ lỡ; ca sau 21:33 dùng 50 credit 27/12 cùng thứ tự (T2 C12 → T1 C22/23/25/26).
 - 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
 - 17/12 17:05: An "tao duyệt hết làm đi" → tỷ lệ 45/45/10, bỏ chờ duyệt khung (xưởng tự QC, vẫn gửi lưới Telegram để An xem).
 - 17/12 17:24: chạy dự phòng – thiếu lệnh (chưa có _he-thong/lenh-xuong.md). Chrome + Flow kết nối OK, Flow báo 0 credit (làm mới 21:33) → không làm khung/Veo, không dùng credit. Telegram: không có tin "dừng"/chê khung. Lượt sau 21:33: khung mẫu trang phục Tết → Cảnh 1–2 T1/T2.
