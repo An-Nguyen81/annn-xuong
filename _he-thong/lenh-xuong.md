@@ -1,6 +1,6 @@
-cap_nhat: 2026-12-26 11:50 VN | hieu_luc_den: 2026-12-26 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-26 19:50 VN | hieu_luc_den: 2026-12-27 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
-Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33. Đêm 25/12 xưởng không chạy; sáng 26/12 09:38/09:45 Flow treo vì máy An còn < 800 MB RAM → 0 credit. **Credit ngày 26/12 (50) mất lúc 21:33 nếu không dùng → Veo đi TRƯỚC việc tải.**
+Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33. Sáng 26/12 Flow treo vì máy An còn < 800 MB RAM → 0 credit; tới 19:41 xưởng chưa chạy lại. **Nếu có ca trước 21:33: dùng ngay 50 credit 26/12 (Veo trước tải). Sau 21:33: 50 credit 27/12, cùng thứ tự.**
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -12,12 +12,12 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đ�
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 26/12 = 450; trừ cột credit flow-credit.csv tới 26/12 11:41; OUTRO chia đôi T1/T2)
-| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Hôm nay trước 21:33 (50 credit) |
+## a. Hạn mức credit (cộng dồn 18/12 → 27/12 = 500; trừ cột credit flow-credit.csv tới 26/12 19:41; OUTRO chia đôi T1/T2)
+| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Mỗi ngày (50 credit) |
 |---|---|---|---|---|
-| T1 | 202,5 | 55 | 147,5 | tối đa 40: C22, C23, C25, C26 |
-| T2 | 202,5 | 85 | 117,5 | 10: C12 (C17 chỉ khi khung ≥ 9) |
-| GNN001 | 45 | 60 | −15 (An cho dồn phim 19/12) | 0 |
+| T1 | 225 | 55 | 170 | tối đa 40: C22, C23, C25, C26 |
+| T2 | 225 | 85 | 140 | 10: C12 (C17 chỉ khi khung ≥ 9) |
+| GNN001 | 50 | 60 | −10 (An cho dồn phim 19/12) | 0 |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
 1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca kiểm `list_connected_browsers`; rỗng → ghi sổ 1 dòng, dừng ca. Chỉ mở 1 tab Flow; trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca (lịch giờ sau thử lại)
@@ -25,8 +25,8 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đ�
 3. T1 | C22, C23, C25, C26 | veo | ảnh khung ĐANG CÓ trong Flow (QC 9 ngày 25/12) – chọn thẳng làm khung đầu, KHÔNG cần tải về trước | sau dòng 2, mỗi clip QC ≥ 9 → tải clip + khung → `clip-mv/T1_C22.mp4`, `clip-mv/khung/T1_C22.png`… (cảnh cho bản V3)
 4. T1 | C22, C23, C25, C26 khung | tai | Flow | nếu dòng 3 chưa tải được: tải TỪNG file cách ≥ 10 s (0 credit)
 5. T2 | C17 khung lần 4 | anh | Nano Banana trong Flow, ref `clip-mv/khung/T2_C16.png` + T2_C04 | prompt e.3; QC ≥ 9 → `clip-mv/khung/T2_C17.png` rồi Veo C17 nếu còn credit. < 9 → đẩy bản ≥ 8,5, ghi "khung 8,5 – chỉ Wan"; KHÔNG Veo
-6. MÁY | T1 C24 clip | dung | mv-hf-wan (0 credit) | 25/12 hết quota ZeroGPU, mở lại ~26/12 16:30 → tự chạy; Giám đốc chấm
-7. MÁY | T2 C17 khung | anh | hf_khung.py (chỉ T2_C17) | sau 16:30; Giám đốc chấm; ai đạt trước dùng bản đó
+6. MÁY | T1 C24 clip | dung | mv-hf-wan (0 credit) | 26/12 16:00 vẫn thiếu quota (63/105 s); từ 26/12 19:50 script tự chờ ≤ 30 phút rồi thử lại → tự chạy; Giám đốc chấm
+7. MÁY | T2 C17 khung | anh | hf_khung.py (chỉ T2_C17) | chạy chung mv-hf-wan; Giám đốc chấm; ai đạt trước dùng bản đó
 
 ## c. CẤM làm
 - MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3 (KHÔNG dựng bản cuối T1).
@@ -35,7 +35,7 @@ Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đ�
 - Đăng video, mua credit, đăng ký gói, xoá/che logo hay dấu ✦/"Veo", lách bộ lọc an toàn trẻ em, đổi cài đặt tải của Chrome. Dùng bản miễn phí có logo (Dreamina, PixVerse…) cho cảnh thành phẩm.
 
 ## d. Làm lại
-- T2 C12 Wan (`mv-wan/T2_C12_wan.mp4`) LOẠI 7/10: có thêm 1 bé áo xanh hiện ở cửa nhà, đầu lân phình to che hết người Na → làm Veo (dòng 4).
+- T2 C12 Wan (`mv-wan/T2_C12_wan.mp4`) LOẠI 7/10: có thêm 1 bé áo xanh hiện ở cửa nhà, đầu lân phình to che hết người Na → làm Veo (dòng 2).
 - T2 C17 khung 3 lần chưa đạt (lần 3 `MV_T2/khung/T2_C17c.png` 8,5: mất còi, cúi nhẹ) → lần 4 với prompt mới (e.3).
 
 ## e. Ghi chú cho xưởng

@@ -12,7 +12,7 @@ concurrency: { group: mv-hf-wan }
 jobs:
   hf:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4

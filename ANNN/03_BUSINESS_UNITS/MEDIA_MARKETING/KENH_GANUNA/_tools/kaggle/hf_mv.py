@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MV Tet -> Wan 2.2 A14B tren HF ZeroGPU (mien phi, token HF co san). Chon canh giong day_mv.py; het quota thi dung, hom sau chay tiep."""
-import io, json, os, shutil, subprocess, sys, time, urllib.request
+import io, json, os, re, shutil, subprocess, sys, time, urllib.request
 from PIL import Image
 from gradio_client import Client, handle_file
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from day_mv import D, R, chon, da_xong, phim, sh
@@ -30,7 +30,14 @@ for s in viec:
             if "image" in p and "end" not in p and "last" not in p: kw[p] = handle_file("in.png")
             elif p in ("prompt", "input_prompt"): kw[p] = s["prompt"] + (DUOI.replace("festive Vietnamese Tet", "Vietnamese fishing village") if s["id"].startswith("GNN") else DUOI)
             elif "duration" in p: kw[p] = 5
-        t0 = time.time(); res = c.predict(**kw, api_name=name); v = res[0] if isinstance(res, (list, tuple)) else res
+        t0 = time.time()
+        for lan in range(2):  # 26/12 Giam doc: het quota ma "Try again in" <= 30 phut -> cho roi thu lai 1 lan (repo public, phut Actions mien phi)
+            try: res = c.predict(**kw, api_name=name); break
+            except Exception as e2:
+                m = re.search(r"Try again in (\d+):(\d+):(\d+)", str(e2)); cho = int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) if m else 99999
+                if lan or "quota" not in str(e2).lower() or cho > 1800: raise
+                print("cho HF mo lai quota", cho, "s", flush=True); time.sleep(cho + 30); t0 = time.time()
+        v = res[0] if isinstance(res, (list, tuple)) else res
         v = v.get("video", v) if isinstance(v, dict) else v; f = f"ra/{s['id']}.mp4"; shutil.copy(v, f); print("XONG", s["id"], round(time.time() - t0), "s", flush=True)
         sh("gh", "release", "upload", "mv-wan", f, "--clobber")
     except Exception as e:
