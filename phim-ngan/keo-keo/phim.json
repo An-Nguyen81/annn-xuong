@@ -2,7 +2,7 @@
  "ten": "Chỉ đổi đồ hỏng",
  "goc": "goc.jpg",
  "khoa": "Use the characters of the reference image and keep their faces, hair, clothes and proportions exactly: GA = chubby 8-year-old boy, spiky black hair, yellow tank top with black 8, denim shorts, camouflage sandals; NA = 3-year-old girl, brown bangs, two small pigtails, pink floral dress with purple ruffle, reaching Ga's waist; CANDY MAN = thin old man, green pith helmet, grey-green shirt, bicycle with wooden box. New composition, vertical 9:16, same 3D animated film look, warm golden sunset, exaggerated funny expressions, five fingers per hand, no text, no logo.",
- "toi_da_moi_lan": 4,
+ "toi_da_moi_lan": 10,
  "canh": [
   {
    "id": "S01",
@@ -69,6 +69,36 @@
    "khung": "Medium close shot: candy man beside his bicycle stretches a long shiny golden strand of pulled candy between his two hands. Na stands facing him, looking up, mouth open, one long clear drool strand hanging like the candy. Sun right behind the candy.",
    "dong": "The man slowly pulls the thick solid golden candy rope a little wider and swings it gently, the candy stays one solid piece and never melts or drips, the little girl opens her mouth wide, follows the candy with her eyes and swallows",
    "lan": 1
+  },
+  {
+   "id": "B04",
+   "khung": "(da co khung san)",
+   "dong": "The boy proudly holds out the radio with a big grin, the old man leans in, stares at it and slowly shakes his head"
+  },
+  {
+   "id": "A06",
+   "khung": "(da co khung san)",
+   "dong": "The old man yanks the broken umbrella open, a gust of wind blasts the boy backwards, the little girl gasps with hands on her cheeks"
+  },
+  {
+   "id": "A6B",
+   "khung": "(da co khung san)",
+   "dong": "The old man flicks the flashlight on, the bright beam hits the boy's face, he squints and covers his eyes, the little girl laughs"
+  },
+  {
+   "id": "A07",
+   "khung": "(da co khung san)",
+   "dong": "The two children sneak a sideways look at the old grandmother, she slowly turns her head and glares at them, the children freeze"
+  },
+  {
+   "id": "A08",
+   "khung": "(da co khung san)",
+   "dong": "The old man pokes the big man's forehead with one finger, the big man wails loudly, the woman clasps her hands nervously"
+  },
+  {
+   "id": "B10",
+   "khung": "(da co khung san)",
+   "dong": "The boy jumps in front of the bicycle, spreads his arms and shouts, dust flies, the old man brakes in shock"
   }
  ]
 }

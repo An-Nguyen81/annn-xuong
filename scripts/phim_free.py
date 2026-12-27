@@ -48,7 +48,10 @@ def lam_clip(c, khung):
         for p in co:
             if "image" in p and "end" not in p and "last" not in p: kw[p] = handle_file(khung)
             elif p in ("prompt", "input_prompt"): kw[p] = c["dong"] + DUOI
-            elif "duration" in p: kw[p] = 5
+            elif "duration" in p: kw[p] = c.get("giay", 3.5)  # canh cat nhanh chi can 2-3,5 giay
+            elif p == "steps": kw[p] = 4  # Lightning LoRA duoc lam cho 4 buoc; giao dien mac dinh 6, ton gap ruoi han muc
+            elif p == "randomize_seed": kw[p] = False
+            elif p == "seed": kw[p] = 42 + c.get("lan", 0)
         return kw
     try: return goi(WAN, dat, ["/generate_video"])
     except Exception as e:
@@ -65,7 +68,7 @@ def main(ten):
     if gh("release", "view", rel, ok=True).returncode:
         gh("release", "create", rel, "--prerelease", "-t", f"Phim ngan {ten} - khung va clip, cho An duyet", "-n", "Lam bang cong cu mien phi. Chua dang.")
     co = {Path(a["name"]).stem: a["name"] for a in json.loads(gh("release", "view", rel, "--json", "assets").stdout)["assets"]}
-    san = khung_san(g, d["canh"]); ds = viec(d["canh"], {**co, **san}, d.get("toi_da_moi_lan", 4)); Path("ra").mkdir(exist_ok=True); moi, hong = [], []
+    san = khung_san(g, d["canh"]); ds = viec(d["canh"], {**co, **san}, d.get("toi_da_moi_lan", 4)); Path("ra").mkdir(exist_ok=True); moi, hong, het = [], [], False
     print("viec:", [(l, ma(c)) for l, c in ds], flush=True)
     for loai, c in ds:
         n = f"{ma(c)}_{loai}"
@@ -78,9 +81,17 @@ def main(ten):
             o = f"ra/{n}{Path(f).suffix or '.mp4'}"; shutil.copy(f, o); gh("release", "upload", rel, o, "--clobber"); moi.append(o); print("XONG", n, flush=True)
         except Exception as e:
             print("LOI", n, str(e)[:300], flush=True)
-            if HET.search(str(e)): print("Het luot mien phi, luot sau lam tiep"); break
+            if HET.search(str(e)): print("Het luot mien phi, luot sau lam tiep"); het = True; break
             hong.append(n)
+    return moi, hong, het
+
+def chay_het(tens):
+    """Lam lan luot tung phim theo thu tu uu tien; het luot mien phi thi dung."""
+    moi, hong = [], []
+    for ten in tens:
+        m, h, het = main(ten); moi += m; hong += h
+        if het: break
     Path("moi.txt").write_text("\n".join(moi), encoding="utf-8")
     if hong and not moi: sys.exit(f"::error::khong ra san pham nao, hong: {hong}")
 
-if __name__ == "__main__": main(sys.argv[1])
+if __name__ == "__main__": chay_het(sys.argv[1:])

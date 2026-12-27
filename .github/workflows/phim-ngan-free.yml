@@ -2,20 +2,20 @@ name: Phim ngan 9:16 - khung va clip mien phi (FLUX, Wan, LTX)
 on:
   workflow_dispatch:
     inputs:
-      ten: { description: 'thu muc trong phim-ngan/', default: 'keo-keo' }
+      ten: { description: 'cac thu muc trong phim-ngan/, uu tien truoc', default: 'keo-keo cay-oi' }
   schedule:
-    - cron: '23 5,17 * * *'
+    - cron: '5 0,6,12,18 * * *'
 permissions: { contents: write }
 concurrency: { group: phim-ngan-free }
 jobs:
   lam:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'keo-keo' }}" }
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'keo-keo cay-oi' }}" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
-      - run: python3 scripts/phim_free.py "$TEN"
+      - run: python3 scripts/phim_free.py $TEN
       - name: Gui san pham moi cho An duyet qua Telegram
         if: always()
         env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }

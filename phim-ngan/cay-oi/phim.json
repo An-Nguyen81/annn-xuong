@@ -1,0 +1,98 @@
+{
+ "ten": "Cây ổi ăn dép",
+ "goc": "goc.jpg",
+ "khoa": "Use the characters of the reference image and keep GA and NA exactly the same (faces, hair, clothes, proportions). Characters: GA = chubby 8-year-old boy, spiky black hair, yellow tank top with black 8, denim shorts; NA = 3-year-old girl, brown bangs, two small pigtails, pink floral dress with purple ruffle, reaching Ga's waist; DAD = 38-year-old slim Vietnamese man, short black hair, light blue shirt, rolled brown trousers; GRANDPA = 70-year-old man, white short beard, white hair, brown traditional shirt; GRANDMA = silver hair in a bun, brown traditional blouse, black trousers. Setting: an old guava tree with smooth mottled trunk in a red brick courtyard of an old Vietnamese house. Vertical 9:16, same 3D animated film look, warm golden light, exaggerated funny expressions, five fingers per hand, no text, no logo.",
+ "toi_da_moi_lan": 10,
+ "canh": [
+  {
+   "id": "N01",
+   "khung": "Extreme foreshortening: a camouflage-pattern rubber sandal spins straight toward the camera, huge, motion blurred, filling a third of the frame. Behind it GA with one bare foot in the follow-through of a baseball pitch, fierce shouting face, dust under his foot. Courtyard, guava leaves flying.",
+   "dong": "The sandal spins toward the camera and flies past it, the boy finishes his throw and shouts"
+  },
+  {
+   "id": "N02",
+   "khung": "Looking up into the guava tree: one camouflage sandal is wedged between two branches, right beside one big ripe yellow-green guava hanging at the very top against golden sun. No people.",
+   "dong": "The sandal slams into the branches and gets stuck, leaves shake, the guava swings gently but does not fall"
+  },
+  {
+   "id": "N03",
+   "khung": "GA with one bare foot stares up at the tree, one palm held out to silence NA. NA tugs his shirt with one hand, the other hand pointing away behind the trunk, mouth open to speak. One eaten guava core on the bricks near her feet.",
+   "dong": "The little girl tugs the boy's shirt and points, the boy keeps staring up and waves his hand to hush her"
+  },
+  {
+   "id": "N04",
+   "khung": "Low heroic martial-arts shot: GA in a deep fighting stance, arm fully back holding his second camouflage sandal, leaves and dust swirl around him in a circle, glowing sun behind, dead serious face. Only GA.",
+   "dong": "The boy winds up and hurls the sandal upward with all his strength, dust and leaves burst outward"
+  },
+  {
+   "id": "N05",
+   "khung": "GA barefoot under the tree, a dusty old Vietnamese feather shuttlecock (da cau, colourful feathers on a rubber base) bounces off the top of his head, he looks up cross-eyed and surprised. Two sandals stuck in the tree above.",
+   "dong": "The shuttlecock drops and bonks on the boy's head and bounces off, he blinks and looks up"
+  },
+  {
+   "id": "N06",
+   "khung": "GA runs across the courtyard from the house hugging a wobbling pile of many different sandals higher than his face. NA stands in front with one finger raised trying to speak, three eaten guava cores on the bricks at her feet.",
+   "dong": "The boy runs forward with the wobbling pile of sandals, the girl turns to follow him with a raised finger"
+  },
+  {
+   "id": "N07",
+   "khung": "DAD stands barefoot blocking the way, hands on hips, one eyebrow raised, looking down at GA. GA, small, guilty smile, points one finger straight up at the sky. Four sandals visible stuck in the guava tree.",
+   "dong": "The father leans down with a raised eyebrow, the boy slowly points one finger up"
+  },
+  {
+   "id": "N08",
+   "khung": "Low heroic angle: DAD, trouser legs rolled up, winding up to throw a brown leather sandal like an Olympic athlete, childish excited grin, wind in his hair, GA behind him watching in awe.",
+   "dong": "The father swings his arm and throws the sandal up with a big childish grin, the boy's hair blows"
+  },
+  {
+   "id": "N09",
+   "khung": "Medium close-up: DAD kneels holding a tiny dusty faded red plastic child sandal in both palms, eyes full of tears, mouth trembling with nostalgia. GA peeks over his shoulder, puzzled.",
+   "dong": "The father gently wipes the dust off the tiny sandal, his lip trembles and a tear rolls down"
+  },
+  {
+   "id": "N10",
+   "khung": "Epic entrance: GRANDPA stands in the doorway of the old house, backlit, wind blowing his white beard and brown shirt, wearing wooden clogs, fallen leaves swirling. In the foreground DAD and GA seen from behind stepping aside.",
+   "dong": "The grandfather walks slowly forward through swirling leaves, his beard blowing, the two others step aside"
+  },
+  {
+   "id": "N11",
+   "khung": "A wooden clog smashes into the trunk of the guava tree, shock wave of dust, bark and leaves, many small birds burst out of the crown, the whole tree bends.",
+   "dong": "The wooden clog hits the trunk, a shock wave shakes the whole tree, birds burst out and leaves rain down"
+  },
+  {
+   "id": "N12",
+   "khung": "GRANDPA hugs an ancient mossy wooden clog to his chest, eyes closed, blissful, like meeting an old love. DAD with the tiny red sandal and GA with the feather shuttlecock stand on both sides staring at him.",
+   "dong": "The grandfather hugs the clog tighter and sways happily, the other two slowly turn their heads to look at him"
+  },
+  {
+   "id": "N13",
+   "khung": "Harsh noon sun: GRANDPA, DAD and GA in a row, all barefoot on burning red bricks, each hopping on one leg holding the other foot, same pained face on three generations. Heat shimmer.",
+   "dong": "The three hop from one foot to the other quickly in the same rhythm, faces in pain"
+  },
+  {
+   "id": "N14",
+   "khung": "Slow motion: GA, DAD and GRANDPA dive horizontally through the air with arms stretched toward one falling ripe guava, all three just missing it, funny desperate faces, tree full of sandals behind.",
+   "dong": "In slow motion the guava falls between their hands and the three of them crash on the ground in dust"
+  },
+  {
+   "id": "N15",
+   "khung": "NA sits on a tiny stool behind the trunk, round belly, holding a half-eaten guava, calm smile. Seven eaten guava cores in a neat row in front of her. Right above her head a low branch heavy with many ripe guavas. One guava rolls to her feet.",
+   "dong": "The little girl takes a bite, chews happily, and points up at the low branch full of guavas"
+  },
+  {
+   "id": "N16",
+   "khung": "Three faces lying on the ground stacked in one frame, GRANDPA on top, DAD in the middle, GA at the bottom, dusty, completely blank stunned expressions, one leaf on grandpa's head.",
+   "dong": "The three stare without moving, then blink one after another, a leaf slides off grandpa's head"
+  },
+  {
+   "id": "N17",
+   "khung": "GRANDMA stands on the porch beside a completely empty wooden shoe rack, hands on hips, stern. In the courtyard GRANDPA, DAD and GA, barefoot, each point a finger at one another in a circle.",
+   "dong": "The grandmother taps her foot, the three quickly point at each other"
+  },
+  {
+   "id": "N18",
+   "khung": "Close two-shot: GRANDPA with a sheepish innocent smile leans toward GRANDMA and looks down at her feet, one hand out asking. GRANDMA wears the last pair of sandals in the house and stares at him, unamused.",
+   "dong": "The grandfather looks at the tree, then at her sandals, and holds out his hand with a sheepish smile, the grandmother narrows her eyes"
+  }
+ ]
+}
