@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-27 11:50 VN | hieu_luc_den: 2026-12-27 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-27 19:50 VN | hieu_luc_den: 2026-12-28 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33. 26/12 Flow treo 4 lần (20:38, 21:44 vẫn treo; Browser 2 sai tài khoản Google) → 0 credit 2 ngày. **50 credit 27/12 còn nguyên tới 21:33: có ca là Veo ngay (T2 C12 → T2 C17 → T1).**
-GĐ 27/12 11:41 đã chấm: `clip-mv/T1_C24.mp4` (Wan 8/10, đạt) và `clip-mv/khung/T2_C17.png` (khung HF 9/10, đủ còi + số 8 + chắp tay) – đã lên nhánh clip-mv. KHÔNG làm khung C17 lần 4 nữa.
+GĐ 27/12 19:41: 27/12 không có ca (14:08 không trình duyệt). **50 credit ca 21:33 (28/12): T2 C12 → T2 C17 trước.** T1 thành phẩm `duyet-tet-chuc-ong-ba-v04` (3:18, đủ lời C22–C26) đã gửi An duyệt 27/12 17:54 → **T1 Veo C22–C26 TẠM DỪNG** tới khi An chê bản v04. T2 C17 chỉ làm Veo (đoạn 7,5 s, Wan không đủ dài). T2 C12: máy làm lại Wan lần 2 (0 credit) song song.
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -13,29 +13,28 @@ GĐ 27/12 11:41 đã chấm: `clip-mv/T1_C24.mp4` (Wan 8/10, đạt) và `clip-m
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; trừ cột credit flow-credit.csv tới 27/12 11:41; OUTRO chia đôi T1/T2)
-| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Mỗi ngày (50 credit) |
+## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; flow-credit.csv không đổi từ 25/12; OUTRO chia đôi T1/T2)
+| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Ca 28/12 (50 credit) |
 |---|---|---|---|---|
-| T1 | 247 | 55 | 192 | tối đa 30: C22, C23, C25 (C26 nếu còn) |
-| T2 | 247 | 85 | 162 | 20: C12, C17 |
+| T1 | 247 | 55 | 192 | 0 – tạm dừng chờ An xem v04 |
+| T2 | 247 | 85 | 162 | 20: C12, C17 (mỗi cảnh tối đa 2 lần) |
 | GNN001 | 55 | 60 | −5 (An cho dồn phim 19/12) | 0 |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
-1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser có tài khoản Flow (Browser 1); đóng hết tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2 (sai tài khoản)
-2. T2 | C12 | veo | `clip-mv/khung/T2_C12.png` (hoặc ảnh T2-C12 sẵn trong Flow) | QC ≥ 9 → `clip-mv/T2_C12.mp4` (bản Wan 7/10 bị loại)
-3. T2 | C17 | veo | `clip-mv/khung/T2_C17.png` (khung HF 9/10 mới) | trước khi Veo xem release `mv-wan` có `T2_C17_wan.mp4` GĐ đã ghi "đạt" chưa – có thì bỏ qua; QC ≥ 9 → `clip-mv/T2_C17.mp4`. Xong dòng 2+3 là T2 đủ cảnh
-4. T1 | C22, C23, C25, C26 | veo | ảnh khung ĐANG CÓ trong Flow (QC 9 ngày 25/12), chọn thẳng làm khung đầu | mỗi clip QC ≥ 9 → `clip-mv/T1_C22.mp4` + `clip-mv/khung/T1_C22.png`… (cảnh cho bản V3)
-5. T1 | C22, C23, C25, C26 khung | tai | Flow | nếu dòng 4 chưa tải được: tải TỪNG file cách ≥ 10 s (0 credit)
-6. MÁY | T2 C17 clip Wan | dung | mv-hf-wan (0 credit, GĐ đã gọi chạy 27/12 11:50) | tự chạy; GĐ chấm 19:41
+1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser 1 (tài khoản Flow); đóng tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2
+2. T2 | C12 | veo | `clip-mv/khung/T2_C12.png` | trước khi Veo xem release `mv-wan` có `T2_C12_wan2.mp4` GĐ ghi "đạt" chưa – có thì bỏ qua; QC ≥ 9 → `clip-mv/T2_C12.mp4`
+3. T2 | C17 | veo | `clip-mv/khung/T2_C17.png` (khung HF 9/10) | QC ≥ 9 → `clip-mv/T2_C17.mp4`. Xong 2+3 là T2 đủ cảnh
+4. MÁY | T2 C12 Wan lần 2 | dung | mv-hf-wan (0 credit, GĐ gọi 27/12 19:50, prompt mới chỉ 1 bé) | tự chạy; GĐ chấm lượt 11:41
+5. T1 | C22, C23, C25, C26 | veo | ảnh khung trong Flow | CHỈ KHI An nhắn chê bản v04 / yêu cầu thay cảnh; không thì KHÔNG làm
 
 ## c. CẤM làm
-- MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3 (KHÔNG dựng bản cuối T1).
+- MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3. Dựng lại T1 khi An chưa nhận xét bản v04.
 - Veo T1 C21, C24 (C21 bỏ; C24 ĐÃ CÓ clip Wan đạt), T1 C14, T2 C14, Shorts dọc. Veo lại cảnh đã có clip trên `clip-mv` (T1 18/18 bản D + C24; T2 C01–C11, C13, C15, C16, C19). Làm khung T2 C17 lần 4.
 - **dung-mv-3d.yml** (nhân vật hình khối). GNN-002, phim hài, cảnh thử nghiệm Veo.
 - Đăng video, mua credit, đăng ký gói, xoá/che logo hay dấu ✦/"Veo", lách bộ lọc an toàn trẻ em, đổi cài đặt tải của Chrome. Dùng bản miễn phí có logo (Dreamina, PixVerse…) cho cảnh thành phẩm.
 
 ## d. Làm lại
-- T2 C12 Wan (`mv-wan/T2_C12_wan.mp4`) LOẠI 7/10: thêm 1 bé áo xanh ở cửa, đầu lân phình che Na → làm Veo (dòng 2).
+- T2 C12 Wan lần 1 LOẠI 7/10 (thêm bé áo xanh ở cửa, đầu lân phình che Na) → Veo (dòng 2) + Wan lần 2 (dòng 4), cái nào đạt trước dùng cái đó.
 - T2 C17 khung: ĐÃ ĐẠT bản HF 9/10 → không làm lại.
 
 ## e. Ghi chú cho xưởng
