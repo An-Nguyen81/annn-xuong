@@ -15,11 +15,6 @@
    "dong": "The boy leaps down into the yard and lifts the radio even higher, cheering, slow motion"
   },
   {
-   "id": "S03",
-   "khung": "Medium close shot: candy man beside his bicycle stretches a long shiny golden strand of pulled candy between his two hands. Na stands facing him, looking up, mouth open, one long clear drool strand hanging like the candy. Sun right behind the candy.",
-   "dong": "The man slowly stretches the golden candy longer, the girl's drool stretches longer at the same speed"
-  },
-  {
    "id": "S04",
    "khung": "The deadpan candy man taps ONE finger on the old radio cassette player held by Ga. The radio blasts so loud that Ga's hair blows straight back and his cheeks ripple, eyes wide in disappointment. No Na.",
    "dong": "The man taps the radio once with one finger, sound blast blows the boy's hair and cheeks backwards"
@@ -68,6 +63,12 @@
    "id": "S13",
    "khung": "Night inside the house, warm lamp. Na sits alone on a small stool, one finger pushing her own firm front tooth, sweating, desperately begging expression. Blurred background: Ga turns his head and stares, stunned. No candy man.",
    "dong": "The girl pushes her own tooth again and again, begging, the boy behind freezes and stares"
+  },
+  {
+   "id": "S03",
+   "khung": "Medium close shot: candy man beside his bicycle stretches a long shiny golden strand of pulled candy between his two hands. Na stands facing him, looking up, mouth open, one long clear drool strand hanging like the candy. Sun right behind the candy.",
+   "dong": "The man slowly pulls the thick solid golden candy rope a little wider and swings it gently, the candy stays one solid piece and never melts or drips, the little girl opens her mouth wide, follows the candy with her eyes and swallows",
+   "lan": 1
   }
  ]
 }
