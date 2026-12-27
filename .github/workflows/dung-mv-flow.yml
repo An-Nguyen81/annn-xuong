@@ -49,6 +49,7 @@ jobs:
           for t in flow-may-ao mv-clip; do gh release download "$t" -R "$GITHUB_REPOSITORY" -p "${MA}_C*" -p "OUTRO*" -D clip --clobber 2>&1 || echo "release $t: khong co clip $MA"; done
           git fetch -q --depth 1 origin clip-mv && git archive FETCH_HEAD | tar -x -C clip || echo "nhanh clip-mv: chua co"
           ls -la clip
+          pip install -q pillow
           python3 $T/dung_mv_flow.py "$BAI" "$MA" clip ra "$CHE_DO"
       - name: Kho + Telegram
         if: inputs.che_do != 'canh_loi'
