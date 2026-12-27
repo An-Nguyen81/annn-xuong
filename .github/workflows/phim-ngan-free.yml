@@ -1,0 +1,27 @@
+name: Phim ngan 9:16 - khung va clip mien phi (FLUX, Wan, LTX)
+on:
+  workflow_dispatch:
+    inputs:
+      ten: { description: 'thu muc trong phim-ngan/', default: 'keo-keo' }
+  schedule:
+    - cron: '23 5,17 * * *'
+permissions: { contents: write }
+concurrency: { group: phim-ngan-free }
+jobs:
+  lam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'keo-keo' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow
+      - run: python3 scripts/phim_free.py "$TEN"
+      - name: Gui san pham moi cho An duyet qua Telegram
+        if: always()
+        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
+        run: |
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] && [ -s moi.txt ] || exit 0
+          while IFS= read -r f || [ -n "$f" ]; do
+            case "$f" in *.mp4) k=video; m=sendVideo; g=$f;; *) k=photo; m=sendPhoto; g=${f%.*}.gui.jpg; python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=92)" "$f" "$g";; esac
+            curl -s --max-time 300 -F "chat_id=$CHAT" -F "$k=@$g" --form-string "caption=Phim $TEN: $(basename "$f"). Chờ Bro duyệt, chưa đăng." "https://api.telegram.org/bot$TOKEN/$m" -o /dev/null -w "gui %{http_code}\n"
+          done < moi.txt

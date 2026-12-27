@@ -1,0 +1,73 @@
+{
+ "ten": "Chỉ đổi đồ hỏng",
+ "goc": "goc.jpg",
+ "khoa": "Use the characters of the reference image and keep their faces, hair, clothes and proportions exactly: GA = chubby 8-year-old boy, spiky black hair, yellow tank top with black 8, denim shorts, camouflage sandals; NA = 3-year-old girl, brown bangs, two small pigtails, pink floral dress with purple ruffle, reaching Ga's waist; CANDY MAN = thin old man, green pith helmet, grey-green shirt, bicycle with wooden box. New composition, vertical 9:16, same 3D animated film look, warm golden sunset, exaggerated funny expressions, five fingers per hand, no text, no logo.",
+ "toi_da_moi_lan": 4,
+ "canh": [
+  {
+   "id": "S01",
+   "khung": "Inside an old Vietnamese house. Low-angle close-up: a big old radio cassette player fills the lower half of the frame, dust flying because Ga just slapped its top. Behind the radio, Ga's face, sweating, desperately begging. Beside him Na, eyes closed, palms pressed together praying. No candy man.",
+   "dong": "The boy slaps the top of the radio twice, dust puffs up, he begs desperately while the little girl prays harder"
+  },
+  {
+   "id": "S02",
+   "khung": "Low heroic angle: Ga leaps over the doorstep into a brick yard, holding the old radio cassette player above his head like a championship trophy, shouting with joy, sun behind him, leaves flying. Only Ga.",
+   "dong": "The boy leaps down into the yard and lifts the radio even higher, cheering, slow motion"
+  },
+  {
+   "id": "S03",
+   "khung": "Medium close shot: candy man beside his bicycle stretches a long shiny golden strand of pulled candy between his two hands. Na stands facing him, looking up, mouth open, one long clear drool strand hanging like the candy. Sun right behind the candy.",
+   "dong": "The man slowly stretches the golden candy longer, the girl's drool stretches longer at the same speed"
+  },
+  {
+   "id": "S04",
+   "khung": "The deadpan candy man taps ONE finger on the old radio cassette player held by Ga. The radio blasts so loud that Ga's hair blows straight back and his cheeks ripple, eyes wide in disappointment. No Na.",
+   "dong": "The man taps the radio once with one finger, sound blast blows the boy's hair and cheeks backwards"
+  },
+  {
+   "id": "S05",
+   "khung": "Na stands next to an old wooden grandfather clock taller than an adult, cobwebs in her hair. The candy man bends and blows dust off it in a big cloud. A wooden cuckoo bird springs out of the clock right in front of Ga's nose, he leans back cross-eyed.",
+   "dong": "The man blows, a dust cloud bursts, the wooden bird pops out and the boy jerks his head back"
+  },
+  {
+   "id": "S06",
+   "khung": "In front of the house gate a long neat row of old household things, all repaired and shiny: radio, grandfather clock, open umbrella, lit flashlight, small bicycle, aluminium pot. Ga kneels in front, hands on his head, face to the sky in despair. Na sits on the upturned pot, chin in hands. No candy man.",
+   "dong": "The repaired things shake and bounce in rhythm like a band, the boy throws his head back in despair"
+  },
+  {
+   "id": "S07",
+   "khung": "Inside the house: a very tall straight grandmother with silver hair in a bun, brown traditional blouse, black trousers, stands stiffly upright, her surprised face near the top edge of the frame at the level of the dusty top of a wooden wardrobe. Far below, Ga and Na look up at her with open mouths. No candy man.",
+   "dong": "The grandmother snaps upright and blinks in surprise, the two children tilt their heads up slowly"
+  },
+  {
+   "id": "S08",
+   "khung": "A village woman in floral pajamas pushes forward her big sleepy husband, tank top on backwards, messy hair, yawning. The candy man has taken off his helmet and holds it to his chest, head bowed in mourning. Behind them a long queue of villagers holding old fans and televisions. No children.",
+   "dong": "The husband yawns widely, the candy man slowly bows his head with the helmet on his chest"
+  },
+  {
+   "id": "S09",
+   "khung": "Dusk, orange purple sky. Ga and Na sit on the ground among old household things before the gate, the tiny candy bicycle rides away far down the lane. Na holds out her small empty hand, sad. Ga looks at her, heartbroken.",
+   "dong": "The girl slowly holds out her empty hand, the boy turns to look at her sadly, the bicycle rides away"
+  },
+  {
+   "id": "S10",
+   "khung": "Extreme close-up of Ga's face only, mouth slightly open, tongue touching one slightly tilted loose baby front tooth, eyes wide and shining with a sudden idea. No blood.",
+   "dong": "The tongue pushes the loose tooth, it wobbles, the eyes open wide and sparkle"
+  },
+  {
+   "id": "S11",
+   "khung": "Epic shot: the candy man wearing reading glasses, teary and moved, holds a tiny white baby tooth on one open palm, with the other hand swings a gigantic golden candy strand arching over the whole lane into the sunset sky. Ga opens his arms, smiling with one front tooth missing. No Na.",
+   "dong": "The candy man swings the giant candy strand across the sky, the boy opens his arms, camera rises"
+  },
+  {
+   "id": "S12",
+   "khung": "Medium close shot: Ga grins with two front teeth missing, holding a stick of golden pulled candy with one small white baby tooth stuck on it. Next to him Na, both cheeks stuffed with candy, eyes closed in bliss. No blood. No candy man.",
+   "dong": "The boy looks at the tooth stuck on the candy, then grins widely, the girl keeps chewing happily"
+  },
+  {
+   "id": "S13",
+   "khung": "Night inside the house, warm lamp. Na sits alone on a small stool, one finger pushing her own firm front tooth, sweating, desperately begging expression. Blurred background: Ga turns his head and stares, stunned. No candy man.",
+   "dong": "The girl pushes her own tooth again and again, begging, the boy behind freezes and stares"
+  }
+ ]
+}
