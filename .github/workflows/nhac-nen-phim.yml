@@ -1,0 +1,42 @@
+name: Nhac nen phim ngan (ACE-Step 1.5, CPU, mien phi)
+# Nhac nen KHONG LOI cho phim ngan. ACE-Step 1.5 giay phep MIT. Khong API tra phi, khong khoa.
+# Mo ta nhac: phim-ngan/nhac-nen/<ten>.json. Ket qua: artifact nhac-nen-<ten>.
+on:
+  workflow_dispatch:
+    inputs:
+      ds: { description: 'Danh sach phim (JSON)', default: '["cay-oi","keo-keo"]' }
+      so_ban: { description: 'So ban moi phim', default: '2' }
+permissions: { contents: read }
+jobs:
+  nhac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { ten: "${{ fromJSON(inputs.ds) }}" } }
+    env:
+      TEN: ${{ matrix.ten }}
+      SO_BAN: ${{ inputs.so_ban }}
+      MODEL: acestep-v15-turbo
+      T: ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tao nhac
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q gradio_client
+          curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"
+          git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /tmp/ace
+          (cd /tmp/ace && uv sync)
+          (cd /tmp/ace && nohup uv run acestep --init_service true --config_path "$MODEL" > /tmp/ace.log 2>&1 &)
+          ok=0; for i in $(seq 1 180); do curl -s -o /dev/null http://127.0.0.1:7860/ && { ok=1; break; }; sleep 10; done
+          tail -20 /tmp/ace.log; [ $ok = 1 ]
+          mkdir -p kq
+          for i in $(seq 1 "$SO_BAN"); do
+            ACESTEP_BATCH=1 ACESTEP_MODEL="$MODEL" python "$T/acestep_space.py" "phim-ngan/nhac-nen/$TEN.json" kq --space http://127.0.0.1:7860/ --start "$i"
+          done
+          ls kq/*.mp3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "nhac-nen-${{ matrix.ten }}", path: kq/, retention-days: 30 }
