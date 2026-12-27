@@ -10,6 +10,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | GNN-001 v5 | – | 21/21 | 21/21 | 21/21 | 19/12 22:15, 114,8 s | ✅ QC máy | 19/12 22:20 (chat) |
 
 ## Lỗi & cách xử lý
+- 27/12 11:41 VN (Giám đốc): HF 26/12 00:52 ra `T1_C24_wan` → chấm 8/10 (Ga xoay chậm, giữ trang phục, không méo) → lên `clip-mv/T1_C24.mp4`. Khung HF `T2_C17` → 9/10 (đủ còi, số 8, chắp tay, 5 ngón) → `clip-mv/khung/T2_C17.png`. Đã gọi mv-hf-wan làm clip Wan T2_C17 (0 credit). T2 còn C12, C17 (Veo). Sáng 27/12 xưởng chưa có ca (Flow treo từ 26/12).
 - 26/12 21:44 VN (PC): Browser 1 (Flow đúng tài khoản) mở dự án → treo > 60 s lần thứ 4 trong ngày (chụp màn hình/script timeout 5 s liên tục, cả khi đã có tiêu đề trang). Thử Browser 2 (Windows): trang báo "Không tìm thấy dự án" → Browser 2 đăng nhập tài khoản Google khác, không dùng được. Đã đóng cả 2 tab, 0 credit. 50 credit 27/12 còn nguyên. Nghi máy An thiếu RAM/Brave nặng; cần An khởi động lại Brave hoặc đóng bớt ứng dụng. Không tự nối lượt.
 - 26/12 20:38 VN (PC, Browser 1): mở dự án Flow trong 1 tab → trang treo > 60 s (script không chạy, chụp màn hình lỗi liên tục) – nghi máy An thiếu RAM như sáng 26/12. Đã đóng tab, 0 credit, dừng ca theo lệnh b.1. 50 credit 26/12 bỏ lỡ; ca sau 21:33 dùng 50 credit 27/12 cùng thứ tự (T2 C12 → T1 C22/23/25/26).
 - 17/12: An duyệt nhạc T1 + T2, đã có DUYET.md 2 bài. Flow hết credit hôm nay → khung đầu bắt đầu từ lượt sau 21:33 VN (ưu tiên: 1 khung mẫu trang phục Tết + khung Cảnh 1–2 mỗi MV).
