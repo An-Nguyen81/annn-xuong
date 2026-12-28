@@ -1,0 +1,295 @@
+[32m2026-12-28 21:46:39.658[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+[32m2026-12-28 21:46:51.515[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+[32m2026-12-28 21:46:51.593[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m645[0m - [33m[1m================================================================================[0m
+[32m2026-12-28 21:46:51.593[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m646[0m - [33m[1m⚠️ GPU NOT DETECTED - DIAGNOSTIC INFORMATION[0m
+[32m2026-12-28 21:46:51.593[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m647[0m - [33m[1m================================================================================[0m
+[32m2026-12-28 21:46:51.593[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m707[0m - [33m[1m✓ PyTorch CUDA build detected[0m
+[32m2026-12-28 21:46:51.593[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m708[0m - [33m[1m  CUDA version: 12.8[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m709[0m - [33m[1m[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m710[0m - [33m[1m❌ torch.cuda.is_available() returned False[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m711[0m - [33m[1m[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m712[0m - [33m[1mCommon causes for NVIDIA GPUs:[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m713[0m - [33m[1m  1. NVIDIA drivers not installed[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m714[0m - [33m[1m  2. CUDA runtime not installed or version mismatch[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m715[0m - [33m[1m  3. GPU not supported by installed CUDA version[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m716[0m - [33m[1m[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m717[0m - [33m[1mTroubleshooting steps:[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m718[0m - [33m[1m  1. Verify NVIDIA driver installation:[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m719[0m - [33m[1m     nvidia-smi  # Should list your GPU[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m720[0m - [33m[1m  2. Check CUDA version compatibility[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m721[0m - [33m[1m  3. Reinstall PyTorch with CUDA support:[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m722[0m - [33m[1m     pip install torch --index-url https://download.pytorch.org/whl/cu121[0m
+[32m2026-12-28 21:46:51.594[0m | [33m[1mWARNING [0m | [36macestep.gpu_config[0m:[36m_log_gpu_diagnostic_info[0m:[36m740[0m - [33m[1m================================================================================[0m
+[32m2026-12-28 21:46:51.595[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_downloads[0m:[36m_ensure_models_present[0m:[36m32[0m - [1m[initialize_service] Main model not found, starting auto-download...[0m
+[32m2026-12-28 21:46:51.605[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_smart_download[0m:[36m249[0m - [1m[Model Download] Auto-detected: HuggingFace Hub[0m
+[32m2026-12-28 21:46:51.605[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_smart_download[0m:[36m252[0m - [1m[Model Download] Using HuggingFace Hub...[0m
+[32m2026-12-28 21:46:51.605[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36m_download_from_huggingface_internal[0m:[36m180[0m - [1m[Model Download] Downloading from HuggingFace: ACE-Step/Ace-Step1.5 -> /tmp/ace/checkpoints[0m
+
+============================================================
+Main model not found. Starting automatic download...
+============================================================
+
+Downloading main model from ACE-Step/Ace-Step1.5...
+Destination: /tmp/ace/checkpoints
+This may take a while depending on your internet connection...
+[32m2026-12-28 21:47:16.481[0m | [34m[1mDEBUG   [0m | [36macestep.model_downloader[0m:[36m_sync_model_code_files[0m:[36m131[0m - [34m[1m[Model Sync] Synced modeling_acestep_v15_turbo.py -> /tmp/ace/checkpoints/acestep-v15-turbo/modeling_acestep_v15_turbo.py[0m
+[32m2026-12-28 21:47:16.727[0m | [34m[1mDEBUG   [0m | [36macestep.model_downloader[0m:[36m_sync_model_code_files[0m:[36m131[0m - [34m[1m[Model Sync] Synced configuration_acestep_v15.py -> /tmp/ace/checkpoints/acestep-v15-turbo/configuration_acestep_v15.py[0m
+[32m2026-12-28 21:47:16.727[0m | [1mINFO    [0m | [36macestep.model_downloader[0m:[36mdownload_main_model[0m:[36m489[0m - [1m[Model Download] Synced code files for acestep-v15-turbo: ['modeling_acestep_v15_turbo.py', 'configuration_acestep_v15.py'][0m
+[32m2026-12-28 21:47:16.727[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_downloads[0m:[36m_ensure_models_present[0m:[36m36[0m - [1m[initialize_service] Successfully downloaded from HuggingFace: ACE-Step/Ace-Step1.5[0m
+[32m2026-12-28 21:47:17.027[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m174[0m - [1m[initialize_service] Attempting to load model with attention implementation: sdpa[0m
+[32m2026-12-28 21:47:34.438[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_apply_dit_quantization[0m:[36m113[0m - [1m[initialize_service] DiT quantized with: int8_weight_only[0m
+[32m2026-12-28 21:47:39.474[0m | [1mINFO    [0m | [36macestep.core.generation.handler.mlx_dit_init[0m:[36m_init_mlx_dit[0m:[36m22[0m - [1m[MLX-DiT] MLX not available on this platform; skipping.[0m
+[32m2026-12-28 21:47:39.474[0m | [1mINFO    [0m | [36macestep.core.generation.handler.mlx_vae_init[0m:[36m_init_mlx_vae[0m:[36m37[0m - [1m[MLX-VAE] MLX not available on this platform; skipping.[0m
+DiT acestep-v15-turbo True [OK] Model initialized successfully on cpu
+Main model: /tmp/ace/checkpoints/acestep-v15-turbo
+VAE: /tmp/ace/checkpoints/vae
+Text encoder: /tmp/ace/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.float32
+Attention: sdpa
+Compiled: False
+Quantization: int8_weight_only
+Offload to CPU: False
+Offload DiT to
+[32m2026-12-28 21:47:39.474[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m609[0m - [1mloading 5Hz LM tokenizer... it may take 80~90s[0m
+[32m2026-12-28 21:48:02.332[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m613[0m - [1m5Hz LM tokenizer loaded successfully in 22.86 seconds[0m
+[32m2026-12-28 21:48:02.332[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m618[0m - [1mInitializing constrained decoding processor...[0m
+[32m2026-12-28 21:48:02.332[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m624[0m - [1mSetting constrained decoding max_duration to 240s based on GPU config (tier: tier1)[0m
+[32m2026-12-28 21:48:03.651[0m | [34m[1mDEBUG   [0m | [36macestep.constrained_logits_processor[0m:[36m_precompute_audio_code_tokens[0m:[36m577[0m - [34m[1mFound 1535 audio code tokens with values outside valid range [0, 63999][0m
+[32m2026-12-28 21:48:07.320[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m632[0m - [1mConstrained processor initialized in 4.99 seconds[0m
+[32m2026-12-28 21:48:34.414[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_pytorch_model[0m:[36m412[0m - [1m5Hz LM initialized successfully using PyTorch backend on cpu[0m
+LM acestep-5Hz-lm-1.7B True ✅ 5Hz LM initialized successfully
+Model: /tmp/ace/checkpoints/acestep-5Hz-lm-1.7B
+Backend: PyTorch
+Device: cpu
+Nap model xong sau 2.0 phut
+[32m2026-12-28 21:48:34.454[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=True, use_cot_caption=False, use_cot_language=False, use_cot_metas=False, need_lm_for_cot=False, llm_initialized=True, use_lm=True[0m
+[32m2026-12-28 21:48:34.455[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m720[0m - [1mLM chunk 1/1 (infer_type=llm_dit) (size: 1, seeds: [23916113])[0m
+[32m2026-12-28 21:48:34.456[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1428[0m - [1mPhase 1: Using user-provided metadata (skipping generation)[0m
+[32m2026-12-28 21:48:34.456[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1482[0m - [1mPhase 2: Generating audio codes...[0m
+[32m2026-12-28 21:48:34.572[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1490[0m - [1mgenerate_with_stop_condition: formatted_prompt_with_cot=<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+# Caption
+cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, light woodblock percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm
+
+# Lyric
+[chorus]
+Con gì kêu vù vù?
+Con gì bay vô nhà?
+Vù vù vù, xoay xoay xoay
+Có ai nghe không ta?
+
+[verse]
+Con vừa nằm yên thôi
+Nó bay qua bay về
+Bay bay bay, đi đâu rồi?
+Đau cái tai con nè!
+
+[verse]
+Ba cầm cây quạt to
+Nó ngồi lên đầu Ông
+Ôi ôi ôi, trúng ai rồi?
+Ông ơi, Ông đau không?
+
+[chorus]
+Con gì kêu vù vù?
+Nó còn chưa đi đâu!
+Vù vù vù, xoay xoay xoay
+Bay vòng quanh cái đầu!
+
+[verse]
+Ông cầm cây chổi to
+Ba trùm cái mền hoa
+Con đội thêm cái nồi
+Đi lên thôi, cả nhà!
+
+[verse]
+Cái gối bay qua đây
+Cái mền bay qua kia
+Ôi ôi ôi, té hết rồi
+Nó ngồi coi mình kìa!
+
+[bridge]
+Ngày xưa Ba còn thơ
+Đêm hè nằm bên Bà
+Bà ngồi quay cây quạt
+Bà ngồi canh cho Ba
+
+[bridge]
+Giờ Bà nằm ngon rồi
+Con ngồi canh cho Bà
+Bay đi đâu thì đi
+Đừng ngồi lên tay Bà!
+
+[chorus]
+Yên nào nghe cả nhà!
+Bà vừa nằm ngon rồi!
+Vù vù vù, xoay xoay xoay
+Con thổi cho bay xa!
+
+[verse]
+Ba đi giăng cái mùng
+Ông đi tắt cái đèn
+Cả nhà nằm chung nhau
+Ai cười to vậy ta?
+
+[chorus]
+Ủa, con gì vù vù?
+Nó trong mùng mình nè!
+Vù vù vù, xoay xoay xoay
+Cả nhà ơi, bay ra!
+
+<|im_end|>
+<|im_start|>assistant
+<think>
+bpm: 116
+duration: 200
+keyscale: G Major
+timesignature: 4
+</think>
+
+[0m
+[32m2026-12-28 21:48:34.606[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_build_unconditional_prompt[0m:[36m395[0m - [1mCFG unconditional prompt (phase=codes, is_batch=False, negative_prompt='NO USER INPUT'):
+<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+NO USER INPUT<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[0m
+[32m2026-12-28 22:09:12.348[0m | [34m[1mDEBUG   [0m | [36macestep.llm_inference[0m:[36mparse_lm_output[0m:[36m2813[0m - [34m[1mDebug output text: <|audio_code_26159|><|audio_code_48135|><|audio_code_50688|><|audio_code_2687|><|audio_code_30227|><|audio_code_40830|><|audio_code_1948|><|audio_code_38396|><|audio_code_39822|><|audio_code_30815|><|audio_code_15045|><|audio_code_6672|><|audio_code_1072|><|audio_code_25142|><|audio_code_11797|><|audio_code_50799|><|audio_code_38386|><|audio_code_50125|><|audio_code_39398|><|audio_code_10180|><|audio_code_26639|><|audio_code_1545|><|audio_code_11792|><|audio_code_15400|><|audio_code_46129|><|audio_code_43570|><|audio_code_22630|><|audio_code_7246|><|audio_code_46650|><|audio_code_1030|><|audio_code_5094|><|audio_code_19538|><|audio_code_51333|><|audio_code_56959|><|audio_code_38424|><|audio_code_23582|><|audio_code_30654|><|audio_code_40275|><|audio_code_58693|><|audio_code_60919|><|audio_code_27871|><|audio_code_49583|><|audio_code_1616|><|audio_code_18282|><|audio_code_19807|><|audio_code_63358|><|audio_code_29776|><|audio_code_27728|><|audio_code_55360|><|audio_code_55745|><|audio_code_12731|><|audio_code_10951|><|audio_code_53473|><|audio_code_12472|><|audio_code_25516|><|audio_code_28815|><|audio_code_24632|><|audio_code_24039|><|audio_code_20887|><|audio_code_51023|><|audio_code_32|><|audio_code_27238|><|audio_code_36494|><|audio_code_11023|><|audio_code_6645|><|audio_code_39916|><|audio_code_19439|><|audio_code_62403|><|audio_code_22003|><|audio_code_14277|><|audio_code_55900|><|audio_code_11981|><|audio_code_41085|><|audio_code_19514|><|audio_code_55356|><|audio_code_26851|><|audio_code_57679|><|audio_code_27141|><|audio_code_35183|><|audio_code_20159|><|audio_code_2311|><|audio_code_40031|><|audio_code_63799|><|audio_code_6815|><|audio_code_5687|><|audio_code_48671|><|audio_code_37383|><|audio_code_60991|><|audio_code_695|><|audio_code_62607|><|audio_code_48703|><|audio_code_20783|><|audio_code_17799|><|audio_code_29439|><|audio_code_40464|><|audio_code_61976|><|audio_code_25446|><|audio_code_822|><|audio_code_49171|><|audio_code_12612|><|audio_code_20990|><|audio_code_27590|><|audio_code_17858|><|audio_code_52799|><|audio_code_7655|><|audio_code_20983|><|audio_code_24571|><|audio_code_52739|><|audio_code_33471|><|audio_code_14699|><|audio_code_6144|><|audio_code_6144|><|audio_code_1248|><|audio_code_27435|><|audio_code_23582|><|audio_code_10277|><|audio_code_9239|><|audio_code_2663|><|audio_code_58383|><|audio_code_53767|><|audio_code_52751|><|audio_code_26647|><|audio_code_12607|><|audio_code_21575|><|audio_code_28167|><|audio_code_51347|><|audio_code_14346|><|audio_code_50186|><|audio_code_62210|><|audio_code_48579|><|audio_code_5343|><|audio_code_2415|><|audio_code_44603|><|audio_code_50263|><|audio_code_41496|><|audio_code_42640|><|audio_code_13848|><|audio_code_14767|><|audio_code_54207|><|audio_code_951|><|audio_code_1407|><|audio_code_25484|><|audio_code_2323|><|audio_code_24061|><|audio_code_24495|><|audio_code_49223|><|audio_code_57384|><|audio_code_39944|><|audio_code_5037|><|audio_code_16135|><|audio_code_33792|><|audio_code_20247|><|audio_code_1655|><|audio_code_46151|><|audio_code_58351|><|audio_code_20583|><|audio_code_10498|><|audio_code_54320|><|audio_code_39952|><|audio_code_16567|><|audio_code_43694|><|audio_code_15701|><|audio_code_10758|><|audio_code_61085|><|audio_code_41285|><|audio_code_9202|><|audio_code_49593|><|audio_code_13333|><|audio_code_40975|><|audio_code_4685|><|audio_code_39943|><|audio_code_13343|><|audio_code_7718|><|audio_code_58423|><|audio_code_40957|><|audio_code_13384|><|audio_code_36879|><|audio_code_24851|><|audio_code_32313|><|audio_code_22018|><|audio_code_44530|><|audio_code_19631|><|audio_code_31517|><|audio_code_37983|><|audio_code_61183|><|audio_code_47855|><|audio_code_38175|><|audio_code_46463|><|audio_code_1663|><|audio_code_3159|><|audio_code_49759|><|audio_code_50871|><|audio_code_20031|><|audio_code_15607|><|audio_code_63853|><|audio_code_53102|><|audio_code_16197|><|audio_code_40511|><|audio_code_63370|><|audio_code_55432|><|audio_code_6082|><|audio_code_45175|><|audio_code_56064|><|audio_code_60410|><|audio_code_52064|><|audio_code_47008|><|audio_code_34787|><|audio_code_27951|><|audio_code_25019|><|audio_code_36392|><|audio_code_8384|><|audio_code_15255|><|audio_code_36743|><|audio_code_51063|><|audio_code_36439|><|audio_code_37471|><|audio_code_1791|><|audio_code_6842|><|audio_code_43142|><|audio_code_36802|><|audio_code_999|><|audio_code_25083|><|audio_code_5071|><|audio_code_49477|><|audio_code_62931|><|audio_code_3037|><|audio_code_62406|><|audio_code_26629|><|audio_code_30250|><|audio_code_63765|><|audio_code_37933|><|audio_code_48659|><|audio_code_26635|><|audio_code_48799|><|audio_code_1341|><|audio_code_539|><|audio_code_29754|><|audio_code_28072|><|audio_code_24328|><|audio_code_13136|><|audio_code_8416|><|audio_code_1599|><|audio_code_5303|><|audio_code_36382|><|audio_code_37551|><|audio_code_35775|><|audio_code_43439|><|audio_code_25539|><|audio_code_42492|><|audio_code_49831|><|audio_code_43290|><|audio_code_39432|><|audio_code_28928|><|audio_code_36063|><|audio_code_14473|><|audio_code_7604|><|audio_code_5686|><|audio_code_61479|><|audio_code_11093|><|audio_code_22807|><|audio_code_15295|><|audio_code_6753|><|audio_code_9960|><|audio_code_21791|><|audio_code_38229|><|audio_code_14310|><|audio_code_4655|><|audio_code_60430|><|audio_code_26118|><|audio_code_27803|><|audio_code_28222|><|audio_code_27865|><|audio_code_10|><|audio_code_27964|><|audio_code_10366|><|audio_code_58392|><|audio_code_42364|><|audio_code_29422|><|audio_code_62751|><|audio_code_61351|><|audio_code_5775|><|audio_code_20358|><|audio_code_36503|><|audio_code_62263|><|audio_code_4631|><|audio_code_12329|><|audio_code_26167|><|audio_code_54222|><|audio_code_14775|><|audio_code_14199|><|audio_code_4919|><|audio_code_1967|><|audio_code_1483|><|audio_code_11685|><|audio_code_38276|><|audio_code_27525|><|audio_code_37391|><|audio_code_38234|><|audio_code_37888|><|audio_code_48312|><|audio_code_50439|><|audio_code_28247|><|audio_code_36223|><|audio_code_63223|><|audio_code_40695|><|audio_code_61853|><|audio_code_10079|><|audio_code_40206|><|audio_code_1527|><|audio_code_16884|><|audio_code_45151|><|audio_code_63812|><|audio_code_38919|><|audio_code_12870|><|audio_code_39|><|audio_code_59919|><|audio_code_28811|><|audio_code_7412|><|audio_code_61167|><|audio_code_52783|><|audio_code_52422|><|audio_code_38|><|audio_code_56334|><|audio_code_51437|><|audio_code_39975|><|audio_code_40070|><|audio_code_9216|><|audio_code_53263|><|audio_code_3022|><|audio_code_47807|><|audio_code_23791|><|audio_code_27542|><|audio_code_17775|><|audio_code_17030|><|audio_code_446|><|audio_code_50063|><|audio_code_32926|><|audio_code_26751|><|audio_code_28036|><|audio_code_50629|><|audio_code_51694|><|audio_code_14847|><|audio_code_28031|><|audio_code_35711|><|audio_code_40447|><|audio_code_19783|><|audio_code_43455|><|audio_code_11695|><|audio_code_4934|><|audio_code_8683|><|audio_code_58873|><|audio_code_56827|><|audio_code_10335|><|audio_code_50943|><|audio_code_52191|><|audio_code_36883|><|audio_code_1043|><|audio_code_32805|><|audio_code_38133|><|audio_code_23871|><|audio_code_13329|><|audio_code_13329|><|audio_code_517|><|audio_code_7733|><|audio_code_16947|><|audio_code_19040|><|audio_code_16400|><|audio_code_2357|><|audio_code_15544|><|audio_code_33431|><|audio_code_6928|><|audio_code_16912|><|audio_code_42536|><|audio_code_23976|><|audio_code_53714|><|audio_code_4900|><|audio_code_6151|><|audio_code_52279|><|audio_code_7174|><|audio_code_18086|><|audio_code_21253|><|audio_code_35386|><|audio_code_55121|><|audio_code_35347|><|audio_code_35898|><|audio_code_35898|><|audio_code_703|><|audio_code_44319|><|audio_code_17391|><|audio_code_50215|><|audio_code_14911|><|audio_code_4335|><|audio_code_12831|><|audio_code_12847|><|audio_code_50215|><|audio_code_7223|><|audio_code_5175|><|audio_code_44175|><|audio_code_2591|><|audio_code_62599|><|audio_code_37478|><|audio_code_33852|><|audio_code_27943|><|audio_code_13309|><|audio_code_25887|><|audio_code_35871|><|audio_code_49871|><|audio_code_50719|><|audio_code_25143|><|audio_code_15071|><|audio_code_51771|><|audio_code_55191|><|audio_code_2597|><|audio_code_5134|><|audio_code_18164|><|audio_code_23081|><|audio_code_47775|><|audio_code_22677|><|audio_code_29756|><|audio_code_33533|><|audio_code_50207|><|audio_code_25143|><|audio_code_1771|><|audio_code_11776|><|audio_code_12304|><|audio_code_52074|><|audio_code_54634|><|audio_code_7552|><|audio_code_39447|><|audio_code_34391|><|audio_code_13414|><|audio_code_43837|><|audio_code_39919|><|audio_code_29199|><|audio_code_15423|><|audio_code_12670|><|audio_code_9758|><|audio_code_54312|><|audio_code_31007|><|audio_code_7879|><|audio_code_6534|><|audio_code_6656|><|audio_code_53408|><|audio_code_33437|><|audio_code_38415|><|audio_code_26927|><|audio_code_23391|><|audio_code_38159|><|audio_code_37175|><|audio_code_35527|><|audio_code_48327|><|audio_code_27470|><|audio_code_12597|><|audio_code_39430|><|audio_code_51391|><|audio_code_50999|><|audio_code_43511|><|audio_code_12268|><|audio_code_52991|><|audio_code_10280|><|audio_code_27696|><|audio_code_20792|><|audio_code_44287|><|audio_code_10288|><|audio_code_63872|><|audio_code_51248|><|audio_code_25648|><|audio_code_1930|><|audio_code_16392|><|audio_code_53105|><|audio_code_51232|><|audio_code_38441|><|audio_code_62647|><|audio_code_13320|><|audio_code_28467|><|audio_code_37693|><|audio_code_23023|><|audio_code_11627|><|audio_code_25904|><|audio_code_23637|><|audio_code_38906|><|audio_code_2031|><|audio_code_53243|><|audio_code_18419|><|audio_code_49559|><|audio_code_2031|><|audio_code_52604|><|audio_code_12758|><|audio_code_38477|><|audio_code_26636|><|audio_code_2141|><|audio_code_5134|><|audio_code_41146|><|audio_code_27194|><|audio_code_6959|><|audio_code_12279|><|audio_code_16402|><|audio_code_16402|><|audio_code_14640|><|audio_code_59776|><|audio_code_56773|><|audio_code_52464|><|audio_code_9783|><|audio_code_49191|><|audio_code_37039|><|audio_code_27783|><|audio_code_15479|><|audio_code_26758|><|audio_code_3390|><|audio_code_61134|><|audio_code_39157|><|audio_code_14503|><|audio_code_13567|><|audio_code_36775|><|audio_code_32314|><|audio_code_2375|><|audio_code_57577|><|audio_code_23264|><|audio_code_25328|><|audio_code_32201|><|audio_code_56260|><|audio_code_12211|><|audio_code_16127|><|audio_code_51047|><|audio_code_40995|><|audio_code_33102|><|audio_code_39743|><|audio_code_10287|><|audio_code_45079|><|audio_code_3261|><|audio_code_131|><|audio_code_59207|><|audio_code_24535|><|audio_code_23383|><|audio_code_24573|><|audio_code_27900|><|audio_code_15096|><|audio_code_13048|><|audio_code_18944|><|audio_code_41585|><|audio_code_40974|><|audio_code_20935|><|audio_code_23020|><|audio_code_28206|><|audio_code_46127|><|audio_code_15394|><|audio_code_29747|><|audio_code_3458|><|audio_code_56711|><|audio_code_14583|><|audio_code_759|><|audio_code_4871|><|audio_code_13615|><|audio_code_14126|><|audio_code_45900|><|audio_code_49516|><|audio_code_8645|><|audio_code_23487|><|audio_code_58095|><|audio_code_25135|><|audio_code_63431|><|audio_code_38284|><|audio_code_16347|><|audio_code_5919|><|audio_code_49695|><|audio_code_23983|><|audio_code_37064|><|audio_code_55582|><|audio_code_26439|><|audio_code_38024|><|audio_code_25168|><|audio_code_63970|><|audio_code_10688|><|audio_code_10100|><|audio_code_46651|><|audio_code_40639|><|audio_code_18605|><|audio_code_56773|><|audio_code_11239|><|audio_code_28223|><|audio_code_12335|><|audio_code_56847|><|audio_code_27946|><|audio_code_55104|><|audio_code_39884|><|audio_code_15830|><|audio_code_36805|><|audio_code_13810|><|audio_code_7639|><|audio_code_49643|><|audio_code_1519|><|audio_code_11262|><|audio_code_5126|><|audio_code_1234|><|audio_code_34293|><|audio_code_17455|><|audio_code_28887|><|audio_code_17510|><|audio_code_49796|><|audio_code_43016|><|audio_code_191|><|audio_code_33943|><|audio_code_22958|><|audio_code_63215|><|audio_code_40767|><|audio_code_40159|><|audio_code_12343|><|audio_code_6207|><|audio_code_2055|><|audio_code_17935|><|audio_code_60551|><|audio_code_22719|><|audio_code_5167|><|audio_code_5127|><|audio_code_56511|><|audio_code_3391|><|audio_code_49311|><|audio_code_50783|><|audio_code_63518|><|audio_code_46638|><|audio_code_40868|><|audio_code_62429|><|audio_code_6621|><|audio_code_12789|><|audio_code_36347|><|audio_code_26633|><|audio_code_40279|><|audio_code_50943|><|audio_code_19711|><|audio_code_14892|><|audio_code_1877|><|audio_code_25382|><|audio_code_11507|><|audio_code_30465|><|audio_code_25143|><|audio_code_50629|><|audio_code_58364|><|audio_code_22542|><|audio_code_38919|><|audio_code_6691|><|audio_code_25140|><|audio_code_23165|><|audio_code_42501|><|audio_code_39567|><|audio_code_20109|><|audio_code_579|><|audio_code_49213|><|audio_code_491|><|audio_code_2085|><|audio_code_46963|><|audio_code_50879|><|audio_code_48172|><|audio_code_8606|><|audio_code_16031|><|audio_code_49311|><|audio_code_50847|><|audio_code_25159|><|audio_code_18607|><|audio_code_8487|><|audio_code_26351|><|audio_code_46653|><|audio_code_30247|><|audio_code_53181|><|audio_code_12360|><|audio_code_20608|><|audio_code_40703|><|audio_code_30567|><|audio_code_23751|><|audio_code_50719|><|audio_code_9919|><|audio_code_12279|><|audio_code_2949|><|audio_code_37063|><|audio_code_52214|><|audio_code_11245|><|audio_code_15190|><|audio_code_62198|><|audio_code_52239|><|audio_code_21270|><|audio_code_18999|><|audio_code_47167|><|audio_code_26178|><|audio_code_586|><|audio_code_1319|><|audio_code_5127|><|audio_code_30215|><|audio_code_7702|><|audio_code_55871|><|audio_code_2311|><|audio_code_30270|><|audio_code_39479|><|audio_code_53328|><|audio_code_60982|><|audio_code_18926|><|audio_code_63547|><|audio_code_10299|><|audio_code_35772|><|audio_code_17909|><|audio_code_62655|><|audio_code_12271|><|audio_code_39687|><|audio_code_5030|><|audio_code_46143|><|audio_code_62438|><|audio_code_36317|><|audio_code_631|><|audio_code_60423|><|audio_code_12821|><|audio_code_14909|><|audio_code_11318|><|audio_code_60430|><|audio_code_13838|><|audio_code_25429|><|audio_code_23851|><|audio_code_31107|><|audio_code_23923|><|audio_code_37186|><|audio_code_15039|><|audio_code_15487|><|audio_code_9711|><|audio_code_36882|><|audio_code_13842|><|audio_code_2124|><|audio_code_517|><|audio_code_61567|><|audio_code_55389|><|audio_code_52749|><|audio_code_39437|><|audio_code_8725|><|audio_code_12819|><|audio_code_19152|><|audio_code_16400|><|audio_code_31420|><|audio_code_52784|><|audio_code_43743|><|audio_code_63441|><|audio_code_10288|><|audio_code_27704|><|audio_code_47010|><|audio_code_16192|><|audio_code_6016|><|audio_code_9743|><|audio_code_29741|><|audio_code_51930|><|audio_code_8562|><|audio_code_56902|><|audio_code_22545|><|audio_code_32578|><|audio_code_63107|><|audio_code_59907|><|audio_code_49668|><|audio_code_46495|><|audio_code_25471|><|audio_code_10182|><|audio_code_49183|><|audio_code_37903|><|audio_code_25014|><|audio_code_17463|><|audio_code_5687|><|audio_code_23|><|audio_code_37519|><|audio_code_38055|><|audio_code_2111|><|audio_code_17943|><|audio_code_52871|><|audio_code_54934|><|audio_code_24126|><|audio_code_33919|><|audio_code_48454|><|audio_code_471|><|audio_code_5687|><|audio_code_38438|><|audio_code_20095|><|audio_code_14863|><|audio_code_1975|><|audio_code_61963|><|audio_code_58639|><|audio_code_58142|><|audio_code_52743|><|audio_code_62588|><|audio_code_4666|><|audio_code_47783|><|audio_code_12717|><|audio_code_32314|><|audio_code_31804|><|audio_code_52903|><|audio_code_14911|><|audio_code_3775|><|audio_code_2072|><|audio_code_63504|><|audio_code_12605|><|audio_code_30962|><|audio_code_38259|><|audio_code_23|><|audio_code_37086|><|audio_code_56007|><|audio_code_15934|><|audio_code_14319|><|audio_code_28303|><|audio_code_13367|><|audio_code_21127|><|audio_code_33822|><|audio_code_25624|><|audio_code_25346|><|audio_code_23703|><|audio_code_24502|><|audio_code_8232|><|audio_code_25152|><|audio_code_22834|><|audio_code_17462|><|audio_code_14639|><|audio_code_34119|><|audio_code_40143|><|audio_code_21799|><|audio_code_38263|><|audio_code_40135|><|audio_code_1903|><|audio_code_11452|><|audio_code_26669|><|audio_code_3743|><|audio_code_25743|><|audio_code_21318|><|audio_code_38276|><|audio_code_16007|><|audio_code_9384|><|audio_code_58920|><|audio_code_23784|><|audio_code_55543|><|audio_code_19528|><|audio_code_61288|><|audio_code_48|><|audio_code_51248|><|audio_code_14243|><|audio_code_20911|><|audio_code_49031|><|audio_code_21560|><|audio_code_45104|><|audio_code_56047|><|audio_code_30032|><|audio_code_38065|><|audio_code_484|><|audio_code_60815|><|audio_code_22508|><|audio_code_33081|><|audio_code_14524|><|audio_code_12269|><|audio_code_18939|><|audio_code_51652|><|audio_code_15852|><|audio_code_51087|><|audio_code_38354|><|audio_code_2509|><|audio_code_59846|><|audio_code_27142|><|audio_code_32294|><|audio_code_12750|><|audio_code_35370|><|audio_code_25643|><|audio_code_57867|><|audio_code_11126|><|audio_code_23535|><|audio_code_48172|><|audio_code_35372|><|audio_code_24417|><|audio_code_31000|><|audio_code_41458|><|audio_code_14568|><|audio_code_5163|><|audio_code_25095|><|audio_code_37607|><|audio_code_14983|><|audio_code_54967|><|audio_code_23879|><|audio_code_49903|><|audio_code_24783|><|audio_code_61647|><|audio_code_10070|><|audio_code_33855|><|audio_code_28943|><|audio_code_55299|><|audio_code_12703|><|audio_code_15777|><|audio_code_22720|><|audio_code_28736|><|audio_code_2493|><|audio_code_11243|><|audio_code_56305|><|audio_code_19135|><|audio_code_16143|><|audio_code_17628|><|audio_code_15860|><|audio_code_53503|><|audio_code_28167|><|audio_code_12343|><|audio_code_44190|><|audio_code_13042|><|audio_code_2823|><|audio_code_17863|><|audio_code_27447|><|audio_code_26371|><|audio_code_26117|><|audio_code_4883|><|audio_code_63784|><|audio_code_61992|><|audio_code_27688|><|audio_code_31255|><|audio_code_39909|><|audio_code_54212|><|audio_code_27668|><|audio_code_17460|><|audio_code_22804|><|audio_code_27139|><|audio_code_48899|><|audio_code_23879|><|audio_code_23311|><|audio_code_40727|><|audio_code_23887|><|audio_code_35591|><|audio_code_53580|><|audio_code_39211|><|audio_code_38147|><|audio_code_15870|><|audio_code_47799|><|audio_code_13191|><|audio_code_50391|><|audio_code_49919|><|audio_code_29062|><|audio_code_63484|><|audio_code_4068|><|audio_code_5695|><|audio_code_32031|><|audio_code_53072|><|audio_code_56180|><|audio_code_26199|><|audio_code_38568|><|audio_code_27720|><|audio_code_9597|><|audio_code_52032|><|audio_code_8064|><|audio_code_46239|><|audio_code_4375|><|audio_code_28333|><|audio_code_53638|><|audio_code_46581|><|audio_code_679|><|audio_code_60463|><|audio_code_47127|><|audio_code_29483|><|audio_code_11250|><|audio_code_55244|><|audio_code_3030|><|audio_code_24405|><|audio_code_12263|><|audio_code_50500|><|audio_code_41932|><|audio_code_3037|><|audio_code_36814|><|audio_code_13460|><|audio_code_12167|><|audio_code_33405|><|audio_code_27695|><|audio_code_12543|><|audio_code_5003|><|audio_code_38448|><|audio_code_10280|><|audio_code_46318|><|audio_code_37015|><|audio_code_50343|><|audio_code_2239|><|audio_code_3183|><|audio_code_38175|><|audio_code_6591|><|audio_code_26541|><|audio_code_54824|><|audio_code_10807|><|audio_code_7047|><|audio_code_28215|><|audio_code_15151|><|audio_code_8039|><|audio_code_50887|><|audio_code_37151|><|audio_code_8111|><|audio_code_27903|><|audio_code_37167|><|audio_code_1263|><|audio_code_9983|><|audio_code_35511|><|audio_code_16110|><|audio_code_36214|><|audio_code_36935|><|audio_code_6675|><|audio_code_9254|><|audio_code_23231|><|audio_code_36661|><|audio_code_12858|><|audio_code_12325|><|audio_code_57421|><|audio_code_3151|><|audio_code_15173|><|audio_code_25446|><|im_end|>[0m
+[32m2026-12-28 22:09:12.351[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1650[0m - [1mPhase 2 completed in 1237.89s. Generated 1000 audio codes[0m
+[32m2026-12-28 22:09:12.353[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-12-28 22:09:12.353[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-12-28 22:09:12.353[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-12-28 22:09:12.358[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_request[0m:[36m_prepare_reference_and_source_audio[0m:[36m204[0m - [1m[generate_music] cover task: no src_audio but audio codes provided, proceeding with codes[0m
+[32m2026-12-28 22:09:12.407[0m | [1mINFO    [0m | [36macestep.core.generation.handler.progress[0m:[36m_start_diffusion_progress_estimator[0m:[36m179[0m - [1m[progress] No timing history — using fallback estimate (2.5s/step for batch_size=1).  This will self-calibrate after the first generation.[0m
+[32m2026-12-28 22:09:12.425[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_target[0m:[36m_prepare_target_latents_and_wavs[0m:[36m78[0m - [1m[generate_music] Decoding audio codes for item 0...[0m
+[32m2026-12-28 22:09:23.667[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_precomputed_lm_hints[0m:[36m31[0m - [1m[generate_music] Decoding audio codes for LM hints for item 0...[0m
+[32m2026-12-28 22:09:30.628[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-12-28 22:09:30.628[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-12-28 22:09:30.629[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-12-28 22:09:30.629[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+# Caption
+cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, light woodblock percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm
+
+# Metas
+- bpm: 116
+- timesignature: 4
+- keyscale: G Major
+- duration: 200 seconds
+<|endoftext|>
+[0m
+[32m2026-12-28 22:09:30.629[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-12-28 22:09:30.629[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+vi
+
+# Lyric
+[chorus]
+Con gì kêu vù vù?
+Con gì bay vô nhà?
+Vù vù vù, xoay xoay xoay
+Có ai nghe không ta?
+
+[verse]
+Con vừa nằm yên thôi
+Nó bay qua bay về
+Bay bay bay, đi đâu rồi?
+Đau cái tai con nè!
+
+[verse]
+Ba cầm cây quạt to
+Nó ngồi lên đầu Ông
+Ôi ôi ôi, trúng ai rồi?
+Ông ơi, Ông đau không?
+
+[chorus]
+Con gì kêu vù vù?
+Nó còn chưa đi đâu!
+Vù vù vù, xoay xoay xoay
+Bay vòng quanh cái đầu!
+
+[verse]
+Ông cầm cây chổi to
+Ba trùm cái mền hoa
+Con đội thêm cái nồi
+Đi lên thôi, cả nhà!
+
+[verse]
+Cái gối bay qua đây
+Cái mền bay qua kia
+Ôi ôi ôi, té hết rồi
+Nó ngồi coi mình kìa!
+
+[bridge]
+Ngày xưa Ba còn thơ
+Đêm hè nằm bên Bà
+Bà ngồi quay cây quạt
+Bà ngồi canh cho Ba
+
+[bridge]
+Giờ Bà nằm ngon rồi
+Con ngồi canh cho Bà
+Bay đi đâu thì đi
+Đừng ngồi lên tay Bà!
+
+[chorus]
+Yên nào nghe cả nhà!
+Bà vừa nằm ngon rồi!
+Vù vù vù, xoay xoay xoay
+Con thổi cho bay xa!
+
+[verse]
+Ba đi giăng cái mùng
+Ông đi tắt cái đèn
+Cả nhà nằm chung nhau
+Ai cười to vậy ta?
+
+[chorus]
+Ủa, con gì vù vù?
+Nó trong mùng mình nè!
+Vù vù vù, xoay xoay xoay
+Cả nhà ơi, bay ra!
+<|endoftext|>[0m
+[32m2026-12-28 22:09:30.629[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-12-28 22:09:30.644[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-12-28 22:09:32.382[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-12-28 22:09:32.383[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cpu))[0m
+[32m2026-12-28 22:09:55.659[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cpu)...[0m
+[32m2026-12-28 22:10:01.698[0m | [1mINFO    [0m | [36macestep.models.common.dcw_correction[0m:[36m__init__[0m:[36m98[0m - [1m[DCW] Active — mode=double, scaler=0.0500, high_scaler=0.0200, wavelet='haar'[0m
+[32m2026-12-28 22:11:19.857[0m | [1mINFO    [0m | [36macestep.models.common.dcw_loader[0m:[36mget[0m:[36m84[0m - [1m[DCW] Built DWT1D for wavelet='haar' (low-pass filter taps=2, device=cpu, dtype=torch.float32).[0m
+[32m2026-12-28 22:19:18.187[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-12-28 22:19:18.204[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 5000, 64]), dtype=torch.float32[0m
+[32m2026-12-28 22:19:18.204[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 6.033915281295776, 'diffusion_time_cost': 556.4703278541565, 'diffusion_per_step_time_cost': 69.55879098176956, 'total_time_cost': 562.5042431354523, 'offload_time_cost': 0.0}[0m
+[32m2026-12-28 22:19:18.218[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m127[0m - [1m[generate_music] Decoding latents with VAE...[0m
+[32m2026-12-28 22:19:18.230[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m136[0m - [34m[1m[generate_music] Before VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-28 22:19:18.231[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m154[0m - [1m[generate_music] Effective free VRAM before VAE decode: 0.00 GB[0m
+[32m2026-12-28 22:19:18.231[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m159[0m - [33m[1m[generate_music] Only 0.00 GB free VRAM; auto-enabling CPU VAE decode[0m
+[32m2026-12-28 22:19:18.231[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m165[0m - [1m[generate_music] Moving VAE to CPU for decode (ACESTEP_VAE_ON_CPU=1)...[0m
+[32m2026-12-28 22:19:18.259[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m172[0m - [1m[generate_music] Using tiled VAE decode to reduce VRAM usage...[0m
+[32m2026-12-28 22:19:18.259[0m | [1mINFO    [0m | [36macestep.core.generation.handler.vae_decode[0m:[36mtiled_decode[0m:[36m56[0m - [1m[tiled_decode] chunk_size=256, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 5000])[0m
+[32m2026-12-28 22:31:45.583[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m190[0m - [1m[generate_music] Restoring VAE to original device after CPU decode path...[0m
+[32m2026-12-28 22:31:45.599[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_decode_generate_music_pred_latents[0m:[36m193[0m - [34m[1m[generate_music] After VAE decode: allocated=0.00GB, max=0.00GB[0m
+[32m2026-12-28 22:31:50.432[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m38[0m - [1m[generate_music] VAE decode completed. Preparing audio tensors...[0m
+[32m2026-12-28 22:31:50.433[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_payload[0m:[36m_build_generate_music_success_payload[0m:[36m50[0m - [1m[generate_music] Done! Generated 1 audio tensors.[0m
+[32m2026-12-28 22:31:50.803[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1002[0m - [1m[Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB[0m
+[32m2026-12-28 22:31:50.882[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m1007[0m - [1m[Normalization] Audio 0 AFTER: Peak=0.8913[0m
+[32m2026-12-28 22:31:54.267[0m | [34m[1mDEBUG   [0m | [36macestep.audio_utils[0m:[36m_save_mp3[0m:[36m183[0m - [34m[1m[AudioSaver] Saved audio to /home/runner/work/annn-xuong/annn-xuong/ra/_tam_V7/da715b69-4291-760f-31f8-e19f92e967a9.mp3 (mp3, 48000Hz, 192k)[0m
+Using precomputed LM hints
+Using precomputed LM hints
+ra: /home/runner/work/annn-xuong/annn-xuong/ra/CON-GI-VAY-TA_VI_V7_1.mp3 (seed 23916113, 43.3 phut)
