@@ -89,7 +89,9 @@ def nhan_link(u, m, url_cu):
     """Ghi inbox + them link moi vao hang. Tra ve so link moi."""
     t = (m.get('text') or m.get('caption') or '').strip()
     ngay = datetime.fromtimestamp(m.get('date', 0), VN).isoformat(timespec='seconds')
-    ghi_dong(INBOX, {'update_id': u['update_id'], 'date': ngay, 'text': t})
+    # Repo CONG KHAI: tin rieng cua An (khong phai lenh, khong co link) chi ghi la co tin, khong ghi noi dung.
+    cong_khai_duoc = re.match(LENH_RE, t, re.I) or trich_url(m)
+    ghi_dong(INBOX, {'update_id': u['update_id'], 'date': ngay, 'text': t if cong_khai_duoc else '(tin riêng, không lưu)'})
     if re.match(LENH_RE, t, re.I):
         return 0
     so = 0

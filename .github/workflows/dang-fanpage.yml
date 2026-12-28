@@ -17,7 +17,7 @@ jobs:
     env:
       MA: ${{ inputs.ma }}
       GH_TOKEN: ${{ github.token }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.GANA_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       FB_GANA_MO_DANG: ${{ vars.FB_GANA_MO_DANG }}
       CO_KHOA: ${{ secrets.FB_GANA_PAGE_ID != '' && secrets.FB_GANA_PAGE_TOKEN != '' && '1' || '0' }}

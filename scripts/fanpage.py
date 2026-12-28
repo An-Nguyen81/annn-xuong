@@ -54,11 +54,13 @@ class Fanpage:
         return self._goi(urllib.request.Request(f'{self.goc}/{BAN_API}/{duong}', data=than), 60)
 
     def kiem_page(self):
-        p = self._lay('me', 'id,name')
-        if str(p.get('id')) != str(self.page_id):
-            raise LoiDang('Khoá không thuộc đúng Page đã khai báo (hoặc là khoá cá nhân, không phải khoá Page).')
+        """Nhan ca khoa Page lan khoa nguoi dung he thong (tu doi sang khoa Page)."""
+        p = self._lay(self.page_id, 'id,name,access_token')
+        if str(p.get('id')) != str(self.page_id) or not p.get('access_token'):
+            raise LoiDang('Khoá chưa có quyền đăng trên Page này.')
         if TEN_PAGE not in p.get('name', '').lower():
             raise LoiDang(f"Page tên '{p.get('name')}' không phải GaNa Toons, dừng để khỏi đăng nhầm.")
+        self.khoa = p['access_token']
         return p['name']
 
     def tai_len(self, tep):

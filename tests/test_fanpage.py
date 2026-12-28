@@ -19,8 +19,8 @@ class FacebookGia(BaseHTTPRequestHandler):
 
     def do_GET(self):
         s = self.server
-        if '/me?' in self.path:
-            return self.tra({'id': '99', 'name': s.ten})
+        if '/99?' in self.path:
+            return self.tra({'id': '99', 'name': s.ten, **s.quyen})
         s.lan += 1
         pub = {'status': 'completed', 'publish_status': 'published'} if s.lan > 1 else {'status': 'not_started'}
         self.tra({'permalink_url': '/reel/7/', 'status': {'video_status': s.vs, 'publishing_phase': pub}})
@@ -54,6 +54,7 @@ class TestDang(Khung):
     def setUp(self):
         super().setUp()
         s = self.s = HTTPServer(('127.0.0.1', 0), FacebookGia)
+        s.quyen = {'access_token': KHOA}
         s.goc = f'http://127.0.0.1:{s.server_port}'
         s.ten, s.goi, s.lan, s.vs, s.hong_cuoi, s.url_tai, s.nhan = 'GaNa Toons', [], 0, 'ready', False, None, None
         threading.Thread(target=s.serve_forever, args=(0.02,), daemon=True).start()
@@ -88,6 +89,15 @@ class TestDang(Khung):
         self.s.ten = 'An NN Bất Động Sản'
         with self.assertRaises(fanpage.LoiDang): self.dang()
         self.assertEqual((self.s.goi, self.xem()['trang_thai']), ([], 'loi'))
+
+    def test_khoa_he_thong_doi_sang_khoa_page(self):
+        self.page.khoa = 'khoa-he-thong'; self.dang()
+        self.assertEqual(self.s.nhan[1]['authorization'], 'OAuth ' + KHOA)
+
+    def test_khoa_khong_co_quyen(self):
+        self.s.quyen = {}
+        with self.assertRaises(fanpage.LoiDang): self.dang()
+        self.assertEqual(self.s.goi, [])
 
     def test_tep_khac_ban_duyet(self):
         with open(self.tep, 'ab') as f: f.write(b'x')
@@ -178,7 +188,7 @@ class TestTelegram(Khung):
 
     def test_lenh_cu_van_chay(self):
         self.assertIsNone(duyet_phim.hieu('duyet TT-20261207', False)); self.assertIsNone(duyet_phim.hieu('duyet het', False))
-        self.chay(self.chu('chào bot')); self.assertTrue(os.path.exists(duyet.INBOX))
+        self.chay(self.chu('chuyện riêng')); self.assertNotIn('chuyện riêng', open(duyet.INBOX, encoding='utf-8').read())
 
 
 if __name__ == '__main__':

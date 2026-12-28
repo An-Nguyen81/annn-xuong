@@ -1,0 +1,23 @@
+name: Kiem khoa Fanpage GaNa Toons (khong dang gi)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GANA_BOT_TOKEN: ${{ secrets.GANA_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.GANA_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FB_GANA_PAGE_ID: ${{ secrets.FB_GANA_PAGE_ID }}
+      FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          kq=$(python3 scripts/fanpage.py page) && f=✅ || f=⚠️
+          [ -n "$GANA_BOT_TOKEN" ] && b="✅ Có bot riêng" || b="⚠️ Chưa có bot riêng (GANA_BOT_TOKEN)"
+          echo "$f $kq"; echo "$b"
+          node scripts/tg.mjs "Kiểm nối Fanpage (chưa đăng gì):
+          $f $kq
+          $b"
