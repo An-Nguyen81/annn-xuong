@@ -11,17 +11,11 @@
  "ban": [
   {
    "i": 1,
-   "seed": 848488086,
-   "loi": "Music generation timed out after 600 seconds.  This usually means the GPU ran out of VRAM or the diffusion loop stalled.  Try reducing batch size, duration, or inference steps.",
-   "phut": 37.9
-  },
-  {
-   "i": 2,
-   "seed": 2014052573,
-   "loi": "Music generation timed out after 600 seconds.  This usually means the GPU ran out of VRAM or the diffusion loop stalled.  Try reducing batch size, duration, or inference steps.",
-   "phut": 41.7
+   "file": "MOT-CAI-CHEN_VI_L_1.mp3",
+   "seed": 856690045,
+   "phut": 32.3
   }
  ],
  "acestep_commit": "2e59c9d",
- "tong_phut": 82.0
+ "tong_phut": 34.5
 }
