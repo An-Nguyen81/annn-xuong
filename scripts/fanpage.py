@@ -80,7 +80,7 @@ class Fanpage:
     def cong_khai(self, vid, ten, loi):
         try:
             r = self._gui(f'{self.page_id}/video_reels', upload_phase='finish', video_id=vid,
-                          video_state='PUBLISHED', title=ten, description=loi, is_ai_generated='true')
+                          video_state='PUBLISHED', title=ten, description=loi)
         except LoiDang as e:
             raise ChuaRo(str(e)) from None
         if not r.get('success'):

@@ -73,7 +73,7 @@ class TestDang(Khung):
         self.assertEqual(b, PHIM); self.assertEqual(h['file_size'], str(len(PHIM)))
         self.assertEqual(h['authorization'], 'OAuth ' + KHOA)
         c = self.cong_khai()[0]
-        self.assertEqual((c['description'], c['video_state'], c['is_ai_generated']), (self.phim['loi_dang'], 'PUBLISHED', 'true'))
+        self.assertEqual((c['description'], c['video_state']), (self.phim['loi_dang'], 'PUBLISHED'))
         self.assertEqual(self.xem()['trang_thai'], 'da_dang')
 
     def test_dang_lan_hai_bi_chan(self):
