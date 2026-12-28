@@ -1,0 +1,21 @@
+{
+ "ma": "K2",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little boy vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song remix, vocal hook starts immediately, no intro, steady kick and bass, bamboo tube coin shaker, bamboo flute, hand claps, G major, 122 bpm",
+ "bpm": 122,
+ "keyscale": "G Major",
+ "timesignature": "4",
+ "duration": 200,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "XUC-XAC_VI_K2_1.mp3",
+   "seed": 132209766,
+   "phut": 30.3
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 32.4
+}
