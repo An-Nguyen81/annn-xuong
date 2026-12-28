@@ -1,0 +1,24 @@
+{
+ "_ghi_chu": "28/12/2026: loi An da duyet. Khuon caption lay tu ban K cua bai Tet (An chon).",
+ "K": {
+  "ten": "ro_chu",
+  "mo_ta": "Be trai, phoi thua, ro chu nhat",
+  "caption": "cute little boy vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, sparse accompaniment, ukulele, xylophone, soft hand claps, light bass, simple pentatonic melody, catchy repeated hook, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "L": {
+  "ten": "pop_nhun",
+  "mo_ta": "Be gai, pop nhun nhay, go chen lanh canh",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, clinking spoons percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "N": {
+  "ten": "nhom_dap",
+  "mo_ta": "Be trai hoi, nhom be dap dong thanh",
+  "caption": "cute little boy vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, group of children shout short answers, call and response, ukulele, glockenspiel, hand claps, toy piano, playful sing-along, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ }
+}
