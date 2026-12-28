@@ -1,0 +1,43 @@
+name: Do ro loi nhac ACE-Music (chi nhanh thu, khong luu repo, khong Telegram)
+on:
+  push:
+    branches: [thu-nhac-ace-step]
+    paths: ['phim-ngan/nhac-nen/do-loi.json']
+permissions: { contents: read, actions: read }
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { PYTHONUTF8: '1', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: xuong, sparse-checkout: 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile faster-whisper
+      - run: |
+          cat > do.py <<'P'
+          import glob, json, os, subprocess, sys
+          c = json.load(open("phim-ngan/nhac-nen/do-loi.json", encoding="utf-8")); N = "xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI"
+          ref = f"{N}/ORIGINAL/TT-20261214/audio/TT-20261214_VI_1.mp3"; os.makedirs("ra", exist_ok=True); os.makedirs("nhac", exist_ok=True); hong = 0
+          for v in c["viec"]:
+              fs = []
+              for ten, url in v.get("url", {}).items():
+                  if subprocess.run(["curl", "-sSfL", "--retry", "3", url, "-o", f"nhac/{ten}.mp3"]).returncode == 0: fs.append(f"nhac/{ten}.mp3")
+              if v.get("run"):
+                  subprocess.run(["gh", "run", "download", str(v["run"]), "-R", os.environ["GITHUB_REPOSITORY"], "-n", v["artifact"], "-D", f"nhac/{v['ten']}"]); fs += glob.glob(f"nhac/{v['ten']}/**/*.mp3", recursive=True)
+              if not fs: print("KHONG CO FILE", v["ten"]); hong = 1; continue
+              loi = v["loi"] if v["loi"].startswith("phim-ngan") else f"{N}/{v['loi']}"
+              r = subprocess.run([sys.executable, f"{N}/_tools/do_giong.py", loi, f"ra/{v['ten']}.json", *fs, "--ref", ref, "--whisper", "small,medium", "--tam", "/tmp/dg"], capture_output=True, text=True)
+              print(r.stdout[-6000:], r.stderr[-1500:] if r.returncode else "")
+              for x in json.load(open(f"ra/{v['ten']}.json", encoding="utf-8")): print("KETQUA", x["file"], "small", x.get("sai_chu_small"), "medium", x.get("sai_chu_medium"), "dai", x.get("do_dai_s"), "vao", x.get("giong_vao_s"), "bpm", x.get("bpm_do"), "lufs", x.get("lufs"), "F0", x.get("f0_trung_vi"), flush=True)
+          sys.exit(hong)
+          P
+          python do.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: do-loi, path: ra, retention-days: 14, if-no-files-found: ignore }
