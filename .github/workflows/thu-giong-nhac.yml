@@ -106,7 +106,7 @@ jobs:
         with:
           name: pa-${{ matrix.ma }}
           path: ra/
-          retention-days: 30
+          retention-days: 1  # chi de chuyen sang tong_hop; ban hong khong giu lau
 
   tong_hop:
     needs: tao
@@ -155,21 +155,22 @@ jobs:
           print(open('ra/SO_DO_TU_DONG.md', encoding='utf-8').read())
           PY
           cat ra/SO_DO_TU_DONG.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Loc bo ban khong dat (sai chu medium > 20%) truoc khi luu
+        run: python scripts/bao_nhac_thu.py loc ra
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tong-hop-${{ github.run_id }}
           path: ra/
           retention-days: 30
-      - name: Luu ban chon + so do vao repo (khong xoa, khong ghi de ban cu)
-        if: always()
+      - name: Luu ban dat + so do vao repo (ban khong dat chi luu so do)
         run: |
-          ls ra/chon/*.mp3 >/dev/null 2>&1 || exit 0
+          [ -f ra/so_do_cuoi.json ] || exit 0
           mkdir -p "$BAI/audio"
-          cp ra/chon/*.mp3 "$BAI/audio/"
+          for f in ra/chon/*.mp3; do [ -f "$f" ] && cp "$f" "$BAI/audio/"; done
           for f in ra/do_*.json ra/tao_*.json ra/chon_*.json ra/so_do_cuoi.json ra/giong_tre_C.json ra/SO_DO_TU_DONG.md ra/log_tao_*.txt; do [ -f "$f" ] && cp "$f" "$BAI/audio/"; done
           git config user.name "Dau Nao (Actions)"; git config user.email "actions@users.noreply.github.com"
-          git add "$BAI/audio"; git commit -q -m "Thu giong: $(basename "$BAI") ($(ls ra/chon/*.mp3 | wc -l) phuong an, run ${{ github.run_id }})"
+          git add "$BAI/audio"; git commit -q -m "Thu giong: $(basename "$BAI") ($(find ra/chon -name '*.mp3' | wc -l) ban dat, run ${{ github.run_id }})"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 7; done
 
   gui:

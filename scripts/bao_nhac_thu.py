@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
-"""Gui An toi da 3 ban nhac ro chu nhat cua 1 lan thu-giong-nhac (RID). Cong: sai chu Whisper medium <= 20%. DRY=1: chi in."""
-import datetime as dt, json, os, subprocess, sys
+"""Cong nhac thu (An chot 28/12/2026): ban sai chu Whisper medium > 20% thi KHONG luu, KHONG gui.
+  bao_nhac_thu.py loc <ra>  xoa mp3 khong dat trong <ra> (truoc khi luu repo)
+  bao_nhac_thu.py           gui An toi da 3 ban dat cua lan thu RID; khong ban nao dat -> 1 dong chu. DRY=1: chi in."""
+import datetime as dt, glob, json, os, subprocess, sys
 CONG = .20
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout
 def chon(kq):
     k = [x for x in kq if x.get('sai_chu_medium') is not None]
-    k.sort(key=lambda x: x['sai_chu_medium']); dat = [x for x in k if x['sai_chu_medium'] <= CONG]
-    return (dat[:3], True) if dat else (k[:2], False)
+    k.sort(key=lambda x: x['sai_chu_medium'])
+    return [x for x in k if x['sai_chu_medium'] <= CONG]
+def loc(ra):
+    """Giu ra/chon/*.mp3 dat cong; xoa ban khong dat, ban chua do duoc va cac ban nhap ra/*.mp3."""
+    p = os.path.join(ra, 'so_do_cuoi.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as f: kq = json.load(f)
+    else: kq = []
+    giu = {x['file'] for x in chon(kq)}
+    for f in glob.glob(os.path.join(ra, 'chon', '*.mp3')) + glob.glob(os.path.join(ra, '*.mp3')):
+        if os.path.basename(os.path.dirname(f)) == 'chon' and os.path.basename(f) in giu: print('GIU', f)
+        else: os.remove(f); print('BO', f)
 def goi(pt, *a):
     if os.environ.get('DRY'): print(pt, a); return
     t = ''.join(os.environ['TOKEN'].split()); c = ''.join(os.environ['CHAT'].split())
@@ -19,11 +31,13 @@ def main():
     f = [x for x in git('-c', 'core.quotepath=off', 'show', '--name-only', '--format=', sha).splitlines() if x.endswith('so_do_cuoi.json')]
     if not f: sys.exit('::error::khong co so_do_cuoi.json')
     d = os.path.dirname(f[0]); moi = {os.path.basename(x) for x in git('-c', 'core.quotepath=off', 'show', '--name-only', '--format=', sha).splitlines() if x.endswith('.mp3')}
-    kq = [x for x in json.loads(git('show', f'{sha}:{f[0]}')) if x['file'] in moi]
-    ds, dat = chon(kq)
-    if not ds: sys.exit('::error::khong co ban nao do duoc')
+    ds = chon([x for x in json.loads(git('show', f'{sha}:{f[0]}')) if x['file'] in moi])[:3]
     bai = d.split('ORIGINAL/')[-1].removesuffix('/audio')
-    goi('sendMessage', '--form-string', f'text=🎵 Nhạc thử {bai}: {len(ds)} bản rõ chữ nhất dưới đây' + ('.' if dat else ', nhưng CHƯA bản nào đạt mức sai chữ ≤ 20%.') + ' An nghe rồi nhắn tên bản chọn (K, L, M, N) trong chat Claude. Chưa thay bản đã duyệt.')
+    if not ds:
+        goi('sendMessage', '--form-string', f'text=Nhạc thử {bai}: lượt này không bản nào đạt (máy nghe sai trên {CONG:.0%} số tiếng), nên không gửi và không lưu.'); return
+    goi('sendMessage', '--form-string', f'text=🎵 Nhạc thử {bai}: {len(ds)} bản rõ chữ nhất đạt dưới đây. An nghe rồi nhắn tên bản chọn trong chat Claude. Chưa thay bản đã duyệt.')
     for x in ds:
         goi('sendAudio', '-F', f"audio=@{d}/{x['file']}", '--form-string', f"caption={x['file']} – máy nghe sai {x['sai_chu_medium']:.0%} số tiếng, dài {x.get('do_dai_s', '?')} s, hát vào ở giây {x.get('giong_vao_s', '?')}")
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['loc']: loc(sys.argv[2])
+    else: main()
