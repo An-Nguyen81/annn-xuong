@@ -1,10 +1,1 @@
-{
- "viec": [
-  {
-   "ten": "mot-cai-202",
-   "loi": "ORIGINAL/THU-MOT-CAI-CHEN-V2/song_vi.json",
-   "run": 52336578855,
-   "artifact": "ace-music-THU-MOT-CAI-CHEN-V2-202"
-  }
- ]
-}
+{"viec": [{"ten": "xuc-xac-222", "loi": "ORIGINAL/THU-XUC-XAC/song_vi.json", "run": 52363501291, "artifact": "ace-music-THU-XUC-XAC-222"}, {"ten": "xuc-xac-224", "loi": "ORIGINAL/THU-XUC-XAC/song_vi.json", "run": 52363501291, "artifact": "ace-music-THU-XUC-XAC-224"}]}
