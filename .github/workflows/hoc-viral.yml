@@ -1,0 +1,29 @@
+name: Hoc viral -> de bai nhac va phim GaNa
+# Chay ngay sau moi luot "San video viral". Chi tinh tren file da san: khong AI, khong API, khong ton quota, khong dang gi.
+# Rollback: git revert commit nay, hoac Disable workflow. San viral khong bi anh huong.
+on:
+  workflow_run:
+    workflows: ['San video viral (YouTube API, so lieu that)']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: hoc-viral }
+jobs:
+  hoc:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/hoc_viral.py
+      - name: Luu
+        run: |
+          git config user.name "Hoc viral (Actions)"; git config user.email "actions@users.noreply.github.com"
+          git add ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/MMO_INTELLIGENCE_HUB/02_VIRAL/BAI_HOC.json ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/MMO_INTELLIGENCE_HUB/02_VIRAL/BAI_HOC.md
+          git commit -qm "Hoc viral $(TZ=Asia/Ho_Chi_Minh date +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
