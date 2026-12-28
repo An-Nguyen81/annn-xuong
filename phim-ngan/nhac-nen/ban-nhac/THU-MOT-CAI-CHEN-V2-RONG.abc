@@ -1,0 +1,118 @@
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=116
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:G
+% chorus
+V: Vocal
+"G"E4d4B4A4|D8z8|"Em"E4E4e4B4|B8z8|"C"B4B4B4B4|B4B8z4|"D"d4B4A4A4|A8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% verse
+V: Vocal
+"G"A4E4B4B4|B8z8|"C"A4E4E4A4|E8z8|"Em"E4d4B4A4|E4d8z4|"D"d4B4d4E4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% verse
+V: Vocal
+"G"A4E4B4B4|B8z8|"C"A4E4E4d4|B8z8|"Em"B4B4B4A4|E4d8z4|"D"B4d4A4E4|A8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% chorus
+V: Vocal
+"G"d4d4D4D4|D8z8|"Em"d4B4d4B4|B8z8|"C"B4B4B4B4|B4B8z4|"D"E4A4A4E4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% verse
+V: Vocal
+"G"B4d4D4A4|B8z8|"C"A4A4E4d4|E8z8|"Em"B4B4B4A4|E4d8z4|"D"A4A4A4A4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% verse
+V: Vocal
+"G"d4B4B4d4|D8z8|"C"E4A4B4d4|E8z8|"Em"A4A4B4d4|B4d8z4|"D"B4A4D4d4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% bridge
+V: Vocal
+"Em"E4A4B4B4|G8z8|"C"d4E4A4d4|B8z8|"G"B4B4B4B4|B8z8|"D"E4E4A4G4|A4A8z4|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% bridge
+V: Vocal
+"Em"E4E4B4G4|E8z8|"C"A4E4E4E4|e8z8|"G"d4B4B4A4|D8z8|"D"D4E4A4E4|A8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% chorus
+V: Vocal
+"G"E4d4B4A4|D8z8|"Em"E4E4B4B4|B8z8|"C"B4B4B4B4|B4B8z4|"D"G4E4A4A4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% verse
+V: Vocal
+"G"A4E4A4E4|D8z8|"C"A4E4E4A4|A8z8|"Em"B4d4B4B4|d4E8z4|"D"A4A4A4A4|D8z8|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% instrumental
+V: Vocal
+z16|
+V: Ins
+"G"G2B2d2e2d4B4|
+% chorus
+V: Vocal
+"G"d4E4B4E4|B8z8|"Em"E4A4E4A4|B8z8|"C"B4d4E4A4|d4E8z4|"D"E4A4D4A4|A4A8z4|
+V: Ins
+z16|z16|z16|z16|z16|z16|z16|z16|
+% outro
+V: Vocal
+z16|z16|
+V: Ins
+"C"e2d2B2d2e4g4|"G"d4B4G8|
