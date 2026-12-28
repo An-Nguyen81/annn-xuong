@@ -1,0 +1,27 @@
+name: Gui phim ngan kem nut duyet (Telegram)
+# Gui 1 tap trong phim-ngan/kho-phim.json cho An, co nut Dang / Khong dang. Khong dang gi.
+run-name: "Gui duyet: ${{ inputs.ma }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ma: { description: 'Ma tap, vd GN-T01', required: true }
+      kem_video: { description: 'Gui kem video', type: boolean, default: true }
+permissions: { contents: read }
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MA: ${{ inputs.ma }}
+      KEM_VIDEO: ${{ inputs.kem_video && '1' || '0' }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Bot co nhan duoc nut bam khong (chi in co/khong)
+        run: |
+          curl -s "https://api.telegram.org/bot$(printf %s "$TELEGRAM_BOT_TOKEN" | tr -d '[:space:]')/getWebhookInfo" | python3 -c "import json,sys;r=json.load(sys.stdin).get('result',{});print('webhook:', 'CO' if r.get('url') else 'khong', '| tin dang cho:', r.get('pending_update_count'), '| loai:', r.get('allowed_updates'))"
+      - run: python3 scripts/gui_duyet_phim.py "$MA"

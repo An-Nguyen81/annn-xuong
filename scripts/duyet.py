@@ -8,6 +8,10 @@ Bien moi truong: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GH_TOKEN, GITHUB_REPOSITO
 import json, os, re, subprocess, sys, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True   # nhip tim "git add -A", khong de lot __pycache__
+import duyet_phim
+
 KHO = 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KHO_SAN_PHAM.md'
 GOC = 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING'
 TOK = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
@@ -101,6 +105,24 @@ def nhan_link(u, m, url_cu):
     return so
 
 
+def duyet_phim_ngan(u):
+    """Nut bam hoac lenh cho phim ngan GN-Txx. Tra ve True neu da xu ly."""
+    nut = u.get('callback_query')
+    if nut:
+        if str(((nut.get('message') or {}).get('chat') or {}).get('id')) != CHAT:
+            return True
+        lenh = duyet_phim.hieu(nut.get('data'), True)
+        try:
+            tg('answerCallbackQuery', callback_query_id=nut['id'])
+        except Exception:
+            pass  # nut bam qua lau thi Telegram het nhan tra loi; tin nhan ben duoi van toi
+    else:
+        lenh = duyet_phim.hieu((u.get('message') or {}).get('text'), False)
+    if lenh:
+        duyet_phim.xu_ly(lenh, gui)
+    return bool(nut or lenh)
+
+
 def tim_thu_muc(ma):
     for root, dirs, _ in os.walk(GOC):
         if os.path.basename(root) == ma:
@@ -112,7 +134,7 @@ def main():
     if not TOK or not CHAT:
         print('thieu telegram'); return
     off = int(open(MOC).read().strip()) if os.path.exists(MOC) else 0
-    r = tg('getUpdates', offset=off + 1, timeout=0, allowed_updates='["message"]')
+    r = tg('getUpdates', offset=off + 1, timeout=0, allowed_updates='["message","callback_query"]')
     lenh = []
     moi = off
     url_cu = set()
@@ -126,7 +148,14 @@ def main():
     for u in r.get('result', []):
         moi = max(moi, u['update_id'])
         m = u.get('message') or {}
-        if str(m.get('chat', {}).get('id')) != CHAT:
+        if not u.get('callback_query') and str(m.get('chat', {}).get('id')) != CHAT:
+            continue
+        try:
+            if duyet_phim_ngan(u):
+                continue
+        except Exception as e:
+            print('loi duyet phim ngan', type(e).__name__)
+            gui('⚠️ Chưa xử lý được lệnh duyệt phim, Bro bấm lại giúp.')
             continue
         try:
             link_moi += nhan_link(u, m, url_cu)

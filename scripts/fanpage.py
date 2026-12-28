@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""DANG PHIM NGAN LEN FANPAGE GANA TOONS (Reels API cua Meta).
+  python scripts/fanpage.py da-duyet <ma>        thoat 0 neu An da duyet dung ban
+  python scripts/fanpage.py page                 kiem khoa Page, KHONG dang
+  python scripts/fanpage.py danh-dau <ma>        ghi 'dang_dang' vao so (chay truoc khi dang)
+  python scripts/fanpage.py dang <ma> <tep.mp4>  dang cong khai
+Bien: FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN, FB_GANA_MO_DANG (phai = 1 moi dang).
+KHONG dung khoa Fanpage bat dong san: ten Page phai co chu "GaNa", sai la dung.
+"""
+import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kho_phim
+
+BAN_API = 'v27.0'
+GOC = 'https://graph.facebook.com'
+MAY_TAI = 'https://rupload.facebook.com/'
+TEN_PAGE = 'gana'
+CHO_GIAY, SO_LAN_CHO = 15, 60
+
+
+class LoiDang(Exception):
+    """Hong truoc buoc cong khai: dang lai an toan."""
+
+
+class ChuaRo(Exception):
+    """Da goi buoc cong khai nhung chua chac ket qua: KHONG tu dang lai."""
+
+
+def che(chu, khoa):
+    return str(chu).replace(khoa, '***') if khoa else str(chu)
+
+
+class Fanpage:
+    def __init__(self, page_id, khoa, goc=GOC, may_tai=MAY_TAI, cho=CHO_GIAY, so_lan=SO_LAN_CHO):
+        self.page_id, self.khoa, self.goc, self.may_tai = page_id, khoa, goc, may_tai
+        self.cho, self.so_lan = cho, so_lan
+
+    def _goi(self, yeu_cau, han):
+        try:
+            with urllib.request.urlopen(yeu_cau, timeout=han) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            raise LoiDang(che(f'Facebook báo {e.code}: {e.read()[:400].decode("utf-8", "replace")}', self.khoa)) from None
+        except (OSError, ValueError) as e:
+            raise LoiDang(che(f'Không gọi được Facebook: {e}', self.khoa)) from None
+
+    def _lay(self, duong, truong):
+        q = urllib.parse.urlencode({'fields': truong, 'access_token': self.khoa})
+        return self._goi(urllib.request.Request(f'{self.goc}/{BAN_API}/{duong}?{q}'), 30)
+
+    def _gui(self, duong, **p):
+        than = urllib.parse.urlencode({**p, 'access_token': self.khoa}).encode()
+        return self._goi(urllib.request.Request(f'{self.goc}/{BAN_API}/{duong}', data=than), 60)
+
+    def kiem_page(self):
+        p = self._lay('me', 'id,name')
+        if str(p.get('id')) != str(self.page_id):
+            raise LoiDang('Khoá không thuộc đúng Page đã khai báo (hoặc là khoá cá nhân, không phải khoá Page).')
+        if TEN_PAGE not in p.get('name', '').lower():
+            raise LoiDang(f"Page tên '{p.get('name')}' không phải GaNa Toons, dừng để khỏi đăng nhầm.")
+        return p['name']
+
+    def tai_len(self, tep):
+        d = self._gui(f'{self.page_id}/video_reels', upload_phase='start')
+        vid, url = str(d.get('video_id', '')), d.get('upload_url', '')
+        if not vid or not url.startswith(self.may_tai):
+            raise LoiDang('Facebook không trả địa chỉ tải lên hợp lệ.')
+        with open(tep, 'rb') as f:
+            than = f.read()
+        r = self._goi(urllib.request.Request(url, data=than, headers={
+            'Authorization': f'OAuth {self.khoa}', 'offset': '0', 'file_size': str(len(than)),
+            'Content-Type': 'application/octet-stream'}), 600)
+        if not r.get('success'):
+            raise LoiDang('Tải phim lên không thành công.')
+        return vid
+
+    def cong_khai(self, vid, ten, loi):
+        try:
+            r = self._gui(f'{self.page_id}/video_reels', upload_phase='finish', video_id=vid,
+                          video_state='PUBLISHED', title=ten, description=loi, is_ai_generated='true')
+        except LoiDang as e:
+            raise ChuaRo(str(e)) from None
+        if not r.get('success'):
+            raise ChuaRo('Facebook không xác nhận bước công khai.')
+
+    def cho_xong(self, vid):
+        for _ in range(self.so_lan):
+            try:
+                s = self._lay(vid, 'status,permalink_url')
+            except LoiDang:
+                s = {}
+            tt = s.get('status') or {}
+            pha = [tt.get(k) or {} for k in ('uploading_phase', 'processing_phase', 'publishing_phase')]
+            if tt.get('video_status') in ('error', 'expired', 'upload_failed') or any(p.get('status') == 'error' for p in pha):
+                raise ChuaRo('Facebook báo lỗi khi xử lý phim: ' + che(json.dumps(tt, ensure_ascii=False)[:300], self.khoa))
+            if pha[2].get('status') == 'completed' and pha[2].get('publish_status', 'published') == 'published':
+                link = s.get('permalink_url') or f'/reel/{vid}/'
+                return link if link.startswith('http') else 'https://www.facebook.com' + link
+            time.sleep(self.cho)
+        raise ChuaRo('Chờ quá lâu, Facebook chưa báo đăng xong.')
+
+
+def van_tay(tep):
+    h = hashlib.sha256()
+    with open(tep, 'rb') as f:
+        for khuc in iter(lambda: f.read(1 << 20), b''):
+            h.update(khuc)
+    return h.hexdigest()
+
+
+def dang(ma, tep, page, mo_dang, duong_dan=kho_phim.DUONG_DAN):
+    """Dang mot tap. So phai dang o 'dang_dang' (da day len GitHub) de may khac khong dang trung."""
+    kho = kho_phim.doc(duong_dan)
+    phim = kho[ma]
+    if not mo_dang:
+        raise LoiDang('Đang khoá đăng.')
+    if phim['trang_thai'] != 'dang_dang':
+        raise LoiDang(f"Trạng thái '{phim['trang_thai']}', chưa giữ chỗ để đăng.")
+    try:
+        ly = kho_phim.ly_do_chan({**phim, 'trang_thai': 'cho_dang'})
+        if ly:
+            raise LoiDang('; '.join(ly))
+        if van_tay(tep) != phim['sha256']:
+            raise LoiDang('Tệp phim không phải bản An đã duyệt.')
+        page.kiem_page()
+        vid = page.tai_len(tep)
+        page.cong_khai(vid, phim['ten'], phim['loi_dang'])
+        link = page.cho_xong(vid)
+    except LoiDang as e:
+        kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='loi', loi=str(e)), duong_dan)
+        raise
+    except ChuaRo as e:
+        kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='can_xem', loi=str(e)), duong_dan)
+        raise
+    kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='da_dang', loi=None, link=link,
+                                   dang_luc=kho_phim.bay_gio()), duong_dan)
+    return link
+
+
+def tu_moi_truong():
+    pid, khoa = (os.environ.get(k, '').strip() for k in ('FB_GANA_PAGE_ID', 'FB_GANA_PAGE_TOKEN'))
+    if not pid or not khoa:
+        raise LoiDang('Chưa có khoá riêng của Page GaNa Toons (FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN).')
+    return Fanpage(pid, khoa)
+
+
+def main(a):
+    if a[0] == 'page':
+        print('Khoá đúng Page:', tu_moi_truong().kiem_page()); return
+    ma = a[1]
+    if a[0] == 'dang':
+        print(dang(ma, a[2], tu_moi_truong(), os.environ.get('FB_GANA_MO_DANG') == '1')); return
+    kho = kho_phim.doc()
+    if ma not in kho:
+        raise LoiDang(f'Không có tập {ma} trong kho.')
+    ly = kho_phim.ly_do_chan(kho[ma])
+    if ly:
+        raise LoiDang('; '.join(ly))
+    if a[0] == 'danh-dau':
+        kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='dang_dang', loi=None))
+    elif a[0] != 'da-duyet':
+        raise LoiDang('Lệnh lạ: ' + a[0])
+
+
+if __name__ == '__main__':
+    try:
+        main(sys.argv[1:])
+    except (LoiDang, ChuaRo) as e:
+        print(e)
+        sys.exit(3 if isinstance(e, ChuaRo) else 2)
