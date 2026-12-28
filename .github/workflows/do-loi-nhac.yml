@@ -19,6 +19,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q "setuptools<81" demucs librosa praat-parselmouth soundfile faster-whisper
+      - run: sed -i "s/x\[f'sai_chu_{mn}'\] = round/x[f'nghe_{mn}'] = nghe; &/" xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/_tools/do_giong.py
       - run: |
           cat > do.py <<'P'
           import glob, json, os, subprocess, sys
