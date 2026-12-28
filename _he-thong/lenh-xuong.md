@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-28 11:55 VN | hieu_luc_den: 2026-12-28 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-28 19:50 VN | hieu_luc_den: 2026-12-29 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
-GĐ 28/12 11:41: **T2 ĐỦ 17/17, MV đầy đủ 120 s + SHORT đã gửi An** (GĐ chấm C12 Veo 9, C17 Veo 9, MV 9/10). T2 hết việc credit. T1 v04 vẫn chờ An nhận xét. Credit để trống thì mất lúc 21:33 → **MỞ LẠI Veo T1 C22, C23, C25, C26 (nâng cấp cảnh đang dùng clip lặp trong v04)**, KHÔNG dựng lại T1 cho tới khi An nhận xét. An nhắn "dừng T1" → bỏ dòng 2–5.
+GĐ 28/12 19:41: T2 ĐỦ 17/17 (MV 120 s + SHORT chờ An). T1 v04 chờ An nhận xét. Ca 13:45 Flow chỉ còn 2 credit (sổ ghi 20) → **lệch 18 credit không có dòng sổ**. Ca tối 28/12 sau 21:33: làm Veo T1 C22, C23, C25, C26 như dưới; KHÔNG dựng lại T1. An nhắn "dừng T1" → bỏ dòng 2–5.
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -13,7 +13,7 @@ GĐ 28/12 11:41: **T2 ĐỦ 17/17, MV đầy đủ 120 s + SHORT đã gửi An**
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; flow-credit.csv tới 27/12 21:58; OUTRO chia đôi T1/T2)
+## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; flow-credit.csv tới 27/12 21:58; OUTRO chia đôi T1/T2; 18 credit lệch 27–28/12 chưa rõ hạng mục → không trừ vào ai)
 | Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Ca 28/12 21:33 (50 credit) |
 |---|---|---|---|---|
 | T1 | 247,5 | 55 | 192,5 | tối đa 40: C22, C23, C25, C26 (mỗi cảnh 1 lần; QC < 9 → không làm lại trong ca) |
@@ -21,7 +21,8 @@ GĐ 28/12 11:41: **T2 ĐỦ 17/17, MV đầy đủ 120 s + SHORT đã gửi An**
 | GNN001 | 55 | 60 | −5 (An cho dồn phim 19/12) | 0 |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
-1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser 1 (tài khoản Flow); đóng tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2. Đọc Telegram: An nhắn "dừng T1" hoặc nhận xét v04/T2 → ghi nguyên văn vào sổ, làm theo mục dừng
+1. HE THONG | đối soát credit | tai | Flow | MỚI 28/12: đầu ca và cuối ca đọc số credit trên Flow, ghi 1 dòng flow-credit.csv `hang_muc=DOI_SOAT, loai=doc, credit=0, ghi_chu=Flow con <N> (dau/cuoi ca)`. Lệch với sổ → ghi rõ, không tự bù. Máy ảo cũng phải ghi.
+1b. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser 1 (tài khoản Flow); đóng tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2. Đọc Telegram: An nhắn "dừng T1" hoặc nhận xét v04/T2 → ghi nguyên văn vào sổ, làm theo mục dừng
 2. T1 | C22 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (ông + Na ghế đẩu, đúng trang phục bài, 5 ngón) → `clip-mv/T1_C22.mp4`
 3. T1 | C23 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (Na hát tay đặt ngực, bà vỗ tay) → `clip-mv/T1_C23.mp4`
 4. T1 | C25 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (Na cạnh trống đỏ, giơ 2 tay) → `clip-mv/T1_C25.mp4`
