@@ -1,0 +1,52 @@
+name: Thu nhac ACE-Music tren Kaggle (chi nhanh thu, khong dang, khong Telegram)
+on:
+  push:
+    branches: [thu-nhac-ace-step]
+    paths: ['.github/workflows/kaggle-nhac-thu.yml']
+permissions: { contents: read }
+concurrency: { group: kaggle-nhac-thu }
+jobs:
+  nhac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Day kernel rieng tu len Kaggle
+        run: |
+          pip install -q -U kaggle
+          python3 - <<'P'
+          import json, os
+          b = json.load(open("phim-ngan/nhac-nen/thu-cao-bang.json", encoding="utf-8"))
+          t = open("phim-ngan/nhac-nen/chay_nhac.py", encoding="utf-8").read()
+          n = t.replace("BAI = None", "BAI = " + repr({k: b[k] for k in ("style", "lyrics", "duration")}), 1)
+          assert n != t
+          os.makedirs("kk")
+          open("kk/chay.py", "w", encoding="utf-8").write(n)
+          json.dump({"id": os.environ["KAGGLE_USERNAME"].strip() + "/thu-nhac-ace-music", "title": "thu-nhac-ace-music", "code_file": "chay.py", "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open("kk/kernel-metadata.json", "w"))
+          P
+          kaggle kernels push -p kk | tee o.txt
+          grep -q "successfully pushed" o.txt
+      - name: Cho xong va lay nhac
+        run: |
+          K="$(printf %s "$KAGGLE_USERNAME" | tr -d '[:space:]')/thu-nhac-ace-music"
+          for i in $(seq 1 180); do
+            s=$(kaggle kernels status "$K" 2>&1 | tail -1)
+            [ $((i%4)) = 1 ] && echo "$(date +%T) $s"
+            echo "$s" | grep -qiE "complete|error|cancel" && break
+            sleep 30
+          done
+          mkdir -p ra; kaggle kernels output "$K" -p ra || true; ls -la ra
+          python3 - <<'P'
+          import glob, json
+          for f in glob.glob("ra/*.log"):
+              try: print("".join(x.get("data", "") for x in json.load(open(f)))[-15000:])
+              except Exception: print(open(f, errors="ignore").read()[-15000:])
+          P
+          test -f ra/ACE-Music_3.mp3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ace-music-3, path: ra, retention-days: 14, if-no-files-found: ignore }
