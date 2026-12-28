@@ -1,0 +1,21 @@
+{
+ "ma": "P4",
+ "model": "acestep-v15-turbo",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 112 bpm",
+ "bpm": 122,
+ "keyscale": "G Major",
+ "timesignature": "4",
+ "duration": 200,
+ "steps": 8,
+ "ban": [
+  {
+   "i": 1,
+   "file": "XUC-XAC_VI_P4_1.mp3",
+   "seed": 1318457148,
+   "phut": 31.7
+  }
+ ],
+ "acestep_commit": "2e59c9d",
+ "tong_phut": 34.0
+}
