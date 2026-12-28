@@ -8,6 +8,11 @@ Học từ 61 video của kênh dưới 60,000 sub trong 193 video. Đà tăng =
 2. **nghề cứu hộ**: bé giả làm nghề, gọi đúng số. GaNa: Ga làm "đội cứu hộ" cho đồ trong nhà Bà. (5 kênh nhỏ cùng nổ, thêm 804,573 view/ngày)
 3. **bà, mẹ, cô**: bé ôm, thưa, khoe người thân. GaNa: chuyện thật của Bà với Ga và Na. (7 kênh nhỏ cùng nổ, thêm 505,394 view/ngày)
 
+## Đồng dao nên remix kế tiếp (chỉ dùng lời cổ, giai điệu viết mới, ghi QUYEN.md)
+- **Bắc kim thang**: bé đi cà kheo, té cái bịch. Video cao nhất 75.4 triệu view. Báo chí gọi là dân ca Nam Bộ, chưa xác minh tác giả
+- **Con mèo mà trèo cây cau**: bé mèo hỏi chuột đi đâu, trốn tìm. Video cao nhất 59.0 triệu view. Chưa xác minh bản phổ nhạc
+- **Dung dăng dung dẻ**: bé nắm tay đi vòng, ngồi thụp xuống. Video cao nhất 58.2 triệu view. Chưa xác minh bản phổ nhạc
+
 ## Chủ đề
 | Chủ đề | Video | Kênh | View thêm mỗi ngày |
 |---|---|---|---|

@@ -1,0 +1,83 @@
+{
+ "ngay_do": "2026-12-28",
+ "cach_do": "View của video cao nhất tìm thấy trên YouTube cho từng bài (yt-dlp).",
+ "luat": "Chỉ lấy LỜI cổ, ghi nguồn sách; giai điệu và phối viết mới; kiểm Content ID ở chế độ riêng tư trước khi đăng.",
+ "bai": [
+  {
+   "ten": "Xúc xắc xúc xẻ",
+   "view_trieu": 434.9,
+   "mua": [
+    12,
+    1,
+    2
+   ],
+   "be_lam": "gõ cửa, lắc ống tre, hỏi đáp",
+   "da_lam": "THU-XUC-XAC",
+   "quyen": "Ca khúc cùng tên của Nguyễn Ngọc Thiện còn bản quyền: không dùng giai điệu đó"
+  },
+  {
+   "ten": "Bắc kim thang",
+   "view_trieu": 75.4,
+   "mua": [],
+   "be_lam": "đi cà kheo, té cái bịch",
+   "da_lam": "",
+   "quyen": "Báo chí gọi là dân ca Nam Bộ, chưa xác minh tác giả"
+  },
+  {
+   "ten": "Nu na nu nống",
+   "view_trieu": 64.5,
+   "mua": [],
+   "be_lam": "duỗi chân, đếm chân",
+   "da_lam": "TT-20261215",
+   "quyen": ""
+  },
+  {
+   "ten": "Con mèo mà trèo cây cau",
+   "view_trieu": 59.0,
+   "mua": [],
+   "be_lam": "mèo hỏi chuột đi đâu, trốn tìm",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  },
+  {
+   "ten": "Dung dăng dung dẻ",
+   "view_trieu": 58.2,
+   "mua": [],
+   "be_lam": "nắm tay đi vòng, ngồi thụp xuống",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  },
+  {
+   "ten": "Chi chi chành chành",
+   "view_trieu": 44.9,
+   "mua": [],
+   "be_lam": "chọt ngón tay, chụp thật nhanh",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  },
+  {
+   "ten": "Tập tầm vông",
+   "view_trieu": 26.4,
+   "mua": [],
+   "be_lam": "giấu tay, đoán tay nào có",
+   "da_lam": "",
+   "quyen": "Giai điệu quen có thể có tác giả, chưa xác minh"
+  },
+  {
+   "ten": "Thằng Bờm",
+   "view_trieu": 23.6,
+   "mua": [],
+   "be_lam": "đổi quạt mo, lắc đầu nói không",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  },
+  {
+   "ten": "Kéo cưa lừa xẻ",
+   "view_trieu": 11.2,
+   "mua": [],
+   "be_lam": "kéo tay qua lại",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  }
+ ]
+}

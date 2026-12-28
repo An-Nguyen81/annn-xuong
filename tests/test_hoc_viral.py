@@ -24,6 +24,11 @@ class HocViral(unittest.TestCase):
         assert h.chu_de('Alo! 113 – 114') == 'nghề cứu hộ'
         assert h.chu_de('Bàn chân') == 'khác'          # "bà" không được khớp trong "bàn"
 
+    def test_dong_dao_bo_bai_da_lam_uu_tien_dung_mua(self):
+        b = lambda t, v, mua=(), da='': {'ten': t, 'view_trieu': v, 'mua': list(mua), 'da_lam': da, 'be_lam': '', 'quyen': ''}
+        ds = [b('a', 50), b('tet', 10, (1, 12)), b('xong', 99, da='X'), b('b', 70), b('trung thu', 80, (9,))]
+        self.assertEqual([x['ten'] for x in h.dong_dao(ds, 12)], ['tet', 'b', 'a'])
+
     def test_kenh_lon_bi_loai_va_nhieu_kenh_xep_truoc(self):
         a = {'x': v('x', 1), 'y': v('y', 1, ten='chú bộ đội', kenh='B'), 'z': v('z', 1, ten='chú bộ đội', kenh='C'), 'to': v('to', 1, sub=10**7, ten='quả gì')}
         b = {'x': v('x', 9_000_001), 'y': v('y', 401, ten='chú bộ đội', kenh='B'), 'z': v('z', 401, ten='chú bộ đội', kenh='C'), 'to': v('to', 10**9, sub=10**7, ten='quả gì')}

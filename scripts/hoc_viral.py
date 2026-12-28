@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 KHO = Path('ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/MMO_INTELLIGENCE_HUB/02_VIRAL')
+DONG_DAO = KHO.parent / '02_MUSIC' / 'KHO_DONG_DAO.json'   # bài dân gian: chỉ lấy lời cổ, giai điệu viết mới
 KENH_NHO = 60_000          # kênh mới chỉ nên học kênh nhỏ mà nổ; kênh triệu sub nổ nhờ tệp sẵn có
 SO_DOT = 4
 # chủ đề: (từ khoá, việc bé làm được, gợi ý ghép vào nhà GaNa). Xét theo thứ tự, trúng chủ đề nào trước thì tính chủ đề đó.
@@ -73,11 +74,18 @@ def bai_hoc(dot):
     return kq
 
 
+def dong_dao(bai, thang, so=3):
+    """Bài đồng dao nên remix kế tiếp: chưa làm, đúng mùa trước, rồi tới view cao nhất đã có trên YouTube."""
+    con = [b for b in bai if not b['da_lam'] and (not b['mua'] or thang in b['mua'])]
+    return sorted(con, key=lambda b: (not b['mua'], -b['view_trieu']))[:so]
+
+
 def viet_md(k):
     o = [f"# Bài học viral {k['ngay']} (tự tính từ {k['so_dot']} đợt săn)", '',
          f"Học từ {k['so_kenh_nho']} video của kênh dưới {KENH_NHO:,} sub trong {k['so_video']} video. Đà tăng = view thêm mỗi ngày giữa hai đợt săn.",
          'ĐỌC FILE NÀY TRƯỚC khi viết lời hay kịch bản. Công thức đo từ âm thanh và hình: `../02_MUSIC/CONG_THUC_DO_DUOC.md`. Chỉ học chủ đề và cơ chế, không chép.', '',
          '## Đề bài đề xuất (một đề làm CẢ bài hát lẫn phim ngắn)', *[f"{i}. **{d['chu_de']}**: bé {d['be_lam']}. GaNa: {d['ghep_gana']}. ({d['ly_do']})" for i, d in enumerate(k['de_bai'], 1)], '',
+         *(['## Đồng dao nên remix kế tiếp (chỉ dùng lời cổ, giai điệu viết mới, ghi QUYEN.md)', *[f"- **{b['ten']}**: bé {b['be_lam']}. Video cao nhất {b['view_trieu']} triệu view. {b['quyen']}" for b in k.get('dong_dao', [])], ''] if k.get('dong_dao') else []),
          '## Chủ đề', '| Chủ đề | Video | Kênh | View thêm mỗi ngày |', '|---|---|---|---|', *[f"| {c['ten']} | {c['so_video']} | {c['so_kenh']} | {c['da_tang']:,} |" for c in k['chu_de']]]
     for mang, m in k['mang'].items():
         o += ['', f"## {mang}: dài trung vị {m['giay_trung_vi']} giây", '| Video | Kênh | Sub | View | Thêm mỗi ngày | Dài | Chủ đề |', '|---|---|---|---|---|---|---|',
@@ -90,6 +98,8 @@ def bao_telegram(k):
     if not (tok and chat and k['de_bai']):
         return
     msg = f"🎯 Đề bài GaNa {k['ngay']} (nhạc và phim dùng chung):\n" + '\n'.join(f"{i}. {d['chu_de']}: bé {d['be_lam']}\n   → {d['ghep_gana']}\n   ({d['ly_do']})" for i, d in enumerate(k['de_bai'], 1))
+    if k.get('dong_dao'):
+        msg += '\n🎋 Đồng dao nên remix: ' + ', '.join(b['ten'] for b in k['dong_dao'])
     urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage', data=urllib.parse.urlencode({'chat_id': chat, 'text': msg}).encode(), timeout=30)
 
 
@@ -99,6 +109,8 @@ if __name__ == '__main__':
     if len(dot) < 2:
         sys.exit('Cần ít nhất 2 đợt săn để tính đà tăng')
     k = bai_hoc(dot)
+    if DONG_DAO.exists():
+        k['dong_dao'] = dong_dao(json.loads(DONG_DAO.read_text(encoding='utf-8'))['bai'], int(k['ngay'][5:7]))
     (KHO / 'BAI_HOC.json').write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
     (KHO / 'BAI_HOC.md').write_text(viet_md(k), encoding='utf-8')
     print(viet_md(k)[:3500])

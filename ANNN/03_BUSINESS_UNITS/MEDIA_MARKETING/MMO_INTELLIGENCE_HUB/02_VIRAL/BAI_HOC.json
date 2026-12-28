@@ -393,5 +393,31 @@
    "ghep_gana": "chuyện thật của Bà với Ga và Na",
    "ly_do": "7 kênh nhỏ cùng nổ, thêm 505,394 view/ngày"
   }
+ ],
+ "dong_dao": [
+  {
+   "ten": "Bắc kim thang",
+   "view_trieu": 75.4,
+   "mua": [],
+   "be_lam": "đi cà kheo, té cái bịch",
+   "da_lam": "",
+   "quyen": "Báo chí gọi là dân ca Nam Bộ, chưa xác minh tác giả"
+  },
+  {
+   "ten": "Con mèo mà trèo cây cau",
+   "view_trieu": 59.0,
+   "mua": [],
+   "be_lam": "mèo hỏi chuột đi đâu, trốn tìm",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  },
+  {
+   "ten": "Dung dăng dung dẻ",
+   "view_trieu": 58.2,
+   "mua": [],
+   "be_lam": "nắm tay đi vòng, ngồi thụp xuống",
+   "da_lam": "",
+   "quyen": "Chưa xác minh bản phổ nhạc"
+  }
  ]
 }
