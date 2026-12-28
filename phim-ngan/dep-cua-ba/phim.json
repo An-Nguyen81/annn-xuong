@@ -1,0 +1,29 @@
+{
+ "ten": "Dép của Bà",
+ "goc": "goc.jpg",
+ "khoa": "Use the five characters of the reference sheet and keep each one exactly the same (face, hair, clothes, proportions): GA = chubby 8-year-old boy, spiky black hair, yellow tank top with black 8, denim shorts; NA = 3-year-old girl, brown bangs, two small pigtails, pink floral dress with purple ruffle; DAD = slim man, short black hair, light blue shirt, rolled brown trousers; GRANDPA = white hair, short white beard, brown traditional shirt; GRANDMA = silver hair in a bun, dark brown traditional blouse, black trousers. SET, always the same: the brick yard of an old Vietnamese countryside house, dominated by ONE big mature guava tree, taller than the tiled roof, curved smooth trunk with peeling grey-brown mottled bark, wide dense leafy crown shading half the yard, loaded with dozens of small round light-green guavas the size of a fist, low branches bending under the fruit. A rope hammock is tied to its trunk. One single full-frame film still, vertical 9:16, polished 3D animated feature film look, cinematic lighting, sun rays through leaves, rich depth, expressive funny faces, five fingers per hand, no text, no logo, no split screen.",
+ "toi_da_moi_lan": 4,
+ "chi_khung": true,
+ "canh": [
+  {
+   "id": "D02",
+   "khung": "Wide low-angle establishing shot. The huge fruit-laden guava tree fills the top two thirds of the frame. GRANDMA naps in the hammock under it, a conical leaf hat covering her face. In the foreground, seen from behind, small under the tree, GA, NA, DAD and GRANDPA stand in a row staring up at the hanging guavas.",
+   "dong": "The hammock swings slowly, leaves sway, the four people tilt their heads up"
+  },
+  {
+   "id": "D05",
+   "khung": "Medium shot, comedy stealth. DAD is disguised as a bush, guava branches stuck all over his head, shoulders and shirt, tiptoeing across the brick yard with a very serious face, one hand reaching toward a green guava hanging right in front of him. Behind him, out of focus, GRANDMA sleeps in the hammock, hat over her face.",
+   "dong": "The man disguised as a bush takes one tiny careful step and freezes"
+  },
+  {
+   "id": "D09",
+   "khung": "Epic low-angle action shot. GRANDMA lies relaxed in the hammock in the background, hat still over her face, one arm raised after throwing, beside her a big open wooden crate overflowing with rubber sandals. The sky above is filled with dozens of flying brown rubber sandals. In the foreground GA, DAD and GRANDPA run toward the camera screaming in panic.",
+   "dong": "The three run toward the camera screaming while sandals rain down on the bricks behind them"
+  },
+  {
+   "id": "D10",
+   "khung": "Calm after the storm. A tall haystack-like mountain of brown rubber sandals in the brick yard, only three heads stick out of it side by side: GA, DAD and GRANDPA, blank stunned faces. In front, little NA stands politely with arms folded beside the hammock, where GRANDMA, hat lifted, smiles tenderly and hands her a basket full of green guavas.",
+   "dong": "Grandmother smiles and hands the basket to the little girl, the three heads turn slowly to look"
+  }
+ ]
+}

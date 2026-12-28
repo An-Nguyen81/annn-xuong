@@ -2,7 +2,8 @@ name: Phim ngan 9:16 - khung va clip mien phi (FLUX, Wan, LTX)
 on:
   workflow_dispatch:
     inputs:
-      ten: { description: 'cac thu muc trong phim-ngan/, uu tien truoc', default: 'keo-keo cay-oi' }
+      ten: { description: 'cac thu muc trong phim-ngan/, uu tien truoc', default: 'dep-cua-ba' }
+      gui: { description: 'Gui Telegram', type: boolean, default: true }
   schedule:
     - cron: '5 0,6,12,18 * * *'
 permissions: { contents: write }
@@ -11,14 +12,14 @@ jobs:
   lam:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'keo-keo cay-oi' }}" }
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'dep-cua-ba' }}" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
       - run: python3 scripts/phim_free.py $TEN
       - name: Gui san pham moi cho An duyet qua Telegram
-        if: always()
-        env: { TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
+        if: always() && (github.event_name == 'schedule' || inputs.gui)
+        env: { TOKEN: '${{ secrets.GANA_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}', CHAT: '${{ secrets.TELEGRAM_CHAT_ID }}' }
         run: |
           TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]"); CHAT=$(printf %s "$CHAT" | tr -d "[:space:]"); [ -n "$TOKEN" ] && [ -s moi.txt ] || exit 0
           while IFS= read -r f || [ -n "$f" ]; do

@@ -68,7 +68,9 @@ def main(ten):
     if gh("release", "view", rel, ok=True).returncode:
         gh("release", "create", rel, "--prerelease", "-t", f"Phim ngan {ten} - khung va clip, cho An duyet", "-n", "Lam bang cong cu mien phi. Chua dang.")
     co = {Path(a["name"]).stem: a["name"] for a in json.loads(gh("release", "view", rel, "--json", "assets").stdout)["assets"]}
-    san = khung_san(g, d["canh"]); ds = viec(d["canh"], {**co, **san}, d.get("toi_da_moi_lan", 4)); Path("ra").mkdir(exist_ok=True); moi, hong, het = [], [], False
+    san = khung_san(g, d["canh"]); ds = viec(d["canh"], {**co, **san}, d.get("toi_da_moi_lan", 4))
+    if d.get("chi_khung"): ds = [x for x in ds if x[0] == "khung"]  # chua duyet khung thi khong quay
+    Path("ra").mkdir(exist_ok=True); moi, hong, het = [], [], False
     print("viec:", [(l, ma(c)) for l, c in ds], flush=True)
     for loai, c in ds:
         n = f"{ma(c)}_{loai}"
