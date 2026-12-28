@@ -71,5 +71,33 @@
   "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 112 bpm",
   "model": "acestep-v15-turbo",
   "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "Q1": {
+  "ten": "pop_cham",
+  "mo_ta": "Be gai, pop nhun cham, trong lac va go tre",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo rattle and small drum, marimba, bamboo flute answers, earworm chorus, C major, 100 bpm, relaxed tempo, one syllable per note",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "Q2": {
+  "ten": "pop_cham",
+  "mo_ta": "Be gai, pop nhun cham, trong lac va go tre",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo rattle and small drum, marimba, bamboo flute answers, earworm chorus, C major, 100 bpm, relaxed tempo, one syllable per note",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "Q3": {
+  "ten": "pop_cham",
+  "mo_ta": "Be gai, pop nhun cham, trong lac va go tre",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo rattle and small drum, marimba, bamboo flute answers, earworm chorus, C major, 100 bpm, relaxed tempo, one syllable per note",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "Q4": {
+  "ten": "pop_cham",
+  "mo_ta": "Be gai, pop nhun cham, trong lac va go tre",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo rattle and small drum, marimba, bamboo flute answers, earworm chorus, C major, 100 bpm, relaxed tempo, one syllable per note",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
  }
 }
