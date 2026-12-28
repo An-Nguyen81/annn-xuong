@@ -23,12 +23,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: L, seed: 241, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 242, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 243, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 244, ban: 'THU-XUC-XAC' }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 245, ban: '' }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 246, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 251, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 252, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 253, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 254, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 255, ban: 'THU-MOT-CAI-CHEN-V2-RONG' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
