@@ -1,0 +1,13 @@
+{
+ "viec": [
+  {
+   "ten": "cao-bang",
+   "loi": "phim-ngan/nhac-nen/thu-cao-bang.json",
+   "url": {
+    "ACE-Music_1": "https://ace-music-ace-music-v1-flash.hf.space/gradio_api/file=/tmp/gradio/acemusic-101-3w7vofjp.mp3",
+    "ACE-Music_2": "https://ace-music-ace-music-v1-flash.hf.space/gradio_api/file=/tmp/gradio/acemusic-102-ixg7qfyv.mp3",
+    "ACE-Music_3": "https://ace-music-ace-music-v1-flash.hf.space/gradio_api/file=/tmp/gradio/acemusic-103-t8lmfw6v.mp3"
+   }
+  }
+ ]
+}
