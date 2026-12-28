@@ -10,6 +10,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 | GNN-001 v5 | – | 21/21 | 21/21 | 21/21 | 19/12 22:15, 114,8 s | ✅ QC máy | 19/12 22:20 (chat) |
 
 ## Lỗi & cách xử lý
+- 28/12 11:41 VN (Giám đốc): chấm T2 C12 Veo lần 2 = 9/10, T2 C17 Veo = 9/10 (còn ✦), T2_MV_VI 120 s = 9/10 (đủ 19 đoạn, nhân vật nhất quán) → **T2 xong, chờ An duyệt**. Bỏ T2_C12_wan2. Actions 12 giờ xanh. Credit 28/12 không còn việc T2 → mở lại Veo T1 C22/C23/C25/C26 (nâng cấp, không dựng lại T1 khi An chưa nhận xét).
 - 28/12 11:16 VN (PC): `list_connected_browsers` rỗng – không trình duyệt nào kết nối (máy An tắt/ngủ hoặc Chrome/Brave đóng). Không đọc được Telegram. Lệnh cũng không còn việc credit (T2 17/17; T1 C22–C26 chờ An xem v04; GNN001 0). 0 credit, không tự nối lượt. Lần kết nối cuối 28/12 01:45 (< 24h) → chưa báo An. Flow còn 20 credit, làm mới 21:33.
 - 27/12 23:45 VN (PC, Browser 1): lượt lịch giờ. Telegram Web mở được: hôm nay An chưa nhắn (chỉ tin bot: MV T2 22:12, bản duyệt phim tập 1+2 23:27) → không có "dừng"/chê v04, T1 Veo vẫn tạm dừng. Không còn việc credit trong lệnh (T2 17/17, T1 chờ An, GNN001 0). Flow còn 20 credit để trống, làm mới 21:33. Đã đóng tab, 0 credit, không tự nối lượt.
 - 27/12 22:47 VN (PC, Browser 1): lượt nối sau ca 21:45. Không còn việc credit được làm: T2 đủ 17/17 + MV đã gửi An; T1 Veo tạm dừng chờ An xem v04; GNN001 0. Flow còn 20 credit (để trống). Mở Telegram Web kiểm tin An → trang treo > 60 s (chụp màn hình/đọc trang timeout) → đóng tab, 0 credit, không tự nối lượt. Tin An kiểm lại lượt sau.

@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-27 19:50 VN | hieu_luc_den: 2026-12-28 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-28 11:55 VN | hieu_luc_den: 2026-12-28 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
-Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33. 26/12 Flow treo 4 lần (20:38, 21:44 vẫn treo; Browser 2 sai tài khoản Google) → 0 credit 2 ngày. **50 credit 27/12 còn nguyên tới 21:33: có ca là Veo ngay (T2 C12 → T2 C17 → T1).**
-GĐ 27/12 19:41: 27/12 không có ca (14:08 không trình duyệt). **50 credit ca 21:33 (28/12): T2 C12 → T2 C17 trước.** T1 thành phẩm `duyet-tet-chuc-ong-ba-v04` (3:18, đủ lời C22–C26) đã gửi An duyệt 27/12 17:54 → **T1 Veo C22–C26 TẠM DỪNG** tới khi An chê bản v04. T2 C17 chỉ làm Veo (đoạn 7,5 s, Wan không đủ dài). T2 C12: máy làm lại Wan lần 2 (0 credit) song song.
+Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
+GĐ 28/12 11:41: **T2 ĐỦ 17/17, MV đầy đủ 120 s + SHORT đã gửi An** (GĐ chấm C12 Veo 9, C17 Veo 9, MV 9/10). T2 hết việc credit. T1 v04 vẫn chờ An nhận xét. Credit để trống thì mất lúc 21:33 → **MỞ LẠI Veo T1 C22, C23, C25, C26 (nâng cấp cảnh đang dùng clip lặp trong v04)**, KHÔNG dựng lại T1 cho tới khi An nhận xét. An nhắn "dừng T1" → bỏ dòng 2–5.
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -13,34 +13,33 @@ GĐ 27/12 19:41: 27/12 không có ca (14:08 không trình duyệt). **50 credit 
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; flow-credit.csv không đổi từ 25/12; OUTRO chia đôi T1/T2)
-| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Ca 28/12 (50 credit) |
+## a. Hạn mức credit (cộng dồn 18/12 → 28/12 = 550; flow-credit.csv tới 27/12 21:58; OUTRO chia đôi T1/T2)
+| Hạng mục | Phân bổ cộng dồn (45/45/10) | Đã dùng | Còn trên sổ | Ca 28/12 21:33 (50 credit) |
 |---|---|---|---|---|
-| T1 | 247 | 55 | 192 | 0 – tạm dừng chờ An xem v04 |
-| T2 | 247 | 85 | 162 | 20: C12, C17 (mỗi cảnh tối đa 2 lần) |
+| T1 | 247,5 | 55 | 192,5 | tối đa 40: C22, C23, C25, C26 (mỗi cảnh 1 lần; QC < 9 → không làm lại trong ca) |
+| T2 | 247,5 | 115 | 132,5 | 0 – đủ cảnh |
 | GNN001 | 55 | 60 | −5 (An cho dồn phim 19/12) | 0 |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
-1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser 1 (tài khoản Flow); đóng tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2
-2. T2 | C12 | veo | `clip-mv/khung/T2_C12.png` | trước khi Veo xem release `mv-wan` có `T2_C12_wan2.mp4` GĐ ghi "đạt" chưa – có thì bỏ qua; QC ≥ 9 → `clip-mv/T2_C12.mp4`
-3. T2 | C17 | veo | `clip-mv/khung/T2_C17.png` (khung HF 9/10) | QC ≥ 9 → `clip-mv/T2_C17.mp4`. Xong 2+3 là T2 đủ cảnh
-4. MÁY | T2 C12 Wan lần 2 | dung | mv-hf-wan (0 credit, GĐ gọi 27/12 19:50, prompt mới chỉ 1 bé) | tự chạy; GĐ chấm lượt 11:41
-5. T1 | C22, C23, C25, C26 | veo | ảnh khung trong Flow | CHỈ KHI An nhắn chê bản v04 / yêu cầu thay cảnh; không thì KHÔNG làm
+1. HE THONG | kết nối + RAM | tai | Claude in Chrome | đầu ca: kiểm `list_connected_browsers`, dùng ĐÚNG Browser 1 (tài khoản Flow); đóng tab khác. Trang treo > 60 s → đóng tab, ghi sổ 1 dòng, dừng ca. KHÔNG dùng Browser 2. Đọc Telegram: An nhắn "dừng T1" hoặc nhận xét v04/T2 → ghi nguyên văn vào sổ, làm theo mục dừng
+2. T1 | C22 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (ông + Na ghế đẩu, đúng trang phục bài, 5 ngón) → `clip-mv/T1_C22.mp4`
+3. T1 | C23 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (Na hát tay đặt ngực, bà vỗ tay) → `clip-mv/T1_C23.mp4`
+4. T1 | C25 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (Na cạnh trống đỏ, giơ 2 tay) → `clip-mv/T1_C25.mp4`
+5. T1 | C26 | veo | ảnh khung V3 trong Flow | QC ≥ 9 (Na + Ga khum tay gọi, vẫy) → `clip-mv/T1_C26.mp4`. Không thấy khung C26 trong Flow → bỏ, ghi sổ
+6. MÁY | T1 dựng lại | dung | – | KHÔNG: máy giữ khoá CHO_NHAC.md; chỉ đẩy clip lên `clip-mv`
 
 ## c. CẤM làm
-- MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3. Dựng lại T1 khi An chưa nhận xét bản v04.
-- Veo T1 C21, C24 (C21 bỏ; C24 ĐÃ CÓ clip Wan đạt), T1 C14, T2 C14, Shorts dọc. Veo lại cảnh đã có clip trên `clip-mv` (T1 18/18 bản D + C24; T2 C01–C11, C13, C15, C16, C19). Làm khung T2 C17 lần 4.
+- MV/bài chưa có DUYET.md. Đổi nhạc chỉ khi An chọn. Bỏ tệp CHO_NHAC.md khi An chưa chọn nhạc V3. Dựng lại T1 khi An chưa nhận xét bản v04. Dựng lại T2 khi An chưa nhận xét.
+- Veo T1 C21, C24 (C21 bỏ; C24 có clip Wan đạt), T1 C14, mọi cảnh T2 (đủ 17/17), Shorts dọc. Veo lại cảnh đã có clip trên `clip-mv`.
 - **dung-mv-3d.yml** (nhân vật hình khối). GNN-002, phim hài, cảnh thử nghiệm Veo.
 - Đăng video, mua credit, đăng ký gói, xoá/che logo hay dấu ✦/"Veo", lách bộ lọc an toàn trẻ em, đổi cài đặt tải của Chrome. Dùng bản miễn phí có logo (Dreamina, PixVerse…) cho cảnh thành phẩm.
 
 ## d. Làm lại
-- T2 C12 Wan lần 1 LOẠI 7/10 (thêm bé áo xanh ở cửa, đầu lân phình che Na) → Veo (dòng 2) + Wan lần 2 (dòng 4), cái nào đạt trước dùng cái đó.
-- T2 C17 khung: ĐÃ ĐẠT bản HF 9/10 → không làm lại.
+- Không có. (T2 C12 Veo lần 2 đạt 9/10 – bỏ T2_C12_wan2.)
 
 ## e. Ghi chú cho xưởng
 1. Prompt Veo (dán KHOÁ nhân vật của bài trước), đuôi: `the main gesture happens immediately in the first 3 seconds, all characters stay inside the frame`. Veo 3.1 - Lite 720p.
-   - T2 C12: `Na wearing the red paper lion head crouches low, then slowly rises and shakes the lion head left and right while Ga beats the small red drum behind her; only these two children in the scene`
-   - T2 C17: `Na and Ga press their palms together and bow politely toward the camera, then straighten up and smile; Ga's whistle stays on his shoulder`
+
    - T1 C22: `Grandpa raises one hand and tells a story with gentle gestures while Na on the small stool nods and listens with wide eyes`
    - T1 C23: `Na sings with one hand on her chest, swaying gently, in front of grandma who smiles and claps softly`
    - T1 C25: `Na beside the red drum raises both hands high and bounces to the beat, laughing`
