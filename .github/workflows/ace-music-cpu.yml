@@ -23,12 +23,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: L, seed: 221 }
-          - { bai: THU-XUC-XAC, kieu: K, seed: 222 }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 223 }
-          - { bai: THU-XUC-XAC, kieu: K, seed: 224 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 231 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: K, seed: 232 }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 241, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 242, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 243, ban: 'THU-XUC-XAC-RONG' }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 244, ban: 'THU-XUC-XAC' }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 245, ban: '' }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 246, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
@@ -63,12 +63,12 @@ jobs:
         run: |
           mkdir -p ra; cat > chay.py <<'P'
           import glob, json, os, shutil, subprocess, sys, time
-          b, k, seed = sys.argv[1:4]
+          b, k, seed = sys.argv[1:4]; ban = sys.argv[4] if len(sys.argv) > 4 else ""
           d = f"xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/{b}/"
           s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open(d + "phuong_an.json", encoding="utf-8"))
           cap = p[k]["caption"]
           GIAY = {"THU-XUC-XAC": 205, "THU-MOT-CAI-CHEN-V2": 207}
-          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(GIAY[b]), "--score", f"thu/phim-ngan/nhac-nen/ban-nhac/{b}.abc", "--seed", seed]
+          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(GIAY[b]), *(["--score", f"thu/phim-ngan/nhac-nen/ban-nhac/{ban}.abc"] if ban else []), "--seed", seed]
           kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 12600)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
           for ten, co, cho in kieu:
               t = time.time(); print("=== KIEU", ten, flush=True)
@@ -78,12 +78,12 @@ jobs:
               print(ten, "ma", rc, round(time.time() - t), "giay", f, flush=True)
               for g in glob.glob(f"runs-{ten}/**/*.log", recursive=True): print("--", g); print(open(g, errors="ignore").read()[-2500:])
               if rc == 0 and f:
-                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_giai-dieu_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
+                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_{'rong' if ban.endswith('RONG') else 'giai-dieu' if ban else 'tu-do'}_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
                   subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", g, "-b:a", "320k", n + ".mp3"], check=True); os.remove(n + os.path.splitext(g)[1]) if not g.endswith(".mp3") else None
-                  json.dump({"kieu": ten, "caption": cap, "seed": seed, "giay": round(time.time() - t)}, open(n + ".json", "w"), ensure_ascii=False); sys.exit(0)
+                  json.dump({"kieu": ten, "caption": cap, "seed": seed, "ban": ban, "giay": round(time.time() - t)}, open(n + ".json", "w"), ensure_ascii=False); sys.exit(0)
           sys.exit("KHONG RA NHAC")
           P
-          python chay.py ${{ matrix.bai }} ${{ matrix.kieu }} ${{ matrix.seed }}; ls -la ra
+          python chay.py ${{ matrix.bai }} ${{ matrix.kieu }} ${{ matrix.seed }} ${{ matrix.ban }}; ls -la ra
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'ace-music-${{ matrix.bai }}-${{ matrix.seed }}', path: ra, retention-days: 14, if-no-files-found: ignore }
