@@ -35,5 +35,41 @@
   "caption": "cute little boy vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song remix, vocal hook starts immediately, no intro, Vietnamese lion dance drums, small gong, steady bass, children group shout answers, G major, 122 bpm",
   "model": "acestep-v15-turbo",
   "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P1": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P2": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P3": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 116 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P4": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P5": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
+ },
+ "P6": {
+  "ten": "pop_nhun",
+  "caption": "cute little girl vocal, 6-year-old child singer, bright childlike voice, no vibrato, straight tone, every Vietnamese syllable clearly pronounced, vocal loud and upfront, dry close vocal, no adult vocals, Vietnamese children's song, vocal hook starts immediately, no intro, bouncy kids pop, light kick and claps, bamboo shaker percussion, marimba, bamboo flute answers, earworm chorus, G major, 112 bpm",
+  "model": "acestep-v15-turbo",
+  "lm": "acestep-5Hz-lm-1.7B"
  }
 }
