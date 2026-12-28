@@ -1,0 +1,83 @@
+name: ACE-Music tren CPU GitHub (chi nhanh thu, khong dang, khong Telegram)
+on:
+  push:
+    branches: [thu-nhac-ace-step]
+    paths: ['.github/workflows/ace-music-cpu.yml']
+permissions: { contents: read }
+jobs:
+  kaggle-trang-thai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - run: |
+          pip install -q -U kaggle; U=$(printf %s "$KAGGLE_USERNAME" | tr -d '[:space:]')
+          for k in thu-nhac-ace-music ganuna-mv-wan; do kaggle kernels status "$U/$k" 2>&1 | tail -1 || true; done
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 201 }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 211 }
+    env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: xuong, sparse-checkout: 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL' }
+      - uses: actions/checkout@v4
+        with: { repository: ACE-Music/ACE-Music-V1-Flash, ref: v0.4.3, path: am }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Cai va tai model
+        run: |
+          df -h / /mnt; lscpu | grep -E "Model name|^CPU\(s\)"; lscpu | grep -oE "avx512_bf16|avx512f|amx_bf16" | sort -u; free -g | head -2
+          sudo mkdir -p /mnt/m && sudo chown "$USER" /mnt/m; sudo apt-get install -qq -y ffmpeg >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -e "./am[pytorch]" huggingface_hub
+          python -c "from huggingface_hub import snapshot_download as s; s('ACE-Music/ACE-Music-V1-Flash', local_dir='/mnt/m', allow_patterns=['lm/*','lm/**','dit/**','decoder/*'])"
+          python -m acemusic.generate --help | tail -80; df -h / /mnt
+      - name: Doi model loi sang ban nhe (C++), hong thi dung ban goc
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          D=$HOME/.local/share/acemusic/cpp; mkdir -p "$D" /mnt/m/gguf; B=https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/download/v0.4.3
+          curl -fsSLO $B/acemusic-cpp-linux-x64-cpu.tar.gz; curl -fsSLO $B/acemusic-cpp-linux-x64-cpu.tar.gz.sha256; sha256sum -c acemusic-cpp-linux-x64-cpu.tar.gz.sha256
+          tar -xzf acemusic-cpp-linux-x64-cpu.tar.gz -C "$D"; find "$D" -maxdepth 2 | head
+          mkdir ll; curl -fsSL https://github.com/ggml-org/llama.cpp/archive/ed2153e708de813c35559102aed43b3085179c27.tar.gz | tar -xz -C ll --strip-components=1
+          pip install -q sentencepiece ./ll/gguf-py
+          python ll/convert_hf_to_gguf.py /mnt/m/lm --outfile lm-24.gguf --outtype f16 | tail -3
+          python am/src/cpp/convert/convert_lm.py --gguf lm-24.gguf --lm /mnt/m/lm --out lm.gguf | tail -3
+          Q=$(find "$D" -name llama-quantize -type f | head -1); LD_LIBRARY_PATH=$(dirname "$Q") "$Q" lm.gguf /mnt/m/gguf/lm-Q8_0.gguf Q8_0 | tail -3; ls -la /mnt/m/gguf
+      - name: Thu
+        run: |
+          mkdir -p ra; cat > chay.py <<'P'
+          import glob, json, os, shutil, subprocess, sys, time
+          b, k, seed = sys.argv[1:4]
+          d = f"xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/{b}/"
+          s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open(d + "phuong_an.json", encoding="utf-8"))
+          cap = p[k]["caption"]
+          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(s["duration"]), "--seed", seed]
+          kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 9000)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
+          kieu.append(("transformers", ["--lm-backend", "transformers", "--lm-device", "cpu"], 15000))
+          for ten, co, cho in kieu:
+              t = time.time(); print("=== KIEU", ten, flush=True)
+              try: rc = subprocess.run([sys.executable, "-m", "acemusic.generate", *chung, *co, "--out", f"runs-{ten}"], timeout=cho).returncode
+              except subprocess.TimeoutExpired: rc = 124
+              f = [x for e in ("flac", "wav", "mp3") for x in glob.glob(f"runs-{ten}/**/*.{e}", recursive=True)]
+              print(ten, "ma", rc, round(time.time() - t), "giay", f, flush=True)
+              for g in glob.glob(f"runs-{ten}/**/*.log", recursive=True): print("--", g); print(open(g, errors="ignore").read()[-2500:])
+              if rc == 0 and f:
+                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
+                  subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", g, "-b:a", "320k", n + ".mp3"], check=True)
+                  json.dump({"kieu": ten, "caption": cap, "seed": seed, "giay": round(time.time() - t)}, open(n + ".json", "w"), ensure_ascii=False); sys.exit(0)
+          sys.exit("KHONG RA NHAC")
+          P
+          python chay.py ${{ matrix.bai }} ${{ matrix.kieu }} ${{ matrix.seed }}; ls -la ra
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'ace-music-${{ matrix.bai }}-${{ matrix.seed }}', path: ra, retention-days: 14, if-no-files-found: ignore }
