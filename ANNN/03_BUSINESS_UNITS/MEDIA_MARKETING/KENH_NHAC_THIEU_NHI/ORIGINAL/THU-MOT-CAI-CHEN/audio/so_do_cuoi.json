@@ -1,0 +1,38 @@
+[
+ {
+  "file": "MOT-CAI-CHEN_VI_K_ro_chu.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 200.0,
+  "lufs": -15.8,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 293.4,
+  "f0_p90": 444.8,
+  "rung_giong": 0.596,
+  "do_sang_hz": 1816.0,
+  "giong_vao_s": 3.2,
+  "formant_x_so_ref": 1.33,
+  "formant_tuong_quan": 0.912,
+  "sai_chu_small": 0.411,
+  "nghe": " Một cái thôi ha ba, một cái thôi nhà con  Xoa xoa xoa, chăng chăng chăng ướp xuống nghe cái giòn  Cà vừa lâu tay hồ, còn gai chay vô nhà.  Oh oh oh, thêm một cái, đến coi hay rồi nha.  Bà vừa xoay lưng đi, còn meo môi kế bên.  Mìu mìu mìu thêm một cái, ba cái nân chồng lên  Mấy cái rôi ha ba, ba có ba cái thôi con  Xoá xoá xoá, chăng chăng chăng  Bót bấy lên tròn tròn  Con cho ngoài sần kia thà n",
+  "hook_s": null,
+  "sai_chu_medium": 0.331
+ },
+ {
+  "file": "TT-20261214_VI_1.mp3",
+  "bpm_do": 99.4,
+  "do_dai_s": 140.0,
+  "lufs": -15.1,
+  "f0_trung_vi": 293.4,
+  "f0_p10": 193.6,
+  "f0_p90": 476.7,
+  "rung_giong": 0.714,
+  "do_sang_hz": 2055.0,
+  "giong_vao_s": 0.6,
+  "formant_x_so_ref": 1.0,
+  "formant_tuong_quan": 1.0,
+  "sai_chu_small": 0.962,
+  "nghe": " Gà nu nà, sẵn sàng đi nào  Oh, Gà nu nà, sẵn sàng, Gà nu nà  Trái chiếu ra sân, ngồi xuống thật gần  Đuổi chân ra nào, mình trơi đồng rau  Ngu na nu nồng, cái công nền trong  Cái ông nền ngoài, chân ai co vào  Ngu na nu nồng, cái ông nền ngoài  Nhà mua đôi xôi  Ngu na nu nồng, cái công nền trong  Cái ông nằm ngoài  Chân ai có vào  Một chân, hai chân  Ba chân, bốn chân  Chân anh gà, có  Chân bé nà",
+  "hook_s": 0.8,
+  "sai_chu_medium": 0.949
+ }
+]

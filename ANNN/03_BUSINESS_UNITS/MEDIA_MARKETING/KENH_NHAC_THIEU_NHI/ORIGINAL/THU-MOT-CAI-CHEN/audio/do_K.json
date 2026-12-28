@@ -1,0 +1,36 @@
+[
+ {
+  "file": "MOT-CAI-CHEN_VI_K_1.mp3",
+  "bpm_do": 112.3,
+  "do_dai_s": 200.0,
+  "lufs": -15.4,
+  "f0_trung_vi": 374.0,
+  "f0_p10": 291.8,
+  "f0_p90": 493.5,
+  "rung_giong": 0.56,
+  "do_sang_hz": 1831.0,
+  "giong_vao_s": 0.1,
+  "formant_x_so_ref": 1.23,
+  "formant_tuong_quan": 0.922,
+  "sai_chu_small": 0.911,
+  "nghe": " cha ka ka  ta ta ta da ra ca  một cái thôi ha ta  một cái thôi nha con soa soa soa  bụp xuống ghê cái ròn  gà vừa lâu tay khô  con gà chậy vô nha  ỡ ỡ ỡ  thêm một cái đêm  coi hai rồi nha  ba vừa xoay lưng đi  con meo ngồi kia bên  Nhiều, mèo, mèo, thêm một cái, ba cái nân chân lên  Mấy ca mèo, thêm một cái, ba cái nân chân lên  Con chó mây dần kia, thàn nguyên một cái nồi  Xoà xoà xoà, chẳng chẳ",
+  "hook_s": null
+ },
+ {
+  "file": "MOT-CAI-CHEN_VI_K_2.mp3",
+  "bpm_do": 117.5,
+  "do_dai_s": 200.0,
+  "lufs": -15.8,
+  "f0_trung_vi": 391.7,
+  "f0_p10": 293.4,
+  "f0_p90": 447.4,
+  "rung_giong": 0.604,
+  "do_sang_hz": 1820.0,
+  "giong_vao_s": 3.2,
+  "formant_x_so_ref": 1.335,
+  "formant_tuong_quan": 0.912,
+  "sai_chu_small": 0.428,
+  "nghe": " Một cái thôi ha ba, một cái thôi nhà con  Xoa xoa xoa, chăng chăng chăng, úp xuống nghe cái giòn  Cà vừa lâu tay hồ, còn gai chay vô nhà  Oh oh oh, thêm một cái, đến coi hay rồi nha  Bà vừa xoay lưng đi, còn meo môi kê bên  Mìu mìu mìu thêm một cái  Ba cái nân chồng lên  Mấy cái rôi ha ba  Có ba cái thôi con  Xoá xoá xoá  Trăng trăng trăng  Bót bấy lên tròn tròn  Con cho ngay sân kia  Thà nguyên ",
+  "hook_s": null
+ }
+]
