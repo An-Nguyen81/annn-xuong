@@ -51,6 +51,7 @@ jobs:
     timeout-minutes: 330
     env:
       MA: ${{ matrix.ma }}
+      ACESTEP_GENERATION_TIMEOUT: '2400'  # 28/12: mac dinh 600 s qua ngan cho CPU, bai 200 s bi cat (run 52250602879)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
