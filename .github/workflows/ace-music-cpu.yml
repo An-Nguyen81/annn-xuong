@@ -18,21 +18,21 @@ jobs:
           for k in thu-nhac-ace-music ganuna-mv-wan; do kaggle kernels status "$U/$k" 2>&1 | tail -1 || true; done
   thu:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 250
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: K, seed: 212 }
-          - { bai: THU-XUC-XAC, kieu: N, seed: 213 }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 214 }
-          - { bai: THU-XUC-XAC, kieu: K, seed: 215 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: K, seed: 202 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: N, seed: 203 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 204 }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: K, seed: 205 }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 221 }
+          - { bai: THU-XUC-XAC, kieu: K, seed: 222 }
+          - { bai: THU-XUC-XAC, kieu: L, seed: 223 }
+          - { bai: THU-XUC-XAC, kieu: K, seed: 224 }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 231 }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: K, seed: 232 }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
+      - uses: actions/checkout@v4
+        with: { path: thu, sparse-checkout: 'phim-ngan/nhac-nen' }
       - uses: actions/checkout@v4
         with: { ref: main, path: xuong, sparse-checkout: 'ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL' }
       - uses: actions/checkout@v4
@@ -67,9 +67,9 @@ jobs:
           d = f"xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/{b}/"
           s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open(d + "phuong_an.json", encoding="utf-8"))
           cap = p[k]["caption"]
-          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(s["duration"]), "--seed", seed]
-          kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 9000)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
-          kieu.append(("transformers", ["--lm-backend", "transformers", "--lm-device", "cpu"], 15000))
+          GIAY = {"THU-XUC-XAC": 205, "THU-MOT-CAI-CHEN-V2": 207}
+          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(GIAY[b]), "--score", f"thu/phim-ngan/nhac-nen/ban-nhac/{b}.abc", "--seed", seed]
+          kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 12600)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
           for ten, co, cho in kieu:
               t = time.time(); print("=== KIEU", ten, flush=True)
               try: rc = subprocess.run([sys.executable, "-m", "acemusic.generate", *chung, *co, "--out", f"runs-{ten}"], timeout=cho).returncode
@@ -78,7 +78,7 @@ jobs:
               print(ten, "ma", rc, round(time.time() - t), "giay", f, flush=True)
               for g in glob.glob(f"runs-{ten}/**/*.log", recursive=True): print("--", g); print(open(g, errors="ignore").read()[-2500:])
               if rc == 0 and f:
-                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
+                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_giai-dieu_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
                   subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", g, "-b:a", "320k", n + ".mp3"], check=True); os.remove(n + os.path.splitext(g)[1]) if not g.endswith(".mp3") else None
                   json.dump({"kieu": ten, "caption": cap, "seed": seed, "giay": round(time.time() - t)}, open(n + ".json", "w"), ensure_ascii=False); sys.exit(0)
           sys.exit("KHONG RA NHAC")
