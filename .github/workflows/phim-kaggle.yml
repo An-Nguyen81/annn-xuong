@@ -1,0 +1,45 @@
+name: Phim ngan GaNa - khung thanh clip that tren Kaggle (Wan 2.2, mien phi)
+# day: day kernel | xem: trang thai va log | lay: lay clip ve release. Khong dang, khong Telegram.
+run-name: "Phim Kaggle ${{ inputs.lenh }}: ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      lenh: { type: choice, options: [xem, day, lay], default: xem }
+      tag: { description: 'Release chua khung va canh.json', required: true }
+      kernel: { description: 'Ten kernel', default: 'gana-phim-ngan' }
+permissions: { contents: write }
+concurrency: { group: phim-kaggle }
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      LENH: ${{ inputs.lenh }}
+      TAG: ${{ inputs.tag }}
+      KN: ${{ inputs.kernel }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: phim-ngan/kaggle }
+      - run: |
+          pip install -q -U kaggle
+          K="$KAGGLE_USERNAME/$KN"
+          if [ "$LENH" = day ]; then
+            mkdir kk; sed "s|@TAG@|$TAG|" phim-ngan/kaggle/chay_phim.py > kk/chay.py
+            python3 -c "import json,os;json.dump({'id':os.environ['KAGGLE_USERNAME']+'/'+os.environ['KN'],'title':os.environ['KN'],'code_file':'chay.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True,'machine_shape':'NvidiaTeslaT4','dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open('kk/kernel-metadata.json','w'))"
+            kaggle kernels push -p kk | tee o.txt; grep -q "successfully pushed" o.txt; exit
+          fi
+          kaggle kernels status "$K" || true
+          mkdir -p ra; kaggle kernels output "$K" -p ra >/dev/null 2>&1 || true
+          python3 - <<'P'
+          import glob, json
+          for f in glob.glob("ra/*.log"):
+              try: L = "".join(x.get("data", "") for x in json.load(open(f)))
+              except Exception: L = open(f, errors="ignore").read()
+              print("\n".join(l[:300] for l in L.splitlines() if l.strip() and "it/s" not in l)[-5000:])
+          P
+          ls -la ra/clip 2>/dev/null || true
+          if [ "$LENH" = lay ] && ls ra/clip/*.mp4 >/dev/null 2>&1; then gh release upload "$TAG" ra/clip/*.mp4 --clobber -R "$GITHUB_REPOSITORY"; fi
