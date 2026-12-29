@@ -113,6 +113,12 @@ def chay_chang(so, viec):
             if may.poll() is not None: may = mo_comfy()
     may.terminate(); may.wait()
 
+def goi_me(co):
+    import zipfile
+    with zipfile.ZipFile(f"{LAM}/me_{co[0]}.tam", "w") as z:
+        for i in co: z.write(f"{RA}/{i}.mp4", f"{i}.mp4")
+    os.replace(f"{LAM}/me_{co[0]}.tam", f"{LAM}/me_{co[0]}.zip"); print("GOI", co, flush=True)
+
 def chinh():
     dau = time.time(); dung_may(); print("MAY SAN SANG", round(time.time() - dau), "s", flush=True)
     d = f"{GOC}/custom_nodes/gana_nut"; os.makedirs(d, exist_ok=True); open(f"{d}/__init__.py", "w").write(NUT); os.makedirs(TAM, exist_ok=True)
@@ -121,6 +127,8 @@ def chinh():
     viec = [v for v in viec if not os.path.exists(f"{RA}/{v['id']}.mp4")]
     for i in range(0, len(viec), 6):  # tung me 6 canh de mat may cung con clip
         for so in range(4): chay_chang(so, viec[i:i + 6])
+        co = [s["id"] for s in viec[i:i + 6] if os.path.exists(f"{RA}/{s['id']}.mp4")]
+        if co: goi_me(co)
     print("TONG", round(time.time() - dau), "s", flush=True)
 
 chinh()
