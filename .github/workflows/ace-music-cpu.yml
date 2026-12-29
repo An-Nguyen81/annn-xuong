@@ -23,14 +23,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: TET, seed: 301, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: TET, seed: 302, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: UKU, seed: 303, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: UKU, seed: 304, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: DISCO, seed: 305, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: DISCO, seed: 306, ban: '' }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: UKU, seed: 307, ban: '' }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: DISCO, seed: 308, ban: '' }
+          - { bai: CHUC-TET, kieu: HOUSE, seed: 401, ban: '' }
+          - { bai: CHUC-TET, kieu: HOUSE, seed: 402, ban: '' }
+          - { bai: CHUC-TET, kieu: BOUNCE, seed: 403, ban: '' }
+          - { bai: CHUC-TET, kieu: BOUNCE, seed: 404, ban: '' }
+          - { bai: CHUC-TET, kieu: LAN, seed: 405, ban: '' }
+          - { bai: CHUC-TET, kieu: LAN, seed: 406, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +65,7 @@ jobs:
           import glob, json, os, shutil, subprocess, sys, time
           b, k, seed = sys.argv[1:4]; ban = sys.argv[4] if len(sys.argv) > 4 else ""
           d = f"xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/{b}/"
-          s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open("thu/phim-ngan/nhac-nen/phoi.json", encoding="utf-8"))[f"{b}/{k}"]
+          p = json.load(open("thu/phim-ngan/nhac-nen/phoi.json", encoding="utf-8"))[f"{b}/{k}"]; s = {"ten": p.get("ten", b)}
           cap = p["caption"]
           chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", p["lyrics"], "--duration", str(p["giay"]), "--abc", "--seed", seed]
           kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 12600)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
