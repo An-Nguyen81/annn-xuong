@@ -1,10 +1,10 @@
 {
  "viec": [
   {
-   "ten": "con-gi-512",
-   "loi": "phim-ngan/nhac-nen/loi-con-gi.json",
+   "ten": "cao-bang-ba-501",
+   "loi": "phim-ngan/nhac-nen/loi-cao-bang-ba.json",
    "run": 52565793145,
-   "artifact": "ace-music-CON-GI-512"
+   "artifact": "ace-music-CAO-BANG-BA-501"
   }
  ]
 }
