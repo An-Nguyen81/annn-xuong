@@ -3,18 +3,5 @@
  "khoa": "",
  "goc": "khung/A05_v2.jpg",
  "toi_da_moi_lan": 8,
- "canh": [
-  {
-   "id": "A22",
-   "lan": 2,
-   "giay": 4,
-   "dong": "The old woman looks up at the tree with a deadpan face, raises one eyebrow, slowly shakes her head and talks calmly, the man and the boy behind her lower their heads in shame"
-  },
-  {
-   "id": "A24",
-   "lan": 2,
-   "giay": 4,
-   "dong": "The old woman flicks her wrist without looking, the bright blue slipper shoots upward out of the picture, her face stays calm, the man and the boy in the foreground turn their heads together to follow it"
-  }
- ]
+ "canh": []
 }
