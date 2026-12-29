@@ -3,7 +3,8 @@ import glob, json, os, shutil, subprocess, sys, time, urllib.request
 KHO = "https://github.com/An-Nguyen81/annn-xuong/releases/download/@TAG@"
 CHON = [x for x in "@CHON@".split(",") if x]
 W, H, FPS = 480, 832, 16
-GOC = "/tmp/ComfyUI"; RA = "/kaggle/working/clip"; os.makedirs(RA, exist_ok=True)
+LAM = "/kaggle/working" if os.path.isdir("/kaggle/working") else "/content"
+GOC = "/tmp/ComfyUI"; RA = f"{LAM}/clip"; os.makedirs(RA, exist_ok=True)
 HF = "https://huggingface.co"
 NEN = "jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF/resolve/main"
 CAO, THAP = ("wan2.2_i2v_A14b_%s_noise_lightx2v_4step_720p_260412-Q4_K_S.gguf" % x for x in ("high", "low"))
@@ -31,13 +32,13 @@ def goi(duong, du_lieu=None):
     return json.load(urllib.request.urlopen(y, timeout=60))
 
 def mo_comfy():
-    p = subprocess.Popen([sys.executable, "main.py", "--disable-auto-launch"], cwd=GOC, stdout=open("/kaggle/working/comfy.txt", "w"), stderr=subprocess.STDOUT)
+    p = subprocess.Popen([sys.executable, "main.py", "--disable-auto-launch"], cwd=GOC, stdout=open(f"{LAM}/comfy.txt", "w"), stderr=subprocess.STDOUT)
     for _ in range(90):
         time.sleep(2)
         if p.poll() is not None: break
         try: goi("/system_stats"); return p
         except OSError: pass
-    raise RuntimeError("ComfyUI khong len: " + open("/kaggle/working/comfy.txt").read()[-1500:])
+    raise RuntimeError("ComfyUI khong len: " + open(f"{LAM}/comfy.txt").read()[-1500:])
 
 def so_do(anh, loi_nhac, khung, hat):
     n = lambda loai, **v: {"class_type": loai, "inputs": v}
@@ -78,7 +79,7 @@ def chinh():
         try: lam(s)
         except Exception as e: print("LOI", s["id"], repr(e)[:900], flush=True)
         if may.poll() is not None:
-            print("ComfyUI tat, mo lai", open("/kaggle/working/comfy.txt").read()[-800:], flush=True); may = mo_comfy()
+            print("ComfyUI tat, mo lai", open(f"{LAM}/comfy.txt").read()[-800:], flush=True); may = mo_comfy()
     may.terminate(); print("TONG", round(time.time() - dau), "s", flush=True)
 
 chinh()
