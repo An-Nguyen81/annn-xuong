@@ -4,9 +4,10 @@ run-name: "Phim Kaggle ${{ inputs.lenh }}: ${{ inputs.tag }}"
 on:
   workflow_dispatch:
     inputs:
-      lenh: { type: choice, options: [xem, day, lay], default: xem }
+      lenh: { type: choice, options: [xem, day, lay, do], default: xem }
       tag: { description: 'Release chua khung va canh.json', required: true }
       kernel: { description: 'Ten kernel', default: 'gana-phim-ngan' }
+      gpu: { description: 'Loai GPU, trong = Kaggle tu chon', default: 'NvidiaTeslaT4' }
 permissions: { contents: write }
 concurrency: { group: phim-kaggle }
 jobs:
@@ -21,15 +22,17 @@ jobs:
       LENH: ${{ inputs.lenh }}
       TAG: ${{ inputs.tag }}
       KN: ${{ inputs.kernel }}
+      GPU: ${{ inputs.gpu }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: phim-ngan/kaggle }
       - run: |
           pip install -q -U kaggle
           K="$KAGGLE_USERNAME/$KN"
+          if [ "$LENH" = do ]; then kaggle --version; kaggle quota || true; kaggle kernels list --mine --page-size 20 | sed "s/$KAGGLE_USERNAME/toi/g"; for k in $(kaggle kernels list --mine --page-size 20 --csv | tail -n +2 | cut -d, -f1); do kaggle kernels status "$k" || true; done; exit; fi
           if [ "$LENH" = day ]; then
             mkdir kk; sed "s|@TAG@|$TAG|" phim-ngan/kaggle/chay_phim.py > kk/chay.py
-            python3 -c "import json,os;json.dump({'id':os.environ['KAGGLE_USERNAME']+'/'+os.environ['KN'],'title':os.environ['KN'],'code_file':'chay.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True,'machine_shape':'NvidiaTeslaT4','dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open('kk/kernel-metadata.json','w'))"
+            python3 -c "import json,os;json.dump({'id':os.environ['KAGGLE_USERNAME']+'/'+os.environ['KN'],'title':os.environ['KN'],'code_file':'chay.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True,**({'machine_shape':os.environ['GPU']} if os.environ['GPU'] not in ('','tu-chon') else {}),'dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open('kk/kernel-metadata.json','w'))"
             kaggle kernels push -p kk | tee o.txt; grep -q "successfully pushed" o.txt; exit
           fi
           kaggle kernels status "$K" || true
