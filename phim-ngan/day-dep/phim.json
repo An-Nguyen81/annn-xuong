@@ -1,158 +1,116 @@
 {
  "ten": "Dàn dép trên cây ổi",
  "khoa": "",
- "goc": "khung/A05.jpg",
+ "goc": "khung/A05_v2.jpg",
  "toi_da_moi_lan": 8,
  "canh": [
   {
-   "id": "A08",
-   "giay": 2,
-   "dong": "The man swings his leg down and hurls the white slipper upward with all his strength like a baseball pitcher, dust explodes"
-  },
-  {
-   "id": "A12",
-   "giay": 3,
-   "dong": "The boy aims with his thumb, one eye closed, wiggles his tongue, then throws the slipper upward very hard"
-  },
-  {
-   "id": "A16",
-   "giay": 2,
-   "dong": "The boy sprints fast toward the camera and leaps over the big root, dust and leaves explode"
-  },
-  {
-   "id": "A14",
-   "giay": 2,
-   "dong": "The boy and the man pull the slipper back and forth in a fierce tug of war, feet sliding, dust rising"
-  },
-  {
-   "id": "A30",
-   "giay": 3,
-   "dong": "The man and the boy hug the old woman tightly and scream in panic, she struggles and swings the flip-flop trying to throw it, the little girl laughs"
-  },
-  {
-   "id": "A25",
-   "giay": 2,
-   "dong": "The old woman lazily flicks her wrist, the brown flip-flop flies up fast out of the picture, she yawns, not looking"
-  },
-  {
-   "id": "A05",
-   "giay": 3,
-   "dong": "The chubby boy looking up shouts excitedly, mouth opening and closing while talking, then points up"
-  },
-  {
    "id": "A27",
-   "giay": 2,
-   "dong": "The old woman holds the big guava toward the camera and smiles proudly, behind her the man and the boy scream with wide open mouths, the girl jumps for joy"
+   "lan": 2,
+   "giay": 4,
+   "dong": "The green guava falls straight down and lands in the open hands of the old woman, she catches it calmly, the man, the boy and the girl behind her jump and cheer with arms up"
   },
   {
    "id": "A17",
-   "giay": 2,
-   "dong": "Slow motion, the barefoot chubby boy spins in mid-air in front of the giant sun and hurls the camouflage slipper, epic heroic, dust and leaves fly"
-  },
-  {
-   "id": "A11",
-   "giay": 3,
-   "dong": "The chubby boy grins and talks proudly while pulling the slipper off his foot, then holds it up, the man looks doubtful"
-  },
-  {
-   "id": "A26",
-   "giay": 2,
-   "dong": "The brown flip-flop hits the stem of the guava, leaves explode, the guava breaks off and falls straight down out of the picture"
-  },
-  {
-   "id": "A22",
-   "giay": 3,
-   "dong": "The old woman looks up at the tree, talks in surprise with one eyebrow raised, the little girl giggles and points up"
-  },
-  {
-   "id": "A10",
-   "giay": 2,
-   "dong": "The boy jumps and points up at the tree again and again, the man scratches his head embarrassed, leaves sway"
-  },
-  {
-   "id": "A02",
-   "giay": 2,
-   "dong": "Slow motion, the white slipper flies upward past the green guava and just misses it, leaves fly, sun flares through the branches"
-  },
-  {
-   "id": "A18",
-   "giay": 2,
-   "dong": "Slow motion, the camouflage slipper flies past the guava and just misses it, the guava swings, leaves are torn off"
+   "lan": 2,
+   "giay": 4,
+   "dong": "The chubby boy leaps high in front of the sun, spins his body once and hurls a bright red slipper upward at the end of the spin, slipper flies out of frame, slow motion, backlight"
   },
   {
    "id": "A24",
-   "giay": 2,
-   "dong": "The hand slips the brown flip-flop off the foot and lifts it up out of the picture, the man, the boy and the girl in the background lean forward to watch"
+   "lan": 2,
+   "giay": 4,
+   "dong": "The old woman flicks her wrist without looking, the bright blue slipper shoots upward out of the picture, her face stays calm, the man and the boy in the foreground turn their heads together to follow it"
   },
   {
-   "id": "A29",
-   "giay": 3,
-   "dong": "The old woman raises the brown flip-flop higher, narrows her eyes, and talks with determination like a warrior"
+   "id": "A30",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The man and the boy hug the old woman tightly to stop her throwing, all three wobble together, mouths wide open shouting, the blue slipper swings, the girl laughs"
+  },
+  {
+   "id": "A05",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The chubby boy stares up, then snaps his head toward his father and points down at the father's foot with an excited face, quick anticipation then fast move, leaves sway"
+  },
+  {
+   "id": "A16",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The boy sprints fast toward the camera roaring, waving the red slipper, bare feet pounding, dust and leaves explode"
+  },
+  {
+   "id": "A14",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The boy and the man pull the stretched red slipper back and forth in a fierce tug of war, bare feet sliding, dust rising"
   },
   {
    "id": "A15",
-   "giay": 3,
-   "dong": "The man and the boy glare at each other nose to nose, talking angrily, sweat drops run down, heads push forward"
+   "lan": 2,
+   "giay": 4,
+   "dong": "Father and boy lean in until their noses touch, both glare, eyebrows twitch, then both suddenly turn their heads toward the camera at the same time"
   },
   {
-   "id": "A07",
-   "giay": 2,
-   "dong": "The man quickly pulls the white slipper off his foot and lifts it up, dust rises"
+   "id": "A12",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The chubby boy aims with his thumb, one eye closed, wiggles his tongue, then hurls the red slipper upward very hard out of the picture"
   },
   {
-   "id": "A13",
-   "giay": 2,
-   "dong": "The man far below puts his hands on his hips, shakes his head and talks looking up, leaves sway in the foreground, slippers stay still"
-  },
-  {
-   "id": "A06",
-   "giay": 2,
-   "dong": "The man raises one eyebrow, smirks and talks with great confidence, small nod, wind moves his hair"
-  },
-  {
-   "id": "A20",
-   "giay": 2,
-   "dong": "The boy and the man stand stunned looking up, blink, then slowly look down at their bare feet and wiggle their toes"
-  },
-  {
-   "id": "A09",
-   "giay": 2,
-   "dong": "One white slipper slides in and bumps next to the other in the tree fork, both wobble then stop, leaves fall, the guava swings"
-  },
-  {
-   "id": "A04",
-   "giay": 2,
-   "dong": "Seen from behind, the man and the boy tilt their heads up slowly in disbelief, the man scratches his head, leaves sway"
+   "id": "A11",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The chubby boy holds his finger up to feel the wind, turns the finger slowly, closes one eye like a sniper, hair moves in the breeze, very serious face, the red slipper stays under his arm"
   },
   {
    "id": "A21",
-   "giay": 2,
-   "dong": "The old woman walks forward carrying the basket of guavas, holding the little girl's hand, the girl skips happily"
+   "lan": 2,
+   "giay": 4,
+   "dong": "The old woman walks in from the right carrying the basket, the little girl skips beside her, the man and the boy stay completely frozen, the old woman stops and slowly looks up at the tree"
   },
   {
    "id": "A23",
-   "giay": 2,
-   "dong": "The old woman puts the basket of guavas on the ground and stands up straight calmly, the man and the boy watch"
+   "lan": 2,
+   "giay": 4,
+   "dong": "The old woman raises the bright blue slipper in one smooth confident move and looks at it calmly, the man and the boy watch nervously"
   },
   {
-   "id": "A19",
-   "giay": 2,
-   "dong": "The four slippers on the branch wobble then settle in a neat row, leaves fall slowly, the guava swings calmly"
+   "id": "A20",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The boy and the man stand stunned, blink together, then slowly look down at their own bare feet and wiggle their toes"
   },
   {
-   "id": "A28",
-   "giay": 2,
-   "dong": "The five slippers on the branch wobble a little then stay in a neat row, leaves fall slowly in the sunset"
+   "id": "A10",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The chubby boy raises his arm and points up at the branch, eyes go wide with sincere admiration, nods slowly, the father beside him stays frozen with a blank face"
   },
   {
-   "id": "A03",
-   "giay": 2,
-   "dong": "The white slipper stuck in the tree fork trembles and settles, a few leaves fall, camera pushes in fast"
+   "id": "A07",
+   "lan": 2,
+   "giay": 4,
+   "dong": "Extreme low close-up of the bare foot of the man, the toes curl and grip the ground hard, a small burst of dust puffs out, camera pushes in slightly"
   },
   {
-   "id": "A01",
-   "giay": 2,
-   "dong": "Camera slowly pushes down past the big green guava swaying in the wind, far below the two tiny people wave and point up"
+   "id": "A29",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The old woman raises the blue slipper higher, narrows her eyes and talks with determination like a warrior"
+  },
+  {
+   "id": "A26",
+   "lan": 2,
+   "giay": 4,
+   "dong": "The blue slipper knocks the stem, leaves burst, the green guava breaks off and drops straight down out of the picture"
+  },
+  {
+   "id": "B01",
+   "lan": 2,
+   "giay": 4,
+   "dong": "Extreme close-up of the boy's eye, the reflection of a green guava grows in the pupil, the eyelid narrows slowly, lashes tremble"
   }
  ]
 }
