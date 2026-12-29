@@ -38,7 +38,7 @@ jobs:
               for x in json.load(open(f"ra/{v['ten']}.json", encoding="utf-8")): print("KETQUA", x["file"], "small", x.get("sai_chu_small"), "medium", x.get("sai_chu_medium"), "dai", x.get("do_dai_s"), "vao", x.get("giong_vao_s"), "bpm", x.get("bpm_do"), "lufs", x.get("lufs"), "F0", x.get("f0_trung_vi"), flush=True)
           sys.exit(hong)
           P
-          python do.py
+          rc=0; python do.py || rc=1; ls -d /tmp/dg/htdemucs/*/ | grep -v TT-20261214 | tr '\n' '\0' | xargs -0 python phim-ngan/nhac-nen/do_nhac.py ra/tinh-nhac.json; exit $rc
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: do-loi, path: ra, retention-days: 14, if-no-files-found: ignore }
