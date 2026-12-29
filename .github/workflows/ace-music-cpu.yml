@@ -18,17 +18,19 @@ jobs:
           for k in thu-nhac-ace-music ganuna-mv-wan; do kaggle kernels status "$U/$k" 2>&1 | tail -1 || true; done
   thu:
     runs-on: ubuntu-latest
-    timeout-minutes: 250
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { bai: CHUC-TET, kieu: HOUSE, seed: 401, ban: '' }
-          - { bai: CHUC-TET, kieu: HOUSE, seed: 402, ban: '' }
-          - { bai: CHUC-TET, kieu: BOUNCE, seed: 403, ban: '' }
-          - { bai: CHUC-TET, kieu: BOUNCE, seed: 404, ban: '' }
-          - { bai: CHUC-TET, kieu: LAN, seed: 405, ban: '' }
-          - { bai: CHUC-TET, kieu: LAN, seed: 406, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: HOUSE, seed: 501, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: HOUSE, seed: 502, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: BOUNCE, seed: 503, ban: '' }
+          - { bai: CON-GI, kieu: BOUNCE, seed: 511, ban: '' }
+          - { bai: CON-GI, kieu: BOUNCE, seed: 512, ban: '' }
+          - { bai: CON-GI, kieu: HOUSE, seed: 513, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: HOUSE, seed: 521, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: HOUSE, seed: 522, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +70,7 @@ jobs:
           p = json.load(open("thu/phim-ngan/nhac-nen/phoi.json", encoding="utf-8"))[f"{b}/{k}"]; s = {"ten": p.get("ten", b)}
           cap = p["caption"]
           chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", p["lyrics"], "--duration", str(p["giay"]), "--abc", "--seed", seed]
-          kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 12600)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
+          kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 19000)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
           for ten, co, cho in kieu:
               t = time.time(); print("=== KIEU", ten, flush=True)
               try: rc = subprocess.run([sys.executable, "-m", "acemusic.generate", *chung, *co, "--out", f"runs-{ten}"], timeout=cho).returncode
