@@ -10,7 +10,7 @@ from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
 from diffusers.utils import export_to_video
 torch.set_grad_enabled(False)
 def tai(ten, ra): urllib.request.urlretrieve(f"{KHO}/{ten}", ra); return ra
-viec = json.load(open(tai("canh.json", "/kaggle/temp_canh.json" if os.access("/kaggle", os.W_OK) else "/tmp/canh.json"), encoding="utf-8"))
+viec = json.load(open(tai("canh.json", "/tmp/canh.json"), encoding="utf-8"))
 RA = "/kaggle/working/clip"; os.makedirs(RA, exist_ok=True)
 W, H, dt = 704, 1280, torch.float16
 MID = "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers"
