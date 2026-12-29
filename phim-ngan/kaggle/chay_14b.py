@@ -76,7 +76,9 @@ def lam(s):
 def chinh():
     dau = time.time(); dung_may(); may = mo_comfy(); print("MAY SAN SANG", round(time.time() - dau), "s", flush=True)
     viec = json.load(urllib.request.urlopen(f"{KHO}/canh.json", timeout=60))
-    for s in [v for v in viec if not CHON or v["id"] in CHON]:
+    if CHON: viec = sorted((v for v in viec if v["id"] in CHON), key=lambda v: CHON.index(v["id"]))
+    for s in viec:
+        if os.path.exists(f"{RA}/{s['id']}.mp4"): print("CO ROI", s["id"], flush=True); continue
         if time.time() - dau > 36000: print("HET GIO, dung truoc", s["id"], flush=True); break
         try: lam(s)
         except Exception as e: print("LOI", s["id"], repr(e)[:900], flush=True)
