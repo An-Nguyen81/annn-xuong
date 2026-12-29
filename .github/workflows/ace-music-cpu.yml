@@ -23,11 +23,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: L, seed: 251, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 252, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 253, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-XUC-XAC, kieu: L, seed: 254, ban: 'THU-XUC-XAC-RONG' }
-          - { bai: THU-MOT-CAI-CHEN-V2, kieu: L, seed: 255, ban: 'THU-MOT-CAI-CHEN-V2-RONG' }
+          - { bai: THU-XUC-XAC, kieu: TET, seed: 301, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: TET, seed: 302, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: UKU, seed: 303, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: UKU, seed: 304, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: DISCO, seed: 305, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: DISCO, seed: 306, ban: '' }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: UKU, seed: 307, ban: '' }
+          - { bai: THU-MOT-CAI-CHEN-V2, kieu: DISCO, seed: 308, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
@@ -64,10 +67,9 @@ jobs:
           import glob, json, os, shutil, subprocess, sys, time
           b, k, seed = sys.argv[1:4]; ban = sys.argv[4] if len(sys.argv) > 4 else ""
           d = f"xuong/ANNN/03_BUSINESS_UNITS/MEDIA_MARKETING/KENH_NHAC_THIEU_NHI/ORIGINAL/{b}/"
-          s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open(d + "phuong_an.json", encoding="utf-8"))
-          cap = p[k]["caption"]
-          GIAY = {"THU-XUC-XAC": 205, "THU-MOT-CAI-CHEN-V2": 207}
-          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", s["lyrics"], "--duration", str(GIAY[b]), *(["--score", f"thu/phim-ngan/nhac-nen/ban-nhac/{ban}.abc"] if ban else []), "--seed", seed]
+          s = json.load(open(d + "song_vi.json", encoding="utf-8")); p = json.load(open("thu/phim-ngan/nhac-nen/phoi.json", encoding="utf-8"))[f"{b}/{k}"]
+          cap = p["caption"]
+          chung = ["--backend", "pytorch", "--audio-device", "cpu", "--models", "/mnt/m", "--staged", "--whole-song", "--caption", cap, "--lyrics", p["lyrics"], "--duration", str(p["giay"]), "--abc", "--seed", seed]
           kieu = [("cpp-q8", ["--lm-backend", "cpp", "--bits", "8"], 12600)] if os.path.exists("/mnt/m/gguf/lm-Q8_0.gguf") else []
           for ten, co, cho in kieu:
               t = time.time(); print("=== KIEU", ten, flush=True)
@@ -77,7 +79,8 @@ jobs:
               print(ten, "ma", rc, round(time.time() - t), "giay", f, flush=True)
               for g in glob.glob(f"runs-{ten}/**/*.log", recursive=True): print("--", g); print(open(g, errors="ignore").read()[-2500:])
               if rc == 0 and f:
-                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_{'rong' if ban.endswith('RONG') else 'giai-dieu' if ban else 'tu-do'}_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
+                  g = max(f, key=os.path.getsize); n = f"ra/{s['ten']}_{k}_phoi_s{seed}"; shutil.copy(g, n + os.path.splitext(g)[1])
+                  for q in glob.glob(f"runs-{ten}/**/*.abc", recursive=True): shutil.copy(q, n + ".abc")
                   subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", g, "-b:a", "320k", n + ".mp3"], check=True); os.remove(n + os.path.splitext(g)[1]) if not g.endswith(".mp3") else None
                   json.dump({"kieu": ten, "caption": cap, "seed": seed, "ban": ban, "giay": round(time.time() - t)}, open(n + ".json", "w"), ensure_ascii=False); sys.exit(0)
           sys.exit("KHONG RA NHAC")
