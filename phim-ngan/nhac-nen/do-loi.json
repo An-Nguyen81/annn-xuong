@@ -1,1 +1,28 @@
-{"viec": [{"ten": "ban-402", "loi": "phim-ngan/nhac-nen/loi-chuc-tet.json", "run": 52437492783, "artifact": "ace-music-CHUC-TET-402"}]}
+{
+ "viec": [
+  {
+   "ten": "thu-xuc-xac-521",
+   "loi": "phim-ngan/nhac-nen/loi-xuc-xac.json",
+   "run": 52565793145,
+   "artifact": "ace-music-THU-XUC-XAC-521"
+  },
+  {
+   "ten": "thu-xuc-xac-522",
+   "loi": "phim-ngan/nhac-nen/loi-xuc-xac.json",
+   "run": 52565793145,
+   "artifact": "ace-music-THU-XUC-XAC-522"
+  },
+  {
+   "ten": "con-gi-511",
+   "loi": "phim-ngan/nhac-nen/loi-con-gi.json",
+   "run": 52565793145,
+   "artifact": "ace-music-CON-GI-511"
+  },
+  {
+   "ten": "con-gi-513",
+   "loi": "phim-ngan/nhac-nen/loi-con-gi.json",
+   "run": 52565793145,
+   "artifact": "ace-music-CON-GI-513"
+  }
+ ]
+}
