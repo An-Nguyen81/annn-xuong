@@ -17,14 +17,16 @@ def lenh(*a): subprocess.run(a, check=True)
 
 def dung_may():
     print(subprocess.run("nvidia-smi -L; free -g | head -2; df -h /tmp | tail -1", shell=True, capture_output=True, text=True).stdout, flush=True)
-    lenh("git", "clone", "-q", "--depth", "1", "https://github.com/comfyanonymous/ComfyUI", GOC)
-    lenh("git", "clone", "-q", "--depth", "1", "https://github.com/city96/ComfyUI-GGUF", f"{GOC}/custom_nodes/ComfyUI-GGUF")
+    for kho, cho in (("comfyanonymous/ComfyUI", GOC), ("city96/ComfyUI-GGUF", f"{GOC}/custom_nodes/ComfyUI-GGUF")):
+        if not os.path.isdir(f"{cho}/.git"): lenh("git", "clone", "-q", "--depth", "1", f"https://github.com/{kho}", cho)
     loc = [d for d in open(f"{GOC}/requirements.txt") if d.split("=")[0].split(">")[0].strip() not in ("torch", "torchvision", "torchaudio")]
     open("/tmp/req.txt", "w").writelines(loc)
     lenh(sys.executable, "-m", "pip", "install", "-q", "-r", "/tmp/req.txt", "gguf", "imageio[ffmpeg]")
-    viec = [(u, f"{GOC}/models/{d}", subprocess.Popen(["curl", "-sfL", "--retry", "3", "-o", f"{GOC}/models/{d}", u])) for u, d in TEP]
+    lenh(sys.executable, "-m", "pip", "install", "-q", "-U", "protobuf")  # sentencepiece moi doi protobuf moi hon ban co san tren Colab
+    viec = [(u, f"{GOC}/models/{d}", subprocess.Popen(["curl", "-sfL", "--retry", "3", "-C", "-", "-o", f"{GOC}/models/{d}.tam", u])) for u, d in TEP if not os.path.exists(f"{GOC}/models/{d}")]
     for u, d, p in viec:
         if p.wait(): raise RuntimeError(f"tai hong {u}")
+        os.replace(d + ".tam", d)
         print("TAI", os.path.basename(d), round(os.path.getsize(d) / 1e9, 1), "GB", flush=True)
 
 def goi(duong, du_lieu=None):
