@@ -23,3 +23,4 @@ Mỗi dòng: - <ngày giờ VN> | sửa | chất lượng | tiến độ | tối
 - 2026-12-28 11:55 | QC T2 C12/C17 Veo 9, T2 MV 120s 9/10 -> T2 xong cho An duyet; Actions xanh; toi uu: dung credit sap mat 21:33 cho Veo T1 C22/23/25/26 (nang cap v04, khong dung lai); bao An duyet 2 MV
 - 2026-12-28 19:50 | Actions xanh tru 2 nhanh nhac (runner tat); lech 18 credit Flow -> them doi soat dau/cuoi ca; hoc 2 link (Ga Trong Meo Con, Cay Da 9000 Dieu); bao cao Tet 28/12
 - 2026-12-29 11:55 | QC T1 C22/23/25/26 Veo 9/10 -> T1+T2 du canh, cho An; Actions xanh (V16 nhac runner tat, khong sua); toi uu: duyet.py ghi nguyen van lenh dung/che/lam lai T1|T2 vao tg_inbox -> xuong bo Telegram Web; phim Dan dep 30 khung (An lam) xem dat
+- 2026-12-29 19:45 | Actions xanh; An chua nhan xet T1/T2 (chi gui 2 link hoc, da tu phan tich); lenh xuong giu nguyen (0 viec credit); bao cao Tet 29/12

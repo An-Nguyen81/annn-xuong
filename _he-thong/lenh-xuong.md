@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-29 11:55 VN | hieu_luc_den: 2026-12-29 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-29 19:45 VN | hieu_luc_den: 2026-12-30 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
-GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
+GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
