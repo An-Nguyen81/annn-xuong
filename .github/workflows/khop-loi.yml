@@ -1,0 +1,41 @@
+name: Khop loi bai hat voi thoi gian (chi nhanh thu, khong Telegram)
+on:
+  push:
+    branches: [thu-nhac-ace-step]
+    paths: ['.github/workflows/khop-loi.yml']
+permissions: { contents: read, actions: read }
+jobs:
+  khop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { PYTHONUTF8: '1', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" demucs soundfile stable-ts faster-whisper
+          gh run download 52437492783 -R "$GITHUB_REPOSITORY" -n ace-music-CHUC-TET-401 -D nhac
+          python -m demucs --two-stems vocals -o tach nhac/*.mp3
+      - run: |
+          mkdir -p ra; cat > khop.py <<'P'
+          import glob, json, re
+          import stable_whisper
+          from faster_whisper import WhisperModel
+          v = glob.glob("tach/htdemucs/*/vocals.wav")[0]
+          loi = [x.strip() for x in json.load(open("phim-ngan/nhac-nen/loi-chuc-tet.json", encoding="utf-8"))["lyrics"].splitlines() if x.strip() and not x.startswith("[")]
+          m = stable_whisper.load_model("medium"); r = m.align(v, "\n".join(loi), language="vi", original_split=True)
+          ra = [{"text": s.text.strip(), "t0": round(s.start, 2), "t1": round(s.end, 2), "words": [{"w": w.word.strip(), "t0": round(w.start, 2), "t1": round(w.end, 2), "p": round(w.probability or 0, 3)} for w in s.words]} for s in r.segments]
+          seg, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(v, language="vi", word_timestamps=True, condition_on_previous_text=False, vad_filter=False)
+          nghe = [{"text": s.text.strip(), "t0": round(s.start, 2), "t1": round(s.end, 2)} for s in seg]
+          json.dump({"lines": ra, "nghe": nghe}, open("ra/loi-401.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          for x in ra: print("EP", x["t0"], x["t1"], x["text"])
+          for x in nghe: print("NGHE", x["t0"], x["t1"], x["text"])
+          P
+          python khop.py
+      - run: ffmpeg -v error -i tach/htdemucs/*/vocals.wav -ac 1 -b:a 96k ra/giong-401.mp3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: khop-loi, path: ra, retention-days: 14 }
