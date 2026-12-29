@@ -1,48 +1,33 @@
 name: Phim ngan GaNa - khung thanh clip that tren Kaggle (Wan 2.2, mien phi)
-# day: day kernel | xem: trang thai va log | lay: lay clip ve release. Khong dang, khong Telegram.
-run-name: "Phim Kaggle ${{ inputs.lenh }}: ${{ inputs.tag }}"
+# Nhanh thu-kaggle-14b: do vi sao GPU ket hang cho. Khong dang, khong Telegram.
+run-name: "Do Kaggle: ${{ inputs.lenh }}"
 on:
   workflow_dispatch:
     inputs:
-      lenh: { type: choice, options: [xem, day, lay, do], default: xem }
-      tag: { description: 'Release chua khung va canh.json', required: true }
-      kernel: { description: 'Ten kernel', default: 'gana-phim-ngan' }
-      gpu: { description: 'Loai GPU, trong = Kaggle tu chon', default: 'NvidiaTeslaT4' }
+      lenh: { type: choice, options: [xem, day, lay, do], default: do }
+      tag: { required: true }
+      kernel: { default: 'gana-do-may' }
+      gpu: { default: 'tu-chon' }
 permissions: { contents: write }
-concurrency: { group: phim-kaggle }
+concurrency: { group: do-kaggle-14b }
 jobs:
-  chay:
+  do:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 14
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      GH_TOKEN: ${{ github.token }}
-      LENH: ${{ inputs.lenh }}
-      TAG: ${{ inputs.tag }}
-      KN: ${{ inputs.kernel }}
-      GPU: ${{ inputs.gpu }}
     steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: phim-ngan/kaggle }
       - run: |
           pip install -q -U kaggle
-          K="$KAGGLE_USERNAME/$KN"
-          if [ "$LENH" = do ]; then kaggle --version; kaggle quota || true; kaggle kernels list --mine --page-size 20 | sed "s/$KAGGLE_USERNAME/toi/g"; for k in $(kaggle kernels list --mine --page-size 20 --csv | tail -n +2 | cut -d, -f1); do kaggle kernels status "$k" || true; done; exit; fi
-          if [ "$LENH" = day ]; then
-            mkdir kk; sed "s|@TAG@|$TAG|" phim-ngan/kaggle/chay_phim.py > kk/chay.py
-            python3 -c "import json,os;json.dump({'id':os.environ['KAGGLE_USERNAME']+'/'+os.environ['KN'],'title':os.environ['KN'],'code_file':'chay.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True,**({'machine_shape':os.environ['GPU']} if os.environ['GPU'] not in ('','tu-chon') else {}),'dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open('kk/kernel-metadata.json','w'))"
-            kaggle kernels push -p kk | tee o.txt; grep -q "successfully pushed" o.txt; exit
-          fi
-          kaggle kernels status "$K" || true
-          mkdir -p ra; kaggle kernels output "$K" -p ra >/dev/null 2>&1 || true
-          python3 - <<'P'
-          import glob, json
-          for f in glob.glob("ra/*.log"):
-              try: L = "".join(x.get("data", "") for x in json.load(open(f)))
-              except Exception: L = open(f, errors="ignore").read()
-              print("\n".join(l[:300] for l in L.splitlines() if l.strip() and "it/s" not in l)[-5000:])
-          P
-          ls -la ra/clip 2>/dev/null || true
-          if [ "$LENH" = lay ] && ls ra/clip/*.mp4 >/dev/null 2>&1; then gh release upload "$TAG" ra/clip/*.mp4 --clobber -R "$GITHUB_REPOSITORY"; fi
+          export KAGGLE_USERNAME="$(printf %s "$KAGGLE_USERNAME" | tr -d '[:space:]')"
+          for loai in cpu gpu; do
+            mkdir -p $loai
+            printf 'import subprocess,os\nprint("CHAY DUOC", os.cpu_count(), flush=True)\nprint(subprocess.run("nvidia-smi -L; free -g; df -h /kaggle/working /tmp", shell=True, capture_output=True, text=True).stdout)\n' > $loai/chay.py
+            LOAI=$loai python3 -c "import json,os;l=os.environ['LOAI'];n='gana-do-'+l;json.dump({'id':os.environ['KAGGLE_USERNAME']+'/'+n,'title':n,'code_file':'chay.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':l=='gpu','enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open(l+'/kernel-metadata.json','w'))"
+            kaggle kernels push -p $loai || true
+          done
+          for i in $(seq 1 16); do sleep 30; for l in cpu gpu; do echo "$((i*30))s $l $(kaggle kernels status "$KAGGLE_USERNAME/gana-do-$l" 2>&1 | grep -oE 'Status\.[A-Z_]+|rror.*' | head -1)"; done
+            [ "$(for l in cpu gpu; do kaggle kernels status "$KAGGLE_USERNAME/gana-do-$l" 2>&1; done | grep -cE 'COMPLETE|ERROR')" = 2 ] && break; done
+          for l in cpu gpu; do echo "== $l"; kaggle kernels output "$KAGGLE_USERNAME/gana-do-$l" -p ra_$l >/dev/null 2>&1 || true; cat ra_$l/*.log 2>/dev/null | head -c 3000; done
+          kaggle quota || true
