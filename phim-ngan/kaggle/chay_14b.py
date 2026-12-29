@@ -42,48 +42,85 @@ def mo_comfy():
         except OSError: pass
     raise RuntimeError("ComfyUI khong len: " + open(f"{LAM}/comfy.txt").read()[-1500:])
 
-def so_do(anh, loi_nhac, khung, hat):
-    n = lambda loai, **v: {"class_type": loai, "inputs": v}
-    lay = lambda model, them, tu, den, nguon, du: n("KSamplerAdvanced", model=[model, 0], add_noise=them, noise_seed=hat, steps=4, cfg=1.0, sampler_name="euler", scheduler="simple",
-                                                     positive=["i2v", 0], negative=["i2v", 1], latent_image=nguon, start_at_step=tu, end_at_step=den, return_with_leftover_noise=du)
-    return {"cao": n("UnetLoaderGGUF", unet_name=CAO), "thap": n("UnetLoaderGGUF", unet_name=THAP),
-            "mc": n("ModelSamplingSD3", model=["cao", 0], shift=5.0), "mt": n("ModelSamplingSD3", model=["thap", 0], shift=5.0),
-            "chu": n("CLIPLoaderGGUF", clip_name="umt5-xxl-encoder-Q8_0.gguf", type="wan"), "vae": n("VAELoader", vae_name="Wan2.1_VAE.safetensors"),
-            "pos": n("CLIPTextEncode", clip=["chu", 0], text=loi_nhac), "neg": n("CLIPTextEncode", clip=["chu", 0], text=""),
-            "anh": n("LoadImage", image=anh),
-            "i2v": n("WanImageToVideo", positive=["pos", 0], negative=["neg", 0], vae=["vae", 0], start_image=["anh", 0], width=W, height=H, length=khung, batch_size=1),
-            "k1": lay("mc", "enable", 0, 2, ["i2v", 2], "enable"), "k2": lay("mt", "disable", 2, 4, ["k1", 0], "disable"),
-            "giai": n("VAEDecodeTiled", samples=["k2", 0], vae=["vae", 0], tile_size=256, overlap=64, temporal_size=64, temporal_overlap=8),
-            "luu": n("SaveImage", images=["giai", 0], filename_prefix="f")}
+NUT = """import os, torch
+class Luu:
+    CATEGORY="gana"; RETURN_TYPES=(); FUNCTION="lam"; OUTPUT_NODE=True
+    @classmethod
+    def INPUT_TYPES(c): return {"required": {"ten": ("STRING", {})}, "optional": {"pos": ("CONDITIONING",), "neg": ("CONDITIONING",), "lat": ("LATENT",)}}
+    def lam(self, ten, pos=None, neg=None, lat=None):
+        torch.save((pos, neg, lat), ten + ".tam"); os.replace(ten + ".tam", ten); return {}
+class Mo:
+    CATEGORY="gana"; RETURN_TYPES=("CONDITIONING","CONDITIONING","LATENT"); FUNCTION="lam"
+    @classmethod
+    def INPUT_TYPES(c): return {"required": {"ten": ("STRING", {})}}
+    def lam(self, ten): return torch.load(ten, map_location="cpu", weights_only=False)
+NODE_CLASS_MAPPINGS = {"GanaLuu": Luu, "GanaMo": Mo}
+"""
+TAM = "/tmp/chang"
 
-def lam(s):
+def chang(so, s):
+    """Do thi cua tung chang; moi chang chi nap mot model lon vi RAM Colab co 12 GB."""
+    n = lambda loai, **v: {"class_type": loai, "inputs": v}; f = lambda k: f"{TAM}/{s['id']}.{k}"
+    khung = max(33, int(s.get("giay", 2) * FPS) // 4 * 4 + 1)
+    if so == 0:
+        return {"chu": n("CLIPLoaderGGUF", clip_name="umt5-xxl-encoder-Q8_0.gguf", type="wan"), "vae": n("VAELoader", vae_name="Wan2.1_VAE.safetensors"),
+                "pos": n("CLIPTextEncode", clip=["chu", 0], text=s["prompt"] + DUOI), "neg": n("CLIPTextEncode", clip=["chu", 0], text=""),
+                "anh": n("LoadImage", image=f"{s['id']}.png"),
+                "i2v": n("WanImageToVideo", positive=["pos", 0], negative=["neg", 0], vae=["vae", 0], start_image=["anh", 0], width=W, height=H, length=khung, batch_size=1),
+                "luu": n("GanaLuu", ten=f(0), pos=["i2v", 0], neg=["i2v", 1], lat=["i2v", 2])}
+    if so in (1, 2):
+        dau = so == 1
+        return {"c": n("GanaMo", ten=f(0)), "l": n("GanaMo", ten=f(so - 1)), "m": n("UnetLoaderGGUF", unet_name=CAO if dau else THAP), "ms": n("ModelSamplingSD3", model=["m", 0], shift=5.0),
+                "k": n("KSamplerAdvanced", model=["ms", 0], add_noise="enable" if dau else "disable", noise_seed=s.get("hat", 7), steps=4, cfg=1.0, sampler_name="euler", scheduler="simple",
+                       positive=["c", 0], negative=["c", 1], latent_image=["l", 2], start_at_step=0 if dau else 2, end_at_step=2 if dau else 4, return_with_leftover_noise="enable" if dau else "disable"),
+                "luu": n("GanaLuu", ten=f(so), lat=["k", 0])}
+    return {"l": n("GanaMo", ten=f(2)), "vae": n("VAELoader", vae_name="Wan2.1_VAE.safetensors"),
+            "giai": n("VAEDecodeTiled", samples=["l", 2], vae=["vae", 0], tile_size=256, overlap=64, temporal_size=64, temporal_overlap=8),
+            "luu": n("SaveImage", images=["giai", 0], filename_prefix=s["id"])}
+
+def lay_khung(s):
     from PIL import Image
-    p = f"{GOC}/input/{s['id']}.png"; urllib.request.urlretrieve(f"{KHO}/{s['khung']}", "/tmp/anh")
+    urllib.request.urlretrieve(f"{KHO}/{s['khung']}", "/tmp/anh")
     im = Image.open("/tmp/anh").convert("RGB"); r = max(W / im.width, H / im.height)
     im = im.resize((round(im.width * r) + 1, round(im.height * r) + 1), Image.LANCZOS); a, b = (im.width - W) // 2, (im.height - H) // 2
-    im.crop((a, b, a + W, b + H)).save(p)
-    shutil.rmtree(f"{GOC}/output", ignore_errors=True); os.makedirs(f"{GOC}/output")
-    khung = max(33, int(s.get("giay", 2) * FPS) // 4 * 4 + 1); t = time.time()
-    ma = goi("/prompt", {"prompt": so_do(f"{s['id']}.png", s["prompt"] + DUOI, khung, s.get("hat", 7))})["prompt_id"]
+    os.makedirs(f"{GOC}/input", exist_ok=True); im.crop((a, b, a + W, b + H)).save(f"{GOC}/input/{s['id']}.png")
+
+def cho(may, ma, t):
     while True:
-        time.sleep(3); h = goi(f"/history/{ma}").get(ma)
+        time.sleep(2)
+        if may.poll() is not None: raise RuntimeError(f"ComfyUI tat, ma {may.returncode} (-9 la het RAM)")
+        h = goi(f"/history/{ma}").get(ma)
         if h and h["status"]["status_str"] == "error": raise RuntimeError(json.dumps(h["status"])[-900:])
-        if h and h["status"]["completed"]: break
-        if time.time() - t > 3600: raise TimeoutError("qua 60 phut mot canh")
-    lenh("ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-pattern_type", "glob", "-i", f"{GOC}/output/f_*.png", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", f"{RA}/{s['id']}.mp4")
-    print("XONG", s["id"], khung, "khung", round(time.time() - t), "s", flush=True)
+        if h and h["status"]["completed"]: return
+        if time.time() - t > 3600: raise TimeoutError("qua 60 phut mot chang")
+
+def ghep(s):
+    lenh("ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-pattern_type", "glob", "-i", f"{GOC}/output/{s['id']}_*.png", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", f"{RA}/{s['id']}.mp4")
+
+def chay_chang(so, viec):
+    con = [s for s in viec if (so == 0 or os.path.exists(f"{TAM}/{s['id']}.{so - 1}")) and not os.path.exists(f"{TAM}/{s['id']}.{so}")]
+    if not con: return
+    may = mo_comfy()
+    for s in con:
+        t = time.time()
+        try:
+            if so == 0: lay_khung(s)
+            cho(may, goi("/prompt", {"prompt": chang(so, s)})["prompt_id"], t)
+            if so == 3: ghep(s)
+            print("XONG" if so == 3 else f"chang {so}", s["id"], round(time.time() - t), "s", flush=True)
+        except Exception as e:
+            print("LOI", so, s["id"], repr(e)[:900], flush=True)
+            if may.poll() is not None: may = mo_comfy()
+    may.terminate(); may.wait()
 
 def chinh():
-    dau = time.time(); dung_may(); may = mo_comfy(); print("MAY SAN SANG", round(time.time() - dau), "s", flush=True)
+    dau = time.time(); dung_may(); print("MAY SAN SANG", round(time.time() - dau), "s", flush=True)
+    d = f"{GOC}/custom_nodes/gana_nut"; os.makedirs(d, exist_ok=True); open(f"{d}/__init__.py", "w").write(NUT); os.makedirs(TAM, exist_ok=True)
     viec = json.load(urllib.request.urlopen(f"{KHO}/canh.json", timeout=60))
     if CHON: viec = sorted((v for v in viec if v["id"] in CHON), key=lambda v: CHON.index(v["id"]))
-    for s in viec:
-        if os.path.exists(f"{RA}/{s['id']}.mp4"): print("CO ROI", s["id"], flush=True); continue
-        if time.time() - dau > 36000: print("HET GIO, dung truoc", s["id"], flush=True); break
-        try: lam(s)
-        except Exception as e: print("LOI", s["id"], repr(e)[:900], flush=True)
-        if may.poll() is not None:
-            print("ComfyUI tat, mo lai", open(f"{LAM}/comfy.txt").read()[-800:], flush=True); may = mo_comfy()
-    may.terminate(); print("TONG", round(time.time() - dau), "s", flush=True)
+    viec = [v for v in viec if not os.path.exists(f"{RA}/{v['id']}.mp4")]
+    for i in range(0, len(viec), 6):  # tung me 6 canh de mat may cung con clip
+        for so in range(4): chay_chang(so, viec[i:i + 6])
+    print("TONG", round(time.time() - dau), "s", flush=True)
 
 chinh()
