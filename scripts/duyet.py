@@ -21,6 +21,8 @@ INBOX = '_he-thong/tg_inbox.jsonl'     # moi tin cua An (de khong mat tin khong 
 HANG_LINK = '_he-thong/link_queue.jsonl'  # link cho hoc_link.py phan tich
 VN = timezone(timedelta(hours=7))
 LENH_RE = r'^/?(duy[eệ]t|đăng|dang|ok)\s+(.+)$'
+# Lenh dung/lam lai cho xuong (ghi nguyen van vao inbox de Giam doc doc, xuong khong can mo Telegram Web)
+XUONG_RE = r'^/?(d[ừu]ng|stop|ch[êe]|l[àa]m l[ạa]i|s[ửu]a)\s+(T1|T2|GNN|MV|phim)'
 # Duyet NHAC (chua dang): "nghe dat TT-20261215" -> DUYET.md ; "nghe bo TT-20261215" -> BO_QUA.md
 NGHE_RE = r'^/?(nghe|nhạc|nhac)\s+(đạt|dat|ok|bỏ|bo|không|khong)\s+(TT-[\w-]+)'
 
@@ -90,7 +92,7 @@ def nhan_link(u, m, url_cu):
     t = (m.get('text') or m.get('caption') or '').strip()
     ngay = datetime.fromtimestamp(m.get('date', 0), VN).isoformat(timespec='seconds')
     # Repo CONG KHAI: tin rieng cua An (khong phai lenh, khong co link) chi ghi la co tin, khong ghi noi dung.
-    cong_khai_duoc = re.match(LENH_RE, t, re.I) or trich_url(m)
+    cong_khai_duoc = re.match(LENH_RE, t, re.I) or re.match(XUONG_RE, t, re.I) or trich_url(m)
     ghi_dong(INBOX, {'update_id': u['update_id'], 'date': ngay, 'text': t if cong_khai_duoc else '(tin riêng, không lưu)'})
     if re.match(LENH_RE, t, re.I):
         return 0
