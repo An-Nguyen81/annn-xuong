@@ -1,8 +1,9 @@
 # Phim ngan GaNa: khung dung 9:16 -> clip that, Wan 2.2 I2V 14B ban 4 buoc (LightX2V, Apache-2.0), nen GGUF, chay ComfyUI khong giao dien
 import glob, json, os, shutil, subprocess, sys, time, urllib.request
 KHO = "https://github.com/An-Nguyen81/annn-xuong/releases/download/@TAG@"
+ME = 4
 CHON = [x for x in "@CHON@".split(",") if x]
-W, H, FPS = 480, 832, 16
+W, H, FPS = 480, 832, 16  # canh ngang thi ghi "w", "h" trong canh.json
 LAM = "/kaggle/working" if os.path.isdir("/kaggle/working") else "/content"
 GOC = "/tmp/ComfyUI"; RA = f"{LAM}/clip"; os.makedirs(RA, exist_ok=True)
 HF = "https://huggingface.co"
@@ -66,7 +67,7 @@ def chang(so, s):
         return {"chu": n("CLIPLoaderGGUF", clip_name="umt5-xxl-encoder-Q8_0.gguf", type="wan"), "vae": n("VAELoader", vae_name="Wan2.1_VAE.safetensors"),
                 "pos": n("CLIPTextEncode", clip=["chu", 0], text=s["prompt"] + DUOI), "neg": n("CLIPTextEncode", clip=["chu", 0], text=""),
                 "anh": n("LoadImage", image=f"{s['id']}.png"),
-                "i2v": n("WanImageToVideo", positive=["pos", 0], negative=["neg", 0], vae=["vae", 0], start_image=["anh", 0], width=W, height=H, length=khung, batch_size=1),
+                "i2v": n("WanImageToVideo", positive=["pos", 0], negative=["neg", 0], vae=["vae", 0], start_image=["anh", 0], width=s.get("w", W), height=s.get("h", H), length=khung, batch_size=1),
                 "luu": n("GanaLuu", ten=f(0), pos=["i2v", 0], neg=["i2v", 1], lat=["i2v", 2])}
     if so in (1, 2):
         dau = so == 1
@@ -78,8 +79,17 @@ def chang(so, s):
             "giai": n("VAEDecodeTiled", samples=["l", 2], vae=["vae", 0], tile_size=256, overlap=64, temporal_size=64, temporal_overlap=8),
             "luu": n("SaveImage", images=["giai", 0], filename_prefix=s["id"])}
 
+def kho_hinh(s): return s.get("w", W), s.get("h", H)
+
+def da_co(s):
+    """Lan khac da tai clip canh nay len thi bo qua."""
+    if not s.get("da_co"): return False
+    try: return urllib.request.urlopen(urllib.request.Request(s["da_co"], method="HEAD"), timeout=30).status == 200
+    except OSError: return False
+
 def lay_khung(s):
     from PIL import Image
+    W, H = kho_hinh(s)
     urllib.request.urlretrieve(f"{KHO}/{s['khung']}", "/tmp/anh")
     im = Image.open("/tmp/anh").convert("RGB"); r = max(W / im.width, H / im.height)
     im = im.resize((round(im.width * r) + 1, round(im.height * r) + 1), Image.LANCZOS); a, b = (im.width - W) // 2, (im.height - H) // 2
@@ -125,9 +135,14 @@ def chinh():
     viec = json.load(urllib.request.urlopen(f"{KHO}/canh.json", timeout=60))
     if CHON: viec = sorted((v for v in viec if v["id"] in CHON), key=lambda v: CHON.index(v["id"]))
     viec = [v for v in viec if not os.path.exists(f"{RA}/{v['id']}.mp4")]
-    for i in range(0, len(viec), 6):  # tung me 6 canh de mat may cung con clip
-        for so in range(4): chay_chang(so, viec[i:i + 6])
-        co = [s["id"] for s in viec[i:i + 6] if os.path.exists(f"{RA}/{s['id']}.mp4")]
+    while viec:  # tung me nho de mat may cung con clip
+        me = []
+        while viec and len(me) < ME:
+            s = viec.pop(0)
+            if da_co(s): print("BO QUA", s["id"], flush=True)
+            else: me.append(s)
+        for so in range(4): chay_chang(so, me)
+        co = [s["id"] for s in me if os.path.exists(f"{RA}/{s['id']}.mp4")]
         if co: goi_me(co)
     print("TONG", round(time.time() - dau), "s", flush=True)
 
