@@ -2,7 +2,7 @@ name: Phim ngan 9:16 - khung va clip mien phi (FLUX, Wan, LTX)
 on:
   workflow_dispatch:
     inputs:
-      ten: { description: 'cac thu muc trong phim-ngan/, uu tien truoc', default: 'tron-ngu-trua dep-cua-ba' }
+      ten: { description: 'cac thu muc trong phim-ngan/, uu tien truoc', default: 'con-gi-vay-ta tron-ngu-trua dep-cua-ba' }
       gui: { description: 'Gui Telegram', type: boolean, default: false }
   schedule:
     - cron: '5 0,6,12,18 * * *'
@@ -12,7 +12,7 @@ jobs:
   lam:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'tron-ngu-trua dep-cua-ba' }}" }
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', GH_TOKEN: '${{ github.token }}', TEN: "${{ inputs.ten || 'con-gi-vay-ta tron-ngu-trua dep-cua-ba' }}" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client pillow
