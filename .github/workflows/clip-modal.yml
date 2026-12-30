@@ -1,0 +1,21 @@
+name: Clip GaNa tren GPU Modal (chi bam tay, trong phan tang hang thang)
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'release chua khung va canh.json', default: 'dem-30-12' }
+      chon: { description: 'ma canh, cach nhau dau phay, toi da 20', required: true }
+permissions: { contents: write }
+concurrency: { group: clip-modal }
+jobs:
+  lam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { MODAL_TOKEN_ID: '${{ secrets.MODAL_TOKEN_ID }}', MODAL_TOKEN_SECRET: '${{ secrets.MODAL_TOKEN_SECRET }}', GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}', CHON: '${{ inputs.chon }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q modal && modal run phim-ngan/modal/chay_modal.py --tag "$TAG" --chon "$CHON"
+      - if: always()
+        run: |
+          ls ra/*.mp4 >/dev/null 2>&1 || exit 0
+          gh release view "clip-$TAG" >/dev/null 2>&1 || gh release create "clip-$TAG" --prerelease -t "Clip tho $TAG, cho An duyet" -n "Chua dang."
+          gh release upload "clip-$TAG" ra/*.mp4 --clobber
