@@ -24,3 +24,4 @@ Mỗi dòng: - <ngày giờ VN> | sửa | chất lượng | tiến độ | tối
 - 2026-12-28 19:50 | Actions xanh tru 2 nhanh nhac (runner tat); lech 18 credit Flow -> them doi soat dau/cuoi ca; hoc 2 link (Ga Trong Meo Con, Cay Da 9000 Dieu); bao cao Tet 28/12
 - 2026-12-29 11:55 | QC T1 C22/23/25/26 Veo 9/10 -> T1+T2 du canh, cho An; Actions xanh (V16 nhac runner tat, khong sua); toi uu: duyet.py ghi nguyen van lenh dung/che/lam lai T1|T2 vao tg_inbox -> xuong bo Telegram Web; phim Dan dep 30 khung (An lam) xem dat
 - 2026-12-29 19:45 | Actions xanh; An chua nhan xet T1/T2 (chi gui 2 link hoc, da tu phan tich); lenh xuong giu nguyen (0 viec credit); bao cao Tet 29/12
+- 2026-12-30 11:50 | Khong doi: An chua nhan xet T1/T2, tg_inbox khong tin moi; Actions xanh (ACE nhanh thu fail - biet); lenh xuong chi cap nhat han muc 30/12; An tu them clip-modal.yml (bam tay) - khong dung

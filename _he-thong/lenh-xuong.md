@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-29 19:45 VN | hieu_luc_den: 2026-12-30 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-30 11:50 VN | hieu_luc_den: 2026-12-30 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
-GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
+GĐ 30/12 11:50: không đổi – tg_inbox không có tin An sau 29/12 17:59. GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -13,12 +13,12 @@ GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/1
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 29/12 = 600; flow-credit.csv tới 28/12 23:12; 18 credit lệch 27–28/12 không trừ vào ai)
-| Hạng mục | Phân bổ (45/45/10) | Đã dùng | Còn trên sổ | Ca 29/12 21:33 |
+## a. Hạn mức credit (cộng dồn 18/12 → 30/12 = 650; flow-credit.csv tới 28/12 23:12; 18 credit lệch 27–28/12 không trừ vào ai)
+| Hạng mục | Phân bổ (45/45/10) | Đã dùng | Còn trên sổ | Ca 30/12 21:33 |
 |---|---|---|---|---|
-| T1 | 270 | 95 | 175 | 0 – đủ cảnh, chờ An |
-| T2 | 270 | 115 | 155 | 0 – đủ cảnh, chờ An |
-| GNN001 | 60 | 60 | 0 | 0 |
+| T1 | 292,5 | 95 | 197,5 | 0 – đủ cảnh, chờ An |
+| T2 | 292,5 | 115 | 177,5 | 0 – đủ cảnh, chờ An |
+| GNN001 | 65 | 60 | 5 | 0 – GNN-001 đã xong 21/21, không cần |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
 1. HE THONG | đọc tin An | tai | repo `_he-thong/tg_inbox.jsonl` | MỚI 29/12: `git pull` rồi đọc dòng mới; KHÔNG mở Telegram Web. Lệnh "dừng/chê/làm lại/sửa T1|T2" giờ được ghi nguyên văn → chép vào sổ, làm theo mục dừng, chờ GĐ viết lệnh làm lại.

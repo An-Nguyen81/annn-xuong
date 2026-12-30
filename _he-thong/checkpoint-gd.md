@@ -3,18 +3,20 @@
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
 commit_cuoi: 3972f04
-cap_nhat: 2026-12-29 19:45 VN
+cap_nhat: 2026-12-30 11:50 VN
 
 ## Trạng thái
 - T1: đủ cảnh. C22/C23/C25/C26 Veo GĐ chấm 9/10 (29/12). Chờ An: nhận xét v04 + chọn nhạc V3 → máy mới dựng bản cuối.
 - T2: XONG 17/17, MV 120 s + Short 9/10, chờ An duyệt (gửi 27/12 22:12).
-- Sổ credit: T1 95, T2 115, GNN 60. Cộng dồn tới 29/12 = 600 → còn T1 175, T2 155, GNN 0. Lệch 18 (27–28/12) không gán. Đối soát 28/12 khớp (50→10 tính).
+- Sổ credit: T1 95, T2 115, GNN 60. Cộng dồn tới 30/12 = 650 → còn T1 197,5, T2 177,5, GNN 5. Lệch 18 (27–28/12) không gán. Đối soát 28/12 khớp (50→10 tính).
 - An chưa nhắn lệnh nào từ 28/12 12:16 (29/12 chỉ gửi 2 link học, đã tự phân tích). Xưởng PC không đọc được Telegram Web (treo) → đã bỏ; duyet.py nay ghi nguyên văn "dừng/chê/làm lại/sửa T1|T2|GNN|MV|phim" vào tg_inbox.
 - Phim ngắn "Dàn dép trên cây ổi" (phim-ngan/day-dep, 30 khung, An tự làm 29/12, Kaggle Wan) – khung đẹp, 3D đồng nhất; A03 có ông cầm remote lạc cảnh (chỉ ghi chú). Không phải việc của GĐ, không đổi.
 - Actions xanh; thu-giong-nhac 1 nhánh/lần runner tắt (biết rồi, không sửa). Fanpage khoá. XCG không dựng. BĐS NGOÀI PHẠM VI.
 - Báo cáo Tết 29/12 đã ghi + báo An 19:45 (nhắc duyệt T2, chọn nhạc V3 T1).
 
-## Việc lượt kế (30/12 11:41)
-- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Im tiếp → không báo (đã nhắc 29/12), lượt 19:41 báo cáo Tết.
+- 30/12 11:50: KHÔNG ĐỔI (không tin An, Actions xanh). An tự thêm clip-modal.yml + phim-ngan/modal (bấm tay, trần 30 phút) và phim ngắn con-gi-vay-ta, tron-ngu-trua – việc của An, GĐ không đụng.
+
+## Việc lượt kế (30/12 19:41)
+- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết bao-cao/tet-2027/2026-12-30.md + báo An (nhắc duyệt T2, nhạc V3 T1).
 - Không có gì mới + không lỗi → checkpoint 1 dòng, dừng.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
