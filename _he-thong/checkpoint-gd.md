@@ -3,7 +3,7 @@
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
 commit_cuoi: 3a5c4aa
-cap_nhat: 2026-12-30 11:50 VN
+cap_nhat: 2026-12-30 19:45 VN
 
 ## Trạng thái
 - T1: đủ cảnh. C22/C23/C25/C26 Veo GĐ chấm 9/10 (29/12). Chờ An: nhận xét v04 + chọn nhạc V3 → máy mới dựng bản cuối.
@@ -16,7 +16,9 @@ cap_nhat: 2026-12-30 11:50 VN
 
 - 30/12 11:50: KHÔNG ĐỔI (không tin An, Actions xanh). An tự thêm clip-modal.yml + phim-ngan/modal (bấm tay, trần 30 phút) và phim ngắn con-gi-vay-ta, tron-ngu-trua – việc của An, GĐ không đụng.
 
-## Việc lượt kế (30/12 19:41)
-- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết bao-cao/tet-2027/2026-12-30.md + báo An (nhắc duyệt T2, nhạc V3 T1).
+- 30/12 19:45: KHÔNG ĐỔI. tg_inbox 1 tin riêng 15:51 (không phải lệnh). Actions xanh. Báo cáo Tết 30/12 ghi + báo An. An tự làm phim-ngan/mv-con-gi-vay-ta (35 khung) – không đụng.
+
+## Việc lượt kế (31/12 11:41)
+- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết bao-cao/tet-2027/2026-12-31.md + báo An. Lượt 11:41 nếu không đổi → chỉ checkpoint 1 dòng.
 - Không có gì mới + không lỗi → checkpoint 1 dòng, dừng.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
