@@ -8,6 +8,7 @@ jobs:
   khop:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { so: [541, 542, 543, 544] } }
     env: { PYTHONUTF8: '1', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +18,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q "setuptools<81" demucs soundfile stable-ts faster-whisper
-          gh run download 52565793145 -R "$GITHUB_REPOSITORY" -n ace-music-THU-XUC-XAC-522 -D nhac
+          for i in $(seq 1 60); do gh run download 52991210140 -R "$GITHUB_REPOSITORY" -n ace-music-THU-XUC-XAC-${{ matrix.so }} -D nhac && break; sleep 20; done
           python -m demucs --two-stems vocals -o tach nhac/*.mp3
       - run: |
           mkdir -p ra; cat > khop.py <<'P'
@@ -30,12 +31,12 @@ jobs:
           ra = [{"text": s.text.strip(), "t0": round(s.start, 2), "t1": round(s.end, 2), "words": [{"w": w.word.strip(), "t0": round(w.start, 2), "t1": round(w.end, 2), "p": round(w.probability or 0, 3)} for w in s.words]} for s in r.segments]
           seg, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(v, language="vi", word_timestamps=True, condition_on_previous_text=False, vad_filter=False)
           nghe = [{"text": s.text.strip(), "t0": round(s.start, 2), "t1": round(s.end, 2)} for s in seg]
-          json.dump({"lines": ra, "nghe": nghe}, open("ra/loi-522.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump({"lines": ra, "nghe": nghe}, open("ra/loi-${{ matrix.so }}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           for x in ra: print("EP", x["t0"], x["t1"], x["text"])
           for x in nghe: print("NGHE", x["t0"], x["t1"], x["text"])
           P
           python khop.py
-      - run: ffmpeg -v error -i tach/htdemucs/*/vocals.wav -ac 1 -b:a 96k ra/giong-522.mp3
+      - run: for x in vocals no_vocals; do ffmpeg -v error -i tach/htdemucs/*/$x.wav -b:a 320k ra/$x-${{ matrix.so }}.mp3; done
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: khop-loi, path: ra, retention-days: 14 }
+        with: { name: 'khop-loi-${{ matrix.so }}', path: ra, retention-days: 14 }
