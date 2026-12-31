@@ -24,7 +24,7 @@ class FacebookGia(BaseHTTPRequestHandler):
         if '/99?' in self.path:
             return self.tra({'id': '99', 'name': s.ten, **s.quyen})
         s.lan += 1
-        pub = {'status': 'completed', 'publish_status': 'published'} if s.lan > 1 else {'status': 'not_started'}
+        pub = {'status': 'complete', 'publish_status': 'published'} if s.lan > 1 else {'status': 'not_started'}
         self.tra({'permalink_url': '/reel/7/', 'status': {'video_status': s.vs, 'publishing_phase': pub}})
 
     def do_POST(self):
@@ -204,6 +204,10 @@ class TestTelegram(Khung):
         self.assertIn('callback_query', self.p['allowed_updates'])
         self.assertEqual(self.goi, ['GN-T01']); self.assertEqual(self.xem()['duyet']['sha256'], self.phim['sha256'])
         self.assertEqual(open(duyet.MOC).read(), '5')
+
+    def test_bam_lap_chi_goi_mot_lan(self):
+        self.chay(*[self.nut('dang:GN-T01')] * 7)
+        self.assertEqual(self.goi, ['GN-T01'])
 
     def test_duyet_nhac(self):
         kho_phim.ghi({'GN-M01': self.phim}); self.chay(self.nut('dang:GN-M01'))

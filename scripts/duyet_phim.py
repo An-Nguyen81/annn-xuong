@@ -33,9 +33,14 @@ def xu_ly(lenh, gui, goi=goi_dang, duong_dan=kho_phim.DUONG_DAN):
     if viec == 'bo':
         kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='khong_dat', duyet=None), duong_dan)
         gui(f'🗑 {ten}: đã ghi KHÔNG đăng. Bro nhắn lý do cho Claude để sửa.'); return
+    if phim['trang_thai'] == 'cho_dang' and kho_phim.vua_duyet(phim):
+        return   # bam lap: lenh dau da goi buoc dang
     mo_lai = kho_phim.cap_nhat(kho, ma, trang_thai='cho_dang') if phim['trang_thai'] == 'khong_dat' else kho
     kho_phim.ghi(kho_phim.duyet(mo_lai, ma, 'Telegram'), duong_dan)
-    if goi(ma):
+    da_goi = goi(ma)
+    if not da_goi:   # cho phep bam lai ngay
+        kho_phim.ghi(kho_phim.cap_nhat(kho_phim.doc(duong_dan), ma, duyet=None), duong_dan)
+    if da_goi:
         gui(f'✅ {ten}: đã nhận duyệt, đang chuyển sang bước đăng Fanpage {kho_phim.ten_kenh(ma)}.')
     else:
-        gui(f'⚠️ {ten}: đã ghi duyệt nhưng chưa gọi được bước đăng. Bấm lại sau ít phút.')
+        gui(f'⚠️ {ten}: chưa gọi được bước đăng. Bấm lại sau ít phút.')

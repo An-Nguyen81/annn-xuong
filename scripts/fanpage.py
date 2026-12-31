@@ -21,6 +21,7 @@ GOC = 'https://graph.facebook.com'
 MAY_TAI = 'https://rupload.facebook.com/'
 TEN_TOONS, TEN_MUSIC = kho_phim.TEN_TOONS, kho_phim.TEN_MUSIC
 CHO_GIAY, SO_LAN_CHO = 15, 60
+DA_XONG = ('complete', 'completed')   # Facebook that tra 'complete' (do 31/12/2026)
 
 
 class LoiDang(Exception):
@@ -111,7 +112,7 @@ class Fanpage:
             pha = [tt.get(k) or {} for k in ('uploading_phase', 'processing_phase', 'publishing_phase')]
             if tt.get('video_status') in ('error', 'expired', 'upload_failed') or any(p.get('status') == 'error' for p in pha):
                 raise ChuaRo('Facebook báo lỗi khi xử lý phim: ' + che(json.dumps(tt, ensure_ascii=False)[:300], self.khoa))
-            if pha[2].get('status') == 'completed' and pha[2].get('publish_status', 'published') == 'published':
+            if pha[2].get('status') in DA_XONG and pha[2].get('publish_status', 'published') == 'published':
                 link = s.get('permalink_url') or f'/reel/{vid}/'
                 return link if link.startswith('http') else 'https://www.facebook.com' + link
             time.sleep(self.cho)

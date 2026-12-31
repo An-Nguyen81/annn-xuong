@@ -9,6 +9,7 @@ RONG_MIN, CAO_MIN = 540, 960
 TEN_TOONS, TEN_MUSIC = 'GaNa Toons', 'GaNa Music'
 # Ma tap quyet dinh kenh: GN-T.. = phim, GN-M.. = nhac. Moi kenh mot khoa dang rieng.
 KENH = {'GN-T': (TEN_TOONS, 'FB_GANA_MO_DANG'), 'GN-M': (TEN_MUSIC, 'FB_MUSIC_MO_DANG')}
+BAM_LAP_GIAY = 120
 DANG_DUOC = ('cho_dang', 'loi')     # 'loi' = hong TRUOC buoc cong khai, dang lai an toan
 
 
@@ -47,6 +48,14 @@ def cap_nhat(kho, ma, **doi):
 def duyet(kho, ma, boi):
     """Lenh duyet gan chat voi dau van tay cua dung ban phim."""
     return cap_nhat(kho, ma, duyet={'luc': bay_gio(), 'boi': boi, 'sha256': kho[ma]['sha256']})
+
+
+def vua_duyet(phim, giay=BAM_LAP_GIAY):
+    """Dung ban nay vua duoc duyet xong (bam nut nhieu lan lien tiep)."""
+    d = phim.get('duyet') or {}
+    if d.get('sha256') != phim['sha256'] or not d.get('luc'):
+        return False
+    return datetime.now(VN) - datetime.fromisoformat(d['luc']) < timedelta(seconds=giay)
 
 
 def ly_do_chan(phim):
