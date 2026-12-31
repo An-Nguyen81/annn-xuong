@@ -1,6 +1,9 @@
 name: Kiem khoa Fanpage GaNa Music (khong dang gi)
 # Khoa rieng: Settings > Secrets: FB_MUSIC_PAGE_TOKEN. Chua co thi thu khoa cua GaNa Tool dang dung.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      video: { description: 'So video can hoi trang thai (bo trong duoc)', required: false, default: '' }
 permissions: { contents: read }
 jobs:
   kiem:
@@ -13,6 +16,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: python3 scripts/fanpage.py page-music
+      - if: inputs.video != ''
+        run: python3 scripts/fanpage.py xem-music "$VIDEO"
+        env: { VIDEO: "${{ inputs.video }}" }
       - if: always()
         run: python3 scripts/fanpage.py page
         env: { FB_GANA_PAGE_ID: "${{ secrets.FB_GANA_PAGE_ID }}" }

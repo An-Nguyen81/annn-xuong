@@ -3,6 +3,7 @@
   python scripts/fanpage.py da-duyet <ma>        thoat 0 neu An da duyet dung ban
   python scripts/fanpage.py page                 kiem khoa Page, KHONG dang
   python scripts/fanpage.py page-music            tim va kiem Page GaNa Music, KHONG dang
+  python scripts/fanpage.py xem-music <so video>  hoi trang thai 1 thuoc phim tren GaNa Music, KHONG dang
   python scripts/fanpage.py danh-dau <ma>        ghi 'dang_dang' vao so (chay truoc khi dang)
   python scripts/fanpage.py dang <ma> <tep.mp4>  dang cong khai
 Bien: FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN, FB_GANA_MO_DANG (phai = 1 moi dang).
@@ -174,6 +175,15 @@ def main(a):
     if a[0] == 'page-music':
         page = music_tu_moi_truong()
         print('Khoá đúng Page:', page.kiem_page(), page.page_id); return
+    if a[0] == 'xem-music':
+        page = music_tu_moi_truong()
+        page.kiem_page()
+        for truong in ('status', 'permalink_url', 'published'):
+            try:
+                print(truong, json.dumps(page._lay(a[1], truong), ensure_ascii=False))
+            except LoiDang as e:
+                print(truong, 'LOI', e)
+        return
     if a[0] == 'page':
         print('Khoá đúng Page:', tu_moi_truong().kiem_page()); return
     ma = a[1]
