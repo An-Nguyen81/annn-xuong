@@ -185,12 +185,13 @@
       ],
       "danh_muc": 1,
       "tre_em": false,
-      "trang_thai": "cho_dang",
+      "trang_thai": "dang_dang",
       "duyet": {
         "luc": "2026-12-31T21:55:30+07:00",
         "boi": "Telegram",
         "sha256": "923a87521614ebbebbdf5801bf280807c17097fd62c4eefa94b9e0a000dbb83c"
-      }
+      },
+      "loi": null
     },
     "duyet": {
       "luc": "2026-12-31T21:55:23+07:00",
