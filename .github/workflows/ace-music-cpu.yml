@@ -23,8 +23,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: MOT-CAI-THOI, kieu: HOUSE, seed: 531, ban: '' }
-          - { bai: MOT-CAI-THOI, kieu: BOUNCE, seed: 532, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: VINA, seed: 541, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: VINA, seed: 542, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: BIGROOM, seed: 543, ban: '' }
+          - { bai: THU-XUC-XAC, kieu: LAN, seed: 544, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
