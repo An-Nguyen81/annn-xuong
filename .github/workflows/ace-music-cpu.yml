@@ -1,4 +1,4 @@
-name: ACE-Music tren CPU GitHub (chi nhanh thu, khong dang, khong Telegram) - xuc xac bass
+name: ACE-Music tren CPU GitHub (chi nhanh thu, khong dang, khong Telegram) - cao bang ba bass
 on:
   push:
     branches: [thu-nhac-ace-step]
@@ -23,10 +23,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { bai: THU-XUC-XAC, kieu: VINA, seed: 541, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: VINA, seed: 542, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: BIGROOM, seed: 543, ban: '' }
-          - { bai: THU-XUC-XAC, kieu: LAN, seed: 544, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: VINA, seed: 551, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: BIGROOM, seed: 552, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: BIGROOM, seed: 553, ban: '' }
+          - { bai: CAO-BANG-BA, kieu: VINA, seed: 554, ban: '' }
     env: { HF_HUB_DISABLE_TELEMETRY: '1', PYTHONUNBUFFERED: '1', CUDA_VISIBLE_DEVICES: '' }
     steps:
       - uses: actions/checkout@v4
