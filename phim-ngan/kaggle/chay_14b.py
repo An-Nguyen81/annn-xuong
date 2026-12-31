@@ -1,7 +1,7 @@
 # Phim ngan GaNa: khung dung 9:16 -> clip that, Wan 2.2 I2V 14B ban 4 buoc (LightX2V, Apache-2.0), nen GGUF, chay ComfyUI khong giao dien
 import glob, json, os, shutil, subprocess, sys, time, urllib.request
 KHO = "https://github.com/An-Nguyen81/annn-xuong/releases/download/@TAG@"
-ME = 4
+ME = 1  # Colab cat phien bat ngo: xong canh nao ra clip canh do
 CHON = [x for x in "@CHON@".split(",") if x]
 W, H, FPS = 480, 832, 16  # canh ngang thi ghi "w", "h" trong canh.json
 LAM = "/kaggle/working" if os.path.isdir("/kaggle/working") else "/content"
