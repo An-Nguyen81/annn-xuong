@@ -3,10 +3,10 @@
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
 commit_cuoi: 0abb6b2
-cap_nhat: 2026-12-31 11:45 VN
+cap_nhat: 2026-12-31 19:45 VN
 
 ## Trạng thái
-- T1: đủ cảnh. C22/C23/C25/C26 Veo GĐ chấm 9/10 (29/12). Chờ An: nhận xét v04 + chọn nhạc V3 → máy mới dựng bản cuối.
+- T1: XONG – An tự đăng YouTube 31/12 (phim 1Z6dj1H7ni4, nhảy v06 2EVp2u4gHO0, Short GN-M01). Không dựng lại.
 - T2: XONG 17/17, MV 120 s + Short 9/10, chờ An duyệt (gửi 27/12 22:12).
 - Sổ credit: T1 95, T2 115, GNN 60. Cộng dồn tới 30/12 = 650 → còn T1 197,5, T2 177,5, GNN 5. Lệch 18 (27–28/12) không gán. Đối soát 28/12 khớp (50→10 tính).
 - An chưa nhắn lệnh nào từ 28/12 12:16 (29/12 chỉ gửi 2 link học, đã tự phân tích). Xưởng PC không đọc được Telegram Web (treo) → đã bỏ; duyet.py nay ghi nguyên văn "dừng/chê/làm lại/sửa T1|T2|GNN|MV|phim" vào tg_inbox.
@@ -20,7 +20,9 @@ cap_nhat: 2026-12-31 11:45 VN
 
 - 31/12 11:45: KHÔNG ĐỔI. An tự làm Fanpage GaNa Music (GN-M01/M02, dang-fanpage.yml, duyệt Telegram) – lỗi bấm lặp An đã sửa 7ed060d; việc của An, GĐ không đụng. Credit cộng dồn 700 → T1 220, T2 200, GNN 10. Lệnh xưởng gia hạn tới 21:41.
 
-## Việc lượt kế (31/12 11:41)
-- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết bao-cao/tet-2027/2026-12-31.md + báo An. Lượt 11:41 nếu không đổi → chỉ checkpoint 1 dòng.
+- 31/12 19:45: An tự đăng loạt video (kho-phim.json: T01,M01,M02,T03,M03; dang-youtube-gana.yml duyệt Telegram) – việc của An. Báo cáo Tết 31/12 ghi + báo An.
+
+## Việc lượt kế (01/01 11:41)
+- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết (chỉ còn T2) + báo An. Lượt 11:41 nếu không đổi → chỉ checkpoint 1 dòng.
 - Không có gì mới + không lỗi → checkpoint 1 dòng, dừng.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
