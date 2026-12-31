@@ -90,7 +90,17 @@
       ],
       "danh_muc": 1,
       "tre_em": false,
-      "trang_thai": "cho_dang"
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2026-12-31T17:04:38+07:00",
+        "boi": "Telegram",
+        "sha256": "abd7eee1c909dd75c72b39c8b64f469c10f56508199b7db7ee87c1e17ff93e57"
+      }
+    },
+    "duyet": {
+      "luc": "2026-12-31T17:04:40+07:00",
+      "boi": "Telegram",
+      "sha256": "abd7eee1c909dd75c72b39c8b64f469c10f56508199b7db7ee87c1e17ff93e57"
     }
   }
 }
