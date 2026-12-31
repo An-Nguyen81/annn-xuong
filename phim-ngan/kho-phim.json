@@ -285,7 +285,7 @@
     "rong": 1080,
     "cao": 1920,
     "loi_dang": "Cộc cộc cộc, nhà ai đây? 🏮\nGa với Na ôm ống tre đi xúc xắc xúc xẻ, gõ cửa nhà Bà xin đồng xu đầu năm. Leng keng leng keng! 🪙\n\nHồi nhỏ xóm bạn có đi xúc xắc xúc xẻ không? Kể nghe với 👇\n\n#GaNaMusic #nhacthieunhi #nhactet #xucxacxucxe",
-    "trang_thai": "cho_dang",
+    "trang_thai": "da_khoa",
     "youtube": {
       "tieu_de": "Xúc Xắc Xúc Xẻ 🏮 Cộc Cộc Cộc, Nhà Ai Đây? | Nhạc Tết Thiếu Nhi #shorts",
       "mo_ta": "Ga và Na ôm ống tre đi xúc xắc xúc xẻ đêm Tết, gõ cửa nhà Bà và được Bà cho một đồng xu lăn tròn tròn! 🪙\n\n🎤 Lời\nXúc xắc xúc xẻ, năm mới năm mẻ\nNhà nào còn thức, mở cửa cho chúng tôi!\nCộc cộc cộc, nhà ai đây?\nNhà Bà đây, vào đi con!\nBà cho con một đồng xu\nLeng keng leng keng, lăn tròn tròn!\nBà ơi, cười lên!\n\nPhỏng theo đồng dao dân gian Xúc xắc xúc xẻ, giai điệu mới của GaNa Music.\n\n👨‍👩‍👧‍👦 Đăng ký GaNa Music để bé có thêm bài hát mới nhé!\n#NhacTetThieuNhi #XucXacXucXe #GaNaMusic #shorts",
@@ -302,7 +302,10 @@
       ],
       "danh_muc": 10,
       "tre_em": true,
-      "trang_thai": "cho_dang"
-    }
+      "trang_thai": "khong_dat",
+      "duyet": null
+    },
+    "duyet": null,
+    "ghi_chu": "An 31/12/2026: không đủ bài, nhạc chưa đủ mạnh"
   }
 }
