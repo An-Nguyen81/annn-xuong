@@ -6,7 +6,7 @@
  "ban_ngan": [
   "X01",
   "X05",
-  "X07",
+  "X06",
   "X08",
   "X10",
   "X14",
@@ -33,15 +33,6 @@
    "den": 41,
    "nguon": "V04",
    "dong": "The boy in the red ao dai knocks three times on the big wooden door, the little girl in the yellow ao dai presses her ear against the door to listen, then both look at each other and giggle"
-  },
-  {
-   "id": "X07",
-   "giay": 5,
-   "doan": "Nhạc và khổ 1",
-   "tu": 10,
-   "den": 41,
-   "nguon": "V06",
-   "dong": "Close-up, the old hand drops a gold coin into the slot of the bamboo tube, the child holding the tube opens eyes wide with joy and shakes the tube"
   },
   {
    "id": "X08",
