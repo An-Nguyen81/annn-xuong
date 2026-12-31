@@ -2,7 +2,7 @@
 Đọc file này ĐẦU lượt; chỉ mở file đổi từ "commit_cuoi" (git diff --name-only <commit_cuoi>..HEAD). Cuối lượt ghi đè.
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
-commit_cuoi: __HEAD__
+commit_cuoi: 0abb6b2
 cap_nhat: 2026-12-31 11:45 VN
 
 ## Trạng thái
