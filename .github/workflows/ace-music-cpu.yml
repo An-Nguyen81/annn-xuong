@@ -1,4 +1,4 @@
-name: ACE-Music tren CPU GitHub (chi nhanh thu, khong dang, khong Telegram)
+name: ACE-Music tren CPU GitHub (chi nhanh thu, khong dang, khong Telegram) - xuc xac bass
 on:
   push:
     branches: [thu-nhac-ace-step]
