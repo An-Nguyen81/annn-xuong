@@ -147,13 +147,15 @@
       ],
       "danh_muc": 10,
       "tre_em": true,
-      "trang_thai": "dang_dang",
+      "trang_thai": "da_dang",
       "duyet": {
         "luc": "2026-12-31T19:26:08+07:00",
         "boi": "An (chat)",
         "sha256": "7be8fe5e4dde9ea75873da991c24689b972bcb33716fa0f81ccd7e0153884c7c"
       },
-      "loi": null
+      "loi": null,
+      "link": "https://youtu.be/2EVp2u4gHO0",
+      "dang_luc": "2026-12-31T19:38:35+07:00"
     }
   }
 }
