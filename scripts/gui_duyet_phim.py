@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fanpage, kho_phim
 
 GIOI_HAN_TELE = 49_000_000
+CHU_THICH_MAX = 1024   # gioi han chu thich video cua Telegram
 
 
 def ban_phim(ma, phim=None):
@@ -19,8 +20,14 @@ def ban_phim(ma, phim=None):
 
 
 def noi_dung(ma, phim):
-    return (f'{"🎵" if ma.startswith("GN-M") else "🎬"} {ma} "{phim["ten"]}" – {round(phim["giay"])} giây\n\nLời sẽ đăng kèm:\n{phim["loi_dang"]}\n\n'
-            'Bấm nút rồi chờ tối đa khoảng 5 phút, bot sẽ trả lời.')
+    """An phai thay dung nhung gi se dang o tung noi truoc khi bam."""
+    dau = f'{"🎵" if ma.startswith("GN-M") else "🎬"} {ma} "{phim["ten"]}" – {round(phim["giay"])} giây\n\n📣 Fanpage:\n{phim["loi_dang"]}\n\n'
+    cuoi = 'Bấm nút rồi chờ tối đa khoảng 5 phút, bot sẽ trả lời.'
+    yt = phim.get('youtube') or {}
+    if yt.get('trang_thai') in kho_phim.DANG_DUOC:
+        dau += f'▶️ YouTube, tiêu đề:\n{yt["tieu_de"]}\n\nMô tả:\n{yt["mo_ta"]}\n\n'
+    con = CHU_THICH_MAX - len(cuoi) * 2
+    return (dau if len(dau) <= con else dau[:con - 3].rstrip() + '...\n\n') + cuoi
 
 
 def goi_tele(token, viec, truong, video=None):

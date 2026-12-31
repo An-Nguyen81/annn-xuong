@@ -119,6 +119,11 @@ class TestYouTube(unittest.TestCase):
         self.assertNotIn('yt:', gui_duyet_phim.ban_phim('GN-T01', {}))
         self.assertEqual(duyet_phim.hieu('youtube gn-t01', False), ('yt', 'GN-T01'))
 
+    def test_tin_duyet_hien_loi_youtube_va_khong_qua_dai(self):
+        self.assertIn('Tựa', gui_duyet_phim.noi_dung('GN-T01', self.phim))
+        dai = {**self.phim, 'youtube': {**self.phim['youtube'], 'mo_ta': 'm' * 3000}}
+        self.assertLessEqual(len(gui_duyet_phim.noi_dung('GN-T01', dai)), gui_duyet_phim.CHU_THICH_MAX)
+
     def test_bo_thi_bo_ca_youtube(self):
         kho_phim.ghi({'GN-T01': {**self.phim, 'trang_thai': 'cho_dang'}}, self.so)
         self.bam('bo:GN-T01'); self.assertEqual(self.yt()['trang_thai'], 'khong_dat')
