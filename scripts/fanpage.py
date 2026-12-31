@@ -2,10 +2,12 @@
 """DANG PHIM NGAN LEN FANPAGE GANA TOONS (Reels API cua Meta).
   python scripts/fanpage.py da-duyet <ma>        thoat 0 neu An da duyet dung ban
   python scripts/fanpage.py page                 kiem khoa Page, KHONG dang
+  python scripts/fanpage.py page-music            tim va kiem Page GaNa Music, KHONG dang
   python scripts/fanpage.py danh-dau <ma>        ghi 'dang_dang' vao so (chay truoc khi dang)
   python scripts/fanpage.py dang <ma> <tep.mp4>  dang cong khai
 Bien: FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN, FB_GANA_MO_DANG (phai = 1 moi dang).
-KHONG dung khoa Fanpage bat dong san: ten Page phai co chu "GaNa", sai la dung.
+KHONG dung khoa Fanpage bat dong san: ten Page phai dung "GaNa Toons" hoac "GaNa Music", sai la dung.
+Music: FB_MUSIC_PAGE_TOKEN; chua co thi thu khoa GaNa Tool dang dung (FB_GANA_PAGE_TOKEN).
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -15,7 +17,7 @@ import kho_phim
 BAN_API = 'v27.0'
 GOC = 'https://graph.facebook.com'
 MAY_TAI = 'https://rupload.facebook.com/'
-TEN_PAGE = 'gana'
+TEN_TOONS, TEN_MUSIC = 'GaNa Toons', 'GaNa Music'
 CHO_GIAY, SO_LAN_CHO = 15, 60
 
 
@@ -32,9 +34,9 @@ def che(chu, khoa):
 
 
 class Fanpage:
-    def __init__(self, page_id, khoa, goc=GOC, may_tai=MAY_TAI, cho=CHO_GIAY, so_lan=SO_LAN_CHO):
+    def __init__(self, page_id, khoa, goc=GOC, may_tai=MAY_TAI, cho=CHO_GIAY, so_lan=SO_LAN_CHO, ten=TEN_TOONS):
         self.page_id, self.khoa, self.goc, self.may_tai = page_id, khoa, goc, may_tai
-        self.cho, self.so_lan = cho, so_lan
+        self.cho, self.so_lan, self.ten = cho, so_lan, ten
 
     def _goi(self, yeu_cau, han):
         try:
@@ -58,10 +60,19 @@ class Fanpage:
         p = self._lay(self.page_id, 'id,name,access_token')
         if str(p.get('id')) != str(self.page_id) or not p.get('access_token'):
             raise LoiDang('Khoá chưa có quyền đăng trên Page này.')
-        if TEN_PAGE not in p.get('name', '').lower():
-            raise LoiDang(f"Page tên '{p.get('name')}' không phải GaNa Toons, dừng để khỏi đăng nhầm.")
+        if p.get('name', '').strip().lower() != self.ten.lower():
+            raise LoiDang(f"Page tên '{p.get('name')}' không phải {self.ten}, dừng để khỏi đăng nhầm.")
         self.khoa = p['access_token']
         return p['name']
+
+    def tim_page(self):
+        """Tim ma so Page theo ten trong cac Page ma khoa nay duoc giao."""
+        ds = self._lay('me/accounts', 'id,name').get('data', [])
+        khop = [p['id'] for p in ds if p.get('name', '').strip().lower() == self.ten.lower()]
+        if len(khop) != 1:
+            raise LoiDang(f'GaNa Tool chưa được giao trang {self.ten} (khoá đang thấy {len(ds)} trang).')
+        self.page_id = khop[0]
+        return self.page_id
 
     def tai_len(self, tep):
         d = self._gui(f'{self.page_id}/video_reels', upload_phase='start')
@@ -147,7 +158,18 @@ def tu_moi_truong():
     return Fanpage(pid, khoa)
 
 
+def music_tu_moi_truong():
+    khoa = next((v for k in ('FB_MUSIC_PAGE_TOKEN', 'FB_GANA_PAGE_TOKEN') if (v := os.environ.get(k, '').strip())), '')
+    if not khoa:
+        raise LoiDang('Chưa có khoá cho Page GaNa Music.')
+    return Fanpage('', khoa, ten=TEN_MUSIC)
+
+
 def main(a):
+    if a[0] == 'page-music':
+        page = music_tu_moi_truong()
+        ma_so = page.tim_page()
+        print('Khoá đúng Page:', page.kiem_page(), ma_so); return
     if a[0] == 'page':
         print('Khoá đúng Page:', tu_moi_truong().kiem_page()); return
     ma = a[1]

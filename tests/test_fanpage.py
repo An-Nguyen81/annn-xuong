@@ -19,6 +19,8 @@ class FacebookGia(BaseHTTPRequestHandler):
 
     def do_GET(self):
         s = self.server
+        if '/me/accounts?' in self.path:
+            return self.tra({'data': s.trang})
         if '/99?' in self.path:
             return self.tra({'id': '99', 'name': s.ten, **s.quyen})
         s.lan += 1
@@ -89,6 +91,18 @@ class TestDang(Khung):
         self.s.ten = 'An NN Bất Động Sản'
         with self.assertRaises(fanpage.LoiDang): self.dang()
         self.assertEqual((self.s.goi, self.xem()['trang_thai']), ([], 'loi'))
+
+    def test_khong_dang_nham_toons_va_music(self):
+        self.s.ten = 'GaNa Music'
+        with self.assertRaises(fanpage.LoiDang): self.dang()
+        self.assertEqual(self.s.goi, [])
+
+    def test_tim_page_music(self):
+        p = fanpage.Fanpage('', KHOA, self.s.goc, ten=fanpage.TEN_MUSIC)
+        self.s.trang = [{'id': '5', 'name': 'GaNa Toons'}]
+        with self.assertRaises(fanpage.LoiDang): p.tim_page()
+        self.s.trang += [{'id': '99', 'name': 'GaNa Music'}]; self.s.ten = 'GaNa Music'
+        self.assertEqual((p.tim_page(), p.kiem_page()), ('99', 'GaNa Music'))
 
     def test_khoa_he_thong_doi_sang_khoa_page(self):
         self.page.khoa = 'khoa-he-thong'; self.dang()

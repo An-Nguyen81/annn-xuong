@@ -1,0 +1,18 @@
+name: Kiem khoa Fanpage GaNa Music (khong dang gi)
+# Khoa rieng: Settings > Secrets: FB_MUSIC_PAGE_TOKEN. Chua co thi thu khoa cua GaNa Tool dang dung.
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FB_MUSIC_PAGE_TOKEN: ${{ secrets.FB_MUSIC_PAGE_TOKEN }}
+      FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 scripts/fanpage.py page-music
+      - if: always()
+        run: python3 scripts/fanpage.py page
+        env: { FB_GANA_PAGE_ID: "${{ secrets.FB_GANA_PAGE_ID }}" }
