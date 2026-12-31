@@ -1,7 +1,7 @@
-cap_nhat: 2026-12-30 19:45 VN | hieu_luc_den: 2026-12-31 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2026-12-31 11:45 VN | hieu_luc_den: 2026-12-31 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
-GĐ 30/12 19:45: không đổi – tg_inbox chỉ có 1 tin riêng 15:51 (không phải lệnh duyệt/chê); bảng credit giữ, ca 31/12 cũng để trống. GĐ 30/12 11:50: không đổi – tg_inbox không có tin An sau 29/12 17:59. GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
+GĐ 31/12 11:45: không đổi – tg_inbox chỉ có tin riêng 07:44 + 1 link TikTok 08:51 (đã tự phân tích), không lệnh T1/T2; credit cộng dồn tới 31/12 (700): còn T1 220, T2 200, GNN 10 – vẫn để trống, không dồn. GĐ 30/12 19:45: không đổi – tg_inbox chỉ có 1 tin riêng 15:51 (không phải lệnh duyệt/chê); bảng credit giữ, ca 31/12 cũng để trống. GĐ 30/12 11:50: không đổi – tg_inbox không có tin An sau 29/12 17:59. GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
