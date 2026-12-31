@@ -1,0 +1,19 @@
+name: Kiem khoa va han dung 4 trang GaNa (chi doc, khong dang)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FB_GANA_PAGE_ID: ${{ secrets.FB_GANA_PAGE_ID }}
+      FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+      FB_MUSIC_PAGE_TOKEN: ${{ secrets.FB_MUSIC_PAGE_TOKEN }}
+      YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+      YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_GANA_TOONS: ${{ secrets.YT_REFRESH_TOKEN_GANA_TOONS }}
+      YT_REFRESH_TOKEN_GANA_MUSIC: ${{ secrets.YT_REFRESH_TOKEN_GANA_MUSIC }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 scripts/kiem_han_khoa.py
