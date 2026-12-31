@@ -90,13 +90,15 @@
       ],
       "danh_muc": 1,
       "tre_em": false,
-      "trang_thai": "dang_dang",
+      "trang_thai": "da_dang",
       "duyet": {
         "luc": "2026-12-31T17:04:38+07:00",
         "boi": "Telegram",
         "sha256": "abd7eee1c909dd75c72b39c8b64f469c10f56508199b7db7ee87c1e17ff93e57"
       },
-      "loi": null
+      "loi": null,
+      "link": "https://youtu.be/_zEs_pldGsk",
+      "dang_luc": "2026-12-31T17:05:04+07:00"
     },
     "duyet": {
       "luc": "2026-12-31T17:04:40+07:00",
