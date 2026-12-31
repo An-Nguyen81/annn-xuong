@@ -17,6 +17,24 @@
  ],
  "canh": [
   {
+   "id": "X10",
+   "giay": 5,
+   "doan": "Khổ 2",
+   "tu": 41,
+   "den": 52.5,
+   "nguon": "V10",
+   "dong": "The cat sticks its paw deep into the bamboo tube to grab a snack, the paw gets stuck, the cat pulls hard, The boy in the red ao dai and the little girl in the yellow ao dai laugh out loud"
+  },
+  {
+   "id": "X14",
+   "giay": 5,
+   "doan": "Nhạc bung",
+   "tu": 60,
+   "den": 89,
+   "nguon": "V19",
+   "dong": "The boy in the red ao dai leads a funny parade from left to right shaking the bamboo tube, the fat cat struts on two legs, the hen flaps its wings in rhythm"
+  },
+  {
    "id": "X01",
    "giay": 5,
    "doan": "Điệp khúc 1",
@@ -35,6 +53,15 @@
    "dong": "The boy in the red ao dai knocks three times on the big wooden door, the little girl in the yellow ao dai presses her ear against the door to listen, then both look at each other and giggle"
   },
   {
+   "id": "X06",
+   "giay": 5,
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V05",
+   "dong": "The door is open, the old woman spreads her arms and waves the children in, The boy in the red ao dai and the little girl in the yellow ao dai run to her happily, lanterns swing"
+  },
+  {
    "id": "X08",
    "giay": 5,
    "doan": "Nhạc và khổ 1",
@@ -42,24 +69,6 @@
    "den": 41,
    "nguon": "V07",
    "dong": "A gold coin rolls fast along the brick ground toward the viewer, The boy in the red ao dai and the little girl in the yellow ao dai dive forward on their bellies trying to catch it and laugh"
-  },
-  {
-   "id": "X10",
-   "giay": 5,
-   "doan": "Khổ 2",
-   "tu": 41,
-   "den": 52.5,
-   "nguon": "V10",
-   "dong": "The cat sticks its paw deep into the bamboo tube to grab a snack, the paw gets stuck, the cat pulls hard, The boy in the red ao dai and the little girl in the yellow ao dai laugh out loud"
-  },
-  {
-   "id": "X14",
-   "giay": 5,
-   "doan": "Nhạc bung",
-   "tu": 60,
-   "den": 89,
-   "nguon": "V19",
-   "dong": "The boy in the red ao dai leads a funny parade from left to right shaking the bamboo tube, the fat cat struts on two legs, the hen flaps its wings in rhythm"
   },
   {
    "id": "X19",
@@ -123,15 +132,6 @@
    "den": 41,
    "nguon": "V28",
    "dong": "The boy in the red ao dai runs toward the viewer hugging the bamboo tube with a cheeky grin, the little girl in the yellow ao dai and the cat run after him, the cat trips, rolls over once and keeps running"
-  },
-  {
-   "id": "X06",
-   "giay": 5,
-   "doan": "Nhạc và khổ 1",
-   "tu": 10,
-   "den": 41,
-   "nguon": "V05",
-   "dong": "The door is open, the old woman spreads her arms and waves the children in, The boy in the red ao dai and the little girl in the yellow ao dai run to her happily, lanterns swing"
   },
   {
    "id": "X09",
@@ -258,6 +258,15 @@
    "den": 189.8,
    "nguon": "V30",
    "dong": "The boy in the red ao dai turns the bamboo tube upside down and shakes it, it is empty, the old woman and the little girl in the yellow ao dai laugh and clap, the cat looks inside and shrugs"
+  },
+  {
+   "id": "X07",
+   "giay": 5,
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V02",
+   "dong": "Close-up of two hands in red sleeves shaking the bamboo tube quickly from side to side on the beat, the gold coins inside rattle and golden sparkles fly up"
   }
  ]
 }
