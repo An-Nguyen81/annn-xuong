@@ -52,6 +52,9 @@ def xu_ly(lenh, gui, goi=goi_dang, duong_dan=kho_phim.DUONG_DAN, goi_yt=goi_yout
         xu_ly_youtube(ma, kho, gui, goi_yt, duong_dan); return
     phim = kho[ma]
     ten = f'{ma} "{phim["ten"]}"'
+    if viec == 'bo' and phim['trang_thai'] == 'chi_youtube' and (phim.get('youtube') or {}).get('trang_thai') in kho_phim.DANG_DUOC:
+        kho_phim.ghi(youtube_gana.cap_nhat(kho, ma, trang_thai='khong_dat', duyet=None), duong_dan)
+        gui(f'🗑 {ten}: đã ghi KHÔNG đăng YouTube. Bro nhắn lý do cho Claude để sửa.'); return
     if phim['trang_thai'] not in kho_phim.DANG_DUOC + ('khong_dat',):
         gui(f'ℹ️ {ten} đang ở trạng thái {phim["trang_thai"]}, không làm lại. {phim.get("link") or ""}'.strip()); return
     if viec == 'bo':
