@@ -157,5 +157,65 @@
       "link": "https://youtu.be/2EVp2u4gHO0",
       "dang_luc": "2026-12-31T19:38:35+07:00"
     }
+  },
+  "GN-T04": {
+    "ten": "Đứa nào làm bé Na khóc?",
+    "tag": "phim-GN-T04",
+    "tep": "gnn001-90s_v01.mp4",
+    "sha256": "923a87521614ebbebbdf5801bf280807c17097fd62c4eefa94b9e0a000dbb83c",
+    "giay": 86.75,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Nghe em khóc là anh Ga đập luôn con heo đất 🐷💥\nMà cây kem cuối cùng lại nằm trong tay Bự...\n\nNhà bạn có ông anh nào vậy không? Gắn thẻ vô đây 👇\n\n#GaNaToons #hoathinh #tuoitho",
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "tieu_de": "Đứa Nào Làm Em Tao Khóc? 😡🍦 Anh Ga Đập Heo Mua Kem | GaNa Toons #shorts",
+      "mo_ta": "Bự giành cây kem cuối cùng rồi trêu bé Na qua cổng. Anh Ga nghe em khóc là chạy tới, đập luôn con heo đất. Nhưng người ra tay cuối cùng lại là bé Na với một con cua nhỏ... 🦀\n\n👉 Đăng ký GaNa Toons để coi tiếp chuyện vui của Ga, Na và cả xóm.\n\nPhim có sử dụng AI hỗ trợ dựng hình và lồng tiếng.\n\n#shorts #GaNaToons #hoathinh #tuoitho #haihuoc",
+      "the": [
+        "GaNa Toons",
+        "hoạt hình",
+        "phim ngắn",
+        "hoạt hình 3D",
+        "hài gia đình",
+        "tuổi thơ",
+        "cây kem",
+        "con cua",
+        "anh trai em gái",
+        "shorts"
+      ],
+      "danh_muc": 1,
+      "tre_em": false,
+      "trang_thai": "cho_dang"
+    }
+  },
+  "GN-T05": {
+    "ten": "Cây kem cuối của Bự",
+    "tag": "phim-GN-T05",
+    "tep": "gnn001-bu_v01.mp4",
+    "sha256": "28130395f4b0da1b0fbd42e180db26c262630ecd90e8265e0236bdf6465d9ba8",
+    "giay": 86.625,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Giành được cây kem cuối, đứng ăn trước mặt con nít... và cái kết 🍦🦀\n\nHồi nhỏ bạn là Bự hay là bé Na? 👇\n\n#GaNaToons #hoathinh #tuoitho",
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "tieu_de": "Giành Kem Của Con Nít Và Cái Kết 🍦🦀 Cây Kem Cuối Của Bự | GaNa Toons #shorts",
+      "mo_ta": "Bự nhanh tay giành cây kem cuối của ông Tư rồi đứng ăn trêu bé Na. Đắc thắng chưa được bao lâu thì một con cua nhỏ xuất hiện... 🦀\n\nHồi nhỏ bạn là Bự hay là bé Na? Kể ở phần bình luận nha!\n\n👉 Đăng ký GaNa Toons để coi tiếp chuyện vui của Ga, Na và cả xóm.\n\nPhim có sử dụng AI hỗ trợ dựng hình và lồng tiếng.\n\n#shorts #GaNaToons #hoathinh #tuoitho #haihuoc",
+      "the": [
+        "GaNa Toons",
+        "hoạt hình",
+        "phim ngắn",
+        "hoạt hình 3D",
+        "hài gia đình",
+        "tuổi thơ",
+        "cây kem",
+        "con cua",
+        "anh trai em gái",
+        "shorts"
+      ],
+      "danh_muc": 1,
+      "tre_em": false,
+      "trang_thai": "cho_dang"
+    }
   }
 }
