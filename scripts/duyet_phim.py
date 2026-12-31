@@ -1,11 +1,11 @@
-"""Nut bam va lenh Telegram cho PHIM NGAN GaNa. Duoc scripts/duyet.py goi moi vong nhip tim.
+"""Nut bam va lenh Telegram cho PHIM NGAN (GN-T..) va NHAC (GN-M..) GaNa. Duoc scripts/duyet.py goi moi vong nhip tim.
 Nut: "dang:GN-T01" | "bo:GN-T01".  Go tay: "duyet GN-T01" | "dang GN-T01" | "bo GN-T01".
 """
 import os, re, subprocess
 import kho_phim
 
-NUT_RE = re.compile(r'^(dang|bo):(GN-T\d+)$')
-LENH_RE = re.compile(r'^/?(duyệt|duyet|đăng|dang|ok|bỏ|bo)\s+(GN-T\d+)\s*$', re.I)
+NUT_RE = re.compile(r'^(dang|bo):(GN-[TM]\d+)$')
+LENH_RE = re.compile(r'^/?(duyệt|duyet|đăng|dang|ok|bỏ|bo)\s+(GN-[TM]\d+)\s*$', re.I)
 
 
 def hieu(chu, la_nut):
@@ -25,7 +25,7 @@ def xu_ly(lenh, gui, goi=goi_dang, duong_dan=kho_phim.DUONG_DAN):
     viec, ma = lenh
     kho = kho_phim.doc(duong_dan)
     if ma not in kho:
-        gui(f'⚠️ Không có tập {ma} trong kho.'); return
+        gui(f'⚠️ Không có mã {ma} trong kho.'); return
     phim = kho[ma]
     ten = f'{ma} "{phim["ten"]}"'
     if phim['trang_thai'] not in kho_phim.DANG_DUOC + ('khong_dat',):
@@ -36,6 +36,6 @@ def xu_ly(lenh, gui, goi=goi_dang, duong_dan=kho_phim.DUONG_DAN):
     mo_lai = kho_phim.cap_nhat(kho, ma, trang_thai='cho_dang') if phim['trang_thai'] == 'khong_dat' else kho
     kho_phim.ghi(kho_phim.duyet(mo_lai, ma, 'Telegram'), duong_dan)
     if goi(ma):
-        gui(f'✅ {ten}: đã nhận duyệt, đang chuyển sang bước đăng Fanpage GaNa Toons.')
+        gui(f'✅ {ten}: đã nhận duyệt, đang chuyển sang bước đăng Fanpage {kho_phim.ten_kenh(ma)}.')
     else:
         gui(f'⚠️ {ten}: đã ghi duyệt nhưng chưa gọi được bước đăng. Bấm lại sau ít phút.')

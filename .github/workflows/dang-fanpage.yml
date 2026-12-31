@@ -1,13 +1,15 @@
-name: Dang phim ngan len Fanpage GaNa Toons
+name: Dang len Fanpage GaNa Toons (GN-T) hoac GaNa Music (GN-M)
 # Goi tu nut "Dang" tren Telegram (scripts/duyet_phim.py). MAC DINH KHOA.
 # Mo:  Settings > Secrets: FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN (khoa rieng cua Page GaNa Toons, KHONG dung khoa BDS)
 #      Settings > Variables: FB_GANA_MO_DANG = 1
-# Dung ngay: xoa bien FB_GANA_MO_DANG hoac doi thanh 0.
+#      Trang Music dung khoa rieng: FB_MUSIC_MO_DANG = 1
+# Dung ngay: doi bien cua trang do thanh 0.
 run-name: "Fanpage GaNa: ${{ inputs.ma }}"
 on:
   workflow_dispatch:
     inputs:
-      ma: { description: 'Ma tap trong phim-ngan/kho-phim.json, vd GN-T01', required: true }
+      ma: { description: 'Ma tap trong phim-ngan/kho-phim.json, vd GN-T01 (phim), GN-M01 (nhac)', required: true }
+      thu: { description: 'Go 1 de chi kiem: khong dang, khong nhan Telegram', required: false, default: '' }
 concurrency: { group: dang-fanpage-gana, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -19,7 +21,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.GANA_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      THU: ${{ inputs.thu }}
       FB_GANA_MO_DANG: ${{ vars.FB_GANA_MO_DANG }}
+      FB_MUSIC_MO_DANG: ${{ vars.FB_MUSIC_MO_DANG }}
+      CO_KHOA_MUSIC: ${{ (secrets.FB_MUSIC_PAGE_TOKEN != '' || secrets.FB_GANA_PAGE_TOKEN != '') && '1' || '0' }}
       CO_KHOA: ${{ secrets.FB_GANA_PAGE_ID != '' && secrets.FB_GANA_PAGE_TOKEN != '' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +33,15 @@ jobs:
         id: dk
         run: |
           echo "ok=0" >> "$GITHUB_OUTPUT"
-          [[ "$MA" =~ ^GN-T[0-9]+$ ]] || { echo "ma sai"; exit 1; }
+          [[ "$MA" =~ ^GN-[TM][0-9]+$ ]] || { echo "ma sai"; exit 1; }
+          if [[ "$MA" == GN-M* ]]; then trang="GaNa Music"; mo="$FB_MUSIC_MO_DANG"; co="$CO_KHOA_MUSIC"
+          else trang="GaNa Toons"; mo="$FB_GANA_MO_DANG"; co="$CO_KHOA"; fi
+          echo "trang=$trang" >> "$GITHUB_OUTPUT"
+          if [ -n "$THU" ]; then
+            echo "THU $MA -> $trang | co khoa: $co | mo dang: ${mo:-chua dat}"
+            python3 scripts/fanpage.py da-duyet "$MA" && echo "da duyet" || true
+            exit 0
+          fi
           git config user.name "Dang Fanpage (Actions)"; git config user.email "actions@users.noreply.github.com"
           # Lenh duyet duoc nhip tim day len ngay sau khi goi workflow nay: doi toi da 90 giay.
           ok=0
@@ -39,8 +52,8 @@ jobs:
           done
           if [ $ok = 0 ]; then echo "$ly"; node scripts/tg.mjs "⏸ $MA chưa đăng: $ly."; exit 0; fi
           ly=""
-          [ "$CO_KHOA" = 1 ] || ly="chưa có khoá riêng của Page GaNa Toons"
-          [ "$FB_GANA_MO_DANG" = 1 ] || ly="${ly:+$ly; }khoá an toàn đang bật"
+          [ "$co" = 1 ] || ly="chưa có khoá của trang $trang"
+          [ "$mo" = 1 ] || ly="${ly:+$ly; }khoá an toàn của trang $trang đang bật"
           if [ -n "$ly" ]; then echo "$ly"; node scripts/tg.mjs "🔒 $MA đã ghi duyệt nhưng CHƯA đăng: $ly. Mở xong, Bro bấm nút đăng lại."; exit 0; fi
           echo "ok=1" >> "$GITHUB_OUTPUT"
       - name: Giu cho (chong dang trung)
@@ -55,13 +68,15 @@ jobs:
         env:
           FB_GANA_PAGE_ID: ${{ secrets.FB_GANA_PAGE_ID }}
           FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+          FB_MUSIC_PAGE_TOKEN: ${{ secrets.FB_MUSIC_PAGE_TOKEN }}
+          TRANG: ${{ steps.dk.outputs.trang }}
         run: |
           tag=$(python3 -c "import json,os;print(json.load(open('phim-ngan/kho-phim.json'))[os.environ['MA']]['tag'])")
           tep=$(python3 -c "import json,os;print(json.load(open('phim-ngan/kho-phim.json'))[os.environ['MA']]['tep'])")
           gh release download "$tag" -p "$tep" -D /tmp/phim || { mkdir -p /tmp/phim; : > "/tmp/phim/$tep"; }   # tep rong -> sai van tay -> dung
           ma_loi=0; kq=$(python3 scripts/fanpage.py dang "$MA" "/tmp/phim/$tep") || ma_loi=$?
           case $ma_loi in
-            0) tin="📣 Đã đăng $MA lên Fanpage GaNa Toons: $kq";;
+            0) tin="📣 Đã đăng $MA lên Fanpage $TRANG: $kq";;
             2) tin="⚠️ $MA chưa đăng được: $kq. Bấm nút đăng lại được.";;
             *) tin="❗ $MA: chưa rõ kết quả trên Facebook ($kq). Bro mở Page xem trước, máy sẽ KHÔNG tự đăng lại.";;
           esac

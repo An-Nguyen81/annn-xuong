@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 os.environ.update(TELEGRAM_BOT_TOKEN='t', TELEGRAM_CHAT_ID='111', GITHUB_REPOSITORY='a/b')
-import duyet, duyet_phim, fanpage, kho_phim
+import duyet, duyet_phim, fanpage, gui_duyet_phim, kho_phim
 
 KHOA = 'KHOA-BI-MAT'
 PHIM = b'phim gia' * 1000
@@ -97,6 +97,26 @@ class TestDang(Khung):
         with self.assertRaises(fanpage.LoiDang): self.dang()
         self.assertEqual(self.s.goi, [])
 
+    def kho_nhac(self):
+        k = {**kho_phim.doc(self.so), 'GN-M01': {**self.xem(), 'trang_thai': 'dang_dang'}}
+        kho_phim.ghi(k, self.so)
+
+    def test_nhac_dang_len_music(self):
+        self.kho_nhac(); self.s.ten = 'GaNa Music'; self.s.trang = [{'id': '99', 'name': 'GaNa Music'}]
+        p = fanpage.Fanpage('', KHOA, self.s.goc, self.s.goc + '/video-upload/', cho=0, so_lan=4, ten=fanpage.TEN_MUSIC)
+        self.assertEqual(fanpage.dang('GN-M01', self.tep, p, True, self.so), 'https://www.facebook.com/reel/7/')
+        with self.assertRaises(fanpage.LoiDang): fanpage.dang('GN-T01', self.tep, p, True, self.so)
+        self.assertEqual(len(self.cong_khai()), 1)
+
+    def test_nhac_khong_len_toons(self):
+        self.kho_nhac()
+        with self.assertRaises(fanpage.LoiDang): fanpage.dang('GN-M01', self.tep, self.page, True, self.so)
+        self.assertEqual(self.s.goi, [])
+
+    def test_khoa_dang_tach_rieng(self):
+        self.assertNotEqual(kho_phim.bien_mo_dang('GN-T01'), kho_phim.bien_mo_dang('GN-M01'))
+        self.assertIn('GaNa Music', gui_duyet_phim.ban_phim('GN-M01')); self.assertIn('GaNa Toons', gui_duyet_phim.ban_phim('GN-T01'))
+
     def test_tim_page_music(self):
         p = fanpage.Fanpage('', KHOA, self.s.goc, ten=fanpage.TEN_MUSIC)
         self.s.trang = [{'id': '5', 'name': 'GaNa Toons'}]
@@ -184,6 +204,10 @@ class TestTelegram(Khung):
         self.assertIn('callback_query', self.p['allowed_updates'])
         self.assertEqual(self.goi, ['GN-T01']); self.assertEqual(self.xem()['duyet']['sha256'], self.phim['sha256'])
         self.assertEqual(open(duyet.MOC).read(), '5')
+
+    def test_duyet_nhac(self):
+        kho_phim.ghi({'GN-M01': self.phim}); self.chay(self.nut('dang:GN-M01'))
+        self.assertEqual(self.goi, ['GN-M01']); self.assertIn('GaNa Music', self.tin[-1])
 
     def test_go_chu_co_dau(self):
         self.chay(self.chu('Duyệt gn-t01')); self.assertEqual(self.goi, ['GN-T01'])

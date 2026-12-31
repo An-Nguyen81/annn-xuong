@@ -6,6 +6,7 @@
   python scripts/fanpage.py danh-dau <ma>        ghi 'dang_dang' vao so (chay truoc khi dang)
   python scripts/fanpage.py dang <ma> <tep.mp4>  dang cong khai
 Bien: FB_GANA_PAGE_ID, FB_GANA_PAGE_TOKEN, FB_GANA_MO_DANG (phai = 1 moi dang).
+Ma GN-T.. chi len GaNa Toons; GN-M.. chi len GaNa Music, khoa rieng FB_MUSIC_MO_DANG.
 KHONG dung khoa Fanpage bat dong san: ten Page phai dung "GaNa Toons" hoac "GaNa Music", sai la dung.
 Music: FB_MUSIC_PAGE_TOKEN; chua co thi thu khoa GaNa Tool dang dung (FB_GANA_PAGE_TOKEN).
 """
@@ -17,7 +18,7 @@ import kho_phim
 BAN_API = 'v27.0'
 GOC = 'https://graph.facebook.com'
 MAY_TAI = 'https://rupload.facebook.com/'
-TEN_TOONS, TEN_MUSIC = 'GaNa Toons', 'GaNa Music'
+TEN_TOONS, TEN_MUSIC = kho_phim.TEN_TOONS, kho_phim.TEN_MUSIC
 CHO_GIAY, SO_LAN_CHO = 15, 60
 
 
@@ -57,6 +58,8 @@ class Fanpage:
 
     def kiem_page(self):
         """Nhan ca khoa Page lan khoa nguoi dung he thong (tu doi sang khoa Page)."""
+        if not self.page_id:
+            self.tim_page()
         p = self._lay(self.page_id, 'id,name,access_token')
         if str(p.get('id')) != str(self.page_id) or not p.get('access_token'):
             raise LoiDang('Khoá chưa có quyền đăng trên Page này.')
@@ -126,6 +129,8 @@ def dang(ma, tep, page, mo_dang, duong_dan=kho_phim.DUONG_DAN):
     """Dang mot tap. So phai dang o 'dang_dang' (da day len GitHub) de may khac khong dang trung."""
     kho = kho_phim.doc(duong_dan)
     phim = kho[ma]
+    if page.ten != kho_phim.ten_kenh(ma):
+        raise LoiDang(f'{ma} là của {kho_phim.ten_kenh(ma)}, không đăng lên {page.ten}.')
     if not mo_dang:
         raise LoiDang('Đang khoá đăng.')
     if phim['trang_thai'] != 'dang_dang':
@@ -168,16 +173,16 @@ def music_tu_moi_truong():
 def main(a):
     if a[0] == 'page-music':
         page = music_tu_moi_truong()
-        ma_so = page.tim_page()
-        print('Khoá đúng Page:', page.kiem_page(), ma_so); return
+        print('Khoá đúng Page:', page.kiem_page(), page.page_id); return
     if a[0] == 'page':
         print('Khoá đúng Page:', tu_moi_truong().kiem_page()); return
     ma = a[1]
     if a[0] == 'dang':
-        print(dang(ma, a[2], tu_moi_truong(), os.environ.get('FB_GANA_MO_DANG') == '1')); return
+        page = music_tu_moi_truong() if kho_phim.ten_kenh(ma) == TEN_MUSIC else tu_moi_truong()
+        print(dang(ma, a[2], page, os.environ.get(kho_phim.bien_mo_dang(ma)) == '1')); return
     kho = kho_phim.doc()
     if ma not in kho:
-        raise LoiDang(f'Không có tập {ma} trong kho.')
+        raise LoiDang(f'Không có mã {ma} trong kho.')
     ly = kho_phim.ly_do_chan(kho[ma])
     if ly:
         raise LoiDang('; '.join(ly))

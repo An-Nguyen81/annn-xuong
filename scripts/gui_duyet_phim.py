@@ -10,12 +10,12 @@ GIOI_HAN_TELE = 49_000_000
 
 def ban_phim(ma):
     return json.dumps({'inline_keyboard': [[
-        {'text': '📣 Đăng Fanpage GaNa Toons', 'callback_data': f'dang:{ma}'},
+        {'text': f'📣 Đăng Fanpage {kho_phim.ten_kenh(ma)}', 'callback_data': f'dang:{ma}'},
         {'text': '🗑 Không đăng', 'callback_data': f'bo:{ma}'}]]}, ensure_ascii=False)
 
 
 def noi_dung(ma, phim):
-    return (f'🎬 {ma} "{phim["ten"]}" – {round(phim["giay"])} giây\n\nLời sẽ đăng kèm:\n{phim["loi_dang"]}\n\n'
+    return (f'{"🎵" if ma.startswith("GN-M") else "🎬"} {ma} "{phim["ten"]}" – {round(phim["giay"])} giây\n\nLời sẽ đăng kèm:\n{phim["loi_dang"]}\n\n'
             'Bấm nút rồi chờ tối đa khoảng 5 phút, bot sẽ trả lời.')
 
 

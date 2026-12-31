@@ -6,7 +6,18 @@ DUONG_DAN = 'phim-ngan/kho-phim.json'
 VN = timezone(timedelta(hours=7))
 GIAY_MIN, GIAY_MAX = 3, 90          # gioi han Reels cua Meta
 RONG_MIN, CAO_MIN = 540, 960
+TEN_TOONS, TEN_MUSIC = 'GaNa Toons', 'GaNa Music'
+# Ma tap quyet dinh kenh: GN-T.. = phim, GN-M.. = nhac. Moi kenh mot khoa dang rieng.
+KENH = {'GN-T': (TEN_TOONS, 'FB_GANA_MO_DANG'), 'GN-M': (TEN_MUSIC, 'FB_MUSIC_MO_DANG')}
 DANG_DUOC = ('cho_dang', 'loi')     # 'loi' = hong TRUOC buoc cong khai, dang lai an toan
+
+
+def ten_kenh(ma):
+    return KENH[ma[:4]][0]
+
+
+def bien_mo_dang(ma):
+    return KENH[ma[:4]][1]
 
 
 def bay_gio():
