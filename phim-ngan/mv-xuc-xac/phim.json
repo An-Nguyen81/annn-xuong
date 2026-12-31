@@ -1,143 +1,272 @@
 {
  "ten": "Xúc Xắc Xúc Xẻ (MV dài)",
  "khoa": "",
- "goc": "khung/V01.jpg",
+ "goc": "khung/X01.jpg",
  "toi_da_moi_lan": 10,
+ "ban_ngan": [
+  "X01",
+  "X05",
+  "X07",
+  "X08",
+  "X10",
+  "X14",
+  "X19",
+  "X20",
+  "X12",
+  "X28"
+ ],
  "canh": [
   {
-   "id": "V34",
+   "id": "X01",
    "giay": 5,
-   "dong": "The boy, the little girl and the orange cat jump and dance happily toward the viewer, the boy shakes the bamboo tube high in the air in rhythm, they kick their legs left and right"
+   "doan": "Điệp khúc 1",
+   "tu": 1.0,
+   "den": 10,
+   "nguon": "V34",
+   "dong": "The boy in the red ao dai shakes the green bamboo tube high above his head like a rattle and jumps, the little girl in the yellow ao dai and the orange cat jump with him, all bouncing in time with fast music"
   },
   {
-   "id": "V01",
+   "id": "X05",
    "giay": 5,
-   "dong": "The boy and the little girl skip toward the viewer down the lantern lane, the boy shakes the bamboo tube up and down in rhythm, both singing loudly with big smiles, lanterns swing"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V04",
+   "dong": "The boy in the red ao dai knocks three times on the big wooden door, the little girl in the yellow ao dai presses her ear against the door to listen, then both look at each other and giggle"
   },
   {
-   "id": "V04",
+   "id": "X07",
    "giay": 5,
-   "dong": "The boy knocks on the wooden door three times with his knuckles, the little girl presses her ear to the door to listen, then both look at each other excitedly"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V06",
+   "dong": "Close-up, the old hand drops a gold coin into the slot of the bamboo tube, the child holding the tube opens eyes wide with joy and shakes the tube"
   },
   {
-   "id": "V05",
+   "id": "X08",
    "giay": 5,
-   "dong": "The two children run to the bright open door, the smiling grandmother opens her arms wide and bends down to welcome them"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V07",
+   "dong": "A gold coin rolls fast along the brick ground toward the viewer, The boy in the red ao dai and the little girl in the yellow ao dai dive forward on their bellies trying to catch it and laugh"
   },
   {
-   "id": "V07",
+   "id": "X10",
    "giay": 5,
-   "dong": "The gold coin rolls and spins across the brick ground, the two children crawl on their bellies after it reaching out their hands and laughing, the coin slips away again"
+   "doan": "Khổ 2",
+   "tu": 41,
+   "den": 52.5,
+   "nguon": "V10",
+   "dong": "The cat sticks its paw deep into the bamboo tube to grab a snack, the paw gets stuck, the cat pulls hard, The boy in the red ao dai and the little girl in the yellow ao dai laugh out loud"
   },
   {
-   "id": "V09",
+   "id": "X14",
    "giay": 5,
-   "dong": "The fat orange cat sleeps on its back on the cushion, its belly rises and falls, it opens one eye lazily, scratches its belly with a paw and goes back to sleep"
+   "doan": "Nhạc bung",
+   "tu": 60,
+   "den": 89,
+   "nguon": "V19",
+   "dong": "The boy in the red ao dai leads a funny parade from left to right shaking the bamboo tube, the fat cat struts on two legs, the hen flaps its wings in rhythm"
   },
   {
-   "id": "V11",
+   "id": "X19",
    "giay": 5,
-   "dong": "The fat orange cat clings to the bamboo tube and shakes it hard, the boy pulls backwards with a shocked face and wobbles, the cat does not let go"
+   "doan": "Khổ 3",
+   "tu": 89,
+   "den": 103.2,
+   "nguon": "V17",
+   "dong": "Slow motion, the egg flies through the air, The boy in the red ao dai, the little girl in the yellow ao dai and the cat chase it with their arms stretched out and mouths wide open, the hen flaps in panic"
   },
   {
-   "id": "V16",
+   "id": "X20",
    "giay": 5,
-   "dong": "The white hen proudly hands a big egg to the little girl with her wing, the girl takes it carefully with both hands and smiles in wonder, the hen nods"
+   "doan": "Khổ 3",
+   "tu": 89,
+   "den": 103.2,
+   "nguon": "V18",
+   "dong": "The egg lands softly on the belly of the cat lying on the ground, bounces once and stands still, everyone freezes, then they all sigh with relief"
   },
   {
-   "id": "V17",
+   "id": "X12",
    "giay": 5,
-   "dong": "The egg flies through the air, the boy, the little girl, the cat and the hen all run after it in panic with arms reaching out and mouths wide open"
+   "doan": "Điệp khúc 2",
+   "tu": 52.5,
+   "den": 60,
+   "nguon": "V32",
+   "dong": "The whole family dances in a row in the street, arms waving high, hips swinging left and right together, the cat and the hen bob their heads in front"
   },
   {
-   "id": "V18",
+   "id": "X28",
    "giay": 5,
-   "dong": "The egg wobbles on the belly of the cat lying on its back, the cat freezes and only moves its eyes, the hen, the boy and the girl hold their breath then sigh with relief"
+   "doan": "Điệp khúc cuối, mạnh nhất",
+   "tu": 166.5,
+   "den": 189.8,
+   "nguon": "V25",
+   "dong": "The old woman slowly hugs The boy in the red ao dai and strokes his hair, he snuggles into her arms, she closes her eyes and smiles"
   },
   {
-   "id": "V32",
+   "id": "X02",
    "giay": 5,
-   "dong": "The whole family dances together in the courtyard, arms waving left and right in the same rhythm, knees bouncing, the cat and the hen hop in front"
+   "doan": "Điệp khúc 1",
+   "tu": 1.0,
+   "den": 10,
+   "nguon": "V20",
+   "dong": "The boy in the red ao dai marches with high knees shaking the bamboo tube, the little girl in the yellow ao dai beats the small drum, the fat cat and the white hen dance beside them swinging their hips"
   },
   {
-   "id": "V03",
+   "id": "X03",
    "giay": 5,
-   "dong": "The big wooden doors swing open, the boy and the little girl stand in the bright doorway waving both hands and bouncing with joy"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V01",
+   "dong": "The boy in the red ao dai hops forward on one leg shaking the green bamboo tube above his head, the little girl in the yellow ao dai skips next to him clapping her hands, both laugh"
   },
   {
-   "id": "V02",
+   "id": "X04",
    "giay": 5,
-   "dong": "Close-up of two hands shaking the bamboo tube quickly from side to side, the gold coins inside rattle, golden sparkles fly up"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V28",
+   "dong": "The boy in the red ao dai runs toward the viewer hugging the bamboo tube with a cheeky grin, the little girl in the yellow ao dai and the cat run after him, the cat trips, rolls over once and keeps running"
   },
   {
-   "id": "V14",
+   "id": "X06",
    "giay": 5,
-   "dong": "The boy knocks on the round woven door of the little hen house, the girl and the cat lean in curiously behind him, then all three jump back a little in surprise"
+   "doan": "Nhạc và khổ 1",
+   "tu": 10,
+   "den": 41,
+   "nguon": "V05",
+   "dong": "The door is open, the old woman spreads her arms and waves the children in, The boy in the red ao dai and the little girl in the yellow ao dai run to her happily, lanterns swing"
   },
   {
-   "id": "V15",
+   "id": "X09",
    "giay": 5,
-   "dong": "The white hen in the round window wakes up, ruffles her feathers, blinks and stretches her neck out to look around with a grumpy face"
+   "doan": "Khổ 2",
+   "tu": 41,
+   "den": 52.5,
+   "nguon": "V09",
+   "dong": "The fat orange cat sleeps on its back on the flowery cushion snoring, its belly goes up and down, one eye opens, it scratches its belly lazily and falls asleep again"
   },
   {
-   "id": "V19",
+   "id": "X11",
    "giay": 5,
-   "dong": "The boy marches proudly in front holding the bamboo tube, the fat cat marches on two legs behind him swinging its arms, the hen struts last bobbing her head in rhythm"
+   "doan": "Khổ 2",
+   "tu": 41,
+   "den": 52.5,
+   "nguon": "V11",
+   "dong": "The cat hugs the bamboo tube and will not let go, The boy in the red ao dai shakes the tube left and right with a shocked face, the cat swings along with it"
   },
   {
-   "id": "V20",
+   "id": "X13",
    "giay": 5,
-   "dong": "The boy shakes the bamboo tube, the little girl beats a small drum, the cat and the hen march beside them lifting their feet high, all in the same rhythm toward the viewer"
+   "doan": "Điệp khúc 2",
+   "tu": 52.5,
+   "den": 60,
+   "nguon": "V31",
+   "dong": "The boy in the red ao dai, the little girl in the yellow ao dai and the old woman hold hands and spin around in a circle, their clothes swirl, everyone laughs"
   },
   {
-   "id": "V12",
+   "id": "X15",
    "giay": 5,
-   "dong": "The boy, the little girl and the cat run in a circle around the courtyard, laughing, lanterns glowing and swinging around them"
+   "doan": "Nhạc bung",
+   "tu": 60,
+   "den": 89,
+   "nguon": "V33",
+   "dong": "The family claps hands and jumps together on the beat, the hen hops up and down, the cat sings with its mouth wide open"
   },
   {
-   "id": "V22",
+   "id": "X16",
    "giay": 5,
-   "dong": "The dizzy hen and the dizzy cat lean on each other and sway from side to side, their eyes rolling, the boy and the girl behind them laugh out loud"
+   "doan": "Nhạc bung",
+   "tu": 60,
+   "den": 89,
+   "nguon": "V22",
+   "dong": "The hen and the cat lean on each other singing loudly, The boy in the red ao dai and the little girl in the yellow ao dai hold their bellies laughing behind them"
   },
   {
-   "id": "V23",
+   "id": "X17",
    "giay": 5,
-   "dong": "The boy and the little girl bow politely with folded arms to the grandfather, the grandfather laughs warmly, strokes his chin and nods"
+   "doan": "Khổ 3",
+   "tu": 89,
+   "den": 103.2,
+   "nguon": "V14",
+   "dong": "The boy in the red ao dai knocks on the little straw hen house, the little girl in the yellow ao dai hides behind him and peeks out, the cat peeks between his legs"
   },
   {
-   "id": "V25",
+   "id": "X18",
    "giay": 5,
-   "dong": "Tender quiet moment, the grandmother hugs the boy and gently strokes his hair, both close their eyes and sway slowly, lanterns glow softly"
+   "doan": "Khổ 3",
+   "tu": 89,
+   "den": 103.2,
+   "nguon": "V16",
+   "dong": "The hen hands a big white egg to the little girl in the yellow ao dai, the egg wobbles in her little hands, her eyes grow wide and she tries to hold it steady"
   },
   {
-   "id": "V27",
+   "id": "X21",
    "giay": 5,
-   "dong": "The boy puts a coin on the small wooden table, picks up a pink peach blossom branch, looks at it with shining eyes and smiles proudly"
+   "doan": "Khổ 4",
+   "tu": 103.2,
+   "den": 117,
+   "nguon": "V21",
+   "dong": "High view from the roof, The boy in the red ao dai leads the line around the round yard, the little girl in the yellow ao dai, the cat and the hen follow in step, lanterns glow"
   },
   {
-   "id": "V29",
+   "id": "X22",
    "giay": 5,
-   "dong": "The boy holds out the peach blossom branch to his grandmother, she covers her mouth with one hand, deeply touched, then smiles and reaches for the flowers"
+   "doan": "Đoạn lặng",
+   "tu": 117,
+   "den": 144,
+   "nguon": "V23",
+   "dong": "The boy in the red ao dai and the little girl in the yellow ao dai fold their arms and bow politely to the seated old man, he strokes his beard, laughs and claps his hands"
   },
   {
-   "id": "V30",
+   "id": "X23",
    "giay": 5,
-   "dong": "The boy turns the bamboo tube upside down and shakes it to show it is empty, the cat looks up into it, the grandmother and the girl laugh"
+   "doan": "Đoạn lặng",
+   "tu": 117,
+   "den": 144,
+   "nguon": "V36",
+   "dong": "Quiet tender moment, The boy in the red ao dai rests his head on the old woman's shoulder with closed eyes, she slowly strokes the sleeping cat, lanterns sway softly"
   },
   {
-   "id": "V31",
+   "id": "X24",
    "giay": 5,
-   "dong": "The boy, the little girl and the grandmother hold hands and spin around in a circle, laughing, the grandmother has a flower in her hair"
+   "doan": "Đoạn lặng",
+   "tu": 117,
+   "den": 144,
+   "nguon": "V27",
+   "dong": "The boy in the red ao dai looks at the coins on the small table, then carefully picks a pink blossom branch and smiles at it, petals drift down"
   },
   {
-   "id": "V35",
+   "id": "X25",
    "giay": 5,
-   "dong": "The family stands close together looking up, many glowing sky lanterns rise slowly into the starry night, the boy points up and the little girl waves"
+   "doan": "Điệp khúc 3",
+   "tu": 144,
+   "den": 154.5,
+   "nguon": "V35",
+   "dong": "The family looks up and points at the sky, dozens of glowing red sky lanterns rise slowly into the starry night"
   },
   {
-   "id": "V36",
+   "id": "X26",
    "giay": 5,
-   "dong": "Quiet ending, the boy falls asleep leaning on his grandmother's shoulder hugging the bamboo tube, she smiles and gently strokes the sleeping cat on her lap"
+   "doan": "Khổ 5",
+   "tu": 154.5,
+   "den": 166.5,
+   "nguon": "V29",
+   "dong": "The boy in the red ao dai holds out the pink blossom branch, the old woman covers her mouth in happy surprise, her eyes shine, she takes the branch"
+  },
+  {
+   "id": "X27",
+   "giay": 5,
+   "doan": "Điệp khúc cuối, mạnh nhất",
+   "tu": 166.5,
+   "den": 189.8,
+   "nguon": "V30",
+   "dong": "The boy in the red ao dai turns the bamboo tube upside down and shakes it, it is empty, the old woman and the little girl in the yellow ao dai laugh and clap, the cat looks inside and shrugs"
   }
  ]
 }
