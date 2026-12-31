@@ -8,7 +8,11 @@
     "rong": 1080,
     "cao": 1920,
     "loi_dang": "Chú kẹo kéo chỉ đổi đồ HỎNG lấy kẹo. Và thế là cả nhà bỗng thấy cái gì cũng hỏng 😂\n\nHồi nhỏ nhà bạn từng đem món gì đi đổi kẹo?\n\n#GaNaToons #hoathinh #tuoitho",
-    "trang_thai": "cho_dang"
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "trang_thai": "da_dang",
+      "link": "https://youtube.com/shorts/4qfPbiAhyqw"
+    }
   },
   "GN-T02": {
     "ten": "Một chiếc dép",
@@ -32,7 +36,11 @@
     "loi_dang": "Tết này bé nhà mình chúc ông bà câu gì? 🧧\nGa và Na khoanh tay, cúi đầu, hô thật to: Chúc ông bà sống lâu trăm tuổi!\nBa mẹ gắn tên người bé muốn chúc Tết đầu tiên nhé 👇\n\nGaNa Music",
     "trang_thai": "da_dang",
     "link": "https://www.facebook.com/reel/1196389683374538/",
-    "dang_luc": "2026-12-31T10:16:00+07:00"
+    "dang_luc": "2026-12-31T10:16:00+07:00",
+    "youtube": {
+      "trang_thai": "da_dang",
+      "link": "https://youtube.com/shorts/eIl8IQrkJXc"
+    }
   },
   "GN-M02": {
     "ten": "Con Gì Vậy Ta (bản ngắn)",
@@ -51,6 +59,10 @@
     },
     "loi": null,
     "link": "https://www.facebook.com/reel/1989471348879609/",
-    "dang_luc": "2026-12-31T10:56:44+07:00"
+    "dang_luc": "2026-12-31T10:56:44+07:00",
+    "youtube": {
+      "trang_thai": "da_dang",
+      "link": "https://youtube.com/shorts/eVL6xgqa0ec"
+    }
   }
 }

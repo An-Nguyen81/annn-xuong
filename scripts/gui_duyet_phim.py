@@ -8,10 +8,14 @@ import fanpage, kho_phim
 GIOI_HAN_TELE = 49_000_000
 
 
-def ban_phim(ma):
-    return json.dumps({'inline_keyboard': [[
-        {'text': f'📣 Đăng Fanpage {kho_phim.ten_kenh(ma)}', 'callback_data': f'dang:{ma}'},
-        {'text': '🗑 Không đăng', 'callback_data': f'bo:{ma}'}]]}, ensure_ascii=False)
+def ban_phim(ma, phim=None):
+    """Nut YouTube chi hien khi ma da soan phan youtube va con cho dang."""
+    kenh = kho_phim.ten_kenh(ma)
+    hang = [[{'text': f'📣 Đăng Fanpage {kenh}', 'callback_data': f'dang:{ma}'}]]
+    if ((phim or {}).get('youtube') or {}).get('trang_thai') in kho_phim.DANG_DUOC:
+        hang.append([{'text': f'▶️ Đăng YouTube {kenh}', 'callback_data': f'yt:{ma}'}])
+    hang.append([{'text': '🗑 Không đăng', 'callback_data': f'bo:{ma}'}])
+    return json.dumps({'inline_keyboard': hang}, ensure_ascii=False)
 
 
 def noi_dung(ma, phim):
@@ -36,7 +40,7 @@ def goi_tele(token, viec, truong, video=None):
 def main(ma):
     phim = kho_phim.doc()[ma]
     token = os.environ['TELEGRAM_BOT_TOKEN'].strip()
-    truong = {'chat_id': os.environ['TELEGRAM_CHAT_ID'].strip(), 'reply_markup': ban_phim(ma)}
+    truong = {'chat_id': os.environ['TELEGRAM_CHAT_ID'].strip(), 'reply_markup': ban_phim(ma, phim)}
     if os.environ.get('KEM_VIDEO') != '1':
         r = goi_tele(token, 'sendMessage', {**truong, 'text': noi_dung(ma, phim)})
     else:

@@ -1,0 +1,84 @@
+name: Dang len YouTube GaNa Toons (GN-T) hoac GaNa Music (GN-M)
+# Goi tu nut "Dang YouTube" tren Telegram (scripts/duyet_phim.py). MAC DINH KHOA.
+# Mo:  Settings > Variables: YT_TOONS_MO_DANG = 1 (kenh phim), YT_MUSIC_MO_DANG = 1 (kenh nhac). Dung ngay: doi thanh 0.
+# Khoa: YT_GANA_CLIENT_ID, YT_GANA_CLIENT_SECRET, YT_REFRESH_TOKEN_GANA_TOONS, YT_REFRESH_TOKEN_GANA_MUSIC.
+run-name: "YouTube GaNa: ${{ inputs.ma }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ma: { description: 'Ma trong phim-ngan/kho-phim.json, vd GN-T02, GN-M03', required: true }
+      thu: { description: 'Go 1 de chi kiem khoa: khong dang, khong nhan Telegram', required: false, default: '' }
+concurrency: { group: dang-youtube-gana, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MA: ${{ inputs.ma }}
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.GANA_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      YT_TOONS_MO_DANG: ${{ vars.YT_TOONS_MO_DANG }}
+      YT_MUSIC_MO_DANG: ${{ vars.YT_MUSIC_MO_DANG }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Kiem ma
+        run: '[[ "$MA" =~ ^GN-[TM][0-9]+$ ]] || { echo "ma sai"; exit 1; }'
+      - name: Chi kiem khoa (khong dang)
+        if: inputs.thu != ''
+        env:
+          YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+          YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_GANA_TOONS: ${{ secrets.YT_REFRESH_TOKEN_GANA_TOONS }}
+          YT_REFRESH_TOKEN_GANA_MUSIC: ${{ secrets.YT_REFRESH_TOKEN_GANA_MUSIC }}
+        run: |
+          python3 scripts/youtube_gana.py kiem "$MA"
+          echo "mo dang: Toons=${YT_TOONS_MO_DANG:-0} Music=${YT_MUSIC_MO_DANG:-0}"
+      - name: Kiem duyet va khoa an toan
+        id: dk
+        if: inputs.thu == ''
+        run: |
+          echo "ok=0" >> "$GITHUB_OUTPUT"
+          if [[ "$MA" == GN-M* ]]; then mo="$YT_MUSIC_MO_DANG"; else mo="$YT_TOONS_MO_DANG"; fi
+          git config user.name "Dang YouTube (Actions)"; git config user.email "actions@users.noreply.github.com"
+          ok=0   # lenh duyet duoc nhip tim day len ngay sau khi goi: doi toi da 90 giay
+          for i in 1 2 3 4 5 6; do
+            git pull -q --rebase origin main || true
+            if ly=$(python3 scripts/youtube_gana.py da-duyet "$MA"); then ok=1; break; fi
+            sleep 15
+          done
+          if [ $ok = 0 ]; then echo "$ly"; node scripts/tg.mjs "⏸ $MA chưa lên YouTube: $ly."; exit 0; fi
+          if [ "$mo" != 1 ]; then node scripts/tg.mjs "🔒 $MA đã ghi duyệt nhưng CHƯA lên YouTube: khoá an toàn của kênh đang bật. Mở xong, Bro bấm nút lại."; exit 0; fi
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+      - name: Giu cho (chong dang trung)
+        if: steps.dk.outputs.ok == '1'
+        run: |
+          python3 scripts/youtube_gana.py danh-dau "$MA"
+          git add phim-ngan/kho-phim.json && git commit -qm "YouTube: dang dang $MA"
+          for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1   # khong day duoc so thi KHONG dang
+      - name: Dang
+        if: steps.dk.outputs.ok == '1'
+        env:
+          YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+          YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_GANA_TOONS: ${{ secrets.YT_REFRESH_TOKEN_GANA_TOONS }}
+          YT_REFRESH_TOKEN_GANA_MUSIC: ${{ secrets.YT_REFRESH_TOKEN_GANA_MUSIC }}
+        run: |
+          tag=$(python3 -c "import json,os;print(json.load(open('phim-ngan/kho-phim.json'))[os.environ['MA']]['tag'])")
+          tep=$(python3 -c "import json,os;print(json.load(open('phim-ngan/kho-phim.json'))[os.environ['MA']]['tep'])")
+          gh release download "$tag" -p "$tep" -D /tmp/phim || { mkdir -p /tmp/phim; : > "/tmp/phim/$tep"; }   # tep rong -> sai van tay -> dung
+          ma_loi=0; kq=$(python3 scripts/youtube_gana.py dang "$MA" "/tmp/phim/$tep") || ma_loi=$?
+          case $ma_loi in
+            0) tin="▶️ Đã đăng $MA lên YouTube: $kq";;
+            2) tin="⚠️ $MA chưa lên YouTube: $kq. Bấm nút đăng lại được.";;
+            *) tin="❗ $MA: chưa rõ kết quả trên YouTube ($kq). Bro mở YouTube Studio xem trước, máy sẽ KHÔNG tự đăng lại.";;
+          esac
+          echo "$tin"; node scripts/tg.mjs "$tin"
+          if [ -n "$(git status --porcelain phim-ngan/kho-phim.json)" ]; then
+            git add phim-ngan/kho-phim.json && git commit -qm "YouTube: ket qua $MA"
+            for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi
+          [ $ma_loi = 0 ]
