@@ -18,3 +18,4 @@ Mỗi dòng: ngày | tên | tóm tắt | file. Mới nhất ở cuối.
 - 2026-12-31 | Chú Bộ Đội Dũng Cảm | Bài hát thiếu nhi vui nhộn về chú bộ đội dũng cảm bảo vệ các em nhỏ trong rừng sâu. | [2026-12-31_L654795384_2.md](2026-12-31_L654795384_2.md)
 - 2026-12-31 | Bài Hát 1 2 3 Ú Òa | MV nhạc thiếu nhi vui nhộn, màu sắc tươi sáng, kết hợp các con vật dễ thương chơi trốn tìm. | [2026-12-31_L654795384_3.md](2026-12-31_L654795384_3.md)
 - 2026-12-31 | Alo Alo! 113 - 114 - 115 | Video nhạc thiếu nhi vui nhộn hướng dẫn bé cách gọi các số điện thoại khẩn cấp 113, 114, 115. | [2026-12-31_L654795384_4.md](2026-12-31_L654795384_4.md)
+- 2026-12-31 | Bài Hát Quả Gì - TomTom Channel | Video nhạc thiếu nhi vui nhộn tổng hợp các bài hát về các loại quả giúp bé ăn ngon và ngủ ngoan. | [2026-12-31_L654795384_5.md](2026-12-31_L654795384_5.md)
