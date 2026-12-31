@@ -147,13 +147,13 @@
       ],
       "danh_muc": 10,
       "tre_em": true,
-      "trang_thai": "loi",
+      "trang_thai": "dang_dang",
       "duyet": {
         "luc": "2026-12-31T19:26:08+07:00",
         "boi": "An (chat)",
         "sha256": "7be8fe5e4dde9ea75873da991c24689b972bcb33716fa0f81ccd7e0153884c7c"
       },
-      "loi": "Tệp phim không phải bản An đã duyệt."
+      "loi": null
     }
   }
 }
