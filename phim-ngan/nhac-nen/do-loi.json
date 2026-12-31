@@ -1,10 +1,16 @@
 {
  "viec": [
   {
-   "ten": "cao-bang-ba-503",
-   "loi": "phim-ngan/nhac-nen/loi-cao-bang-ba.json",
-   "run": 52565793145,
-   "artifact": "ace-music-CAO-BANG-BA-503"
+   "ten": "mot-cai-thoi-531",
+   "loi": "phim-ngan/nhac-nen/loi-mot-cai-thoi.json",
+   "run": 52917818123,
+   "artifact": "ace-music-MOT-CAI-THOI-531"
+  },
+  {
+   "ten": "mot-cai-thoi-532",
+   "loi": "phim-ngan/nhac-nen/loi-mot-cai-thoi.json",
+   "run": 52917818123,
+   "artifact": "ace-music-MOT-CAI-THOI-532"
   }
  ]
 }
