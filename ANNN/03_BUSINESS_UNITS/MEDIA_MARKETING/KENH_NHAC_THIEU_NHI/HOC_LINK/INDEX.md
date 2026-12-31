@@ -13,3 +13,8 @@ Mỗi dòng: ngày | tên | tóm tắt | file. Mới nhất ở cuối.
 - 2026-12-24 | Quả Gì (TomTom, 368 sub → 2,35 tr, 2.350×, 2:48) | Tiêu đề nói lợi ích cho bố mẹ ("bé dễ ăn, dễ ngủ") + đố–đáp → thêm cụm lợi ích vào tiêu đề T1/T2; ý bài sau Tết "Quả Gì Trong Mâm Ngũ Quả?" | [2026-12-24_qua_gi_tomtom.md](2026-12-24_qua_gi_tomtom.md)
 - 2026-12-28 | Gà Trống, Mèo Con Và Cún Con (Em Bé Mê Hát, 5,7K sub → 11,3 tr, 1.975×, 1:52) | 3 con vật + emoji trong tiêu đề, bé bắt chước tiếng kêu, vẫn +350K/ngày sau 64 ngày → đề bài sau Tết "Con Gà Của Bà" (Ga + mèo + cún), 100–120 s | [2026-12-28_ga_trong_meo_con_cun_con.md](2026-12-28_ga_trong_meo_con_cun_con.md)
 - 2026-12-29 | Cá bơi tung tăng | Bài hát thiếu nhi vui nhộn về các loài sinh vật dưới nước với hình ảnh hoạt hình bắt mắt. | [2026-12-29_L654795372.md](2026-12-29_L654795372.md)
+- 2026-12-31 | Cô Và Mẹ 3D | Bài hát thiếu nhi kinh điển 'Cô và Mẹ' được làm mới bằng hoạt hình 3D tươi sáng và đáng yêu. | [2026-12-31_L654795384.md](2026-12-31_L654795384.md)
+- 2026-12-31 | Bé Ăn Ngon - Nhạc Thiếu Nhi Gà Chíp | Video nhạc thiếu nhi 3D hoạt hình vui nhộn về chủ đề ăn ngon cho bé. | [2026-12-31_L654795384_1.md](2026-12-31_L654795384_1.md)
+- 2026-12-31 | Chú Bộ Đội Dũng Cảm | Bài hát thiếu nhi vui nhộn về chú bộ đội dũng cảm bảo vệ các em nhỏ trong rừng sâu. | [2026-12-31_L654795384_2.md](2026-12-31_L654795384_2.md)
+- 2026-12-31 | Bài Hát 1 2 3 Ú Òa | MV nhạc thiếu nhi vui nhộn, màu sắc tươi sáng, kết hợp các con vật dễ thương chơi trốn tìm. | [2026-12-31_L654795384_3.md](2026-12-31_L654795384_3.md)
+- 2026-12-31 | Alo Alo! 113 - 114 - 115 | Video nhạc thiếu nhi vui nhộn hướng dẫn bé cách gọi các số điện thoại khẩn cấp 113, 114, 115. | [2026-12-31_L654795384_4.md](2026-12-31_L654795384_4.md)
