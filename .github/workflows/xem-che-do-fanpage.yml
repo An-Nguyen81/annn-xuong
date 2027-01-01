@@ -24,5 +24,13 @@ jobs:
               for t in ('id,published,privacy,length', 'id,published,length', 'id'):
                   try: ds = p._lay(p.page_id + '/videos', t)['data']; break
                   except f.LoiDang as e: print('  LOI', t, str(e)[:150]); ds = []
+              for v in ds:
+                  for t in ('embeddable', 'views', 'post_id', 'from', 'source', 'content_tags', 'status'):
+                      try:
+                          x = p._lay(v['id'], t).get(t); print('CHITIET', v['id'], t, 'co' if t == 'source' and x else str(x)[:260])
+                      except f.LoiDang as e: print('CHITIET', v['id'], t, 'LOI', str(e)[:110])
+              try: print('UNGDUNG', {k: x for k, x in p._lay('app', 'name,link,restrictions').items()})
+              except f.LoiDang as e: print('UNGDUNG LOI', str(e)[:150])
+              for b in p._lay(p.page_id + '/published_posts', 'id,is_published,is_hidden,is_expired,privacy,application').get('data', []): print('BAI', b.get('id'), b.get('is_published'), 'an', b.get('is_hidden'), (b.get('privacy') or {}).get('value'), 'app', (b.get('application') or {}).get('name'))
               for v in ds: print('VIDEO', v['id'], 'published', v.get('published'), 'privacy', (v.get('privacy') or {}).get('value'), 'giay', v.get('length'))
           P
