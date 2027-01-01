@@ -8,7 +8,7 @@ jobs:
   khop:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { include: [ { so: 532, bai: MOT-CAI-THOI, lan: 52917818123, loi: loi-mot-cai-thoi }, { so: 503, bai: CAO-BANG-BA, lan: 52565793145, loi: loi-cao-bang-ba } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { so: 554, bai: CAO-BANG-BA, lan: 53024317895, loi: loi-cao-bang-ba } ] } }
     env: { PYTHONUTF8: '1', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
