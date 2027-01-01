@@ -171,7 +171,7 @@ class TestChot(Khung):
     def test_so_that_trong_kho_hop_le(self):
         goc = os.path.join(os.path.dirname(__file__), '..', kho_phim.DUONG_DAN)
         for ma, p in kho_phim.doc(goc).items():
-            if p['trang_thai'] == 'chi_youtube':   # MV dai, khong len Reels
+            if p['trang_thai'] in ('chi_youtube', 'da_khoa'):   # MV dai khong len Reels; ban da khoa khong dang
                 continue
             self.assertEqual(kho_phim.ly_do_chan({**p, 'trang_thai': 'cho_dang', 'duyet': {'sha256': p['sha256']}}), [], ma)
 
