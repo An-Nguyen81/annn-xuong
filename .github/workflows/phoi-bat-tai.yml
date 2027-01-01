@@ -1,0 +1,25 @@
+name: Phoi bat tai (chi nhanh thu, khong Telegram)
+on:
+  push:
+    branches: [thu-nhac-ace-step]
+    paths: ['.github/workflows/phoi-bat-tai.yml', 'phim-ngan/phoi/**']
+permissions: { contents: read, actions: read }
+jobs:
+  phoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { include: [ { so: 554, tep: cao-bang-ba-554, lan: 53118873739 }, { so: 532, tep: mot-cai-thoi-532, lan: 53022990603 } ] } }
+    env: { PYTHONUTF8: '1', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy scipy
+          gh run download ${{ matrix.lan }} -R "$GITHUB_REPOSITORY" -n khop-loi-${{ matrix.so }} -D tach
+          python phim-ngan/phoi/phoi.py phim-ngan/phoi/${{ matrix.tep }}.json tach ra
+          python phim-ngan/phoi/do.py ra/*.mp3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'phoi-${{ matrix.so }}', path: ra, retention-days: 30 }
