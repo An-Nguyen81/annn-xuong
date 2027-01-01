@@ -6,6 +6,8 @@ DUONG_DAN = 'phim-ngan/kho-phim.json'
 VN = timezone(timedelta(hours=7))
 GIAY_MIN, GIAY_MAX = 3, 90          # gioi han Reels cua Meta
 RONG_MIN, CAO_MIN = 540, 960
+DAI = 'dai'                         # kieu_fb = 'dai': MV ngang dai, dang dang video thuong, khong phai Reels
+DAI_GIAY_MAX = 1200
 TEN_TOONS, TEN_MUSIC = 'GaNa Toons', 'GaNa Music'
 # Ma tap quyet dinh kenh: GN-T.. = phim, GN-M.. = nhac. Moi kenh mot khoa dang rieng.
 KENH = {'GN-T': (TEN_TOONS, 'FB_GANA_MO_DANG'), 'GN-M': (TEN_MUSIC, 'FB_MUSIC_MO_DANG')}
@@ -65,6 +67,14 @@ def ly_do_chan(phim):
         ly.append(f"trạng thái đang là '{phim.get('trang_thai')}'")
     if (phim.get('duyet') or {}).get('sha256') != phim['sha256']:
         ly.append('An chưa bấm duyệt đúng bản phim này')
+    if phim.get('kieu_fb') == DAI:
+        if not GIAY_MAX < phim['giay'] <= DAI_GIAY_MAX:
+            ly.append(f"dài {phim['giay']} giây, video dài chỉ nhận trên {GIAY_MAX} tới {DAI_GIAY_MAX}")
+        if phim['cao'] < 720 or phim['rong'] * 9 != phim['cao'] * 16:
+            ly.append('khung hình video dài không phải 16:9')
+        if not phim.get('loi_dang', '').strip():
+            ly.append('thiếu lời đăng')
+        return ly
     if not GIAY_MIN <= phim['giay'] <= GIAY_MAX:
         ly.append(f"dài {phim['giay']} giây, Reels chỉ nhận {GIAY_MIN}-{GIAY_MAX}")
     if phim['rong'] < RONG_MIN or phim['cao'] < CAO_MIN or phim['rong'] * 16 != phim['cao'] * 9:

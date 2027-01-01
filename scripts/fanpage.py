@@ -11,7 +11,7 @@ Ma GN-T.. chi len GaNa Toons; GN-M.. chi len GaNa Music, khoa rieng FB_MUSIC_MO_
 KHONG dung khoa Fanpage bat dong san: ten Page phai dung "GaNa Toons" hoac "GaNa Music", sai la dung.
 Music: FB_MUSIC_PAGE_TOKEN; chua co thi thu khoa GaNa Tool dang dung (FB_GANA_PAGE_TOKEN).
 """
-import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, sys, time, uuid, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kho_phim
@@ -19,6 +19,8 @@ import kho_phim
 BAN_API = 'v27.0'
 GOC = 'https://graph.facebook.com'
 MAY_TAI = 'https://rupload.facebook.com/'
+MAY_VIDEO = 'https://graph-video.facebook.com'   # video dai: tai tung khuc
+THU_KHUC = 3
 TEN_TOONS, TEN_MUSIC = kho_phim.TEN_TOONS, kho_phim.TEN_MUSIC
 CHO_GIAY, SO_LAN_CHO = 15, 60
 DA_XONG = ('complete', 'completed')   # Facebook that tra 'complete' (do 31/12/2026)
@@ -37,7 +39,9 @@ def che(chu, khoa):
 
 
 class Fanpage:
-    def __init__(self, page_id, khoa, goc=GOC, may_tai=MAY_TAI, cho=CHO_GIAY, so_lan=SO_LAN_CHO, ten=TEN_TOONS):
+    def __init__(self, page_id, khoa, goc=GOC, may_tai=MAY_TAI, cho=CHO_GIAY, so_lan=SO_LAN_CHO, ten=TEN_TOONS,
+                 may_video=MAY_VIDEO):
+        self.may_video = may_video
         self.page_id, self.khoa, self.goc, self.may_tai = page_id, khoa, goc, may_tai
         self.cho, self.so_lan, self.ten = cho, so_lan, ten
 
@@ -102,6 +106,55 @@ class Fanpage:
         if not r.get('success'):
             raise ChuaRo('Facebook không xác nhận bước công khai.')
 
+    def _gui_video(self, khuc=None, **p):
+        """Goi /{page}/videos dang multipart; khuc = bytes cua mot doan phim."""
+        ranh = uuid.uuid4().hex
+        than = b''.join(f'--{ranh}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+                        for k, v in {**p, 'access_token': self.khoa}.items())
+        if khuc is not None:
+            than += (f'--{ranh}\r\nContent-Disposition: form-data; name="video_file_chunk"; filename="khuc.mp4"\r\n'
+                     'Content-Type: application/octet-stream\r\n\r\n').encode() + khuc + b'\r\n'
+        than += f'--{ranh}--\r\n'.encode()
+        return self._goi(urllib.request.Request(f'{self.may_video}/{BAN_API}/{self.page_id}/videos', data=than, headers={
+            'Content-Type': f'multipart/form-data; boundary={ranh}'}), 300)
+
+    def _gui_khuc(self, phien, dau, khuc):
+        for lan in range(1, THU_KHUC + 1):
+            try:
+                return self._gui_video(khuc, upload_phase='transfer', upload_session_id=phien, start_offset=dau)
+            except LoiDang:
+                if lan == THU_KHUC:
+                    raise
+                time.sleep(self.cho)
+
+    def tai_len_dai(self, tep):
+        """Tai video dai theo tung khuc. Chua goi cong_khai_dai thi chua ai thay."""
+        co = os.path.getsize(tep)
+        d = self._gui_video(upload_phase='start', file_size=co)
+        phien, vid = str(d.get('upload_session_id', '')), str(d.get('video_id', ''))
+        if not phien or not vid:
+            raise LoiDang('Facebook không mở phiên tải video dài.')
+        with open(tep, 'rb') as f:
+            dau, cuoi = int(d['start_offset']), int(d['end_offset'])
+            while dau < cuoi:
+                f.seek(dau)
+                d = self._gui_khuc(phien, dau, f.read(cuoi - dau))
+                moi = int(d['start_offset'])
+                if moi <= dau:
+                    raise LoiDang('Tải video dài bị đứng, Facebook không nhận thêm khúc.')
+                dau, cuoi = moi, int(d['end_offset'])
+        if dau != co:
+            raise LoiDang(f'Facebook mới nhận {dau}/{co} byte.')
+        return vid, phien
+
+    def cong_khai_dai(self, phien, ten, loi):
+        try:
+            r = self._gui_video(upload_phase='finish', upload_session_id=phien, title=ten, description=loi, published='true')
+        except LoiDang as e:
+            raise ChuaRo(str(e)) from None
+        if not r.get('success'):
+            raise ChuaRo('Facebook không xác nhận bước công khai.')
+
     def cho_xong(self, vid):
         for _ in range(self.so_lan):
             try:
@@ -144,8 +197,12 @@ def dang(ma, tep, page, mo_dang, duong_dan=kho_phim.DUONG_DAN):
         if van_tay(tep) != phim['sha256']:
             raise LoiDang('Tệp phim không phải bản An đã duyệt.')
         page.kiem_page()
-        vid = page.tai_len(tep)
-        page.cong_khai(vid, phim['ten'], phim['loi_dang'])
+        if phim.get('kieu_fb') == kho_phim.DAI:
+            vid, phien = page.tai_len_dai(tep)
+            page.cong_khai_dai(phien, phim.get('tieu_de_fb') or phim['ten'], phim['loi_dang'])
+        else:
+            vid = page.tai_len(tep)
+            page.cong_khai(vid, phim['ten'], phim['loi_dang'])
         link = page.cho_xong(vid)
     except LoiDang as e:
         kho_phim.ghi(kho_phim.cap_nhat(kho, ma, trang_thai='loi', loi=str(e)), duong_dan)

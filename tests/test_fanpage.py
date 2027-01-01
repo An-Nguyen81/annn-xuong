@@ -27,11 +27,31 @@ class FacebookGia(BaseHTTPRequestHandler):
         pub = {'status': 'complete', 'publish_status': 'published'} if s.lan > 1 else {'status': 'not_started'}
         self.tra({'permalink_url': '/reel/7/', 'status': {'video_status': s.vs, 'publishing_phase': pub}})
 
+    def nhan_dai(self, b):
+        s, ranh = self.server, self.headers['Content-Type'].split('boundary=')[1].encode()
+        p = {}
+        for m in b.split(b'--' + ranh)[1:-1]:
+            dau, than = m[2:-2].split(b'\r\n\r\n', 1)
+            p[dau.split(b'name="')[1].split(b'"')[0].decode()] = than
+        khuc = p.pop('video_file_chunk', None)
+        p = {k: v.decode() for k, v in p.items()}; s.goi.append(p)
+        if p['upload_phase'] == 'start':
+            s.co, s.dai = int(p['file_size']), b''
+            return self.tra({'upload_session_id': 'P', 'video_id': '7', 'start_offset': '0', 'end_offset': str(min(4000, s.co))})
+        if p['upload_phase'] == 'transfer':
+            if s.dung_khuc:
+                return self.tra({'start_offset': p['start_offset'], 'end_offset': str(s.co)})
+            s.dai += khuc
+            return self.tra({'start_offset': str(len(s.dai)), 'end_offset': str(min(len(s.dai) + 4000, s.co))})
+        self.tra({'error': KHOA} if s.hong_cuoi else {'success': True}, 500 if s.hong_cuoi else 200)
+
     def do_POST(self):
         s = self.server
         b = self.rfile.read(int(self.headers['Content-Length']))
         if self.path.startswith('/video-upload/'):
             s.nhan = (b, {k.lower(): v for k, v in self.headers.items()}); return self.tra({'success': True})
+        if self.path.endswith('/videos'):
+            return self.nhan_dai(b)
         p = dict(urllib.parse.parse_qsl(b.decode())); s.goi.append(p)
         if p['upload_phase'] == 'start':
             return self.tra({'video_id': '7', 'upload_url': s.url_tai or f'{s.goc}/video-upload/7'})
@@ -56,12 +76,12 @@ class TestDang(Khung):
     def setUp(self):
         super().setUp()
         s = self.s = HTTPServer(('127.0.0.1', 0), FacebookGia)
-        s.quyen = {'access_token': KHOA}
+        s.quyen, s.dung_khuc = {'access_token': KHOA}, False
         s.goc = f'http://127.0.0.1:{s.server_port}'
         s.ten, s.goi, s.lan, s.vs, s.hong_cuoi, s.url_tai, s.nhan = 'GaNa Toons', [], 0, 'ready', False, None, None
         threading.Thread(target=s.serve_forever, args=(0.02,), daemon=True).start()
         self.addCleanup(s.server_close); self.addCleanup(s.shutdown)
-        self.page = fanpage.Fanpage('99', KHOA, s.goc, s.goc + '/video-upload/', cho=0, so_lan=4)
+        self.page = fanpage.Fanpage('99', KHOA, s.goc, s.goc + '/video-upload/', cho=0, so_lan=4, may_video=s.goc)
         k = kho_phim.duyet(kho_phim.doc(self.so), 'GN-T01', 'test')
         kho_phim.ghi(kho_phim.cap_nhat(k, 'GN-T01', trang_thai='dang_dang'), self.so)
 
@@ -77,6 +97,32 @@ class TestDang(Khung):
         c = self.cong_khai()[0]
         self.assertEqual((c['description'], c['video_state']), (self.phim['loi_dang'], 'PUBLISHED'))
         self.assertEqual(self.xem()['trang_thai'], 'da_dang')
+
+    def thanh_dai(self):
+        k = kho_phim.cap_nhat(kho_phim.doc(self.so), 'GN-T01', kieu_fb='dai', giay=182.0, rong=1920, cao=1080, tieu_de_fb='MV dài')
+        kho_phim.ghi(k, self.so)
+
+    def test_dang_video_dai(self):
+        self.thanh_dai()
+        self.assertEqual(self.dang(), 'https://www.facebook.com/reel/7/')
+        self.assertEqual(self.s.dai, PHIM)
+        c = self.cong_khai()
+        self.assertEqual([(x['title'], x['description'], x['published']) for x in c], [('MV dài', self.phim['loi_dang'], 'true')])
+        self.assertEqual(self.xem()['trang_thai'], 'da_dang')
+
+    def test_video_dai_dung_giua_chung_thi_khong_cong_khai(self):
+        self.thanh_dai(); self.s.dung_khuc = True
+        with self.assertRaises(fanpage.LoiDang): self.dang()
+        self.assertEqual((self.cong_khai(), self.xem()['trang_thai']), ([], 'loi'))
+
+    def test_video_dai_hong_buoc_cuoi_khong_tu_dang_lai(self):
+        self.thanh_dai(); self.s.hong_cuoi = True
+        with self.assertRaises(fanpage.ChuaRo) as e: self.dang()
+        self.assertNotIn(KHOA, str(e.exception)); self.assertEqual(self.xem()['trang_thai'], 'can_xem')
+
+    def test_video_dai_phai_ngang_va_tren_90_giay(self):
+        k = kho_phim.duyet({'x': {**self.phim, 'kieu_fb': 'dai'}}, 'x', 'test')
+        self.assertEqual(len(kho_phim.ly_do_chan(k['x'])), 2)
 
     def test_dang_lan_hai_bi_chan(self):
         self.dang()
