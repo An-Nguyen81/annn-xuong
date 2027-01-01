@@ -1,0 +1,28 @@
+name: Xem che do hien thi Fanpage GaNa (chi doc)
+# Chi doc: video nao dang cong khai tren hai trang. Khong in tieu de, khong sua gi.
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['.github/workflows/xem-che-do-fanpage.yml'] }
+permissions: { contents: read }
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FB_GANA_PAGE_ID: ${{ secrets.FB_GANA_PAGE_ID }}
+      FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+      FB_MUSIC_PAGE_TOKEN: ${{ secrets.FB_MUSIC_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd scripts && python3 - <<'P'
+          import fanpage as f
+          for lam in (f.tu_moi_truong, f.music_tu_moi_truong):
+              p = lam(); print('TRANG', p.kiem_page())
+              try: print('  trang cong khai', p._lay(p.page_id, 'is_published').get('is_published'))
+              except f.LoiDang as e: print('  LOI', str(e)[:150])
+              for t in ('id,published,privacy,length', 'id,published,length', 'id'):
+                  try: ds = p._lay(p.page_id + '/videos', t)['data']; break
+                  except f.LoiDang as e: print('  LOI', t, str(e)[:150]); ds = []
+              for v in ds: print('VIDEO', v['id'], 'published', v.get('published'), 'privacy', (v.get('privacy') or {}).get('value'), 'giay', v.get('length'))
+          P
