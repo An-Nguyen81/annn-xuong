@@ -31,3 +31,7 @@ jobs:
             fi
             curl -sS --retry 3 --max-time 600 -F "chat_id=$CHAT" -F "video=@$g" -F "supports_streaming=true" -F "caption=$f" "https://api.telegram.org/bot$TOKEN/sendVideo" -o /dev/null -w "video $f %{http_code}\n"
           done
+          for f in *.mp3; do
+            [ -f "$f" ] || continue
+            curl -sS --retry 3 --max-time 300 -F "chat_id=$CHAT" -F "audio=@$f" -F "caption=$f" "https://api.telegram.org/bot$TOKEN/sendAudio" -o /dev/null -w "nhac $f %{http_code}\n"
+          done
