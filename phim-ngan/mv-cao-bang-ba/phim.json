@@ -37,14 +37,6 @@
    "dong": "The little girl eats rice quickly with big cheeks, chewing on the beat, the dog follows every spoon with its eyes"
   },
   {
-   "id": "B09",
-   "giay": 5,
-   "doan": "Điệp khúc 1",
-   "tu": 36.91,
-   "den": 60.91,
-   "dong": "The little girl and the dog sleep and stretch at the same time, then both open one eye to check if they are longer"
-  },
-  {
    "id": "B15",
    "giay": 5,
    "doan": "Điệp khúc 2",
@@ -59,6 +51,46 @@
    "tu": 109.91,
    "den": 124.71,
    "dong": "The girl and the boy jump high together, land, spin around and jump again in the same rhythm"
+  },
+  {
+   "id": "B04",
+   "giay": 5,
+   "doan": "Khổ 1",
+   "tu": 7.51,
+   "den": 36.91,
+   "dong": "The old woman draws a chalk line on the column just above the girl's head, the girl giggles because it tickles"
+  },
+  {
+   "id": "B18",
+   "giay": 5,
+   "doan": "Nhạc bung",
+   "tu": 109.91,
+   "den": 124.71,
+   "dong": "The old woman and the man dance side by side swinging their hips and pumping their arms on the beat, confetti flies"
+  },
+  {
+   "id": "B09",
+   "giay": 5,
+   "doan": "Điệp khúc 1",
+   "tu": 36.91,
+   "den": 60.91,
+   "dong": "The little girl and the dog sleep and stretch at the same time, then both open one eye to check if they are longer"
+  },
+  {
+   "id": "B14",
+   "giay": 5,
+   "doan": "Điệp khúc 2",
+   "tu": 88.51,
+   "den": 109.91,
+   "dong": "The boy flexes both arms and stretches his neck as tall as he can, puffs his chest, then grins proudly. The camera is static, the chalk lines on the column do not change"
+  },
+  {
+   "id": "B16",
+   "giay": 5,
+   "doan": "Điệp khúc 2",
+   "tu": 88.51,
+   "den": 109.91,
+   "dong": "The man looks left, looks right, stands on tiptoe against the column, then smiles shyly. The camera is static, the chalk lines on the column do not change"
   },
   {
    "id": "B20",
@@ -77,12 +109,12 @@
    "dong": "Their foreheads touch gently, both close their eyes and smile, golden petals drift down slowly"
   },
   {
-   "id": "B26",
+   "id": "B25",
    "giay": 5,
    "doan": "Điệp khúc cuối, mạnh nhất",
    "tu": 155.91,
    "den": 187.91,
-   "dong": "The little feet on tiptoe tremble, the black dog sniffs and stares at them suspiciously, then the heels drop down flat to the ground. The camera is static, the chalk lines on the column do not change"
+   "dong": "The little girl and the old woman spin around holding hands, laughing, petals swirl around them"
   },
   {
    "id": "B02",
@@ -93,6 +125,30 @@
    "dong": "The little girl runs fast toward the viewer with arms wide open, the black dog jumps beside her, lanterns swing"
   },
   {
+   "id": "B19",
+   "giay": 5,
+   "doan": "Đoạn lặng",
+   "tu": 124.71,
+   "den": 155.91,
+   "dong": "Tender, the old woman stands still, the little girl on the stool reaches up carefully with the chalk. The camera is static, the chalk lines on the column do not change"
+  },
+  {
+   "id": "B21",
+   "giay": 5,
+   "doan": "Đoạn lặng",
+   "tu": 124.71,
+   "den": 155.91,
+   "dong": "The old woman smiles warmly and gently squeezes the girl's hands, the girl looks at her and slowly smiles again. The camera is static, the chalk lines on the column do not change"
+  },
+  {
+   "id": "B24",
+   "giay": 5,
+   "doan": "Điệp khúc cuối, mạnh nhất",
+   "tu": 155.91,
+   "den": 187.91,
+   "dong": "The little girl grits her teeth and leans forward with all her strength trying to carry the old woman on her back, wobbles, then both burst out laughing"
+  },
+  {
    "id": "B03",
    "giay": 5,
    "doan": "Khổ 1",
@@ -101,20 +157,28 @@
    "dong": "The old woman lifts the white chalk up in front of her face, winks at the viewer and wiggles the chalk playfully"
   },
   {
-   "id": "B04",
-   "giay": 5,
-   "doan": "Khổ 1",
-   "tu": 7.51,
-   "den": 36.91,
-   "dong": "The old woman draws a chalk line on the column just above the girl's head, the girl giggles because it tickles"
-  },
-  {
    "id": "B05",
    "giay": 5,
    "doan": "Khổ 1",
    "tu": 7.51,
    "den": 36.91,
    "dong": "The little girl stares at the column, her jaw drops, then she jumps up and down with joy. The camera is static, the chalk lines on the column do not change"
+  },
+  {
+   "id": "B11",
+   "giay": 5,
+   "doan": "Khổ 2",
+   "tu": 60.91,
+   "den": 88.51,
+   "dong": "The little boy on the low branch laughs and swings his legs, his sandal drops, he looks down and scratches his head"
+  },
+  {
+   "id": "B22",
+   "giay": 5,
+   "doan": "Đoạn lặng",
+   "tu": 124.71,
+   "den": 155.91,
+   "dong": "The old woman bends lower and lower toward the girl, the girl waves her hand to ask for a little more"
   },
   {
    "id": "B10",
@@ -133,44 +197,20 @@
    "dong": "The little girl slides her fingers up the column past the highest chalk line, stops, tilts her head and looks up puzzled. The camera is static, the chalk lines on the column do not change"
   },
   {
-   "id": "B14",
-   "giay": 5,
-   "doan": "Điệp khúc 2",
-   "tu": 88.51,
-   "den": 109.91,
-   "dong": "The boy flexes both arms and stretches his neck as tall as he can, puffs his chest, then grins proudly. The camera is static, the chalk lines on the column do not change"
-  },
-  {
-   "id": "B21",
-   "giay": 5,
-   "doan": "Đoạn lặng",
-   "tu": 124.71,
-   "den": 155.91,
-   "dong": "The old woman smiles warmly and gently squeezes the girl's hands, the girl looks at her and slowly smiles again. The camera is static, the chalk lines on the column do not change"
-  },
-  {
-   "id": "B22",
-   "giay": 5,
-   "doan": "Đoạn lặng",
-   "tu": 124.71,
-   "den": 155.91,
-   "dong": "The old woman bends lower and lower toward the girl, the girl waves her hand to ask for a little more"
-  },
-  {
-   "id": "B24",
+   "id": "B26",
    "giay": 5,
    "doan": "Điệp khúc cuối, mạnh nhất",
    "tu": 155.91,
    "den": 187.91,
-   "dong": "The little girl grits her teeth and leans forward with all her strength trying to carry the old woman on her back, wobbles, then both burst out laughing"
+   "dong": "The little feet on tiptoe tremble, the black dog sniffs and stares at them suspiciously, then the heels drop down flat to the ground. The camera is static, the chalk lines on the column do not change"
   },
   {
-   "id": "B25",
+   "id": "B13",
    "giay": 5,
-   "doan": "Điệp khúc cuối, mạnh nhất",
-   "tu": 155.91,
-   "den": 187.91,
-   "dong": "The little girl and the old woman spin around holding hands, laughing, petals swirl around them"
+   "doan": "Khổ 2",
+   "tu": 60.91,
+   "den": 88.51,
+   "dong": "Almost still, petals drift slowly past the lonely column and the empty chair, the evening light fades softly. The camera is static, the chalk lines on the column do not change"
   }
  ]
 }
