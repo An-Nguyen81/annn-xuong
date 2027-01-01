@@ -3,7 +3,7 @@
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
 commit_cuoi: f493462
-cap_nhat: 2026-12-31 19:45 VN
+cap_nhat: 2027-01-01 11:45 VN
 
 ## Trạng thái
 - T1: XONG – An tự đăng YouTube 31/12 (phim 1Z6dj1H7ni4, nhảy v06 2EVp2u4gHO0, Short GN-M01). Không dựng lại.
@@ -22,7 +22,9 @@ cap_nhat: 2026-12-31 19:45 VN
 
 - 31/12 19:45: An tự đăng loạt video (kho-phim.json: T01,M01,M02,T03,M03; dang-youtube-gana.yml duyệt Telegram) – việc của An. Báo cáo Tết 31/12 ghi + báo An.
 
-## Việc lượt kế (01/01 11:41)
+- 01/01 11:45: KHÔNG ĐỔI (không lệnh An; An tự làm MV ngắn Xúc Xắc/Cao Bằng Bà, GN-T04/M04/M05/M06 – việc của An). Tối ưu: thong_ke_kenh.py đọc thêm GaNa Toons/Music (bao-cao/kenh trước chỉ có Ga Nu Na 0/0). Lượt kế kiểm file bao-cao/kenh mới có 4 kênh; lỗi khoá → báo An. Credit 750 → T1 242,5, T2 222,5, GNN 15.
+
+## Việc lượt kế (01/01 19:41)
 - Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết (chỉ còn T2) + báo An. Lượt 11:41 nếu không đổi → chỉ checkpoint 1 dòng.
 - Không có gì mới + không lỗi → checkpoint 1 dòng, dừng.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.

@@ -12,12 +12,16 @@ os.makedirs('bao-cao/kenh', exist_ok=True)
 cu = sorted(glob.glob('bao-cao/kenh/*.json'))
 truoc = json.load(open(cu[-1])) if cu else {}
 nay, dong = {}, [f'📊 Kênh YouTube – {VN:%d/%m %H:%M}']
-for ten, bien in (('Ga Nu Na', 'YT_REFRESH_TOKEN'), ('Xóm Mình TV', 'YT_REFRESH_TOKEN_PHIM')):
+KENH = (('Ga Nu Na', 'YT_REFRESH_TOKEN', 'YT_CLIENT_ID', 'YT_CLIENT_SECRET'),
+        ('Xóm Mình TV', 'YT_REFRESH_TOKEN_PHIM', 'YT_CLIENT_ID', 'YT_CLIENT_SECRET'),
+        ('GaNa Toons', 'YT_REFRESH_TOKEN_GANA_TOONS', 'YT_GANA_CLIENT_ID', 'YT_GANA_CLIENT_SECRET'),
+        ('GaNa Music', 'YT_REFRESH_TOKEN_GANA_MUSIC', 'YT_GANA_CLIENT_ID', 'YT_GANA_CLIENT_SECRET'))
+for ten, bien, cid, csec in KENH:
     tok = os.environ.get(bien, '').strip()
     if not tok:
         dong.append(f'• {ten}: chưa có khoá đọc ({bien})'); continue
     try:
-        cr = Credentials(None, refresh_token=tok, client_id=os.environ['YT_CLIENT_ID'], client_secret=os.environ['YT_CLIENT_SECRET'],
+        cr = Credentials(None, refresh_token=tok, client_id=os.environ.get(cid, ''), client_secret=os.environ.get(csec, ''),
                          token_uri='https://oauth2.googleapis.com/token')
         yt = build('youtube', 'v3', credentials=cr, cache_discovery=False)
         ch = yt.channels().list(part='statistics,contentDetails', mine=True).execute()['items'][0]
