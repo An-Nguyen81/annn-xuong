@@ -1,0 +1,27 @@
+name: Xem che do hien thi YouTube GaNa (chi doc)
+# Chi doc: dem video cong khai / rieng tu cua hai kenh. Khong in tieu de, khong sua gi.
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['.github/workflows/xem-che-do-youtube.yml'] }
+permissions: { contents: read }
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+      YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_GANA_TOONS: ${{ secrets.YT_REFRESH_TOKEN_GANA_TOONS }}
+      YT_REFRESH_TOKEN_GANA_MUSIC: ${{ secrets.YT_REFRESH_TOKEN_GANA_MUSIC }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd scripts && python3 - <<'P'
+          import youtube_gana as y
+          for ma in ('GN-T01', 'GN-M01'):
+              k = y.tu_moi_truong(ma); ten = k.kiem_kenh(); g = lambda d: k._goi(k._co_ve(k.api + '/youtube/v3/' + d))[0]
+              c = g('channels?part=status&mine=true')['items'][0]['status']; print('KENH', ten, c.get('privacyStatus'), 'treEm', c.get('madeForKids'))
+              ids = [i['contentDetails']['videoId'] for i in g('playlistItems?part=contentDetails&maxResults=50&playlistId=UU' + k.ma_kenh[2:]).get('items', [])]
+              for v in g('videos?part=status,snippet&id=' + ','.join(ids)).get('items', []) if ids else []:
+                  s = v['status']; print('VIDEO', v['id'], s.get('privacyStatus'), s.get('uploadStatus'), s.get('rejectionReason', ''), 'treEm', s.get('madeForKids'), v['snippet']['publishedAt'])
+          P
