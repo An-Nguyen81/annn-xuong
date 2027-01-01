@@ -96,17 +96,17 @@ def trong(M, L, D, N):
             for q in range(c): dat(lop, (L[j] + H[j] * q / c) * SR, T, .12 + .22 * (j + q / c - i + 4) / 4)
     return lop, lun, loai
 
-def tron(V, N, L, D, gv, muc_tieu):
+def tron(V, N, L, D, he_tram, muc_tieu):
     M = len(V); lop, lun, loai = trong(M, L, D, N); bang = lambda f: np.array([f(loai(x / 100)) for x in range(int(M / SR * 100) + 2)], np.float32).repeat(SR // 100)[:M]; muc = tb(bang(lambda k: BASS[k]), int(.05 * SR))
     tram = loc(N.mean(1), "low", 140); tram /= np.percentile(np.abs(tram), 99); day = np.tanh(3.2 * tram); day = .24 * loc(day, "low", 95) + .80 * loc(day, "band", [95, 330], 2) + .55 * loc(day, "band", [330, 1100], 2)
-    nhac = loc(N, "high", 110, 2) * lun[:, None] * 1.05 + (day * muc * lun ** 1.6)[:, None] * .26 + loc(lop, "high", 62, 2) * .55
+    nhac = loc(N, "high", 110, 2) * lun[:, None] * 1.05 + (day * muc * lun ** 1.6)[:, None] * .26 * he_tram + loc(lop, "high", 62, 2) * .55 * he_tram ** .5
     tre = lambda ms: np.roll(V.mean(1), int(ms * SR / 1000)); giong = V + np.stack([tre(17), tre(24)], 1) * (bang(lambda k: float(k in "CD")) * .55)[:, None]; giong = loc(giong, "high", 140, 2); giong += loc(giong, "band", [2200, 5500], 2) * .25
     e = np.sqrt(np.maximum(tb(giong.mean(1) ** 2, 2205), 0)); giong *= np.clip((.092 / np.maximum(e, 1e-4)) ** .35, .6, 1.5)[:, None]
-    hat_ = e > np.percentile(e, 60); R = lambda x: float(np.sqrt((loc(x.mean(1), "band", [300, 3400])[hat_] ** 2).mean())); d = 20 * np.log10(R(giong) / R(nhac)); g = 10 ** ((muc_tieu - d) / 20) * gv; print("giọng so nhạc trước chỉnh %.1f dB, chỉnh về %.1f dB" % (d, muc_tieu)); return nhac + giong * g
+    hat_ = e > np.percentile(e, 60); R = lambda x: float(np.sqrt((loc(x.mean(1), "band", [300, 3400])[hat_] ** 2).mean())); d = 20 * np.log10(R(giong) / R(nhac)); g = 10 ** ((muc_tieu - d) / 20); print("giọng so nhạc trước chỉnh %.1f dB, chỉnh về %.1f dB" % (d, muc_tieu)); return nhac + giong * g
 
 def main(tep, vao, ra):
     ch = json.load(open(tep, encoding="utf-8")); vao, ra = Path(vao), Path(ra); ra.mkdir(exist_ok=True); so = ch["so"]; voc, nen = doc(vao / f"vocals-{so}.mp3"), doc(vao / f"no_vocals-{so}.mp3"); M = min(len(voc), len(nen)); voc, nen = voc[:M], nen[:M]
-    chu = json.load(open(vao / f"loi-{so}.json", encoding="utf-8"))["lines"]; G = do_phach((voc + nen)[::2].mean(1), ch["nhip"]); V, N, L, D, loi = xep(ch, G, voc, nen, chu); x = tron(V, N, L, D, 1.0, ch.get("giong_db", 6.0))
+    chu = json.load(open(vao / f"loi-{so}.json", encoding="utf-8"))["lines"]; G = do_phach((voc + nen)[::2].mean(1), ch["nhip"]); V, N, L, D, loi = xep(ch, G, voc, nen, chu); x = tron(V, N, L, D, ch.get("he_tram", 1.0), ch.get("giong_db", 6.0))
     x = x / np.sqrt((x ** 2).mean()) * .25; x = np.where(np.abs(x) > .5, np.sign(x) * (.5 + .42 * np.tanh((np.abs(x) - .5) / .42)), x); dai = len(x) / SR
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", f"highpass=f=35,lowpass=f=17000,alimiter=limit=0.75:attack=2:release=40:level=0,afade=t=out:st={dai - 1.5:.2f}:d=1.5", "-b:a", "320k", str(ra / (ch["ten"] + ".mp3"))], input=x.astype(np.float32).tobytes(), check=True)
     np.save(ra / f"luoi-{so}.npy", L); json.dump(dict(lines=loi), open(ra / f"loi-phoi-{so}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); json.dump(D, open(ra / f"doan-{so}.json", "w")); print(round(dai, 1), "giây"); [print("LOI", l["t0"], l["t1"], l["text"]) for l in loi]
