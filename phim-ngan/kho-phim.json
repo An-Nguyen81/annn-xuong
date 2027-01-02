@@ -749,14 +749,22 @@
       "danh_muc": 10,
       "tre_em": true,
       "trang_thai": "cho_dang",
-      "duyet": null,
+      "duyet": {
+        "luc": "2027-01-02T14:56:37+07:00",
+        "boi": "Telegram",
+        "sha256": "5146c9dbe2c5afa0f680ae550a47f297739257e81e56484ce93518947707dffa"
+      },
       "loi": null,
       "link": null,
       "dang_luc": null
     },
     "kieu_fb": "dai",
     "tieu_de_fb": "Cao Bằng Bà Chưa? 📏 Na Nhón Chân Đo Với Bà | Nhạc Tết Thiếu Nhi Sôi Động 2027",
-    "duyet": null,
+    "duyet": {
+      "luc": "2027-01-02T14:56:40+07:00",
+      "boi": "Telegram",
+      "sha256": "5146c9dbe2c5afa0f680ae550a47f297739257e81e56484ce93518947707dffa"
+    },
     "loi": null,
     "link": null,
     "dang_luc": null
