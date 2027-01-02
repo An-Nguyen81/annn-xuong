@@ -1,0 +1,43 @@
+name: Kiem quyen binh luan GaNa (chi doc)
+# Chi doc: khoa co quyen binh luan khong, video nao tat binh luan. Khong dang, khong in khoa.
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['.github/workflows/kiem-quyen-binh-luan.yml'] }
+permissions: { contents: read }
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+      YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_GANA_TOONS: ${{ secrets.YT_REFRESH_TOKEN_GANA_TOONS }}
+      YT_REFRESH_TOKEN_GANA_MUSIC: ${{ secrets.YT_REFRESH_TOKEN_GANA_MUSIC }}
+      FB_GANA_PAGE_ID: ${{ secrets.FB_GANA_PAGE_ID }}
+      FB_GANA_PAGE_TOKEN: ${{ secrets.FB_GANA_PAGE_TOKEN }}
+      FB_MUSIC_PAGE_TOKEN: ${{ secrets.FB_MUSIC_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd scripts && python3 - <<'P'
+          import json, re, urllib.parse, urllib.request
+          import fanpage as f, youtube_gana as y
+          kho = json.load(open('../phim-ngan/kho-phim.json', encoding='utf-8'))
+          for dau in ('GN-T', 'GN-M'):
+              k = y.tu_moi_truong(dau + '01'); print('YT', k.kiem_kenh())
+              q = urllib.request.Request('https://oauth2.googleapis.com/tokeninfo', data=urllib.parse.urlencode({'access_token': k.ve}).encode())
+              print('  quyen', json.load(urllib.request.urlopen(q, timeout=30)).get('scope'))
+              ids = {re.split(r'[/=]', p['youtube']['link'])[-1]: m for m, p in kho.items() if m.startswith(dau) and (p.get('youtube') or {}).get('link')}
+              for v in k._goi(k._co_ve(k.api + '/youtube/v3/videos?part=status,statistics&id=' + ','.join(ids)))[0].get('items', []):
+                  print('  ', ids[v['id']], v['id'], v['status'].get('privacyStatus'), 'treEm', v['status'].get('madeForKids'), 'binhLuan', v['statistics'].get('commentCount', 'TAT'))
+          for dau, lam in (('GN-T', f.tu_moi_truong), ('GN-M', f.music_tu_moi_truong)):
+              p = lam()
+              try: print('QUYEN FB', [x['permission'] for x in p._goi(urllib.request.Request(f'{p.goc}/{f.BAN_API}/me/permissions?' + urllib.parse.urlencode({'access_token': p.khoa})), 30).get('data', []) if x.get('status') == 'granted'])
+              except f.LoiDang as e: print('QUYEN LOI', str(e)[:200])
+              print('FB', p.kiem_page())
+              for m, x in kho.items():
+                  if m.startswith(dau) and x.get('link'):
+                      v = x['link'].rstrip('/').split('/')[-1]
+                      try: print('  ', m, v, 'so binh luan', len(p._lay(v + '/comments', 'id').get('data', [])))
+                      except f.LoiDang as e: print('  ', m, v, 'LOI', str(e)[:200])
+          P
