@@ -1,0 +1,42 @@
+name: Binh luan moi GaNa
+# Moi video GaNa da dang: mot cau bang ten kenh, lay tu phim-ngan/binh-luan.json. Chay sau moi lan dang video, hoac bam tay.
+# Khoa rieng (Secrets): FB_GANA_COMMENT_TOKEN, YT_COMMENT_TOKEN_GANA_TOONS. Thieu khoa thi bo qua noi do.
+# Dung ngay: dat bien GANA_MO_BINH_LUAN = 0.
+on:
+  workflow_dispatch:
+    inputs:
+      thu: { description: 'Go 1 de chi xem con thieu gi, khong gui', required: false, default: '' }
+  workflow_run:
+    workflows: ['Dang len Fanpage GaNa Toons (GN-T) hoac GaNa Music (GN-M)', 'Dang len YouTube GaNa Toons (GN-T) hoac GaNa Music (GN-M)']
+    types: [completed]
+    branches: [main]
+concurrency: { group: binh-luan-gana, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  binh-luan:
+    if: vars.GANA_MO_BINH_LUAN != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      THU: ${{ inputs.thu }}
+      FB_GANA_COMMENT_TOKEN: ${{ secrets.FB_GANA_COMMENT_TOKEN }}
+      YT_COMMENT_TOKEN_GANA_TOONS: ${{ secrets.YT_COMMENT_TOKEN_GANA_TOONS }}
+      YT_GANA_CLIENT_ID: ${{ secrets.YT_GANA_CLIENT_ID }}
+      YT_GANA_CLIENT_SECRET: ${{ secrets.YT_GANA_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          python3 scripts/binh_luan.py can
+          [ -n "$THU" ] && exit 0
+          git config user.name "Binh luan GaNa (Actions)"; git config user.email "actions@users.noreply.github.com"
+          day() {
+            [ -z "$(git status --porcelain phim-ngan/binh-luan.json)" ] && return 0
+            git add phim-ngan/binh-luan.json && git commit -qm "$1"
+            for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && return 0; sleep 5; done
+            return 1
+          }
+          python3 scripts/binh_luan.py giu-cho
+          day "Binh luan: giu cho" || exit 1   # khong day duoc so thi KHONG gui
+          python3 scripts/binh_luan.py gui
+          day "Binh luan: ket qua"
