@@ -698,12 +698,13 @@
       ],
       "danh_muc": 10,
       "tre_em": true,
-      "trang_thai": "cho_dang",
+      "trang_thai": "dang_dang",
       "duyet": {
         "luc": "2027-01-02T12:31:19+07:00",
         "boi": "An (chat)",
         "sha256": "c3cd8e53298599cff8e7773493d19cf5dcd76947fc5444da301aa43a59e107f6"
-      }
+      },
+      "loi": null
     },
     "duyet": {
       "luc": "2027-01-02T12:31:19+07:00",
