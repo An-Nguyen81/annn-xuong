@@ -30,3 +30,5 @@ Mỗi dòng: - <ngày giờ VN> | sửa | chất lượng | tiến độ | tối
 - 2026-12-31 19:45 | T1 An tu dang YouTube (phim + nhay v06) -> T1 XONG; T2 cho An; credit 700 -> T1 220/T2 200/GNN 10; bao cao Tet 31/12; loi YT/Fanpage An tu chay lai da xanh.
 - 2027-01-01 11:45 | Khong doi (khong lenh An, Actions xanh; GN-M06 do 1 lan roi xanh). Toi uu: thong ke kenh them GaNa Toons + GaNa Music (truoc chi doc Ga Nu Na 0/0 – kenh An khong dang). Credit 750 -> T1 242,5/T2 222,5/GNN 15.
 - 2027-01-01 19:45 | Khong doi (khong lenh An; Actions: Khop loi/Phoi bat tai nhanh thu do roi xanh). Bao cao Tet 01/01. Credit 750 -> T1 242,5/T2 222,5/GNN 15. T2 van cho An.
+
+- 2027-01-02 11:45: khong doi; lenh xuong gia han toi 21:41, credit 800 (T1 265, T2 245, GNN 20).

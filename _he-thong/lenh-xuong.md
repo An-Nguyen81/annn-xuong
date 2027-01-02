@@ -1,7 +1,7 @@
-cap_nhat: 2027-01-01 19:45 VN | hieu_luc_den: 2027-01-02 13:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
+cap_nhat: 2027-01-02 11:45 VN | hieu_luc_den: 2027-01-02 21:41 VN (mục 0 là quyết định của An, giữ tới khi An đổi)
 # LỆNH XƯỞNG – Giám đốc MMO viết, Xưởng phim chỉ làm đúng các dòng dưới đây rồi ghi sổ
 Luật credit: KENH_NHAC_THIEU_NHI/TET_2027.md mục 4, 4b + mục 0 dưới đây. Flow làm mới 21:33.
-GĐ 01/01 19:45: không đổi – tg_inbox chỉ 1 link TikTok 14:07 (đã tự phân tích) + 1 tin riêng, không lệnh T1/T2; credit 750 → còn T1 242,5, T2 222,5, GNN 15; ca 01/01 21:33 để trống. GĐ 01/01 11:45: không đổi – tg_inbox không có lệnh An sau 31/12 19:32; credit cộng dồn 750 → còn T1 242,5, T2 222,5, GNN 15; ca 01/01 21:33 để trống. GĐ 31/12 19:45: **T1 An đã tự đăng YouTube** (bản phim youtu.be/1Z6dj1H7ni4 + bản nhảy v06 youtu.be/2EVp2u4gHO0 lúc 19:38; Short GN-M01 đã đăng) → T1 XONG, máy KHÔNG dựng lại T1. Còn T2 chờ An. Credit cộng dồn 700 → còn T1 220, T2 200, GNN 10; ca 01/01 để trống. GĐ 31/12 11:45: không đổi – tg_inbox chỉ có tin riêng 07:44 + 1 link TikTok 08:51 (đã tự phân tích), không lệnh T1/T2; credit cộng dồn tới 31/12 (700): còn T1 220, T2 200, GNN 10 – vẫn để trống, không dồn. GĐ 30/12 19:45: không đổi – tg_inbox chỉ có 1 tin riêng 15:51 (không phải lệnh duyệt/chê); bảng credit giữ, ca 31/12 cũng để trống. GĐ 30/12 11:50: không đổi – tg_inbox không có tin An sau 29/12 17:59. GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
+GĐ 02/01 11:45: không đổi – tg_inbox không có tin An sau 01/01 14:08; credit cộng dồn 800 → còn T1 265, T2 245, GNN 20; ca 02/01 21:33 để trống. GĐ 01/01 19:45: không đổi – tg_inbox chỉ 1 link TikTok 14:07 (đã tự phân tích) + 1 tin riêng, không lệnh T1/T2; credit 750 → còn T1 242,5, T2 222,5, GNN 15; ca 01/01 21:33 để trống. GĐ 01/01 11:45: không đổi – tg_inbox không có lệnh An sau 31/12 19:32; credit cộng dồn 750 → còn T1 242,5, T2 222,5, GNN 15; ca 01/01 21:33 để trống. GĐ 31/12 19:45: **T1 An đã tự đăng YouTube** (bản phim youtu.be/1Z6dj1H7ni4 + bản nhảy v06 youtu.be/2EVp2u4gHO0 lúc 19:38; Short GN-M01 đã đăng) → T1 XONG, máy KHÔNG dựng lại T1. Còn T2 chờ An. Credit cộng dồn 700 → còn T1 220, T2 200, GNN 10; ca 01/01 để trống. GĐ 31/12 11:45: không đổi – tg_inbox chỉ có tin riêng 07:44 + 1 link TikTok 08:51 (đã tự phân tích), không lệnh T1/T2; credit cộng dồn tới 31/12 (700): còn T1 220, T2 200, GNN 10 – vẫn để trống, không dồn. GĐ 30/12 19:45: không đổi – tg_inbox chỉ có 1 tin riêng 15:51 (không phải lệnh duyệt/chê); bảng credit giữ, ca 31/12 cũng để trống. GĐ 30/12 11:50: không đổi – tg_inbox không có tin An sau 29/12 17:59. GĐ 29/12 19:45: không đổi so với 11:41 – An chưa nhận xét. GĐ 29/12 11:41: GĐ chấm lại T1 C22, C23, C25, C26 = 9/10 (đúng người, đúng áo, còn ✦) → **T1 đủ cảnh, T2 đủ cảnh – cả 2 MV chờ An nhận xét**. Không còn việc Veo. Credit ca 29/12 21:33 và 30/12 để trống (không tự dồn sang hạng mục khác). Sổ khớp: đầu ca 28/12 = 50, dùng 40, còn 10 (tính).
 
 ## 0. QUYẾT ĐỊNH CỦA AN (Giám đốc giữ mục này khi viết lệnh mới)
 - **19/12 17:18 – phim tập 1 trước:** ĐÃ XONG 19/12 22:05 (S17–S21, 21/21 clip, máy đã dựng).
@@ -13,12 +13,12 @@ GĐ 01/01 19:45: không đổi – tg_inbox chỉ 1 link TikTok 14:07 (đã tự
 - **Thương hiệu là GaNa, không còn "Nu"** (_he-thong/THUONG_HIEU.md).
 - Mỗi lúc chỉ 1 phiên bấm Flow.
 
-## a. Hạn mức credit (cộng dồn 18/12 → 31/12 = 700; flow-credit.csv tới 28/12 23:12; 18 credit lệch 27–28/12 không trừ vào ai)
-| Hạng mục | Phân bổ (45/45/10) | Đã dùng | Còn trên sổ | Ca 01/01 21:33 |
+## a. Hạn mức credit (cộng dồn 18/12 → 02/01 = 800; flow-credit.csv tới 28/12 23:12; 18 credit lệch 27–28/12 không trừ vào ai)
+| Hạng mục | Phân bổ (45/45/10) | Đã dùng | Còn trên sổ | Ca 02/01 21:33 |
 |---|---|---|---|---|
-| T1 | 337,5 | 95 | 242,5 | 0 – An đã đăng, XONG |
-| T2 | 337,5 | 115 | 222,5 | 0 – đủ cảnh, chờ An |
-| GNN001 | 75 | 60 | 15 | 0 – GNN-001 đã xong 21/21, không cần |
+| T1 | 360 | 95 | 265 | 0 – An đã đăng, XONG |
+| T2 | 360 | 115 | 245 | 0 – đủ cảnh, chờ An |
+| GNN001 | 80 | 60 | 20 | 0 – GNN-001 đã xong 21/21, không cần |
 
 ## b. Việc theo thứ tự (hang_muc | canh | loai | nguon | dieu_kien)
 1. HE THONG | đọc tin An | tai | repo `_he-thong/tg_inbox.jsonl` | MỚI 29/12: `git pull` rồi đọc dòng mới; KHÔNG mở Telegram Web. Lệnh "dừng/chê/làm lại/sửa T1|T2" giờ được ghi nguyên văn → chép vào sổ, làm theo mục dừng, chờ GĐ viết lệnh làm lại.

@@ -3,7 +3,7 @@
 Lưu ý: repo clone ở /home/claude/annn-xuong (HEAD có thể detached → git fetch + checkout -B main origin/main); KHÔNG git add thư mục annn-xuong lồng bên trong. clip-mv là NHÁNH git, mv-khung/mv-wan/mv-dung/duyet-* là release (gh api REST). Thư mục KENH_NHAC_THIEU_NHI không nằm trong repo này. Bỏ qua thay đổi ORIGINAL/THU-* (máy thử nhạc tự chạy).
 
 commit_cuoi: 79aceae
-cap_nhat: 2027-01-01 19:45 VN
+cap_nhat: 2027-01-02 11:45 VN
 
 ## Trạng thái
 - T1: XONG – An tự đăng YouTube 31/12 (phim 1Z6dj1H7ni4, nhảy v06 2EVp2u4gHO0, Short GN-M01). Không dựng lại.
@@ -26,7 +26,9 @@ cap_nhat: 2027-01-01 19:45 VN
 
 - 01/01 19:45: KHÔNG ĐỔI. tg_inbox: 1 link TikTok @ducanimate 14:07 (máy tự học) + tin riêng. An tự làm GN-M07 Xúc Xắc remix, MV Cao Bằng Bà – việc của An. Báo cáo Tết 01/01 ghi + báo An. GaNa Music 169 view.
 
-## Việc lượt kế (02/01 11:41)
-- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết (chỉ còn T2) + báo An. Lượt 11:41 (02/01: credit cộng dồn 800 → T1 265, T2 245, GNN 20) nếu không đổi → chỉ checkpoint 1 dòng.
+- 02/01 11:45: KHÔNG ĐỔI (không tin An; An tự làm GN-M08/M09/T06/T07 lên YouTube+Fanpage, MV Một Cái Thôi 31 cảnh – việc của An). Actions: GN-M08 lỗi 01/01 16:29 đã tự sửa a82a718. Credit 800 → T1 265, T2 245, GNN 20.
+
+## Việc lượt kế (02/01 19:41)
+- Đọc tg_inbox.jsonl: An duyệt → Shorts/thumbnail; chê → lệnh làm lại. Lượt 19:41: báo cáo Tết (chỉ còn T2) + báo An. Lượt 11:41 03/01: credit cộng dồn 850 → T1 287,5, T2 267,5, GNN 25; nếu không đổi → chỉ checkpoint 1 dòng.
 - Không có gì mới + không lỗi → checkpoint 1 dòng, dừng.
 - Chờ An (viec/cho-an-duyet.md): nhạc V3 · dấu Veo/✦ · TT-20261215 giọng · GNN-002 · 3 concept hài · AGNES_API_KEY · Flashloop · XCG.
