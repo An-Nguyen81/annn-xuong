@@ -683,7 +683,7 @@
     "rong": 1080,
     "cao": 1920,
     "loi_dang": "Bé tập khoanh tay chúc Tết ông bà cùng Ga và Na.\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTetOngBa #NhacThieuNhi #NhacTet",
-    "trang_thai": "cho_dang",
+    "trang_thai": "dang_dang",
     "youtube": {
       "tieu_de": "Khoanh tay nào, cúi đầu chào, CHÚC TẾT ÔNG BÀ! | GaNa #shorts",
       "mo_ta": "Bé tập khoanh tay chúc Tết ông bà cùng Ga và Na.\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTetOngBa #NhacThieuNhi #NhacTet",
@@ -712,6 +712,7 @@
       "luc": "2027-01-02T12:31:19+07:00",
       "boi": "An (chat)",
       "sha256": "c3cd8e53298599cff8e7773493d19cf5dcd76947fc5444da301aa43a59e107f6"
-    }
+    },
+    "loi": null
   }
 }
