@@ -14,7 +14,7 @@ concurrency: { group: binh-luan-gana, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
   binh-luan:
-    if: vars.GANA_MO_BINH_LUAN != '0'
+    if: format('{0}', vars.GANA_MO_BINH_LUAN) != '0'   # bien chua dat = mo
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
