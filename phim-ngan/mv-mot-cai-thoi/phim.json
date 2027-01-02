@@ -3,8 +3,7 @@
  "khoa": "",
  "goc": "khung/M31.jpg",
  "ngang": true,
- "chi_khung": true,
- "toi_da_moi_lan": 16,
+ "toi_da_moi_lan": 10,
  "canh": [
   {
    "id": "M01",
@@ -19,6 +18,110 @@
    "dong": "The boy scrubs the bowl in fast circles on the beat, foam splashes on his hair, bubbles fly up. The camera is static"
   },
   {
+   "id": "M04",
+   "giay": 3.5,
+   "loi": "Con gà chạy vô nhà / Ò ó o, thêm một cái",
+   "dong": "The white hen runs in flapping its wings with a small bowl on its head, the boy jumps back in surprise. The camera is static"
+  },
+  {
+   "id": "M06",
+   "giay": 3.5,
+   "loi": "Con vừa xoay lưng đi / Con mèo ngồi kế bên",
+   "dong": "The boy turns his head slowly toward the orange cat, the cat looks away innocently and flicks its tail. The camera is static"
+  },
+  {
+   "id": "M12",
+   "giay": 3.5,
+   "loi": "Con chó ngoài sân kia / Mang thêm một cái nồi",
+   "dong": "The golden puppy drags the heavy pot across the bricks with its teeth, tail wagging, the boy on the ground stares with an open mouth. The camera is static"
+  },
+  {
+   "id": "M13",
+   "giay": 3.5,
+   "loi": "Gâu gâu gâu, thêm một cái / Ba ơi, con thua rồi!",
+   "dong": "The boy wobbles left and right trying to balance the tall stack of bowls, eyes wide, the stack sways but does not fall. The camera is static"
+  },
+  {
+   "id": "M14",
+   "giay": 3.5,
+   "loi": "Chén cao hơn cái đầu / Nhìn qua không thấy người",
+   "dong": "Two arms wave behind the huge pile of bowls, black hair moves up and down behind it, the boy peeks from the side. The camera is static"
+  },
+  {
+   "id": "M15",
+   "giay": 3.5,
+   "loi": "Ba ơi, Ba đứng đâu đó? / Ba đây, đừng có cười!",
+   "dong": "The man looks up with a white foam beard and freezes, the boy points at him and laughs, bending over. The camera is static"
+  },
+  {
+   "id": "M16",
+   "giay": 3.5,
+   "loi": "Bà ơi, cho con hỏi",
+   "dong": "Slow view from above, the tired boy lies in the middle of the circles of clean bowls and breathes deeply, the hen walks, the puppy lies down. The camera is static"
+  },
+  {
+   "id": "M19",
+   "giay": 3.5,
+   "loi": "Hồi giờ ai rửa cho con?",
+   "dong": "Quiet, the grandmother washes bowls alone in the evening light, the boy at the door slowly lowers his waving hand. The camera is static"
+  },
+  {
+   "id": "M21",
+   "giay": 3.5,
+   "loi": "Có tay con đây rồi",
+   "dong": "Small hands gently hold the old wet hands, a drop of water falls, the thumbs stroke softly. The camera is static"
+  },
+  {
+   "id": "M22",
+   "giay": 3.5,
+   "loi": "Bà ngồi chơi, Bà ơi!",
+   "dong": "The boy carefully puts an orange flower in the grandmother's hair, she laughs and touches it. The camera is static"
+  },
+  {
+   "id": "M23",
+   "giay": 3.5,
+   "loi": "Một cái thôi nghe Bà! / Bà ngồi yên cho con!",
+   "dong": "The boy swings the towel over his head like a hero beside the basin, the grandmother rocks in her chair and claps. The camera is static"
+  },
+  {
+   "id": "M24",
+   "giay": 3.5,
+   "loi": "Xoa xoa xoa, xoay xoay xoay",
+   "dong": "The whole family dances and raises small bowls on the beat, foam and bubbles fly. The camera is static"
+  },
+  {
+   "id": "M25",
+   "giay": 3.5,
+   "loi": "Cả nhà ta xoay tròn!",
+   "dong": "The family turns around together, swinging their hips to the beat, bubbles whirl around them. The camera is static"
+  },
+  {
+   "id": "M26",
+   "giay": 3.5,
+   "loi": "Con gà đi vòng vòng / Con mèo ngồi bên kia",
+   "dong": "The white hen walks in a circle around the table, the orange cat follows it with one lazy open eye. The camera is static"
+  },
+  {
+   "id": "M27",
+   "giay": 3.5,
+   "loi": "Con chó ôm theo cái nồi",
+   "dong": "The boy pulls the big pot backward with all his strength, his feet slide, the puppy sits inside and wags its tail. The camera is static"
+  },
+  {
+   "id": "M29",
+   "giay": 3.5,
+   "loi": "Hết rồi sao, Bà ơi? / Sạch luôn rồi nghe con!",
+   "dong": "The boy wipes his forehead and grins, the clean stack of bowls sparkles, the man claps his hands. The camera is static"
+  },
+  {
+   "id": "M31",
+   "giay": 3.5,
+   "loi": "Bà ơi, còn cơm cho con?",
+   "dong": "The old woman tips the empty pot toward the boy, his jaw drops, the little girl points and giggles. The camera is static"
+  }
+ ],
+ "cho_khung": [
+  {
    "id": "M03",
    "giay": 3.5,
    "loi": "Con vừa lau tay khô",
@@ -26,23 +129,11 @@
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Medium shot. GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) proudly wipes his hands dry with a small towel beside a wooden table with exactly one clean bowl upside down, chin up, very pleased"
   },
   {
-   "id": "M04",
-   "giay": 3.5,
-   "loi": "Con gà chạy vô nhà / Ò ó o, thêm một cái",
-   "dong": "The white hen runs in flapping its wings with a small bowl on its head, the boy jumps back in surprise. The camera is static"
-  },
-  {
    "id": "M05",
    "giay": 3.5,
    "loi": "Có hai cái rồi Bà!",
    "dong": "The hen blinks and tilts its head, the boy slowly looks down at the two bowls, then back at the hen. The camera is static",
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Close-up at table height. Two small bowls stacked in a soapy metal basin, the white hen looks over the edge from one side, the face of GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) from the other side, both stare at each other"
-  },
-  {
-   "id": "M06",
-   "giay": 3.5,
-   "loi": "Con vừa xoay lưng đi / Con mèo ngồi kế bên",
-   "dong": "The boy turns his head slowly toward the orange cat, the cat looks away innocently and flicks its tail. The camera is static"
   },
   {
    "id": "M07",
@@ -101,36 +192,6 @@
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Medium shot. GRANDMA (silver hair in a bun, dark brown blouse, black trousers) dances in the yard waving her paper fan, hips to one side, playful face, GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) copies her pose behind her with a towel"
   },
   {
-   "id": "M12",
-   "giay": 3.5,
-   "loi": "Con chó ngoài sân kia / Mang thêm một cái nồi",
-   "dong": "The golden puppy drags the heavy pot across the bricks with its teeth, tail wagging, the boy on the ground stares with an open mouth. The camera is static"
-  },
-  {
-   "id": "M13",
-   "giay": 3.5,
-   "loi": "Gâu gâu gâu, thêm một cái / Ba ơi, con thua rồi!",
-   "dong": "The boy wobbles left and right trying to balance the tall stack of bowls, eyes wide, the stack sways but does not fall. The camera is static"
-  },
-  {
-   "id": "M14",
-   "giay": 3.5,
-   "loi": "Chén cao hơn cái đầu / Nhìn qua không thấy người",
-   "dong": "Two arms wave behind the huge pile of bowls, black hair moves up and down behind it, the boy peeks from the side. The camera is static"
-  },
-  {
-   "id": "M15",
-   "giay": 3.5,
-   "loi": "Ba ơi, Ba đứng đâu đó? / Ba đây, đừng có cười!",
-   "dong": "The man looks up with a white foam beard and freezes, the boy points at him and laughs, bending over. The camera is static"
-  },
-  {
-   "id": "M16",
-   "giay": 3.5,
-   "loi": "Bà ơi, cho con hỏi",
-   "dong": "Slow view from above, the tired boy lies in the middle of the circles of clean bowls and breathes deeply, the hen walks, the puppy lies down. The camera is static"
-  },
-  {
    "id": "M17",
    "giay": 3.5,
    "loi": "Bữa nào cơm cũng ngon",
@@ -145,59 +206,11 @@
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Golden dusk, wide shot. GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) runs away through the gate holding a kite, in the foreground a round tray full of empty used bowls is left behind on the mat"
   },
   {
-   "id": "M19",
-   "giay": 3.5,
-   "loi": "Hồi giờ ai rửa cho con?",
-   "dong": "Quiet, the grandmother washes bowls alone in the evening light, the boy at the door slowly lowers his waving hand. The camera is static"
-  },
-  {
    "id": "M20",
    "giay": 3.5,
    "loi": "Bà cười, không trả lời / Tay Bà sần vì nước",
    "dong": "The old woman looks at her wet hands, breathes softly, then lifts her eyes and smiles without a word. The camera is static",
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Tender close-up at golden dusk. Face of GRANDMA (silver hair in a bun, dark brown blouse, black trousers) looking down at her wet hands above a basin, a gentle quiet smile, warm side light"
-  },
-  {
-   "id": "M21",
-   "giay": 3.5,
-   "loi": "Có tay con đây rồi",
-   "dong": "Small hands gently hold the old wet hands, a drop of water falls, the thumbs stroke softly. The camera is static"
-  },
-  {
-   "id": "M22",
-   "giay": 3.5,
-   "loi": "Bà ngồi chơi, Bà ơi!",
-   "dong": "The boy carefully puts an orange flower in the grandmother's hair, she laughs and touches it. The camera is static"
-  },
-  {
-   "id": "M23",
-   "giay": 3.5,
-   "loi": "Một cái thôi nghe Bà! / Bà ngồi yên cho con!",
-   "dong": "The boy swings the towel over his head like a hero beside the basin, the grandmother rocks in her chair and claps. The camera is static"
-  },
-  {
-   "id": "M24",
-   "giay": 3.5,
-   "loi": "Xoa xoa xoa, xoay xoay xoay",
-   "dong": "The whole family dances and raises small bowls on the beat, foam and bubbles fly. The camera is static"
-  },
-  {
-   "id": "M25",
-   "giay": 3.5,
-   "loi": "Cả nhà ta xoay tròn!",
-   "dong": "The family turns around together, swinging their hips to the beat, bubbles whirl around them. The camera is static"
-  },
-  {
-   "id": "M26",
-   "giay": 3.5,
-   "loi": "Con gà đi vòng vòng / Con mèo ngồi bên kia",
-   "dong": "The white hen walks in a circle around the table, the orange cat follows it with one lazy open eye. The camera is static"
-  },
-  {
-   "id": "M27",
-   "giay": 3.5,
-   "loi": "Con chó ôm theo cái nồi",
-   "dong": "The boy pulls the big pot backward with all his strength, his feet slide, the puppy sits inside and wags its tail. The camera is static"
   },
   {
    "id": "M28",
@@ -207,23 +220,11 @@
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Medium shot. DAD (30s, short black hair, light blue shirt, brown trousers) carries the big black pot into the kitchen door hugging it with both arms, the golden puppy sits inside the pot with its head out, GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) pushes him from behind"
   },
   {
-   "id": "M29",
-   "giay": 3.5,
-   "loi": "Hết rồi sao, Bà ơi? / Sạch luôn rồi nghe con!",
-   "dong": "The boy wipes his forehead and grins, the clean stack of bowls sparkles, the man claps his hands. The camera is static"
-  },
-  {
    "id": "M30",
    "giay": 3.5,
    "loi": "Xoa cái bụng, xoa cái bụng",
    "dong": "The boy rubs his round belly in circles with a hopeful face, the little girl beside him giggles. The camera is static",
    "khung": "3D animated family film still, 16:9, same characters and same place as the reference image: old Vietnamese house with red tiled roof, brick yard, big clay jars, sunflowers, banana trees, soap bubbles, warm sunlight. Bowls are normal small blue and white rice bowls that fit in one hand. Real physics, nothing floats except bubbles. No text, no extra people. Medium shot. GA (chubby 7 year old boy, short black hair, yellow tank top with the number 8, denim shorts) rubs his round belly with both hands, hopeful hungry eyes looking up, NA (4 year old girl, two small pigtails, purple flower dress) beside him giggles, the golden puppy sits in front with the same hungry eyes"
-  },
-  {
-   "id": "M31",
-   "giay": 3.5,
-   "loi": "Bà ơi, còn cơm cho con?",
-   "dong": "The old woman tips the empty pot toward the boy, his jaw drops, the little girl points and giggles. The camera is static"
   },
   {
    "id": "P4",
