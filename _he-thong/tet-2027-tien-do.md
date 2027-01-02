@@ -13,6 +13,7 @@ Cổng: chưa có DUYET.md trong thư mục bài → không làm khung/Veo cho M
 - 2027-01-01 01:44 VN: không việc – lệnh 31/12 19:45 không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 31/12 19:32. Không mở Flow, không tự nối lượt.
 - 2027-01-01 14:06 VN: không việc – lệnh 01/01 11:45 không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 31/12 19:32. Không mở Flow, không tự nối lượt.
 - 2027-01-01 21:44 VN: không việc – lệnh 01/01 19:45 không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 01/01 14:08. Không mở Flow, không tự nối lượt.
+- 2027-01-02 09:44 VN: không việc – lệnh 01/01 19:45 (hiệu lực tới 02/01 13:41) không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 01/01 14:08. Không mở Flow/trình duyệt, không tự nối lượt.
 - 2027-01-01 22:45 VN: không việc – lệnh 01/01 19:45 không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 01/01 14:08. Không mở Flow, không tự nối lượt.
 - 2027-01-02 01:44 VN: không việc – lệnh 01/01 19:45 (hiệu lực tới 02/01 13:41) không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 01/01 14:08. Không mở Flow, không tự nối lượt.
 - 2027-01-02 00:44 VN: không việc – lệnh 01/01 19:45 (hiệu lực tới 02/01 13:41) không có việc credit/dựng (T1 An đã đăng, T2 chờ An); tg_inbox không có lệnh mới sau 01/01 14:08. Không mở Flow, không tự nối lượt.
