@@ -441,5 +441,51 @@
       "link": "https://youtu.be/8WR2HDkBkbY",
       "dang_luc": "2027-01-01T23:30:05+07:00"
     }
+  },
+  "GN-M09": {
+    "ten": "Nhạc Tết 12 phút (bản ghép 4 MV)",
+    "tag": "nhac-GN-M09",
+    "tep": "GHEP-TET_GaNa_v01.mp4",
+    "sha256": "b428610fa9fe66d7e7c711565b08c6118b2212995008c5d919e721bc4fa8034f",
+    "xem_truoc": {
+      "tep": "GHEP-TET_GaNa_v01_xem.mp4",
+      "sha256": "4f0767259743e2f23d1d220f96dcb6d91aa6a8a0e3d5cc4685b3a1a6c313773e"
+    },
+    "giay": 759.53,
+    "rong": 1920,
+    "cao": 1080,
+    "loi_dang": "12 phút nhạc Tết cho bé cùng Ga và Na! 🧧🏮 Bốn MV nối liền: chúc Tết ông bà ở sân nhà, xúc xắc xúc xẻ khắp xóm, bản remix múa lân và màn nhảy pháo hoa.\nCó chữ chạy theo lời để cả nhà hát theo.\n\n🎵 Danh sách\n0:00 Chúc Tết Ông Bà\n3:15 Xúc Xắc Xúc Xẻ Remix\n6:23 Chúc Tết Ông Bà Remix\n9:25 Nhảy Tết Cùng Ga và Na\n\n👨‍👩‍👧‍👦 Ba mẹ theo dõi GaNa Music để bé có thêm bài hát mới nhé!\n\n#NhacTetThieuNhi #NhacTet2027 #GaNaMusic",
+    "trang_thai": "cho_dang",
+    "kieu_fb": "dai",
+    "tieu_de_fb": "Nhạc Tết Thiếu Nhi 2027 🧧 12 Phút Cùng Ga và Na | GaNa",
+    "youtube": {
+      "tieu_de": "Nhạc Tết Thiếu Nhi 2027 🧧 12 Phút Cùng Ga và Na | GaNa",
+      "mo_ta": "12 phút nhạc Tết cho bé cùng Ga và Na! 🧧🏮 Bốn MV nối liền: chúc Tết ông bà ở sân nhà, xúc xắc xúc xẻ khắp xóm, bản remix múa lân và màn nhảy pháo hoa.\nCó chữ chạy theo lời để cả nhà hát theo.\n\n🎵 Danh sách\n0:00 Chúc Tết Ông Bà\n3:15 Xúc Xắc Xúc Xẻ Remix\n6:23 Chúc Tết Ông Bà Remix\n9:25 Nhảy Tết Cùng Ga và Na\n\n🎬 Xem từng bài:\nhttps://youtu.be/1Z6dj1H7ni4\nhttps://youtu.be/8WR2HDkBkbY\nhttps://youtu.be/WiRn6EJmMCk\nhttps://youtu.be/2EVp2u4gHO0\n\n👨‍👩‍👧‍👦 Ba mẹ đăng ký GaNa Music để bé có thêm bài hát mới nhé!\nFanpage: https://www.facebook.com/ganamusic.kids\n\n#NhacTetThieuNhi #NhacTet2027 #GaNaMusic",
+      "the": [
+        "GaNa Music",
+        "nhạc tết thiếu nhi",
+        "nhạc tết 2027",
+        "liên khúc nhạc tết thiếu nhi",
+        "chúc tết ông bà",
+        "xúc xắc xúc xẻ",
+        "nhạc thiếu nhi sôi động",
+        "karaoke thiếu nhi",
+        "Ga và Na",
+        "hoạt hình 3D"
+      ],
+      "danh_muc": 10,
+      "tre_em": true,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T10:46:59+07:00",
+        "boi": "An (chat)",
+        "sha256": "b428610fa9fe66d7e7c711565b08c6118b2212995008c5d919e721bc4fa8034f"
+      }
+    },
+    "duyet": {
+      "luc": "2027-01-02T10:46:59+07:00",
+      "boi": "An (chat)",
+      "sha256": "b428610fa9fe66d7e7c711565b08c6118b2212995008c5d919e721bc4fa8034f"
+    }
   }
 }
