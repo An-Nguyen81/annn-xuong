@@ -38,7 +38,7 @@ def goi(space, dat, uu_tien):
 def ve_khung(d, c, goc):
     from gradio_client import handle_file
     kw = {"prompt": f"{d['khoa']} SCENE: {c['khung']}", "input_images": [{"image": handle_file(goc), "caption": None}], "seed": 42 + c.get("lan", 0), "randomize_seed": False,
-          "width": 576, "height": 1024, "mode_choice": "Distilled (4 steps)", "num_inference_steps": 4, "guidance_scale": 1.0, "prompt_upsampling": False}
+          "width": 1024 if d.get("ngang") else 576, "height": 576 if d.get("ngang") else 1024, "mode_choice": "Distilled (4 steps)", "num_inference_steps": 4, "guidance_scale": 1.0, "prompt_upsampling": False}
     return goi(FLUX, lambda co: {k: v for k, v in kw.items() if k in co}, ["/infer"])
 
 def lam_clip(c, khung):
