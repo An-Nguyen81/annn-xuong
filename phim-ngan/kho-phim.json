@@ -640,7 +640,7 @@
     "rong": 1080,
     "cao": 1920,
     "loi_dang": "Ga với Na đi xúc xắc khắp xóm, gặp ngay nhà gà!\n\nXem đủ bài: https://youtu.be/8WR2HDkBkbY\n\n#GaNa #XucXacXucXe #NhacThieuNhi #NhacTet",
-    "trang_thai": "cho_dang",
+    "trang_thai": "dang_dang",
     "youtube": {
       "tieu_de": "Cộc cộc cộc, nhà ai đây? Ôi TRỨNG RƠI! | GaNa #shorts",
       "mo_ta": "Ga với Na đi xúc xắc khắp xóm, gặp ngay nhà gà!\n\nXem đủ bài: https://youtu.be/8WR2HDkBkbY\n\n#GaNa #XucXacXucXe #NhacThieuNhi #NhacTet",
@@ -669,7 +669,8 @@
       "luc": "2027-01-02T12:31:19+07:00",
       "boi": "An (chat)",
       "sha256": "3292cbba5a5fe7586151fe48a2f54cb2465be71d90c1d40f6cd937d9437400c7"
-    }
+    },
+    "loi": null
   },
   "GN-M12": {
     "ten": "Short Tết: Khoanh tay chúc Tết",
