@@ -596,7 +596,7 @@
     "rong": 1080,
     "cao": 1920,
     "loi_dang": "Bé hô thật to cùng Ga và Na nhé!\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTet #NhacThieuNhi #NhacTet",
-    "trang_thai": "cho_dang",
+    "trang_thai": "dang_dang",
     "youtube": {
       "tieu_de": "Một! Hai! Ba! CHÚC MỪNG NĂM MỚI! | GaNa #shorts",
       "mo_ta": "Bé hô thật to cùng Ga và Na nhé!\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTet #NhacThieuNhi #NhacTet",
@@ -626,7 +626,8 @@
       "luc": "2027-01-02T12:31:19+07:00",
       "boi": "An (chat)",
       "sha256": "bbe1df508d0f202abcf380eb04826b611aba0acf88c968322cf819a82fa4fac3"
-    }
+    },
+    "loi": null
   },
   "GN-M11": {
     "ten": "Short Tết: Xúc Xắc Xúc Xẻ",
