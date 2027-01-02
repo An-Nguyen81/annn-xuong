@@ -586,5 +586,117 @@
     "loi": null,
     "link": "https://www.facebook.com/reel/2216367598989673/",
     "dang_luc": "2027-01-02T11:07:50+07:00"
+  },
+  "GN-M10": {
+    "ten": "Short Tết: Một Hai Ba (Remix)",
+    "tag": "nhac-GN-M10",
+    "tep": "SHORT-TET_remix_v02.mp4",
+    "sha256": "bbe1df508d0f202abcf380eb04826b611aba0acf88c968322cf819a82fa4fac3",
+    "giay": 23.19,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Bé hô thật to cùng Ga và Na nhé!\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTet #NhacThieuNhi #NhacTet",
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "tieu_de": "Một! Hai! Ba! CHÚC MỪNG NĂM MỚI! | GaNa #shorts",
+      "mo_ta": "Bé hô thật to cùng Ga và Na nhé!\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTet #NhacThieuNhi #NhacTet",
+      "the": [
+        "GaNa Music",
+        "nhạc tết thiếu nhi",
+        "nhạc tết 2027",
+        "Ga và Na",
+        "hoạt hình 3D",
+        "chúc tết ông bà",
+        "chúc mừng năm mới",
+        "nhạc tết remix"
+      ],
+      "danh_muc": 10,
+      "tre_em": true,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T12:31:19+07:00",
+        "boi": "An (chat)",
+        "sha256": "bbe1df508d0f202abcf380eb04826b611aba0acf88c968322cf819a82fa4fac3"
+      }
+    },
+    "duyet": {
+      "luc": "2027-01-02T12:31:19+07:00",
+      "boi": "An (chat)",
+      "sha256": "bbe1df508d0f202abcf380eb04826b611aba0acf88c968322cf819a82fa4fac3"
+    }
+  },
+  "GN-M11": {
+    "ten": "Short Tết: Xúc Xắc Xúc Xẻ",
+    "tag": "nhac-GN-M11",
+    "tep": "SHORT-TET_xucxac_v02.mp4",
+    "sha256": "3292cbba5a5fe7586151fe48a2f54cb2465be71d90c1d40f6cd937d9437400c7",
+    "giay": 28.23,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Ga với Na đi xúc xắc khắp xóm, gặp ngay nhà gà!\n\nXem đủ bài: https://youtu.be/8WR2HDkBkbY\n\n#GaNa #XucXacXucXe #NhacThieuNhi #NhacTet",
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "tieu_de": "Cộc cộc cộc, nhà ai đây? Ôi TRỨNG RƠI! | GaNa #shorts",
+      "mo_ta": "Ga với Na đi xúc xắc khắp xóm, gặp ngay nhà gà!\n\nXem đủ bài: https://youtu.be/8WR2HDkBkbY\n\n#GaNa #XucXacXucXe #NhacThieuNhi #NhacTet",
+      "the": [
+        "GaNa Music",
+        "nhạc tết thiếu nhi",
+        "nhạc tết 2027",
+        "Ga và Na",
+        "hoạt hình 3D",
+        "xúc xắc xúc xẻ",
+        "nhạc thiếu nhi sôi động"
+      ],
+      "danh_muc": 10,
+      "tre_em": true,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T12:31:19+07:00",
+        "boi": "An (chat)",
+        "sha256": "3292cbba5a5fe7586151fe48a2f54cb2465be71d90c1d40f6cd937d9437400c7"
+      }
+    },
+    "duyet": {
+      "luc": "2027-01-02T12:31:19+07:00",
+      "boi": "An (chat)",
+      "sha256": "3292cbba5a5fe7586151fe48a2f54cb2465be71d90c1d40f6cd937d9437400c7"
+    }
+  },
+  "GN-M12": {
+    "ten": "Short Tết: Khoanh tay chúc Tết",
+    "tag": "nhac-GN-M12",
+    "tep": "SHORT-TET_chuctet_v02.mp4",
+    "sha256": "c3cd8e53298599cff8e7773493d19cf5dcd76947fc5444da301aa43a59e107f6",
+    "giay": 24.71,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Bé tập khoanh tay chúc Tết ông bà cùng Ga và Na.\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTetOngBa #NhacThieuNhi #NhacTet",
+    "trang_thai": "cho_dang",
+    "youtube": {
+      "tieu_de": "Khoanh tay nào, cúi đầu chào, CHÚC TẾT ÔNG BÀ! | GaNa #shorts",
+      "mo_ta": "Bé tập khoanh tay chúc Tết ông bà cùng Ga và Na.\n\nXem đủ bài: https://youtu.be/RTSm3_9k2OU\n\n#GaNa #ChucTetOngBa #NhacThieuNhi #NhacTet",
+      "the": [
+        "GaNa Music",
+        "nhạc tết thiếu nhi",
+        "nhạc tết 2027",
+        "Ga và Na",
+        "hoạt hình 3D",
+        "chúc tết ông bà",
+        "bé khoanh tay chào"
+      ],
+      "danh_muc": 10,
+      "tre_em": true,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T12:31:19+07:00",
+        "boi": "An (chat)",
+        "sha256": "c3cd8e53298599cff8e7773493d19cf5dcd76947fc5444da301aa43a59e107f6"
+      }
+    },
+    "duyet": {
+      "luc": "2027-01-02T12:31:19+07:00",
+      "boi": "An (chat)",
+      "sha256": "c3cd8e53298599cff8e7773493d19cf5dcd76947fc5444da301aa43a59e107f6"
+    }
   }
 }
