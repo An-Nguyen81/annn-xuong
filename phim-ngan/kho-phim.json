@@ -490,5 +490,46 @@
       "boi": "An (chat)",
       "sha256": "b428610fa9fe66d7e7c711565b08c6118b2212995008c5d919e721bc4fa8034f"
     }
+  },
+  "GN-T06": {
+    "ten": "Hái ổi giùm ông",
+    "tag": "phim-GN-T06",
+    "tep": "gn-t06_hai-oi-giup-ong_v04.mp4",
+    "sha256": "bd65cf47df319354ccd365f5e7e2a6b3eb8bc46fd6bff8297efb2ecf79793fc6",
+    "giay": 34.25,
+    "rong": 1280,
+    "cao": 720,
+    "kieu_fb": "dai",
+    "tieu_de_fb": "Ông nhờ hái có một cây ổi thôi mà...",
+    "loi_dang": "Ông nói hái giùm có MỘT cây ổi thôi. Một cây thôi đó... 😂🍈\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể nghe coi 👇\n\nPhim được tạo bằng AI.\n\n#GaNaToons #hoathinh #tuoitho #haihuoc",
+    "trang_thai": "cho_dang",
+    "duyet": {
+      "luc": "2027-01-02T10:49:14+07:00",
+      "boi": "An (chat)",
+      "sha256": "bd65cf47df319354ccd365f5e7e2a6b3eb8bc46fd6bff8297efb2ecf79793fc6"
+    },
+    "youtube": {
+      "tieu_de": "Ông Nhờ Hái Có MỘT Cây Ổi Thôi Mà... 😂🍈 | GaNa Toons",
+      "mo_ta": "Ga và Na ghé vườn ổi chấm muối, lúc về ông nhờ: \"Hái phụ ông cây kia rồi về.\" Có một cây thôi mà... đúng không ông? 😂\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể ở phần bình luận nha!\n\n👉 Đăng ký GaNa Toons để coi tiếp chuyện vui của Ga, Na và cả xóm.\n\nPhim được tạo bằng AI (hình ảnh, giọng nói và âm thanh).\n\n#GaNaToons #hoathinh #tuoitho #haihuoc",
+      "the": [
+        "GaNa Toons",
+        "hoạt hình",
+        "phim ngắn",
+        "hoạt hình hài",
+        "anime Việt Nam",
+        "tuổi thơ",
+        "hái ổi",
+        "vườn ổi",
+        "hài hước"
+      ],
+      "danh_muc": 1,
+      "tre_em": false,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T10:49:14+07:00",
+        "boi": "An (chat)",
+        "sha256": "bd65cf47df319354ccd365f5e7e2a6b3eb8bc46fd6bff8297efb2ecf79793fc6"
+      }
+    }
   }
 }
