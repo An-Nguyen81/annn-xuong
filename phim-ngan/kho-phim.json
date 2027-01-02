@@ -509,15 +509,8 @@
     "giay": 34.25,
     "rong": 1280,
     "cao": 720,
-    "kieu_fb": "dai",
-    "tieu_de_fb": "Ông nhờ hái có một cây ổi thôi mà...",
     "loi_dang": "Ông nói hái giùm có MỘT cây ổi thôi. Một cây thôi đó... 😂🍈\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể nghe coi 👇\n\nPhim được tạo bằng AI.\n\n#GaNaToons #hoathinh #tuoitho #haihuoc",
-    "trang_thai": "cho_dang",
-    "duyet": {
-      "luc": "2027-01-02T10:49:14+07:00",
-      "boi": "An (chat)",
-      "sha256": "bd65cf47df319354ccd365f5e7e2a6b3eb8bc46fd6bff8297efb2ecf79793fc6"
-    },
+    "trang_thai": "chi_youtube",
     "youtube": {
       "tieu_de": "Ông Nhờ Hái Có MỘT Cây Ổi Thôi Mà... 😂🍈 | GaNa Toons",
       "mo_ta": "Ga và Na ghé vườn ổi chấm muối, lúc về ông nhờ: \"Hái phụ ông cây kia rồi về.\" Có một cây thôi mà... đúng không ông? 😂\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể ở phần bình luận nha!\n\n👉 Đăng ký GaNa Toons để coi tiếp chuyện vui của Ga, Na và cả xóm.\n\nPhim được tạo bằng AI (hình ảnh, giọng nói và âm thanh).\n\n#GaNaToons #hoathinh #tuoitho #haihuoc",
@@ -543,6 +536,46 @@
       "loi": null,
       "link": "https://youtu.be/Da5OEHr7ohM",
       "dang_luc": "2027-01-02T10:50:02+07:00"
+    }
+  },
+  "GN-T07": {
+    "ten": "Hái ổi giùm ông",
+    "tag": "phim-GN-T07",
+    "tep": "gn-t07_hai-oi-giup-ong-doc_v04.mp4",
+    "sha256": "e91bdf18934d8cf1d85884638503ab1246c6b25ff90d93d99738e7616a695a05",
+    "giay": 34.25,
+    "rong": 1080,
+    "cao": 1920,
+    "loi_dang": "Ông nói hái giùm có MỘT cây ổi thôi. Một cây thôi đó... 😂🍈\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể nghe coi 👇\n\nPhim được tạo bằng AI.\n\n#GaNaToons #hoathinh #tuoitho #haihuoc",
+    "trang_thai": "cho_dang",
+    "duyet": {
+      "luc": "2027-01-02T11:04:37+07:00",
+      "boi": "An (chat)",
+      "sha256": "e91bdf18934d8cf1d85884638503ab1246c6b25ff90d93d99738e7616a695a05"
+    },
+    "youtube": {
+      "tieu_de": "Hái Giùm Ông Có MỘT Cây Ổi Thôi! 😂🍈 Và Cái Kết | GaNa Toons #shorts",
+      "mo_ta": "Ga và Na ghé vườn ổi chấm muối, lúc về ông nhờ: \"Hái phụ ông cây kia rồi về.\" Có một cây thôi mà... đúng không ông? 😂\n\nHồi nhỏ bạn từng bị người lớn \"nhờ chút xíu\" kiểu này chưa? Kể ở phần bình luận nha!\n\n👉 Đăng ký GaNa Toons để coi tiếp chuyện vui của Ga, Na và cả xóm.\n\nPhim được tạo bằng AI (hình ảnh, giọng nói và âm thanh).\n\n#shorts #GaNaToons #hoathinh #tuoitho #haihuoc",
+      "the": [
+        "GaNa Toons",
+        "hoạt hình",
+        "phim ngắn",
+        "hoạt hình hài",
+        "anime Việt Nam",
+        "tuổi thơ",
+        "hái ổi",
+        "vườn ổi",
+        "hài hước",
+        "shorts"
+      ],
+      "danh_muc": 1,
+      "tre_em": false,
+      "trang_thai": "cho_dang",
+      "duyet": {
+        "luc": "2027-01-02T11:04:37+07:00",
+        "boi": "An (chat)",
+        "sha256": "e91bdf18934d8cf1d85884638503ab1246c6b25ff90d93d99738e7616a695a05"
+      }
     }
   }
 }
