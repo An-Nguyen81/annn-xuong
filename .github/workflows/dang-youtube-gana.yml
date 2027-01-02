@@ -76,7 +76,7 @@ jobs:
             2) tin="⚠️ $MA chưa lên YouTube: $kq. Bấm nút đăng lại được.";;
             *) tin="❗ $MA: chưa rõ kết quả trên YouTube ($kq). Bro mở YouTube Studio xem trước, máy sẽ KHÔNG tự đăng lại.";;
           esac
-          echo "$tin"; node scripts/tg.mjs "$tin"
+          echo "$tin"; node scripts/tg.mjs "$tin" || echo "Telegram loi, van ghi so"
           if [ -n "$(git status --porcelain phim-ngan/kho-phim.json)" ]; then
             git add phim-ngan/kho-phim.json && git commit -qm "YouTube: ket qua $MA"
             for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
